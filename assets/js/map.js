@@ -1,0 +1,114 @@
+// Синоптична карта: ізобари або заливка за областями, числа в точках-полюсах, рейтинг регіонів.
+import { $, $$, esc, I, D, state, setState, scopePeriods, scopeLabel, casesFor, regionName, sideName, REDUCED } from "./core.js";
+import { scopeControl, bindScope, partialEmpty } from "./structure.js";
+
+const RAMP = [[232, 238, 255], [190, 211, 247], [140, 178, 236], [72, 134, 220], [22, 108, 201], [11, 53, 99]];
+const ramp = (t) => { const x = Math.max(0, Math.min(1, t)) * (RAMP.length - 1), i = Math.min(RAMP.length - 2, Math.floor(x)), f = x - i, a = RAMP[i], b = RAMP[i + 1]; return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(",")})`; };
+let hoverReg = null, mapAll = false;
+
+export function regionData(ps, mode = state.mmode) {
+  const reg = {}, out = { unplaced: 0, russia: 0, crimea: 0 };
+  casesFor(ps.map((p) => p.id)).forEach((c) => {
+    if (c.side === "cr") { out.crimea++; return; }
+    if (mode !== "all" && c.side !== mode) return;
+    if (!c.region) { out.unplaced++; return; }
+    if (c.region === "Росія") { out.russia++; return; }
+    const r = reg[c.region] || (reg[c.region] = { ru: 0, ua: 0, t: 0 });
+    r[c.side]++; r.t++;
+  });
+  out.reg = reg; return out;
+}
+const pt = (n) => (n === "Київ" ? D.map.kyiv : D.map.regions[n].l || D.map.regions[n].c);
+
+/** SVG карти (для сайту, брифінгу) */
+export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true } = {}) {
+  const M = D.map, names = Object.keys(M.regions), vals = Object.values(d.reg).map((r) => r.t), max = Math.max(1, ...vals);
+  const o = [`<svg viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="${esc(I.t.map.legend)}"><defs><clipPath id="${ids}-clip">${names.map((n) => `<path d="${M.regions[n].d}"/>`).join("")}</clipPath><pattern id="${ids}-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#eef1f5"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9c3cf" stroke-width="2.2"/></pattern></defs>`];
+  o.push(`<g clip-path="url(#${ids}-clip)"><rect width="${M.w}" height="${M.h}" fill="#eef2fb"/>`);
+  if (view === "iso" && window.d3 && vals.length) {
+    const cell = 4, gw = Math.ceil(M.w / cell), gh = Math.ceil(M.h / cell), field = new Float64Array(gw * gh), s2 = 2 * 56 * 56;
+    const pts = Object.keys(d.reg).map((n) => [...pt(n), d.reg[n].t]);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const x = i * cell, y = j * cell; let v = 0; for (const p of pts) { const dx = x - p[0], dy = y - p[1], dd = dx * dx + dy * dy; if (dd < 9 * s2) v += p[2] * Math.exp(-dd / s2); } field[j * gw + i] = v; }
+    let fm = 0; for (const v of field) fm = Math.max(fm, v);
+    const levels = Array.from({ length: 9 }, (_, i) => fm * Math.pow((i + 1) / 9, 1.3) * 0.97);
+    const cs = window.d3.contours().size([gw, gh]).thresholds(levels)(field);
+    const ring = (mp) => mp.coordinates.map((poly) => poly.map((r) => "M" + r.map((p) => `${(p[0] * cell).toFixed(1)} ${(p[1] * cell).toFixed(1)}`).join("L") + "Z").join("")).join("");
+    cs.forEach((c, i) => { const dd = ring(c); if (dd) o.push(`<path class="band-f" d="${dd}" fill="${ramp((i + 1) / 9)}"/><path class="iso" d="${dd}"/>`); });
+  } else if (view === "fill") {
+    names.forEach((n) => { const v = d.reg[n]?.t || 0; if (n !== "Крим") o.push(`<path d="${M.regions[n].d}" fill="${v ? ramp(0.15 + 0.85 * (v / max)) : "#e9edf3"}"/>`); });
+  }
+  o.push(`</g>`);
+  names.forEach((n) => {
+    const v = d.reg[n]?.t || 0;
+    o.push(`<path class="rg ${sel === n ? "sel" : ""}" data-r="${esc(n)}" d="${M.regions[n].d}" ${n === "Крим" ? `style="fill:url(#${ids}-hatch)"` : ""} tabindex="0" role="button" aria-pressed="${sel === n}" aria-label="${esc(n === "Крим" ? I.t.map.crimea(d.crimea) : `${regionName(n)}: ${v}`)}"/>`);
+  });
+  if (labels) {
+    const L = Object.keys(d.reg).filter((n) => n !== "Київ").map((n) => ({ n, v: d.reg[n].t, p: pt(n).slice() })).sort((a, b) => b.v - a.v);
+    const top3 = L.slice(0, 3).map((x) => x.n).concat(d.reg["Київ"] && (d.reg["Київ"].t >= (L[2]?.v || 0)) ? ["Київ"] : []);
+    L.forEach((l) => {
+      const dark = view !== "none" && l.v / max > 0.55;
+      o.push(`<text class="rv" x="${l.p[0]}" y="${l.p[1]}" text-anchor="middle" dominant-baseline="central" font-size="${l.v / max > 0.5 ? 30 : 22}" fill="${dark ? "#fff" : "#101828"}" ${dark ? "" : 'stroke="rgba(255,255,255,.85)" stroke-width="4" paint-order="stroke"'}>${I.n(l.v)}</text>`);
+      if (top3.includes(l.n)) { const w = regionName(l.n, true).length * 8.2 + 26; o.push(`<g transform="translate(${l.p[0] - w / 2} ${l.p[1] + 20})" pointer-events="none"><rect width="${w.toFixed(0)}" height="26" rx="13" fill="#101828"/><text x="${(w / 2).toFixed(0)}" y="17.5" text-anchor="middle" font-family="Overpass" font-weight="600" font-size="13" fill="#fff">${esc(regionName(l.n, true))}</text></g>`); }
+    });
+    const K = M.kyiv, kv = d.reg["Київ"]?.t || 0;
+    o.push(`<g pointer-events="none"><circle cx="${K[0]}" cy="${K[1]}" r="${kv ? 22 : 7}" fill="${kv ? "#101828" : "#fff"}" stroke="#fff" stroke-width="3"/>${kv ? `<text class="rv" x="${K[0]}" y="${K[1] + 1}" text-anchor="middle" dominant-baseline="central" font-size="20" fill="#fff">${I.n(kv)}</text><text x="${K[0] + 30}" y="${K[1] - 16}" font-family="Overpass" font-weight="600" font-size="14" fill="#101828" stroke="rgba(255,255,255,.9)" stroke-width="4" paint-order="stroke">${esc(regionName("Київ"))}</text>` : ""}</g>`);
+    o.push(`<circle class="rg ${sel === "Київ" ? "sel" : ""}" data-r="Київ" cx="${K[0]}" cy="${K[1]}" r="24" style="fill:transparent;stroke:none" tabindex="0" role="button" aria-pressed="${sel === "Київ"}" aria-label="${esc(regionName("Київ"))}: ${kv}"/>`);
+    const S = M.sev, cr = M.regions["Крим"].l;
+    o.push(`<circle cx="${S[0]}" cy="${S[1]}" r="4" fill="#5b6577"/><text x="${S[0] + 8}" y="${S[1] + 4}" font-family="Overpass" font-size="12" fill="#475467">${I.lang === "uk" ? "Севастополь" : "Sevastopol"}</text>`);
+    o.push(`<text x="${cr[0]}" y="${cr[1] - 6}" text-anchor="middle" font-family="Overpass" font-weight="600" font-size="13" fill="#475467" stroke="#eef1f5" stroke-width="4" paint-order="stroke">${esc(regionName("Крим"))}${d.crimea ? ` · ${d.crimea}` : ""}</text>`);
+  }
+  o.push("</svg>");
+  return o.join("");
+}
+
+export function renderMap() {
+  const t = I.t.map, ps = scopePeriods(), uk = I.lang === "uk";
+  const views = { iso: uk ? "Ізобари" : "Isobars", fill: uk ? "Заливка" : "Shading" };
+  const head = `<div class="sec-head"><div><div class="tags"><span class="tag">${uk ? "Синоптична карта" : "Synoptic map"}</span><span class="tag out">${esc(scopeLabel())}</span></div><h2 class="h2" id="map-title">${uk ? `Де <span class="hl">тиск</span> найвищий` : `Where the <span class="hl">pressure</span> is highest`}</h2><p class="lead">${esc(uk ? "Як на карті погоди: що густіші ізобари й темніший синій, то більше зафіксованих випадків. Числа — кількість випадків в області." : "Like a weather chart: denser isobars and darker blue mean more recorded cases. Numbers show cases per region.")}</p></div></div>
+    <div class="controls" style="margin:-12px 0 24px">${scopeControl()}<div class="toggle" role="group" aria-label="${esc(t.tag)}">${Object.entries(t.modes).map(([k, v]) => `<button type="button" data-mmode="${k}" aria-pressed="${state.mmode === k}">${esc(v)}</button>`).join("")}</div><div class="toggle" role="group" aria-label="${esc(views.iso)} / ${esc(views.fill)}">${Object.entries(views).map(([k, v]) => `<button type="button" data-mview="${k}" aria-pressed="${(state.mview === "fill" ? "fill" : "iso") === k}">${esc(v)}</button>`).join("")}</div></div>`;
+  if (!ps.length) { $("#map").innerHTML = head + partialEmpty(); bind(); return; }
+  const d = regionData(ps), max = Math.max(1, ...Object.values(d.reg).map((r) => r.t));
+  const rows = Object.entries(d.reg).map(([n, r]) => ({ n, ...r })).sort((a, b) => b.t - a.t || regionName(a.n).localeCompare(regionName(b.n), I.loc));
+  let rank = 0, pv = null; rows.forEach((r, i) => { if (r.t !== pv) { rank = i + 1; pv = r.t; } r.rank = rank; });
+  const ties = rows.reduce((a, r) => ((a[r.rank] = (a[r.rank] || 0) + 1), a), {});
+  const lim = mapAll ? rows.length : 6;
+  $("#map").innerHTML = head + `<div class="map-grid"><div><div class="map-box" id="map-box">${mapSVG(d, { view: state.mview === "fill" ? "fill" : "iso", sel: state.reg })}<div class="map-tip" id="map-tip" aria-hidden="true"></div></div>
+      <div class="map-legend"><span>${uk ? "менше" : "fewer"}</span><span class="scale" aria-hidden="true"></span><span>${uk ? "більше випадків" : "more cases"} (1–${I.n(max)})</span><span class="z"><i></i>${esc(t.zero)}</span></div>
+      <p class="note" style="margin-top:8px">${esc(t.legend)}</p>
+      <div class="map-notes">${d.unplaced ? `<p>${esc(t.unplaced(d.unplaced))}</p>` : ""}${d.russia ? `<p>${esc(t.russia(d.russia))}</p>` : ""}<p>${esc(t.crimea(d.crimea))}</p></div></div>
+    <div class="rank"><h3>${esc(t.rankTitle)}</h3>${rows.length ? `<ol>${rows.slice(0, lim).map((r) => `<li><button type="button" data-r="${esc(r.n)}" aria-pressed="${state.reg === r.n}" title="${esc(sideName("ru"))}: ${r.ru} · ${esc(sideName("ua"))}: ${r.ua}">
+        <span class="rk">${ties[r.rank] > 1 ? "=" : ""}${r.rank}</span><span class="rn">${esc(regionName(r.n, true))}</span><span class="rv num">${I.n(r.t)}</span>
+        <span class="rb" aria-hidden="true">${r.ru ? `<i class="r" style="width:${(r.ru / max) * 100}%"></i>` : ""}${r.ua ? `<i class="u" style="width:${(r.ua / max) * 100}%"></i>` : ""}</span><span class="sr">${esc(sideName("ru"))}: ${r.ru}; ${esc(sideName("ua"))}: ${r.ua}</span></button></li>`).join("")}</ol>
+      ${rows.length > 6 ? `<p class="more"><button type="button" class="linkbtn" id="map-all">${mapAll ? (uk ? "Згорнути" : "Show fewer") : (uk ? `Усі регіони (${rows.length})` : `All regions (${rows.length})`)}</button></p>` : ""}` : `<p class="note">${esc(t.empty)}</p>`}</div></div>`;
+  bind(d);
+}
+
+function bind(d) {
+  const root = $("#map");
+  bindScope(root);
+  $$("[data-mmode]", root).forEach((b) => b.addEventListener("click", () => setState({ mmode: b.dataset.mmode })));
+  $$("[data-mview]", root).forEach((b) => b.addEventListener("click", () => setState({ mview: b.dataset.mview })));
+  $("#map-all")?.addEventListener("click", () => { mapAll = !mapAll; renderMap(); });
+  if (!d) return;
+  const box = $("#map-box"), tip = $("#map-tip");
+  const pick = (n) => { if (n === "Крим") return; setState({ reg: state.reg === n ? "" : n, cat: "", side: "" }); if (state.reg) document.getElementById("cases").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); };
+  const hl = (n, on) => $$(`[data-r="${CSS.escape(n)}"]`, root).forEach((el) => el.classList.toggle("hl", on));
+  $$(".rg", box).forEach((el) => {
+    const n = el.dataset.r;
+    el.addEventListener("pointermove", (e) => {
+      const r = d.reg[n], b = box.getBoundingClientRect();
+      tip.innerHTML = n === "Крим" ? `${esc(regionName("Крим"))}<span>${esc(I.t.map.crimea(d.crimea))}</span>` : `${esc(regionName(n))}<span>${r ? `${r.t} ${esc(I.caseWord(r.t))} · ${esc(sideName("ru"))}: ${r.ru}, ${esc(sideName("ua"))}: ${r.ua}` : esc(I.t.map.zero)}</span>`;
+      tip.style.left = e.clientX - b.left + "px"; tip.style.top = e.clientY - b.top + "px"; tip.classList.add("on");
+      if (hoverReg !== n) { if (hoverReg) hl(hoverReg, false); hoverReg = n; hl(n, true); }
+    });
+    el.addEventListener("pointerleave", () => { tip.classList.remove("on"); if (hoverReg) hl(hoverReg, false); hoverReg = null; });
+    el.addEventListener("click", () => pick(n));
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(n); } });
+  });
+  $$(".rank button[data-r]", root).forEach((b) => {
+    const n = b.dataset.r;
+    ["pointerenter", "focus"].forEach((ev) => b.addEventListener(ev, () => hl(n, true)));
+    ["pointerleave", "blur"].forEach((ev) => b.addEventListener(ev, () => hl(n, false)));
+    b.addEventListener("click", () => pick(n));
+  });
+}

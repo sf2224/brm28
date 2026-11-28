@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Барометр свободи слова — Інститут масової інформації</title>
+<meta name="description" content="Щомісячний моніторинг порушень свободи слова в Україні Інституту масової інформації: підсумки, динаміка, категорії, карта й описи випадків.">
+<meta name="theme-color" content="#f2f4f9">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/KyivTypeSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/overpass-imi-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/barometer.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
+<script src="assets/js/vendor/d3-contour.min.js" defer></script>
+<script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">До основного змісту</a>
+
+<header class="top" id="top">
+  <div class="wrap hdr">
+    <a class="brand" href="./" id="brand" aria-label="Інститут масової інформації"></a>
+    <nav class="nav" id="nav" aria-label="Розділи">
+      <a href="#barometer" data-nav="barometer">Барометр</a>
+      <a href="#dynamics" data-nav="dynamics">Динаміка</a>
+      <a href="#structure" data-nav="structure">Категорії</a>
+      <a href="#map" data-nav="map">Карта</a>
+      <a href="#cases" data-nav="cases">Випадки</a>
+      <a href="#archive" data-nav="archive">Архів</a>
+    </nav>
+    <div class="hdr-tools">
+      <div class="lang" role="group" aria-label="Мова" id="lang-switch">
+        <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="btn-ink" id="open-briefing"></button>
+      <div class="menu-wrap">
+        <button type="button" class="round" id="tools-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu"></button>
+        <div class="tools-menu" id="tools-menu" role="menu" hidden></div>
+      </div>
+      <button type="button" class="round nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" id="barometer" aria-labelledby="hero-title">
+    <div class="hero-l">
+      <div class="hero-top"><span class="tag light" id="hero-tag">Барометр свободи слова</span><div class="period" id="period"></div></div>
+      <h1 class="sr" id="hero-title">Барометр свободи слова</h1>
+      <div class="hero-head">
+        <p class="hero-num num" id="hero-total">15</p>
+        <div class="hero-cap"><p id="hero-word">порушень свободи слова</p><p id="hero-when">зафіксовано у жовтні 2026 року</p></div>
+      </div>
+      <p class="hero-diff" id="hero-diff"></p>
+      <div class="sides" id="sides"></div>
+      <p class="hero-note" id="hero-note"></p>
+    </div>
+    <div class="hero-r" aria-hidden="false"><div class="dial" id="dial" role="img"></div></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+  </section>
+
+  <section class="sec" id="summary" aria-labelledby="summary-title"></section>
+  <section class="sec" id="dynamics" aria-labelledby="dyn-title"></section>
+  <section class="sec" id="structure" aria-labelledby="struct-title"></section>
+  <section class="sec" id="map" aria-labelledby="map-title"></section>
+  <section class="sec" id="cases" aria-labelledby="cases-title"></section>
+  <section class="sec" id="archive" aria-labelledby="archive-title"></section>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<div id="overlay-root"></div>
+<noscript><p class="noscript">Для роботи сайту потрібен JavaScript. Оригінальні звіти: <a href="https://imi.org.ua/monitorings/barometr-svobody-slova">imi.org.ua</a>.</p></noscript>
+</body>
+</html>

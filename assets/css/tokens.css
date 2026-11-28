@@ -1,0 +1,172 @@
+/* Барометр свободи слова ІМІ: дизайн-токени.
+   Три шари: primitive (сирі значення) → semantic (призначення) → component (модулі). */
+
+@font-face { font-family: "KyivType Sans"; font-weight: 700; font-display: swap; src: url("../fonts/KyivTypeSans-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("../fonts/overpass-imi-cyrillic-400.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("../fonts/overpass-imi-cyrillic-ext-400.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("../fonts/overpass-imi-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("../fonts/overpass-imi-latin-ext-400.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("../fonts/overpass-imi-cyrillic-600.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("../fonts/overpass-imi-cyrillic-ext-600.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("../fonts/overpass-imi-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("../fonts/overpass-imi-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Крапка-розділювач з системного шрифту: у підмножині Overpass вона без правого відступу */
+@font-face { font-family: "Overpass"; font-weight: 400; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"), local("DejaVu Sans"); unicode-range: U+00B7; }
+@font-face { font-family: "Overpass"; font-weight: 600; src: local("Arial Bold"), local("Helvetica Neue Bold"), local("Helvetica Bold"), local("Liberation Sans Bold"), local("DejaVu Sans Bold"), local("Arial"); unicode-range: U+00B7; }
+
+:root {
+  /* ---------- 1. Primitive ---------- */
+  --blue-300: #8fb6e8;
+  --blue-400: #4f8fdb;
+  --blue-500: #166cc9;
+  --blue-600: #02448b;
+  --blue-700: #0b3563;
+  --blue-800: #082747;
+  --blue-50: #eaf2fc;
+  --blue-100: #d3e4f8;
+  --red-500: #d94343;
+  --red-600: #b93131;
+  --red-50: #fbeaea;
+  --yellow-400: #ffbf0b;
+  --yellow-600: #8a6400;
+  --yellow-50: #fff6dc;
+  --gray-0: #ffffff;
+  --gray-25: #f9fafc;
+  --gray-50: #f4f6f9;
+  --gray-100: #eceff4;
+  --gray-200: #dce3eb;
+  --gray-300: #c3ccd8;
+  --gray-400: #98a2b3;
+  --gray-500: #667085;
+  --gray-600: #475467;
+  --gray-900: #101828;
+  --steel-100: #f3f6fa;
+  --steel-300: #c9d3df;
+  --steel-500: #8c99ab;
+  --steel-700: #4b5869;
+
+  --font-display: "KyivType Sans", "Overpass", system-ui, sans-serif;
+  --font-body: "Overpass", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --space-24: 96px; --space-28: 112px;
+
+  --radius-2: 8px; --radius-3: 12px; --radius-4: 16px; --radius-6: 24px; --radius-full: 999px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-inout: cubic-bezier(.65, 0, .35, 1);
+  --dur-1: 150ms; --dur-2: 280ms; --dur-3: 600ms;
+
+  --paper: #f2f4f9;
+  --wine: #8f1d2c;
+  --sky: #cfe1f7;
+  --navy: #0b1f3f;
+  --imi-blue: #405bff;
+
+  /* ---------- 2. Semantic ---------- */
+  --color-bg: var(--paper);
+  --color-surface: var(--gray-0);
+  --color-surface-sunken: var(--gray-100);
+  --color-ink: var(--gray-900);
+  --color-ink-2: var(--gray-600);
+  --color-ink-3: #5b6577;
+  --color-line: var(--gray-200);
+  --color-line-strong: var(--gray-300);
+  --color-brand: var(--blue-500);
+  --color-brand-deep: var(--blue-600);
+  --color-brand-night: var(--blue-700);
+  --color-link: var(--blue-600);
+  --color-focus: var(--blue-500);
+  --color-on-brand: var(--gray-0);
+  --color-on-brand-2: rgba(255, 255, 255, .9);
+  --color-on-brand-3: rgba(255, 255, 255, .78);
+  --color-on-brand-line: rgba(255, 255, 255, .18);
+
+  /* Сторони: значення сталі в усьому продукті */
+  --color-ru: var(--red-500);
+  --color-ru-ink: var(--red-600);
+  --color-ru-soft: var(--red-50);
+  --color-ua: var(--yellow-400);
+  --color-ua-ink: var(--yellow-600);
+  --color-ua-soft: var(--yellow-50);
+  --color-on-ua: var(--gray-900);
+  --color-cr: var(--gray-500);
+  --color-compare: var(--gray-400);
+
+  --text-display: clamp(64px, 11vw, 168px);
+  --text-h1: clamp(36px, 4.6vw, 64px);
+  --text-h2: clamp(30px, 3.4vw, 48px);
+  --text-h3: clamp(20px, 1.8vw, 24px);
+  --text-stat: clamp(56px, 7vw, 112px);
+  --text-stat-s: clamp(44px, 4.6vw, 72px);
+  --text-lead: clamp(17px, 1.3vw, 19px);
+  --text-body: 17px;
+  --text-small: 14px;
+  --text-meta: 13px;
+  --leading-tight: 1.05;
+  --leading-body: 1.55;
+
+  --layout-max: 1360px;
+  --gutter: clamp(16px, 4.4vw, 64px);
+  --section-gap: clamp(64px, 8vw, 112px);
+  --header-h: 72px;
+
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, .06);
+  --shadow-2: 0 8px 24px rgba(16, 24, 40, .08);
+  --shadow-dialog: 0 24px 64px rgba(8, 39, 71, .28);
+
+  /* ---------- 3. Component ---------- */
+  --header-bg: rgba(11, 53, 99, .96);
+  --header-ink: var(--color-on-brand);
+  --nav-ink: var(--color-on-brand-2);
+  --nav-ink-active: var(--color-on-brand);
+
+  --hero-grad-from: var(--blue-500);
+  --hero-grad-to: var(--blue-700);
+  --hero-light: rgba(79, 143, 219, .55);
+  --hero-ink: var(--color-on-brand);
+  --period-bg: rgba(255, 255, 255, .1);
+  --period-bg-hover: rgba(255, 255, 255, .18);
+
+  --dial-face: #f7f9fc;
+  --dial-face-edge: #e3e9f1;
+  --dial-ink: #1b2a3f;
+  --dial-tick: #3a4a60;
+  --dial-bezel-light: #f4f7fb;
+  --dial-bezel-mid: #b9c4d2;
+  --dial-bezel-dark: #5c6b80;
+
+  --stat-ink: var(--color-ink);
+  --stat-label: var(--color-ink-2);
+
+  --chart-grid: var(--gray-200);
+  --chart-axis: #5b6577;
+  --chart-line-current: var(--blue-500);
+  --chart-line-compare: var(--gray-400);
+  --chart-reference: var(--red-500);
+  --chart-focus: var(--blue-700);
+
+  --bar-track: var(--gray-100);
+  --bar-height: 10px;
+
+  --map-empty: #eef2f7;
+  --map-stroke: #ffffff;
+  --map-ramp-1: #d9e7f8;
+  --map-ramp-2: #a8c8ef;
+  --map-ramp-3: #5f9ae0;
+  --map-ramp-4: #166cc9;
+  --map-ramp-5: #0b3563;
+  --map-nodata: #f1f3f6;
+
+  --chip-bg: var(--color-surface-sunken);
+  --chip-active-bg: var(--blue-700);
+  --chip-active-ink: var(--gray-0);
+
+  --footer-bg: var(--blue-800);
+  --footer-ink: rgba(255, 255, 255, .86);
+  --footer-muted: rgba(255, 255, 255, .6);
+
+  --slide-bg: var(--blue-700);
+  --slide-ink: var(--gray-0);
+}

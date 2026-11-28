@@ -1,0 +1,68 @@
+// «Рік у цифрах»: кольорові картки з великими числами.
+import { $, $$, esc, I, D, setState, currentYear, fullYearPeriods, yearPeriods, countsFor, sumBy, catName, regionName, casesFor, pctChange, REDUCED, ICON } from "./core.js";
+import { ICONS } from "./icons.js";
+
+function tops(obj) { const max = Math.max(0, ...Object.values(obj)); return { max, keys: Object.keys(obj).filter((k) => obj[k] === max && max > 0) }; }
+function spark(vals) {
+  const W = 400, H = 200, max = Math.max(...vals) * 1.15, n = vals.length;
+  const pts = vals.map((v, i) => [12 + (i * (W - 24)) / (n - 1), H - 14 - (v / max) * (H - 40)]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L${W - 12} ${H}L12 ${H}Z" fill="rgba(255,255,255,.1)"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff"/>`).join("")}</svg>`;
+}
+
+export function renderSummary() {
+  const y = currentYear(), ps = fullYearPeriods(), t = I.t.summary;
+  const first = ps[0], last = ps[ps.length - 1];
+  const prevSame = yearPeriods(y - 1).filter((p) => p.month >= first.month && p.month <= last.month);
+  const tot = sumBy(ps, "total"), ru = sumBy(ps, "ru"), ua = sumBy(ps, "ua");
+  const pTot = sumBy(prevSame, "total"), pRu = sumBy(prevSame, "ru"), pUa = sumBy(prevSame, "ua");
+  const yr = D.data.years.find((x) => x.year === y - 1);
+  const per = I.lang === "uk" ? `січень–${I.monthNom(last.month).toLowerCase()} ${y}` : `January–${I.monthNom(last.month)} ${y}`;
+  const pc = (a, b) => { const c = pctChange(b, a); return c === null ? "—" : `${c >= 0 ? "+" : "−"}${I.pct(Math.abs(c))}%`; };
+  const counts = countsFor(ps), ruC = {}, uaC = {};
+  Object.entries(counts).forEach(([k, v]) => { (D.data.categories[k].side === "ru" ? ruC : uaC)[k] = v; });
+  const tr = tops(ruC), tu = tops(uaC);
+  const reg = {};
+  casesFor(ps.map((p) => p.id)).forEach((c) => { if (c.side !== "cr" && c.region && c.region !== "Росія") reg[c.region] = (reg[c.region] || 0) + 1; });
+  const tg = tops(reg);
+  const join = (arr) => arr.join(I.lang === "uk" ? " і " : " and ");
+  const m = D.data.memorial, mp = D.data.byId[m.asOf];
+  const uk = I.lang === "uk";
+  const ic = (name) => (ICONS[name] ? `<span class="ic" aria-hidden="true">${ICONS[name]}</span>` : "");
+  const cards = [
+    { cls: "w3 blue", go: "dynamics", k: t.total, n: I.n(tot), to: tot, pl: per, cap: uk ? `<b>${pc(tot, pTot)}</b> порівняно з тими самими місяцями ${y - 1} року (${I.n(pTot)})` : `<b>${pc(tot, pTot)}</b> on the same months of ${y - 1} (${I.n(pTot)})`, extra: spark(ps.map((p) => p.total)) },
+    { cls: "w3 black pct", go: "dynamics", k: uk ? "Зміна до минулого року" : "Change on last year", n: pc(tot, pTot), pl: uk ? `${I.n(tot)} проти ${I.n(pTot)}` : `${I.n(tot)} vs ${I.n(pTot)}`, cap: uk ? `За весь ${y - 1} рік ІМІ зафіксував ${I.n(yr?.total ?? 0)} порушень. У ${y}-му цю позначку перейдено вже в ${firstOver(ps, yr?.total)}.` : `IMI recorded ${I.n(yr?.total ?? 0)} violations in all of ${y - 1}. In ${y} that mark was passed in ${firstOver(ps, yr?.total)}.` },
+    { cls: "w2 red", side: "ru", k: uk ? "Злочини Росії" : "Crimes by Russia", n: I.n(ru), to: ru, pl: sideName2("ru"), cap: uk ? `<b>${pc(ru, pRu)}</b> до тих самих місяців ${y - 1} року (${I.n(pRu)})` : `<b>${pc(ru, pRu)}</b> on the same months of ${y - 1} (${I.n(pRu)})`, icon: "strikes-on-journalists" },
+    { cls: "w2 yellow", side: "ua", k: uk ? "Українська сторона" : "Ukrainian actors", n: I.n(ua), to: ua, pl: sideName2("ua"), cap: uk ? `<b>${pc(ua, pUa)}</b> до тих самих місяців ${y - 1} року (${I.n(pUa)})` : `<b>${pc(ua, pUa)}</b> on the same months of ${y - 1} (${I.n(pUa)})`, icon: "obstruction" },
+    { cls: "w2 navy", k: uk ? "Окремий показник ІМІ" : "Separate IMI figure", n: I.n(m.total), to: m.total, pl: uk ? I.pl(m.total, ["загиблий медійник", "загиблі медійники", "загиблих медійників"]) : "media workers killed", cap: uk ? `Від початку повномасштабного вторгнення, станом на ${mp ? I.monthNom(mp.month).toLowerCase() + " " + mp.year : ""}. ${m.onDuty} з них — під час роботи. До підсумків Барометра не входить.` : `Since the full-scale invasion, as of ${mp ? I.monthNom(mp.month) + " " + mp.year : ""}; ${m.onDuty} while working. Not part of Barometer totals.`, icon: "killings", href: m.source },
+    { cls: "w2 wine", cat: tr.keys[0], k: uk ? "Найчастіший злочин Росії" : "Most frequent Russian crime", n: I.n(tr.max), to: tr.max, pl: join(tr.keys.map(catName)), cap: uk ? `${I.pct(Math.round((tr.max / ru) * 100))}% усіх злочинів Росії у ${y} році` : `${I.pct(Math.round((tr.max / ru) * 100))}% of all Russian crimes in ${y}`, icon: D.data.categories[tr.keys[0]] && iconFor(tr.keys[0]) },
+    { cls: "w2 sky", cat: tu.keys[0], k: uk ? "Найчастіше з боку української сторони" : "Most frequent by Ukrainian actors", n: I.n(tu.max), to: tu.max, pl: join(tu.keys.map(catName)), cap: uk ? `${I.pct(Math.round((tu.max / ua) * 100))}% порушень української сторони` : `${I.pct(Math.round((tu.max / ua) * 100))}% of violations by Ukrainian actors`, icon: iconFor(tu.keys[0]) },
+    { cls: "w2 white", reg: tg.keys[0], k: uk ? "Регіон з найбільшою кількістю" : "Region with the most cases", n: I.n(tg.max), to: tg.max, pl: join(tg.keys.map((r) => regionName(r))), cap: uk ? `Із ${I.n(Object.values(reg).reduce((a, b) => a + b, 0))} випадків із відомим місцем` : `Of ${I.n(Object.values(reg).reduce((a, b) => a + b, 0))} cases with a known location`, icon: "pin" }
+  ];
+  const card = (c) => {
+    const body = `${c.extra || ""}${c.icon ? ic(c.icon) : ""}<span class="k">${esc(c.k)}</span><span class="n" ${c.to != null ? `data-to="${c.to}"` : ""}>${c.n}</span><span class="pl">${esc(c.pl)}</span><p class="cap">${c.cap}</p>`;
+    const attrs = c.go ? `data-go="${c.go}"` : c.side ? `data-side="${c.side}"` : c.cat ? `data-cat="${c.cat}"` : c.reg ? `data-reg="${esc(c.reg)}"` : "";
+    if (c.href) return `<a class="b ${c.cls} reveal" href="${esc(c.href)}" target="_blank" rel="noopener" style="text-decoration:none">${body}</a>`;
+    return attrs ? `<button type="button" class="b ${c.cls} reveal" ${attrs}>${body}</button>` : `<div class="b ${c.cls} reveal">${body}</div>`;
+  };
+  $("#summary").innerHTML = `<div class="sec-head"><div><div class="tags"><span class="tag">${esc(uk ? "Підсумок року" : "Year to date")}</span><span class="tag out">${esc(per)}</span></div>
+      <h2 class="h2" id="summary-title">${uk ? `${y} <span class="hl">у цифрах</span>` : `${y} <span class="hl">in numbers</span>`}</h2></div>
+      <p class="lead" style="max-width:44ch">${esc(I.t.diffNote)}</p></div>
+    <div class="bento">${cards.map(card).join("")}</div>`;
+  const sc = (id) => document.getElementById(id).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+  $$("#summary [data-go]").forEach((b) => b.addEventListener("click", () => sc(b.dataset.go)));
+  $$("#summary [data-side]").forEach((b) => b.addEventListener("click", () => { setState({ scope: "year", side: b.dataset.side, cat: "", reg: "", q: "", med: "" }); sc("cases"); }));
+  $$("#summary [data-cat]").forEach((b) => b.addEventListener("click", () => { setState({ scope: "year", cat: b.dataset.cat, side: "", reg: "", q: "", med: "" }); sc("cases"); }));
+  $$("#summary [data-reg]").forEach((b) => b.addEventListener("click", () => { setState({ scope: "year", reg: b.dataset.reg, cat: "", side: "", q: "", med: "" }); sc("map"); }));
+}
+function sideName2(s) { return I.lang === "uk" ? (s === "ru" ? "вчинила Росія" : "громадяни та інституції України") : (s === "ru" ? "committed by Russia" : "Ukrainian citizens and institutions"); }
+function iconFor(k) {
+  const map = { newsroom: "newsroom-damage", shelling: "strikes-on-journalists", attempt: "assassination-attempts", tower: "tv-tower-strikes", broadcast: "broadcast-takeover", cyber: "cybercrimes", threats: "threats", legal: "legal-pressure", closed: "media-closures", blocking: "internet-blocking", uattempt: "crosshair", attack: "attack", obstruct: "obstruction", access: "access", uthreats: "threats", indirect: "indirect", ucyber: "cybercrimes", online: "online", ulegal: "legal-pressure", crimea: "pin" };
+  return map[k];
+}
+export { iconFor };
+function firstOver(ps, ref) {
+  let s = 0;
+  for (const p of ps) { s += p.total; if (ref && s > ref) return I.lang === "uk" ? I.monthLoc(p.month) : I.monthNom(p.month); }
+  return "—";
+}

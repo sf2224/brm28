@@ -1,0 +1,44 @@
+// Структура порушень: дві кольорові плашки (Росія / українська сторона) з горизонтальними смугами.
+import { $, $$, esc, I, D, state, setState, current, currentYear, scopePeriods, scopeLabel, countsFor, sumBy, catName, sideName, casesFor, REDUCED } from "./core.js";
+import { ICONS } from "./icons.js";
+import { iconFor } from "./summary.js";
+
+export function scopeControl() {
+  return `<div class="toggle" role="group" aria-label="${esc(I.t.scope.label)}"><button type="button" data-scope="month" aria-pressed="${state.scope === "month"}">${esc(I.periodLabel(current()))}</button><button type="button" data-scope="year" aria-pressed="${state.scope === "year"}">${esc(I.t.scope.year(currentYear()))}</button></div>`;
+}
+export function bindScope(root) { $$("[data-scope]", root).forEach((b) => b.addEventListener("click", () => setState({ scope: b.dataset.scope }))); }
+export function partialEmpty() { return `<div class="empty">${esc(I.t.partial)}<br><button type="button" class="btn" data-scope="year">${esc(I.t.scope.year(currentYear()))}</button></div>`; }
+
+export function renderStructure() {
+  const t = I.t.struct, ps = scopePeriods(), uk = I.lang === "uk";
+  const head = `<div class="sec-head"><div><div class="tags"><span class="tag">${esc(I.t.nav.structure)}</span><span class="tag out">${esc(scopeLabel())}</span></div><h2 class="h2" id="struct-title">${uk ? `Структура <span class="hl">порушень</span>` : `Structure of <span class="hl">violations</span>`}</h2><p class="lead">${esc(t.filterHint)}.</p></div>
+    <div class="controls">${scopeControl()}<div class="toggle" role="group" aria-label="${esc(t.count)} / ${esc(t.share)}"><button type="button" data-smode="count" aria-pressed="${state.smode === "count"}">${esc(t.count)}</button><button type="button" data-smode="share" aria-pressed="${state.smode === "share"}">${esc(t.share)}</button></div></div></div>`;
+  if (!ps.length) { $("#structure").innerHTML = head + partialEmpty(); bind(); return; }
+  const counts = countsFor(ps), total = sumBy(ps, "total"), max = Math.max(1, ...Object.values(counts));
+  const crimea = casesFor(ps.map((p) => p.id)).filter((c) => c.side === "cr").length;
+  const plate = (side) => {
+    const keys = Object.keys(counts).filter((k) => D.data.categories[k].side === side && counts[k] > 0).sort((a, b) => counts[b] - counts[a] || catName(a).localeCompare(catName(b), I.loc));
+    const sum = sumBy(ps, side);
+    const rows = keys.map((k) => {
+      const v = counts[k], share = total ? (v / total) * 100 : 0, w = state.smode === "share" ? share : (v / max) * 100;
+      return `<li><button type="button" class="st-row" data-cat="${k}" aria-pressed="${state.cat === k}" aria-label="${esc(catName(k))}: ${v} (${I.pct(share)}%). ${esc(I.t.openCases)}">
+        <span class="ico" aria-hidden="true">${ICONS[iconFor(k)] || ""}</span><span class="nm">${esc(catName(k))}</span><span class="vl num">${state.smode === "share" ? I.pct(share) + "%" : I.n(v)}</span>
+        <span class="br" aria-hidden="true"><i data-w="${w.toFixed(1)}"></i></span><span class="sb">${state.smode === "share" ? `${I.n(v)} ${esc(I.caseWord(v))}` : `${I.pct(share)}% ${uk ? "від усіх порушень" : "of all violations"}`}</span></button></li>`;
+    }).join("");
+    return `<div class="st-plate ${side}"><header><h3>${esc(sideName(side, true))}</h3><span class="num">${I.n(sum)}</span></header><ul>${rows || `<li class="st-none">${esc(t.none)}</li>`}</ul></div>`;
+  };
+  $("#structure").innerHTML = head + `<p class="scope-line">${esc(I.t.scope.label)}: <b>${esc(scopeLabel())}</b> · ${I.n(total)} ${esc(I.violShort(total))}</p><div class="st-grid">${plate("ru")}${plate("ua")}</div>
+    <div class="st-foot">${crimea ? `<p class="note">${esc(uk ? `Окупований Крим: ${crimea} ${I.caseWord(crimea)}. ІМІ подає їх окремо й не додає до підсумку.` : `Occupied Crimea: ${crimea} ${I.caseWord(crimea)}, listed separately by IMI.`)}</p>` : ""}<p class="note">${esc(uk ? "Назви категорій — як у звітах ІМІ." : "Category names follow IMI's reports.")}</p></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => $$("#structure .br i").forEach((i) => { i.style.width = i.dataset.w + "%"; })));
+  bind();
+}
+function bind() {
+  const root = $("#structure");
+  bindScope(root);
+  $$("[data-smode]", root).forEach((b) => b.addEventListener("click", () => setState({ smode: b.dataset.smode })));
+  $$(".st-row", root).forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.cat;
+    setState({ cat: state.cat === k ? "" : k, side: "", reg: "" });
+    if (state.cat) document.getElementById("cases").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+  }));
+}

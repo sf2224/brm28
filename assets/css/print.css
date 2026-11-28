@@ -1,0 +1,12 @@
+/* Друк: сторінка або слайди брифінгу (один на аркуш). */
+@page { size: A4; margin: 12mm; }
+.top, .paux, .controls, .c-ctrl, .chips, .active-f, .more-row, .tools-menu, .skip { display: none !important; }
+body { background: #fff; }
+.hero, .b, .st-plate, .site-footer, #archive { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body.printing-brief > *:not(#overlay-root) { display: none !important; }
+body.printing-brief .brief { position: static; display: block; background: none; }
+body.printing-brief .brief-bar, body.printing-brief .brief-ui, body.printing-brief .brief-prog, body.printing-brief .brief-ov, body.printing-brief .brief-notes { display: none !important; }
+body.printing-brief .brief-stage-wrap { display: block; padding: 0; }
+body.printing-brief .brief-stage { width: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; overflow: visible; }
+body.printing-brief .slide { page: brief; position: relative; width: 273mm; height: 153.5mm; opacity: 1 !important; transform: none !important; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@page brief { size: A4 landscape; margin: 12mm; }

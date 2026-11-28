@@ -1,5 +1,5 @@
-// Режим дослідника: розширені фільтри, таблиця, експорт CSV/JSON, цитування.
-import { $, $$, h, esc, I, D, catName, sideName, regionName, period, ICON, copyText, toast, download, dataUpdatedText, state } from "./core.js";
+// Режим дослідника: розширені фільтри, таблиця, цитування.
+import { $, $$, h, esc, I, D, catName, sideName, regionName, period, ICON, copyText, toast, dataUpdatedText, state } from "./core.js";
 import { openDialog } from "./ui.js";
 
 const R = { from: "", to: "", sides: ["ru", "ua"], cats: [], reg: "", q: "", sort: "date", dir: -1 };
@@ -25,7 +25,7 @@ export function openResearch() {
     </div>
     <fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-size:13px;font-weight:600;color:var(--color-ink-2)">${esc(I.t.casesT.side)}</legend><div class="res-cats">${["ru", "ua", "cr"].map((s) => `<label><input type="checkbox" name="r-side" value="${s}" ${R.sides.includes(s) ? "checked" : ""}>${esc(sideName(s))}</label>`).join("")}</div></fieldset>
     <fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-size:13px;font-weight:600;color:var(--color-ink-2)">${esc(t.cats)} <span class="note">(${I.lang === "uk" ? "нічого не обрано — усі" : "none selected means all"})</span></legend><div class="res-cats">${Object.entries(D.data.categories).filter(([, c]) => c.side !== "cr").map(([k, c]) => `<label><input type="checkbox" name="r-cat" value="${k}" ${R.cats.includes(k) ? "checked" : ""}><i style="width:8px;height:8px;border-radius:2px;background:var(--color-${c.side})" aria-hidden="true"></i>${esc(catName(k))}</label>`).join("")}</div></fieldset>
-    <div class="res-act"><button type="button" class="btn" id="r-csv">${ICON.down}${esc(t.csv)}</button><button type="button" class="btn" id="r-json">${ICON.down}${esc(t.json)}</button><button type="button" class="btn" id="r-stat">${ICON.copy}${esc(t.copyStat)}</button><button type="button" class="btn" id="r-link">${ICON.link}${esc(t.copyLink)}</button><span class="note" id="r-count" aria-live="polite"></span></div>
+    <div class="res-act"><button type="button" class="btn" id="r-stat">${ICON.copy}${esc(t.copyStat)}</button><button type="button" class="btn" id="r-link">${ICON.link}${esc(t.copyLink)}</button><span class="note" id="r-count" aria-live="polite"></span></div>
     <div class="tbl-wrap res-tbl" id="r-table"></div>`;
   openDialog(t.title, body, { wide: true });
   const upd = () => {
@@ -38,8 +38,6 @@ export function openResearch() {
   ["#r-from", "#r-to", "#r-reg"].forEach((s) => $(s).addEventListener("change", upd));
   let qt; $("#r-q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(upd, 200); });
   $$("input[name=r-side], input[name=r-cat]").forEach((x) => x.addEventListener("change", upd));
-  $("#r-csv").addEventListener("click", () => download(`imi-barometer-${R.from}_${R.to}.csv`, "﻿" + toCSV(rows()), "text/csv;charset=utf-8"));
-  $("#r-json").addEventListener("click", () => download(`imi-barometer-${R.from}_${R.to}.json`, JSON.stringify({ source: D.data.meta.source, dataUpdated: D.data.meta.dataUpdated, filters: { from: R.from, to: R.to, sides: R.sides, categories: R.cats, region: R.reg, query: R.q }, license: D.data.meta.licenseNote[I.lang], cases: rows().map(clean) }, null, 2), "application/json"));
   $("#r-stat").addEventListener("click", async () => { if (await copyText(statement())) toast(I.t.cite.copied); });
   $("#r-link").addEventListener("click", async () => {
     const u = new URL(location.href); u.search = new URLSearchParams({ ...(state.lang !== "uk" ? { lang: state.lang } : {}), research: "1", rf: R.from, rt: R.to, rs: R.sides.join(","), ...(R.cats.length ? { rc: R.cats.join(",") } : {}), ...(R.reg ? { rr: R.reg } : {}), ...(R.q ? { rq: R.q } : {}) }).toString(); u.hash = "";
@@ -53,12 +51,6 @@ function rows() {
   const key = { date: (c) => c.eventDate, cat: (c) => catName(c.cat), side: (c) => c.side, region: (c) => regionName(c.region) || "", media: (c) => c.media || "" };
   return D.data.cases.filter((c) => c.period >= R.from && c.period <= R.to && R.sides.includes(c.side) && (!R.cats.length || R.cats.includes(c.cat)) && (!R.reg || c.region === R.reg) && (!q || [c.media, c.text, c.place, regionName(c.region)].join(" ").toLowerCase().includes(q)))
     .sort((a, b) => { const x = key[R.sort](a), y = key[R.sort](b); return (x < y ? -1 : x > y ? 1 : 0) * R.dir; });
-}
-const clean = (c) => ({ id: c.id, reportPeriod: c.period, eventDate: c.eventDate, side: c.side, category: c.cat, categoryName: catName(c.cat), region: c.region, place: c.place, media: c.media, description: c.text, source: c.source });
-function toCSV(list) {
-  const cols = ["id", "reportPeriod", "eventDate", "side", "category", "categoryName", "region", "place", "media", "description", "source"];
-  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  return [cols.join(","), ...list.map(clean).map((r) => cols.map((c) => q(r[c])).join(","))].join("\r\n");
 }
 function statement() {
   const list = rows(), n = list.length, a = period(R.from), b = period(R.to);

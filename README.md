@@ -20,9 +20,8 @@ assets/js/map.js         карта й рейтинг регіонів
 assets/js/cases.js       випадки: список, хронологія, таблиця
 assets/js/archive.js     машина часу
 assets/js/compare.js     порівняння періодів (завантажується за потреби)
-assets/js/research.js    режим дослідника, CSV/JSON (за потреби)
+assets/js/research.js    режим дослідника (за потреби)
 assets/js/briefing.js    режим брифінгу (за потреби)
-assets/js/studio.js      студія інфографіки (за потреби)
 data/barometer.json      єдине джерело даних
 data/map.json            контури областей (Альберс), точки підписів
 data/archive.json        стан архіву за роками
@@ -30,7 +29,7 @@ data/archive.json        стан архіву за роками
 
 ## Дані
 
-`data/barometer.json` — єдине джерело для всіх розділів, брифінгу, студії та експорту.
+`data/barometer.json` — єдине джерело для всіх розділів і брифінгу. Публічного завантаження даних (CSV, JSON, XLSX, PDF) сайт не пропонує.
 
 - `periods`: один запис на місяць. `completeness`: `full` (є категорії й описи), `totals` (лише підсумки за сторонами).
 - `cases`: описи випадків. `id` стабільний: `РРРР-ММ-NN` за порядком у звіті. `eventDate` — дата події, `period` — місяць звіту.
@@ -41,7 +40,7 @@ data/archive.json        стан архіву за роками
 
 ## Параметри URL
 
-`m` місяць (`2026-10`), `scope` (`month`/`year`), `side`, `cat`, `reg`, `med`, `q`, `view` (`list`/`timeline`/`table`), `case`, `lang=en`, `briefing=N`, `compare=2026-09~2026-10`, `research=1` (+`rf`, `rt`, `rs`, `rc`, `rr`, `rq`), `studio=1`.
+`m` місяць (`2026-10`), `scope` (`month`/`year`), `side`, `cat`, `reg`, `med`, `q`, `view` (`list`/`timeline`/`table`), `case`, `lang=en`, `briefing=N`, `compare=2026-09~2026-10`, `research=1` (+`rf`, `rt`, `rs`, `rc`, `rr`, `rq`).
 
 ## Локальний запуск
 

@@ -138,10 +138,6 @@ export function toast(msg) {
   let t = $("#toast"); if (!t) { t = h("div", { id: "toast", role: "status", "aria-live": "polite" }); document.body.append(t); }
   t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2200);
 }
-export function download(name, text, type) {
-  const a = h("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
-  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-}
 export function pctChange(a, b) { return a === 0 ? null : Math.round(((b - a) / a) * 100); }
 export function dataUpdatedText() { return I.date(D.data.meta.dataUpdated); }
 export function shareURL(params) {

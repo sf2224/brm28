@@ -123,7 +123,6 @@ export function openBriefing(start = 1) {
       <button type="button" class="bb" data-a="ov" aria-pressed="false" title="O">${ICON.grid}<span>${uk ? "Огляд" : "Overview"}</span></button>
       <button type="button" class="bb" data-a="notes" aria-pressed="false" title="N">${ICON.notes}<span>${uk ? "Нотатки" : "Notes"}</span></button>
       <button type="button" class="bb" data-a="fs" title="F">${ICON.full}<span>${esc(t.full)}</span></button>
-      <button type="button" class="bb" data-a="print">${ICON.print}<span>PDF</span></button>
       <button type="button" class="bb x" data-a="exit" aria-label="${esc(t.exit)}">${ICON.close}</button></div>
     <div class="brief-stage-wrap"><div class="brief-stage"></div></div>
     <div class="brief-ov" role="list"></div>
@@ -136,7 +135,6 @@ export function openBriefing(start = 1) {
     const a = e.target.closest("[data-a]")?.dataset.a;
     if (a === "prev") show(idx - 1); if (a === "next") show(idx + 1); if (a === "exit") close(); if (a === "fs") fs();
     if (a === "ov") toggleOverview(); if (a === "notes") toggleNotes();
-    if (a === "print") { document.body.classList.add("printing-brief"); setTimeout(() => { window.print(); document.body.classList.remove("printing-brief"); }, 80); }
     const lb = e.target.closest(".brief-lang [data-lang]"); if (lb) setState({ lang: lb.dataset.lang });
   });
   $(".brief-month", root).addEventListener("change", (e) => setState({ m: e.target.value }));

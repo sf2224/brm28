@@ -29,17 +29,14 @@ function applyI18n() {
   const item = (k, ic, title, sub) => `<button type="button" role="menuitem" data-tool="${k}"><span class="ic">${ic}</span><span>${esc(title)}<small>${esc(sub)}</small></span></button>`;
   $("#tools-menu").innerHTML = item("briefing", ICON.play, I.t.briefing, uk ? "Слайди для виступу" : "Slides for a talk")
     + item("compare", ICON.compare, tl.compare, uk ? "Два місяці поруч" : "Two months side by side")
-    + item("studio", ICON.image, tl.studio, uk ? "Картинки для соцмереж" : "Images for social media")
-    + item("research", ICON.down, tl.research, uk ? "Таблиця, CSV, JSON" : "Table, CSV, JSON")
+    + item("research", ICON.down, tl.research, uk ? "Фільтри й таблиця випадків" : "Filters and a table of cases")
     + item("timemachine", ICON.clock, uk ? "Машина часу" : "Time machine", uk ? "Архів з 1998 року" : "Archive since 1998")
-    + `<hr>` + item("cite", ICON.copy, tl.cite, uk ? "Готовий текст із джерелом" : "Ready-made text with source")
-    + `<a role="menuitem" href="data/barometer.json" download="imi-barometer.json"><span class="ic">${ICON.down}</span><span>${esc(tl.data)}<small>${uk ? "Усі дані сайту" : "All site data"}</small></span></a>`;
+    + `<hr>` + item("cite", ICON.copy, tl.cite, uk ? "Готовий текст із джерелом" : "Ready-made text with source");
   $$("#tools-menu [data-tool]").forEach((b) => b.addEventListener("click", () => { closeMenu(); openTool(b.dataset.tool); }));
 }
 function openTool(k) {
   if (k === "compare") import("./compare.js").then((m) => m.openCompare());
   if (k === "research") import("./research.js").then((m) => m.openResearch());
-  if (k === "studio") import("./studio.js").then((m) => m.openStudio());
   if (k === "briefing") import("./briefing.js").then((m) => m.openBriefing());
   if (k === "timemachine") document.getElementById("archive").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
   if (k === "cite") openCite();
@@ -79,7 +76,7 @@ function renderFooter() {
   $("#footer").innerHTML = `<div class="ft-grid">
       <div><div class="ft-brand">${LOGO(I.t.publisher)}</div><p class="ft-about">${esc(f.about)}</p></div>
       <div class="ft-col"><h3>${esc(f.research)}</h3><ul><li><a href="./">${esc(f.projects.barometer)}</a></li><li><a href="https://psv98.github.io/rs/" target="_blank" rel="noopener">${esc(f.projects.crimes)}</a></li><li><a href="https://tomasmikkelson-arch.github.io/sl60/" target="_blank" rel="noopener">${esc(f.projects.slapp)}</a></li></ul></div>
-      <div class="ft-col"><h3>${esc(f.data)}</h3><ul><li><a href="#archive">${esc(f.archive)}</a></li><li><a href="${esc(D.data.meta.methodology)}" target="_blank" rel="noopener">${esc(f.method)}</a></li><li><a href="data/barometer.json" download="imi-barometer.json">${esc(f.open)}</a></li><li><button type="button" id="ft-cite">${esc(f.cite)}</button></li></ul></div>
+      <div class="ft-col"><h3>${esc(f.data)}</h3><ul><li><a href="#archive">${esc(f.archive)}</a></li><li><a href="${esc(D.data.meta.methodology)}" target="_blank" rel="noopener">${esc(f.method)}</a></li><li><button type="button" id="ft-cite">${esc(f.cite)}</button></li></ul></div>
       <div class="ft-col"><h3>${esc(f.contact)}</h3><ul><li><a href="https://imi.org.ua/" target="_blank" rel="noopener">${esc(f.report)}</a></li><li><a href="https://imi.org.ua/" target="_blank" rel="noopener">${esc(f.contacts)}</a></li></ul></div></div>
     <div class="ft-src"><h3>${esc(f.sources)}</h3><div class="ft-years">
       ${Object.keys(byYear).sort().reverse().map((yy) => `<div class="ft-year"><h4><span class="tag light">${yy}</span>${esc(f.monthly)}</h4><ul>${byYear[yy].slice().reverse().map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(I.periodLabel(p))}${p.updated ? ` <small>· ${uk ? "оновлено" : "updated"} ${esc(I.dateShort(p.updated))}</small>` : ""}</a></li>`).join("")}</ul></div>`).join("")}
@@ -127,7 +124,6 @@ async function boot() {
   initHeroKeys();
   if (u.has("briefing")) import("./briefing.js").then((m) => m.openBriefing(+u.get("briefing") || 1));
   if (u.has("compare")) import("./compare.js").then((m) => m.openCompare(u.get("compare")));
-  if (u.has("studio")) import("./studio.js").then((m) => m.openStudio());
   if (u.has("research")) import("./research.js").then((m) => m.openResearch());
   if (location.hash && !u.get("case")) document.querySelector(location.hash)?.scrollIntoView();
 }

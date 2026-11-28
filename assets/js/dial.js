@@ -15,7 +15,7 @@ export function logoTile(x, y, s) {
   return `<g transform="translate(${x} ${y}) scale(${k.toFixed(5)})">${tile.replace('class="lg-3"', 'fill="#222"')}${rest.replaceAll('class="lg-2"', 'fill="#fff"').replaceAll('class="lg-1"', 'fill="#405bff"')}</g>`;
 }
 
-export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТР СВОБОДИ СЛОВА", sub = "" } = {}) {
+export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТР СВОБОДИ СЛОВА", sub = "", overLabel = null } = {}) {
   const id = (s) => `${prefix}-${s}`;
   const ang = (v) => A0 + ((A1 - A0) * v) / max;
   const s = [];
@@ -38,18 +38,21 @@ export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТ
   s.push(`<path d="${arc(366, A0, A1)}" fill="none" stroke="#22324a" stroke-width="1.4"/>`);
   s.push(`<text font-family="Overpass, sans-serif" font-size="17" font-weight="600" letter-spacing="4.5" fill="#7d8a9c"><textPath href="#${id("t")}" startOffset="50%" text-anchor="middle">${title}</textPath></text>`);
   if (sub) s.push(`<text x="500" y="430" text-anchor="middle" font-family="Overpass, sans-serif" font-size="18" fill="#7d8a9c">${sub}</text>`);
+  // Значення понад максимум шкали: стрілка впирається в кінець шкали, а біля нього з'являється позначка «понад N».
+  { const e = P(300, A1 - 4); s.push(`<g id="${id("over")}" visibility="hidden"><text x="${r1(e[0])}" y="${r1(e[1])}" text-anchor="end" dominant-baseline="central" font-family="Overpass, sans-serif" font-weight="600" font-size="26" fill="#b93131">${overLabel ? overLabel(max) : "> " + max}</text></g>`); }
   s.push(logoTile(461, 548, 78));
   s.push(`<g id="${id("nsh")}" opacity=".28" filter="url(#${id("blur")})"><path d="M492 530L497 118h6L508 530z" fill="#000"/></g>`);
   s.push(`<g id="${id("n")}"><path d="M500 530a13 13 0 0 1-13-13L496 112h8l9 405a13 13 0 0 1-13 13z" fill="url(#${id("ng")})"/><path d="M500 500V124" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/></g>`);
   s.push(`<circle cx="500" cy="500" r="32" fill="url(#${id("cap")})"/><circle cx="500" cy="500" r="32" fill="none" stroke="rgba(13,26,44,.35)"/><circle cx="500" cy="500" r="19" fill="url(#${id("cap2")})"/><circle cx="494" cy="494" r="5.5" fill="rgba(255,255,255,.55)"/>`);
   el.innerHTML = `<div class="d-shadow"></div><div class="d-case"></div><div class="d-rim"></div><div class="d-rim2"></div><div class="d-well"></div><div class="d-face"></div><svg class="d-svg" viewBox="0 0 1000 1000" aria-hidden="true">${s.join("")}</svg><div class="d-glass"></div>`;
-  const n = el.querySelector("#" + id("n")), sh = el.querySelector("#" + id("nsh")), ru = el.querySelector("#" + id("ru")), ua = el.querySelector("#" + id("ua"));
+  const n = el.querySelector("#" + id("n")), sh = el.querySelector("#" + id("nsh")), ru = el.querySelector("#" + id("ru")), ua = el.querySelector("#" + id("ua")), over = el.querySelector("#" + id("over"));
   const G = { val: 0, vel: 0, raf: 0 };
   const draw = () => { const a = ang(Math.max(-0.3, Math.min(max + 0.3, G.val))); n.setAttribute("transform", `rotate(${r1(a)} 500 500)`); sh.setAttribute("transform", `translate(10 14) rotate(${r1(a)} 500 500)`); };
   draw();
   return {
     set(p, animate = true) {
       const r = Math.min(p.ru, max), tot = Math.min(p.total, max), u = Math.max(0, tot - r);
+      over.setAttribute("visibility", p.total > max ? "visible" : "hidden");
       ru.setAttribute("stroke-dasharray", `${r} ${max * 2}`);
       ua.setAttribute("stroke-dasharray", `0 ${r} ${u} ${max * 2}`);
       cancelAnimationFrame(G.raf);

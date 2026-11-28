@@ -8,6 +8,13 @@ export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export const D = { data: null, map: null, archive: null };
+/** Корінь сайту (на GitHub Pages це /brm28/): від нього будуються адреси даних і сторінок */
+export const BASE = new URL("../../", import.meta.url).href;
+export function pageURL(path = "", params = {}) {
+  const u = new URL(path, BASE);
+  for (const [k, v] of Object.entries(params)) if (v !== null && v !== undefined && v !== "") u.searchParams.set(k, v);
+  return u.pathname + u.search + u.hash;
+}
 export let I = makeI18n("uk");
 
 const DEFAULTS = { lang: "uk", m: "", scope: "month", side: "", cat: "", reg: "", med: "", q: "", view: "list", case: "", bmode: "cumulative", bf: "all", smode: "count", mmode: "all", mview: "iso" };
@@ -44,7 +51,7 @@ export function setState(patch, opts = {}) {
 
 export async function loadData() {
   const [data, map, archive] = await Promise.all(
-    ["data/barometer.json", "data/map.json", "data/archive.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))
+    ["data/barometer.json", "data/map.json", "data/archive.json"].map((u) => fetch(BASE + u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))
   );
   D.data = data; D.map = map; D.archive = archive;
   data.periods.sort((a, b) => a.id.localeCompare(b.id));

@@ -1,26 +1,41 @@
-// Перший екран: розділений. Ліворуч число й картки сторін, праворуч хромований барометр.
-import { $, $$, h, esc, I, D, state, setState, current, latestFull, prevPeriod, nextPeriod, periods, period, sideName, tween, REDUCED, ICON, copyText, toast, shareURL } from "./core.js";
+// Перший екран: ліворуч перемикач місяця, число й показники сторін, праворуч хромований барометр.
+// Каркас будується один раз; під час перемикання місяця змінюються лише тексти й числа,
+// тож геометрія першого екрана не залежить від обраного місяця.
+import { $, $$, h, esc, I, D, state, setState, current, latestFull, prevPeriod, nextPeriod, periods, period, sideName, tween, REDUCED, ICON, copyText, toast, shareURL, pageURL } from "./core.js";
 import { createDial } from "./dial.js";
 
-let dial = null;
+let dial = null, built = false;
 
-function renderPeriod() {
-  const p = current(), t = I.t.period, latest = latestFull();
-  const prev = prevPeriod(p), next = nextPeriod(p);
-  const root = $("#period"); root.innerHTML = "";
+function buildPeriod() {
+  const t = I.t.period, root = $("#period");
+  root.innerHTML = "";
   const sw = h("div", { class: "mswitch" });
   sw.append(
-    h("button", { type: "button", class: "arr", "aria-label": t.prev + (prev ? ": " + I.periodLabel(prev) : ""), disabled: !prev, onclick: () => prev && go(prev.id) }, ICON.chevL),
-    h("button", { type: "button", class: "pm", id: "pmonth", "aria-haspopup": "dialog", "aria-expanded": "false", "aria-label": `${t.choose}. ${I.periodLabel(p)}`, onclick: toggleCal }, `<span>${esc(I.periodLabel(p))}</span>${ICON.cal}`),
-    h("button", { type: "button", class: "arr", "aria-label": t.next + (next ? ": " + I.periodLabel(next) : ""), disabled: !next, onclick: () => next && go(next.id) }, ICON.chevR)
+    h("button", { type: "button", class: "arr", id: "pprev", onclick: () => { const p = prevPeriod(current()); if (p) go(p.id); } }, ICON.chevL),
+    h("button", { type: "button", class: "pm", id: "pmonth", "aria-haspopup": "dialog", "aria-expanded": "false", onclick: toggleCal }, `<span id="pmonth-l"></span>`),
+    h("button", { type: "button", class: "arr", id: "pnext", onclick: () => { const p = nextPeriod(current()); if (p) go(p.id); } }, ICON.chevR)
   );
   const aux = h("div", { class: "paux" });
-  if (p.id !== latest.id) aux.append(h("button", { type: "button", onclick: () => go(latest.id) }, esc(t.latest)));
+  // Кнопка повернення до актуального місяця має зарезервоване місце: коли вона не потрібна, її сховано без зміни композиції.
   aux.append(
-    h("button", { type: "button", onclick: () => import("./compare.js").then((m) => m.openCompare()) }, `${ICON.compare}<span>${esc(t.compare)}</span>`),
-    h("button", { type: "button", class: "icon", "aria-label": t.share, title: t.share, onclick: async () => { if (await copyText(shareURL({ m: p.id, ...(state.lang !== "uk" ? { lang: state.lang } : {}) }))) toast(t.copied); } }, ICON.link)
+    h("button", { type: "button", class: "latest", id: "plast", onclick: () => go(latestFull().id) }, esc(t.latest)),
+    h("a", { class: "pbtn", id: "pcmp", href: pageURL("compare/") }, `${ICON.compare}<span>${esc(t.compare)}</span>`),
+    h("button", { type: "button", class: "pbtn icon", id: "pshare", "aria-label": t.share, title: t.share, onclick: async () => { if (await copyText(shareURL({ m: current().id, ...(state.lang !== "uk" ? { lang: state.lang } : {}) }))) toast(t.copied); } }, ICON.link)
   );
   root.append(sw, aux);
+}
+
+function updatePeriod() {
+  const p = current(), t = I.t.period, latest = latestFull(), prev = prevPeriod(p), next = nextPeriod(p);
+  $("#pmonth-l").textContent = I.periodLabel(p);
+  $("#pmonth").setAttribute("aria-label", `${t.choose}. ${I.periodLabel(p)}`);
+  const pb = $("#pprev"), nb = $("#pnext");
+  pb.disabled = !prev; pb.setAttribute("aria-label", t.prev + (prev ? ": " + I.periodLabel(prev) : ""));
+  nb.disabled = !next; nb.setAttribute("aria-label", t.next + (next ? ": " + I.periodLabel(next) : ""));
+  const lb = $("#plast"), atLatest = p.id === latest.id;
+  lb.classList.toggle("off", atLatest); lb.disabled = atLatest; lb.setAttribute("aria-hidden", String(atLatest)); lb.tabIndex = atLatest ? -1 : 0;
+  const prevOf = prevPeriod(p) || p;
+  $("#pcmp").href = pageURL("compare/", { a: prevOf.id, b: p.id, ...(state.lang !== "uk" ? { lang: state.lang } : {}) });
 }
 function go(id) { closeCal(); setState({ m: id }); }
 
@@ -66,29 +81,38 @@ function openCases(side) {
   document.getElementById("cases").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
 }
 
+function buildSides() {
+  const side = (s) => `<button type="button" class="scard ${s}" data-side="${s}"><span class="v num" data-v="0">0</span><span class="l">${esc(sideName(s, true))}</span><span class="p"></span><span class="gi" aria-hidden="true">${ICON.arrow}</span></button>`;
+  $("#sides").innerHTML = side("ru") + side("ua");
+  $$("#sides [data-side]").forEach((b) => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") openCases(b.dataset.side); }));
+}
+function updateSides(p) {
+  const can = p.completeness === "full";
+  ["ru", "ua"].forEach((s) => {
+    const b = $(`#sides [data-side="${s}"]`), v = p[s], pc = p.total ? Math.round((v / p.total) * 100) : 0, live = can && v > 0;
+    tween($(".v", b), v, 600);
+    $(".p", b).textContent = I.t.share(I.pct(pc));
+    b.setAttribute("aria-disabled", String(!live));
+    b.classList.toggle("static", !live);
+    b.setAttribute("aria-label", `${sideName(s, true)}: ${v}${live ? ". " + I.t.openCases : ""}`);
+  });
+}
+
 export function renderHero(full) {
-  const p = current();
-  if (full || !dial) dial = createDial($("#dial"), { prefix: "hd", max: D.data.meta.scaleMax, title: I.lang === "en" ? "FREEDOM OF SPEECH BAROMETER" : "БАРОМЕТР СВОБОДИ СЛОВА" });
-  $("#hero-tag").textContent = I.t.project;
-  renderPeriod();
+  const p = current(), max = D.data.meta.scaleMax;
+  if (full || !built) {
+    dial = createDial($("#dial"), { prefix: "hd", max, title: I.lang === "en" ? "FREEDOM OF SPEECH BAROMETER" : "БАРОМЕТР СВОБОДИ СЛОВА", overLabel: I.t.overScale });
+    buildPeriod(); buildSides(); built = true;
+  }
+  closeCal();
+  updatePeriod();
+  $("#hero-total").classList.toggle("w3", p.total >= 100);
   tween($("#hero-total"), p.total, 700);
   $("#hero-word").textContent = I.viol(p.total);
   $("#hero-when").textContent = I.t.recordedIn(I.lang === "uk" ? I.monthLoc(p.month) : I.monthNom(p.month), p.year);
-  const pv = prevPeriod(p);
-  if (pv) {
-    const d = p.total - pv.total;
-    $("#hero-diff").innerHTML = `<i aria-hidden="true">${d > 0 ? "↑" : d < 0 ? "↓" : "="}</i>${esc(I.t.diff(Math.abs(d), I.caseWord(Math.abs(d)), d > 0, I.periodLoc(pv, p.year)))}`;
-  } else $("#hero-diff").innerHTML = "";
-  const can = p.completeness === "full";
-  const card = (side) => {
-    const v = p[side], pc = p.total ? Math.round((v / p.total) * 100) : 0;
-    const inner = `<span class="v num">${I.n(v)}</span><span class="l">${esc(sideName(side, true))}</span><span class="p">${esc(I.t.share(I.pct(pc)))}</span>${can && v ? `<span class="gi" aria-hidden="true">${ICON.arrow}</span>` : ""}`;
-    return can && v ? `<button type="button" class="scard ${side}" data-side="${side}" style="flex-grow:${Math.max(v, 1)}" aria-label="${esc(sideName(side, true))}: ${v}. ${esc(I.t.openCases)}">${inner}</button>` : `<div class="scard ${side}" style="flex-grow:${Math.max(v, 1)}">${inner}</div>`;
-  };
-  $("#sides").innerHTML = card("ru") + card("ua");
-  $$("#sides [data-side]").forEach((b) => b.addEventListener("click", () => openCases(b.dataset.side)));
-  $("#hero-note").textContent = (can ? "" : I.t.partial + " ") + I.t.scaleNote(D.data.meta.scaleMax);
-  $("#dial").setAttribute("aria-label", `${I.periodLabel(p)}: ${p.total} ${I.viol(p.total)}. ${sideName("ru")}: ${p.ru}, ${sideName("ua")}: ${p.ua}. ${I.t.scaleNote(D.data.meta.scaleMax)}`);
+  updateSides(p);
+  $("#hero-note").textContent = p.completeness === "full" ? "" : I.t.partial;
+  $("#dial").setAttribute("aria-label", `${I.periodLabel(p)}: ${p.total} ${I.viol(p.total)}. ${sideName("ru")}: ${p.ru}, ${sideName("ua")}: ${p.ua}.${p.total > max ? " " + I.t.overScale(max) + "." : ""}`);
   dial.set(p, true);
 }
 

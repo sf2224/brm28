@@ -6,7 +6,7 @@ import { renderDynamics, runPen } from "./barograph.js";
 import { renderStructure } from "./structure.js";
 import { renderMap } from "./map.js";
 import { renderCases, setFocusCase } from "./cases.js";
-import { renderArchive } from "./archive.js";
+import { renderArchive } from "./archive-preview.js";
 import { LOGO, applyShellI18n, initShell, renderFooter, openCite } from "./shell.js";
 
 function applyI18n() {

@@ -29,7 +29,7 @@ export function renderStructure() {
   };
   $("#structure").innerHTML = head + `<p class="scope-line">${esc(I.t.scope.label)}: <b>${esc(scopeLabel())}</b> · ${I.n(total)} ${esc(I.violShort(total))}</p><div class="st-grid">${plate("ru")}${plate("ua")}</div>
     <div class="st-foot">${crimea ? `<p class="note">${esc(uk ? `Окупований Крим: ${crimea} ${I.caseWord(crimea)}. ІМІ подає їх окремо й не додає до підсумку.` : `Occupied Crimea: ${crimea} ${I.caseWord(crimea)}, listed separately by IMI.`)}</p>` : ""}<p class="note">${esc(uk ? "Назви категорій — як у звітах ІМІ." : "Category names follow IMI's reports.")}</p></div>`;
-  requestAnimationFrame(() => requestAnimationFrame(() => $$("#structure .br i").forEach((i) => { i.style.width = i.dataset.w + "%"; })));
+  requestAnimationFrame(() => requestAnimationFrame(() => $$("#structure .br i").forEach((i) => { i.style.clipPath = `inset(0 ${(100 - +i.dataset.w).toFixed(1)}% 0 0 round 5px)`; })));
   bind();
 }
 function bind() {

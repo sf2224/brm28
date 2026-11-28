@@ -71,11 +71,10 @@ function draw(y) {
   let top;
   if (mode === "cumulative") top = niceTop(Math.max(...c1.filter((v) => v != null), ...(hasPrev ? c0.filter((v) => v != null) : [0]), ref || 0) * 1.1);
   else top = niceTop(Math.max(...cur.map((x) => x?.v || 0), ...(hasPrev ? prev.map((x) => x?.v || 0) : [0])) * 1.12);
-  const P = makePaper(top), o = [];
+  const P = makePaper(top), o = [], ov = [], st = [];
   const selM = current().year === y ? current().month - 1 : -1;
   const colPath = (k) => { const a = P.warp(k, top), b = P.warp(k, 0), c = P.warp(k + 1, 0), d = P.warp(k + 1, top); return `M${r1(a[0])} ${r1(a[1])}A${BG.L} ${BG.L} 0 0 0 ${r1(b[0])} ${r1(b[1])}L${r1(c[0])} ${r1(c[1])}A${BG.L} ${BG.L} 0 0 1 ${r1(d[0])} ${r1(d[1])}Z`; };
   o.push(`<svg viewBox="0 0 ${BG.W} ${BG.H}" role="group" aria-label="${esc(t.tag)}">`);
-  o.push(`<defs><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>`);
   for (let k = 0; k < 12; k++) o.push(`<path class="col-hl ${k === selM ? "on" : ""}" id="chl-${k}" d="${colPath(k)}"/>`);
   o.push(P.grid);
   for (let k = 0; k < 12; k++) { const lp = P.warp(k + 0.5, top); o.push(`<text class="bg-month" x="${r1(lp[0])}" y="${BG.y0 - 30}" text-anchor="middle" ${k === selM ? 'style="fill:#0b3563"' : ""}>${esc(I.monthShort(k + 1).toUpperCase())}</text>`); }
@@ -84,19 +83,19 @@ function draw(y) {
     if (ref) { const a = P.warp(0, ref), b = P.warp(12, ref); o.push(`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0] + 30)}" y2="${r1(b[1])}" stroke="#d94343" stroke-width="1.8" stroke-dasharray="2 5"/><text class="bg-note" x="${r1(a[0] + 10)}" y="${r1(a[1] - 12)}" style="fill:#b93131">${esc(t.annual(y - 1, I.n(ref)))}</text>`); }
     const path = (arr) => { const xs = arr.map((v, i) => (v == null ? null : [i, v])).filter(Boolean); if (!xs.length) return ""; let d = `M${P.warp(0, 0).map(r1).join(" ")}`; let prevT = 0, prevV = 0; xs.forEach(([i, v]) => { for (let s = 1; s <= 12; s++) { const tt = prevT + ((i + 1 - prevT) * s) / 12, vv = prevV + ((v - prevV) * s) / 12; d += "L" + P.warp(tt, vv).map(r1).join(" "); } prevT = i + 1; prevV = v; }); return d; };
     if (hasPrev) { o.push(`<path d="${path(c0)}" fill="none" stroke="#9aa2b3" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>`); const lv = c0.filter((v) => v != null).pop(); const e = P.warp(c0.length, lv); o.push(`<text class="bg-note" x="${r1(e[0] - 6)}" y="${r1(e[1] + 24)}" text-anchor="end">${y - 1}: ${I.n(lv)}</text>`); }
-    o.push(`<path id="ink" d="${path(c1)}" fill="none" stroke="#2438c9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`);
+    ov.push(`<path id="ink" d="${path(c1)}" fill="none" stroke="#2438c9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`);
     const idx = c1.map((v, i) => (v == null ? -1 : i)).filter((i) => i >= 0);
-    idx.forEach((i) => { const p = P.warp(i + 1, c1[i]); o.push(`<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="4.5" fill="#fff" stroke="#2438c9" stroke-width="2" class="ink-dot" style="opacity:0"/>`); });
+    idx.forEach((i) => { const p = P.warp(i + 1, c1[i]); ov.push(`<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="4.5" fill="#fff" stroke="#2438c9" stroke-width="2" class="ink-dot" style="opacity:0"/>`); });
     if (ref) {
       const ci = c1.findIndex((v) => v != null && v > ref);
       if (ci >= 0) {
         const cp = P.warp(ci + 1, c1[ci]);
-        o.push(`<g id="stampg" style="opacity:0;transition:opacity 400ms" transform="translate(${r1(cp[0] - 290)} ${r1(cp[1] - 126)}) rotate(-6)"><g filter="url(#stampf)"><rect width="246" height="100" rx="16" fill="rgba(217,67,67,.06)" stroke="#d94343" stroke-width="3.5"/><text x="123" y="34" text-anchor="middle" font-family="Overpass" font-weight="600" font-size="14" letter-spacing="2" fill="#d94343">${esc(I.monthNom(ci + 1).toUpperCase())} ${y}</text><text x="123" y="76" text-anchor="middle" font-family="KyivType Sans" font-weight="700" font-size="34" fill="#d94343">${c1[ci]} &gt; ${ref}</text></g></g><circle id="crossdot" cx="${r1(cp[0])}" cy="${r1(cp[1])}" r="9" fill="#fff" stroke="#d94343" stroke-width="3" style="opacity:0;transition:opacity 400ms"/>`);
+        st.push(`<g transform="translate(${r1(cp[0] - 290)} ${r1(cp[1] - 126)}) rotate(-6)"><g filter="url(#stampf)"><rect width="246" height="100" rx="16" fill="rgba(217,67,67,.06)" stroke="#d94343" stroke-width="3.5"/><text x="123" y="34" text-anchor="middle" font-family="Overpass" font-weight="600" font-size="14" letter-spacing="2" fill="#d94343">${esc(I.monthNom(ci + 1).toUpperCase())} ${y}</text><text x="123" y="76" text-anchor="middle" font-family="KyivType Sans" font-weight="700" font-size="34" fill="#d94343">${c1[ci]} &gt; ${ref}</text></g></g>`); ov.push(`<circle id="crossdot" cx="${r1(cp[0])}" cy="${r1(cp[1])}" r="9" fill="#fff" stroke="#d94343" stroke-width="3" style="opacity:0;transition:opacity 400ms"/>`);
       }
     }
     const lv = c1.filter((v) => v != null).pop(), li = c1.lastIndexOf(lv), e = P.warp(li + 1, lv);
-    o.push(`<g id="endlab" style="opacity:0;transition:opacity 500ms"><rect x="${r1(e[0] - 170)}" y="${r1(e[1] - 64)}" width="158" height="40" rx="20" fill="#101828"/><text class="bg-lab" x="${r1(e[0] - 91)}" y="${r1(e[1] - 37)}" text-anchor="middle">${esc(I.monthShort(li + 1))} · ${lv}</text></g>`);
-    o.push(`<g id="pen"><line id="armsh" stroke="rgba(13,19,34,.16)" stroke-width="10" stroke-linecap="round"/><line id="arm" stroke="#7c8799" stroke-width="8" stroke-linecap="round"/><line id="arm2" stroke="#e9edf3" stroke-width="2.5" stroke-linecap="round"/><path id="nibh" fill="#101828"/><circle id="nib" r="6" fill="#2438c9" stroke="#fff" stroke-width="2.5"/></g>`);
+    ov.push(`<g id="endlab" style="opacity:0;transition:opacity 500ms"><rect x="${r1(e[0] - 170)}" y="${r1(e[1] - 64)}" width="158" height="40" rx="20" fill="#101828"/><text class="bg-lab" x="${r1(e[0] - 91)}" y="${r1(e[1] - 37)}" text-anchor="middle">${esc(I.monthShort(li + 1))} · ${lv}</text></g>`);
+    ov.push(`<g id="pen"><line id="armsh" stroke="rgba(13,19,34,.16)" stroke-width="10" stroke-linecap="round"/><line id="arm" stroke="#7c8799" stroke-width="8" stroke-linecap="round"/><line id="arm2" stroke="#e9edf3" stroke-width="2.5" stroke-linecap="round"/><path id="nibh" fill="#101828"/><circle id="nib" r="6" fill="#2438c9" stroke="#fff" stroke-width="2.5"/></g>`);
     legend.push(`<span><i style="border-color:#2438c9"></i>${y}, ${uk ? "наростаючий підсумок (чорнило)" : "cumulative (ink)"}</span>`);
     if (hasPrev) legend.push(`<span><i style="border-color:#9aa2b3;border-top-style:dashed"></i>${y - 1} (${uk ? "олівець" : "pencil"})</span>`);
     if (ref) legend.push(`<span><i style="border-color:#d94343;border-top-style:dotted"></i>${esc(t.annual(y - 1, I.n(ref)))}</span>`);
@@ -128,6 +127,11 @@ function draw(y) {
     o.push(`<path class="col-hit" data-k="${k}" d="${colPath(k)}" ${x ? `tabindex="0" role="button" aria-label="${esc(lab)}. ${esc(t.open)}"` : 'aria-hidden="true"'}/>`);
   }
   o.push("</svg>");
+  // Шари: нерухомий папір (сітка, фільтр штампа) малюється один раз; перо й чорнило — в окремому шарі,
+  // тож анімація пера не перемальовує весь графік під час прокрутки
+  const vb = `viewBox="0 0 ${BG.W} ${BG.H}" aria-hidden="true" focusable="false"`;
+  if (st.length) o.push(`<svg class="pg-layer pg-stamp" id="stampg" ${vb}><defs><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>${st.join("")}</svg>`);
+  if (ov.length) o.push(`<svg class="pg-layer pg-pen" ${vb}>${ov.join("")}</svg>`);
   $("#paper").innerHTML = o.join("");
   $("#dyn-legend").innerHTML = legend.join("");
   const notes = [];
@@ -149,13 +153,14 @@ function placePen(len) {
   $("#nibh").setAttribute("d", `M${r1(p.x + ux * 4)} ${r1(p.y + uy * 4)}L${r1(p.x + ux * 30 + nx * 9)} ${r1(p.y + uy * 30 + ny * 9)}L${r1(p.x + ux * 30 - nx * 9)} ${r1(p.y + uy * 30 - ny * 9)}Z`);
   $("#nib").setAttribute("cx", r1(p.x)); $("#nib").setAttribute("cy", r1(p.y));
   ink.style.strokeDashoffset = pen.len - len;
-  const pp = $("#paper"); if (pp.scrollWidth > pp.clientWidth + 4) pp.scrollLeft = Math.max(0, (p.x * pp.scrollWidth) / BG.W - pp.clientWidth * 0.62);
+  const pp = $("#paper"); if (pen.scroll) pp.scrollLeft = Math.max(0, (p.x * pp.scrollWidth) / BG.W - pp.clientWidth * 0.62);
 }
-function finishPen() { placePen(pen.len); ["stampg", "crossdot", "endlab"].forEach((id) => { const e = $("#" + id); if (e) e.style.opacity = 1; }); $$(".ink-dot").forEach((d) => (d.style.opacity = 1)); }
+function finishPen() { const pp = $("#paper"); if (pp) pen.scroll = pp.scrollWidth > pp.clientWidth + 4; placePen(pen.len); ["stampg", "crossdot", "endlab"].forEach((id) => { const e = $("#" + id); if (e) e.style.opacity = 1; }); $$(".ink-dot").forEach((d) => (d.style.opacity = 1)); }
 export function runPen() {
   if (pen.done || !$("#ink")) { pen.done = true; return; }
   pen.done = true;
   if (REDUCED) { finishPen(); return; }
+  const pp = $("#paper"); pen.scroll = pp.scrollWidth > pp.clientWidth + 4;
   const t0 = performance.now(), Dur = 3200; let st = false;
   const step = (t) => {
     if (!$("#ink")) return;

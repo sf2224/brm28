@@ -141,7 +141,10 @@ export function tween(el, to, ms = 700, fmt = (x) => I.n(x)) {
   el.dataset.v = to;
   if (REDUCED || from === to) { el.textContent = fmt(to); return; }
   const t0 = performance.now();
-  const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
+  // оновлюємо наявний текстовий вузол, а не створюємо новий на кожному кадрі
+  if (!el.firstChild || el.firstChild.nodeType !== 3 || el.childNodes.length > 1) el.textContent = fmt(from);
+  const node = el.firstChild;
+  const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3), v = fmt(Math.round(from + (to - from) * e)); if (node.nodeValue !== v) node.nodeValue = v; if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
 export async function copyText(text) {

@@ -3,3 +3,4 @@ research/data/documents.json
 research/data/documents_en.json
 research/data/extracted.json
 __pycache__/
+research/.cache_prev/

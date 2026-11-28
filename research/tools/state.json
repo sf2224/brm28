@@ -6,1903 +6,1903 @@
  "fetched": {
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:02:35+00:00",
-   "sha1": "ee456beae0e600807373dc50307ba823ce17d4b1"
+   "ts": "2026-11-28T20:48:10+00:00",
+   "sha1": "721a9d34def468e7d6395c385c190037fa14279e"
   },
   "https://imi.org.ua/monitorings/za-chotyry-roky-j-visim-misyatsiv-povnomasshtabnoyi-vijny-rf-skoyila-989-zlochyniv-proty-zhurnalistiv-i-media": {
    "status": 200,
-   "ts": "2026-11-28T20:02:36+00:00",
-   "sha1": "9185e7f532e176998e9dca01cf2b881a800d549a"
+   "ts": "2026-11-28T20:48:12+00:00",
+   "sha1": "909ee110a26643fc1ea646b9c00c0d11487fe83a"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:02:38+00:00",
-   "sha1": "4e9a3a77d458147fa9e138b550ac97c5b9b64d0d"
+   "ts": "2026-11-28T20:48:13+00:00",
+   "sha1": "dc9c4ca9db9cb922f6010b8a3f28467da2217a55"
   },
   "https://imi.org.ua/monitorings/za-chotyry-roky-i-sim-misyatsiv-povnomasshtabnoyi-vijny-rf-skoyila-977-zlochyniv-proty-zhurnalistiv-i-media": {
    "status": 200,
-   "ts": "2026-11-28T20:02:40+00:00",
-   "sha1": "da8c10abf99b53332a8c025cba8f705d4d383515"
+   "ts": "2026-11-28T20:48:15+00:00",
+   "sha1": "a2bf2ea50ef16b16c27a5e02e7360edcb5a3af40"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:02:42+00:00",
-   "sha1": "874cf1f37c8a69217d191dcf1ea1a3ba65e764ec"
+   "ts": "2026-11-28T20:48:17+00:00",
+   "sha1": "bf6f41f0e62247a90353d6efafaae694e3f7ee59"
   },
   "https://imi.org.ua/monitorings/za-chotyry-z-polovynoyu-roky-povnomasshtabnoyi-vijny-rf-skoyila-971-zlochyn-proty-zhurnalistiv-i-media": {
    "status": 200,
-   "ts": "2026-11-28T20:02:44+00:00",
-   "sha1": "ef8c65a7e7282fc671b92896214f5b2001f2d422"
+   "ts": "2026-11-28T20:48:19+00:00",
+   "sha1": "a9ceeb4bf40f3cbc840ee87e841f047168ba4737"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:02:46+00:00",
-   "sha1": "58b9775fde13d66bd1055eb1df950cc364fdeca9"
+   "ts": "2026-11-28T20:48:21+00:00",
+   "sha1": "0b7869dff30557faa788a79dacef52816909b92d"
   },
   "https://imi.org.ua/monitorings/za-chotyry-roky-j-pyat-misyatsiv-velykoyi-vijny-rf-skoyila-966-zlochyniv-proty-media-i-zhurnalistiv-v-ukrayini": {
    "status": 200,
-   "ts": "2026-11-28T20:02:47+00:00",
-   "sha1": "178cb435cd4c927dcfa9a21c35a7f7477f83b96c"
+   "ts": "2026-11-28T20:48:23+00:00",
+   "sha1": "2c89ad2cd6ee38b117cf741332f1ef18dc88a5e0"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:02:49+00:00",
-   "sha1": "fdfb6720e999bac7803b2fc58da7393ab85d5e58"
+   "ts": "2026-11-28T20:48:25+00:00",
+   "sha1": "ac23920b2eb0a137631df3b81fe5f6e8b7026ce2"
   },
   "https://imi.org.ua/monitorings/za-chotyry-roky-j-chotyry-misyatsi-velykoyi-vijny-rf-skoyila-958-zlochyniv-proty-media-i-zhurnalistiv-v-ukrayini": {
    "status": 200,
-   "ts": "2026-11-28T20:02:51+00:00",
-   "sha1": "1dafe85e19b764410b77594f1c5d023f37ada663"
+   "ts": "2026-11-28T20:48:26+00:00",
+   "sha1": "f90af2e36ef8d11f42c36bac72e92f5ea138d5dd"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:02:53+00:00",
-   "sha1": "9ea7b6aeb9a039334ab1351e2cf34d253877042f"
+   "ts": "2026-11-28T20:48:28+00:00",
+   "sha1": "4ca3d003cd8fc8fc30f2d88d69337f5fc3e88952"
   },
   "https://imi.org.ua/monitorings/za-chotyry-roky-i-try-misyatsi-velykoyi-vijny-rf-vchynyla-949-zlochyniv-proty-media-i-zhurnalistiv-v-ukrayini": {
    "status": 200,
-   "ts": "2026-11-28T20:02:55+00:00",
-   "sha1": "3e91791c3b9cdfa9354ddf48635c347920cdbc3e"
+   "ts": "2026-11-28T20:48:30+00:00",
+   "sha1": "6d4edde064e41e169174eb74cabd142a9f1da3e2"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:02:57+00:00",
-   "sha1": "140b89164da3c0d94f8a63ff97350b572560b44c"
+   "ts": "2026-11-28T20:48:32+00:00",
+   "sha1": "5b5fc538674471b59c2ea06b857028bacea3c681"
   },
   "https://imi.org.ua/monitorings/rosiya-vchynyla-937-zlochyniv-proty-media-i-zhurnalistiv-v-ukrayini-vid-pochatku-vtorgnennya": {
    "status": 200,
-   "ts": "2026-11-28T20:02:59+00:00",
-   "sha1": "0f1907053c08d1cc225908796b0996460dee0612"
+   "ts": "2026-11-28T20:48:34+00:00",
+   "sha1": "7d849dedfbce578fda8b77d916b800fc4fe74e90"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:03:00+00:00",
-   "sha1": "8dd93324d3bf1ac453e0b9a09b0110e3cf66986e"
+   "ts": "2026-11-28T20:48:35+00:00",
+   "sha1": "331c6bb7960486d1db510d045ec1cdbd37636a46"
   },
   "https://imi.org.ua/monitorings/rosiya-skoyila-901-zlochyn-proty-media-ta-zhurnalistiv-v-ukrayini-za-chotyry-roky-ta-misyats-velykoyi-vijny": {
    "status": 200,
-   "ts": "2026-11-28T20:03:02+00:00",
-   "sha1": "7d63b5db302e3f6be77c252b708bd61fab6fb500"
+   "ts": "2026-11-28T20:48:37+00:00",
+   "sha1": "52916ff078ed1ea6c8c05e88d461f80b6d0f2350"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:03:04+00:00",
-   "sha1": "a285bc1b0ce293fbb4c7182367e500000171ef5c"
+   "ts": "2026-11-28T20:48:39+00:00",
+   "sha1": "8ab8a623c66db07c8e5eb8134ff0a947ba770a10"
   },
   "https://imi.org.ua/monitorings/za-chotyry-roky-povnomasshtabnoyi-vijny-rf-skoyila-896-zlochyniv-proty-zhurnalistiv-ta-media": {
    "status": 200,
-   "ts": "2026-11-28T20:03:06+00:00",
-   "sha1": "e98a303bdf304a04b31db376d989739c904b0f8d"
+   "ts": "2026-11-28T20:48:41+00:00",
+   "sha1": "18ae5554e1d1831fc892cfc74eba6d57c809e1d3"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2026-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:03:08+00:00",
-   "sha1": "08ad753016b8e2056625e1bb90b21102a237957a"
+   "ts": "2026-11-28T20:48:43+00:00",
+   "sha1": "ae41fab440cf875890b64d6c8a272c94ee890bbc"
   },
   "https://imi.org.ua/monitorings/z-pochatku-povnomasshtabnoyi-vijny-rosiya-vchynyla-872-zlochyny-proty-zhurnalistiv-i-media-v-ukrayini": {
    "status": 200,
-   "ts": "2026-11-28T20:03:10+00:00",
-   "sha1": "fc3e7a68044126baa38c72ee4b6a24d034df15b1"
+   "ts": "2026-11-28T20:48:45+00:00",
+   "sha1": "e2b50d336e3e0f4295e4607ddc093ae58e225a28"
   },
   "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf": {
    "status": 200,
-   "ts": "2026-11-28T20:03:11+00:00",
-   "sha1": "be9129ca2082368f206f8ebe61dcef4507229429"
+   "ts": "2026-11-28T20:48:46+00:00",
+   "sha1": "c0c4fbcbcea155d3162d4cc5228c61a064c691d6"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2025-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:03:13+00:00",
-   "sha1": "4182263aae47134eb62f6a4ef0ae5d22fcb17a8b"
+   "ts": "2026-11-28T20:48:48+00:00",
+   "sha1": "4f734b6288bec1f764a70f3dac8c93d87b85139f"
   },
   "https://imi.org.ua/monitorings/z-pochatku-povnomasshtabnoyi-vijny-rosiya-skoyila-870-zlochyniv-proty-zhurnalistiv-i-media-v-ukrayini": {
    "status": 200,
-   "ts": "2026-11-28T20:03:15+00:00",
-   "sha1": "4509903f846122612a463c299615864c467a7d99"
+   "ts": "2026-11-28T20:48:50+00:00",
+   "sha1": "429979cbbdf3bfa2b26b54e010cbf247108fb3d7"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2025-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:03:17+00:00",
-   "sha1": "8c7161c542427774d1a943b5f43c16dc48fd1f69"
+   "ts": "2026-11-28T20:48:52+00:00",
+   "sha1": "b04d8a691e13b6ccddc8f0d15e0bc538ee386a0e"
   },
   "https://imi.org.ua/monitorings/z-pochatku-povnomasshtabnoyi-vijny-rosiya-skoyila-868-zlochyniv-proty-zhurnalistiv-i-media-v-ukrayini": {
    "status": 200,
-   "ts": "2026-11-28T20:03:19+00:00",
-   "sha1": "cb98fa7cf9e588f5a44d11c5df5772b3ce0333d3"
+   "ts": "2026-11-28T20:48:54+00:00",
+   "sha1": "9fb03145d2c50edfd6cbc51a170ae2acc17b3c34"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2025-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:03:21+00:00",
-   "sha1": "ff075f000d3b38b51c4fe6a02ce35337ad1f6846"
+   "ts": "2026-11-28T20:48:56+00:00",
+   "sha1": "85f3f1b90fc51d2813ffe217ce5ca635f87dbe50"
   },
   "https://imi.org.ua/monitorings/rosiya-skoyila-858-zlochyniv-proty-zhurnalistiv-i-media-v-ukrayini-vid-pochatku-povnomasshtabnoyi-vijny": {
    "status": 200,
-   "ts": "2026-11-28T20:03:22+00:00",
-   "sha1": "e9a6cc2a86992869810e0ad7fd2527503480c4e7"
+   "ts": "2026-11-28T20:48:57+00:00",
+   "sha1": "03f1ab1884e536a4b2f48ed166807f6a9d292793"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2025-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:03:24+00:00",
-   "sha1": "7e93b09825fe2ae61f2fe9bfd791d9088c1d84d0"
+   "ts": "2026-11-28T20:48:59+00:00",
+   "sha1": "3778627236c42159882c35013241d8e6ce7391f0"
   },
   "https://imi.org.ua/monitorings/847-zlochyniv-skoyila-rf-proty-zhurnalistiv-i-media-v-ukrayini-za-try-roky-ta-sim-misyatsiv-povnomasshtabnoyi-vijny": {
    "status": 200,
-   "ts": "2026-11-28T20:03:26+00:00",
-   "sha1": "94e51d09d2888fabf96eb1925627e5f24d1f5483"
+   "ts": "2026-11-28T20:49:01+00:00",
+   "sha1": "e8b2e324c1f0b9febd4ec6377b7367aad22e3c36"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2025-roku": {
    "status": 200,
-   "ts": "2026-11-28T20:03:28+00:00",
-   "sha1": "57e4d0bab58d7c481e931d5462d78afd7cd69dbb"
+   "ts": "2026-11-28T20:49:03+00:00",
+   "sha1": "200472554655a838fb21a19e9eaafeed6dcba13c"
   },
   "https://imi.org.ua/monitorings/841-zlochyn-skoyila-rf-proty-zhurnalistiv-ta-media-v-ukrayini-za-try-z-polovynoyu-roky-povnomasshtabnoyi-vijny": {
    "status": 200,
-   "ts": "2026-11-28T20:03:30+00:00",
-   "sha1": "1ded11b9204880203f04520ddbe5d394785bb536"
+   "ts": "2026-11-28T20:49:05+00:00",
+   "sha1": "f58aa0ca843776e39d93b4448da5b0cd03a25274"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2025-roku-i69715": {
    "status": 200,
-   "ts": "2026-11-28T20:03:32+00:00",
-   "sha1": "a910947330ce45afd885b8758f8a1e80d518a217"
+   "ts": "2026-11-28T20:49:07+00:00",
+   "sha1": "21983576f1bbc717208fad5b6935b978f55c79d6"
   },
   "https://imi.org.ua/monitorings/840-zlochyniv-skoyila-rf-proty-zhurnalistiv-ta-media-v-ukrayini-za-try-roky-j-pyat-misyatsiv-povnomasshtabnoyi-vijny": {
    "status": 200,
-   "ts": "2026-11-28T20:03:34+00:00",
-   "sha1": "22e98cc27faf276cb3690f9cfe0dcd009a3d5b1d"
+   "ts": "2026-11-28T20:49:09+00:00",
+   "sha1": "6378f698eac1d90f7f46de786b58e269acb8ed24"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2025-roku-i69180": {
    "status": 200,
-   "ts": "2026-11-28T20:03:36+00:00",
-   "sha1": "ce7209652de519a72088a1726718c5cea179cb80"
+   "ts": "2026-11-28T20:49:11+00:00",
+   "sha1": "3089800de464287e5f12472fc3dc3bb92ad6bd05"
   },
   "https://imi.org.ua/monitorings/838-zlochyniv-vchynyla-rf-proty-zhurnalistiv-ta-media-v-ukrayini-try-roky-i-chotyry-misyatsi-i68979": {
    "status": 200,
-   "ts": "2026-11-28T20:03:38+00:00",
-   "sha1": "a1e3b4186eb987fe8d8a5e15eaa45871f46edcf7"
+   "ts": "2026-11-28T20:49:13+00:00",
+   "sha1": "ab2e552cc45fcd61dd5ee3590d5e860f39be68be"
   },
   "https://imi.org.ua/monitorings/113-medijnykiv-zagynuly-v-ukrayini-z-pochatku-rosijsko-ukrayinskoyi-vijny-i68721": {
    "status": 200,
-   "ts": "2026-11-28T20:03:40+00:00",
-   "sha1": "d9c24503736d09d11a836f194d4c28c693dfba6c"
+   "ts": "2026-11-28T20:49:15+00:00",
+   "sha1": "24640de0059cd9488acca7b4fb23e85c431005cb"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2025-roku-i68690": {
    "status": 200,
-   "ts": "2026-11-28T20:03:42+00:00",
-   "sha1": "aca7cbbfc4cff88208e69c8ea8979943a7811b12"
+   "ts": "2026-11-28T20:49:17+00:00",
+   "sha1": "a8c3cf8795718dc45e28db5ace4da22a4983ae96"
   },
   "https://imi.org.ua/monitorings/836-zlochyniv-vchynyla-rf-proty-zhurnalistiv-ta-media-v-ukrayini-try-roky-i-try-misyatsi-i68403": {
    "status": 200,
-   "ts": "2026-11-28T20:03:44+00:00",
-   "sha1": "a08642968294801b466da0b6af9aed4f51b150aa"
+   "ts": "2026-11-28T20:49:19+00:00",
+   "sha1": "df0a3b561f75062522148add551c87229d332e0d"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2025-roku-i67970": {
    "status": 200,
-   "ts": "2026-11-28T20:03:46+00:00",
-   "sha1": "c728893531e5a09e9c962ca72c5afa7dfcbf6c47"
+   "ts": "2026-11-28T20:49:21+00:00",
+   "sha1": "fb34e99fd3970b23ac0939fb5704df47b4f7886a"
   },
   "https://imi.org.ua/monitorings/833-zlochyny-proty-zhurnalistiv-ta-media-v-ukrayini-skoyila-rf-za-try-roky-i-dva-misyatsi-i67847": {
    "status": 200,
-   "ts": "2026-11-28T20:03:48+00:00",
-   "sha1": "429c8d34fad1393b1cc7b892c81ac3f7ba4bcdac"
+   "ts": "2026-11-28T20:49:23+00:00",
+   "sha1": "da9b167ca0499fdfee3c629cfc844521b6b65c95"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2025-roku-i67528": {
    "status": 200,
-   "ts": "2026-11-28T20:03:50+00:00",
-   "sha1": "35b3723c97db91eb64ce60be73cd37b1d9dbd83b"
+   "ts": "2026-11-28T20:49:25+00:00",
+   "sha1": "c39e9cf18d315a4362e69af9686dc21af3318c32"
   },
   "https://imi.org.ua/monitorings/829-zlochyniv-proty-zhurnalistiv-ta-media-v-ukrayini-skoyila-rf-za-try-roky-i-misyats-i67301": {
    "status": 200,
-   "ts": "2026-11-28T20:03:52+00:00",
-   "sha1": "3ad9d6f35b91de165fbc749e0cff4bee7204bae8"
+   "ts": "2026-11-28T20:49:27+00:00",
+   "sha1": "d22e189ea8a84e766d310218609841fe009e8444"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2025-roku-i66970": {
    "status": 200,
-   "ts": "2026-11-28T20:03:54+00:00",
-   "sha1": "ab7577b1c9e3614e32b23aedde6766947ccd6ff3"
+   "ts": "2026-11-28T20:49:29+00:00",
+   "sha1": "0f104fa4acb12f33677903d8b297e7f51bf179a6"
   },
   "https://imi.org.ua/monitorings/za-try-roky-povnomasshtabnoyi-vijny-rosiya-skoyila-823-zlochyniv-proty-zhurnalistiv-ta-media-v-i66772": {
    "status": 200,
-   "ts": "2026-11-28T20:03:56+00:00",
-   "sha1": "3bf375669fd761f66ebe484a1fbaea8ecba5411b"
+   "ts": "2026-11-28T20:49:31+00:00",
+   "sha1": "93f3792fed7b361bba4ab48588049cd32767b212"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2025-roku-i66465": {
    "status": 200,
-   "ts": "2026-11-28T20:03:58+00:00",
-   "sha1": "e759c30985617234e458f2d8cf58fdcb5c025304"
+   "ts": "2026-11-28T20:49:33+00:00",
+   "sha1": "c59de2315a1f237a0065896abd82c061544ad458"
   },
   "https://imi.org.ua/monitorings/807-zlochyniv-proty-media-ta-zhurnalistiv-skoyila-rf-za-dva-roky-i-odynadtsyat-misyatsiv-i66240": {
    "status": 200,
-   "ts": "2026-11-28T20:04:00+00:00",
-   "sha1": "456daf3af8222256904d1a1ace3d32d8bcf691ed"
+   "ts": "2026-11-28T20:49:35+00:00",
+   "sha1": "9ee4052195dc0089319dc9d5ff23a230c4ce7de8"
   },
   "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987": {
    "status": 200,
-   "ts": "2026-11-28T20:04:02+00:00",
-   "sha1": "4fe0d06878abfe7b3af1e8f5555922399cda4431"
+   "ts": "2026-11-28T20:49:37+00:00",
+   "sha1": "876a245587d16e5dfbfd3c57de654b93da1552e3"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2024-roku-i65890": {
    "status": 200,
-   "ts": "2026-11-28T20:04:04+00:00",
-   "sha1": "95249d1851eeb80cc6d1c8230af45ef2cc944ff9"
+   "ts": "2026-11-28T20:49:39+00:00",
+   "sha1": "79d9d786feb00df7d22b0731140f6c0d64e6a7c9"
   },
   "https://imi.org.ua/monitorings/801-zlochyn-proty-media-ta-zhurnalistiv-vchynyla-rosiya-za-dva-roky-j-desyat-misyatsiv-i65649": {
    "status": 200,
-   "ts": "2026-11-28T20:04:06+00:00",
-   "sha1": "c8dfa5769832fd9a39e39d1e7764210349942f46"
+   "ts": "2026-11-28T20:49:41+00:00",
+   "sha1": "90f09931527a7f2b9875256283510842c45091d8"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2024-roku-i65259": {
    "status": 200,
-   "ts": "2026-11-28T20:04:08+00:00",
-   "sha1": "974bb8237abfec15882489277283dd44d93f8981"
+   "ts": "2026-11-28T20:49:43+00:00",
+   "sha1": "a03de9bf54943f022dcfa68b80fc2085c38ea64b"
   },
   "https://imi.org.ua/monitorings/762-zlochyny-skoyila-rf-proty-media-ta-zhurnalistiv-za-dva-roky-ta-dev-yat-misyatsiv-i65057": {
    "status": 200,
-   "ts": "2026-11-28T20:04:10+00:00",
-   "sha1": "616ff934be6f2cba901fda632a9cd114c45a9cc9"
+   "ts": "2026-11-28T20:49:45+00:00",
+   "sha1": "b4e7097e29b2fdcc016e152350de3a47551d9ba6"
   },
   "https://imi.org.ua/monitorings/329-ukrayinskyh-media-zakrylys-z-pochatku-povnomasshtabnogo-vtorgnennya-rf-doslidzhennya-imi-i64960": {
    "status": 200,
-   "ts": "2026-11-28T20:04:12+00:00",
-   "sha1": "8dcb47af61515125b7c42b6d321728e4829e56b4"
+   "ts": "2026-11-28T20:49:47+00:00",
+   "sha1": "634e3fd5337329138c0414d846bf0b9601cbe5b6"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2024-roku-i64741": {
    "status": 200,
-   "ts": "2026-11-28T20:04:14+00:00",
-   "sha1": "fb17cdf6f88e2cc194582cdf6a6a3a23e0fa1a82"
+   "ts": "2026-11-28T20:49:49+00:00",
+   "sha1": "5add4b7d2f32cd38ab4040d38f9c6d3016d9b95b"
   },
   "https://imi.org.ua/monitorings/spysok-zhurnalistiv-yaki-pobuvaly-v-rosijskomu-poloni-z-2014-roku-i64671": {
    "status": 200,
-   "ts": "2026-11-28T20:04:15+00:00",
-   "sha1": "7e94085fc1bff919ecd22263e2ce9712a69874e6"
+   "ts": "2026-11-28T20:49:51+00:00",
+   "sha1": "2edfd9fcd4bd3b15fd9e8ef65cd964c989617ece"
   },
   "https://imi.org.ua/monitorings/664-zlochyny-skoyila-rf-proty-media-ta-zhurnalistiv-za-dva-roky-ta-visim-misyatsiv-i64454": {
    "status": 200,
-   "ts": "2026-11-28T20:04:18+00:00",
-   "sha1": "4e6e1f8921081875fc3e5e9c838fa9e8b78069fa"
+   "ts": "2026-11-28T20:49:53+00:00",
+   "sha1": "87023ae50912e0afcda7b9a72d40dbd67efe49db"
   },
   "https://imi.org.ua/monitorings/ukrayinski-zhurnalisty-u-poloni-rosiyi-aktualnyj-spysok-i64223": {
    "status": 200,
-   "ts": "2026-11-28T20:04:19+00:00",
-   "sha1": "c42ace47e9d35b79c3ab9ac8f4dfae4a14381502"
+   "ts": "2026-11-28T20:49:55+00:00",
+   "sha1": "79c346ac6fe10df5cae73b38e3658921c03ae8f6"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2024-roku-i63998": {
    "status": 200,
-   "ts": "2026-11-28T20:04:21+00:00",
-   "sha1": "5d89ddfcd70c06da90952471c26f073b4529e13c"
+   "ts": "2026-11-28T20:49:56+00:00",
+   "sha1": "2d09d5ab661a00bd50ac09768adfb68618de396a"
   },
   "https://imi.org.ua/monitorings/barometr-blogosfery-chotyry-osnovni-tendentsiyi-zafiksuvav-imi-v-tretomu-kvartali-2024-roku-i63912": {
    "status": 200,
-   "ts": "2026-11-28T20:04:23+00:00",
-   "sha1": "828679325fa84ab45b27bb323756c033a36f49a1"
+   "ts": "2026-11-28T20:49:58+00:00",
+   "sha1": "c5c8e111d42e8228aa8344e8a08eb515dcb0f7ee"
   },
   "https://imi.org.ua/monitorings/637-zlochyniv-skoyila-rf-proty-media-ta-zhurnalistiv-za-dva-roky-ta-sim-misyatsiv-povnomasshtabnoyi-i63821": {
    "status": 200,
-   "ts": "2026-11-28T20:04:25+00:00",
-   "sha1": "1571492d0e5d46305b90c846f4f84d713d12e167"
+   "ts": "2026-11-28T20:50:01+00:00",
+   "sha1": "75d65e7dd8815ab7a4839aa15111ac6a2ac0bb41"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2024-roku-i63424": {
    "status": 200,
-   "ts": "2026-11-28T20:04:27+00:00",
-   "sha1": "cd4f051bcb5ff65a639f39e1e9aa151f504f9c46"
+   "ts": "2026-11-28T20:50:02+00:00",
+   "sha1": "30fcc2001436292ad538e30f460ad60366f51cd6"
   },
   "https://imi.org.ua/monitorings/617-zlochyniv-vchynyla-rf-proty-media-ta-zhurnalistiv-za-dva-z-polovynoyu-roky-povnomasshtabnoyi-i63178": {
    "status": 200,
-   "ts": "2026-11-28T20:04:29+00:00",
-   "sha1": "15dbdf3e6b5360984ed3d058bb03dcbf95f7e36d"
+   "ts": "2026-11-28T20:50:05+00:00",
+   "sha1": "56923eda7a6f1f35b81fa14d3f87cee238d6a891"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2024-roku-i62872": {
    "status": 200,
-   "ts": "2026-11-28T20:04:31+00:00",
-   "sha1": "f2f80043d6a8ec48fb9adcc271a886093ede201b"
+   "ts": "2026-11-28T20:50:07+00:00",
+   "sha1": "998e4b4f662a3803242214714dec3e4a44875f2f"
   },
   "https://imi.org.ua/monitorings/607-zlochyniv-vchynyla-rf-proty-media-ta-zhurnalistiv-za-dva-roky-i-p-yat-misyatsiv-i62647": {
    "status": 200,
-   "ts": "2026-11-28T20:04:33+00:00",
-   "sha1": "c001c7b85e79cbed3272d324122fbf200126e704"
+   "ts": "2026-11-28T20:50:09+00:00",
+   "sha1": "1d44f1c7fec9dcd8eb70802f58480f86471f9931"
   },
   "https://imi.org.ua/monitorings/barometr-blogosfery-p-yat-osnovnyh-tendentsij-zafiksuvav-imi-u-drugomu-kvartali-2024-roku-i62422": {
    "status": 200,
-   "ts": "2026-11-28T20:04:35+00:00",
-   "sha1": "8b3d47bb98eb908add3bb70fac1ae973874dd499"
+   "ts": "2026-11-28T20:50:11+00:00",
+   "sha1": "8a86f9a45b763922efc5acdfadb3d3689a5f2c15"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2024-roku-i62337": {
    "status": 200,
-   "ts": "2026-11-28T20:04:37+00:00",
-   "sha1": "62912788967938abd2ac9057165cf2acff2d5845"
+   "ts": "2026-11-28T20:50:13+00:00",
+   "sha1": "317422ee46bc9c4048e0dd52dccf2c0eb762580c"
   },
   "https://imi.org.ua/monitorings/602-zlochyny-skoyila-rf-proty-media-ta-zhurnalistiv-za-dva-roky-j-chotyry-misyatsi-i62133": {
    "status": 200,
-   "ts": "2026-11-28T20:04:39+00:00",
-   "sha1": "00c5b2757c10b92788aed571c486b89900d0c86f"
+   "ts": "2026-11-28T20:50:15+00:00",
+   "sha1": "73383b6c4238f1ac6e6e2742f17bb144ecc98dad"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2024-roku-i61833": {
    "status": 200,
-   "ts": "2026-11-28T20:04:41+00:00",
-   "sha1": "3d5398062941a9120ce94709e1d0dd8187f958d5"
+   "ts": "2026-11-28T20:50:17+00:00",
+   "sha1": "f9d972c74306f4759ebc1b58bf909b76bde864ba"
   },
   "https://imi.org.ua/monitorings/599-zlochyniv-skoyila-rf-proty-media-ta-zhurnalistiv-za-dva-roky-i-try-misyatsi-povnomasshtabnoyi-i61556": {
    "status": 200,
-   "ts": "2026-11-28T20:04:43+00:00",
-   "sha1": "ba8cd9420228fd2c820086b01375f68356faf5f9"
+   "ts": "2026-11-28T20:50:19+00:00",
+   "sha1": "97aba68a820d93c642a7e1fcdc2b50d1680d0c0a"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2024-roku-i61119": {
    "status": 200,
-   "ts": "2026-11-28T20:04:45+00:00",
-   "sha1": "04cf829a898158c8b55e6fc5d8603a86233fd3ec"
+   "ts": "2026-11-28T20:50:21+00:00",
+   "sha1": "ce7af8250a38b8552ab87c59e93f6fb6355c30ed"
   },
   "https://imi.org.ua/monitorings/589-zlochyniv-vchynyla-rf-proty-media-ta-zhurnalistiv-za-dva-roky-i-dva-misyatsi-povnomasshtabnoyi-i60890": {
    "status": 200,
-   "ts": "2026-11-28T20:04:48+00:00",
-   "sha1": "705a8f7b1919cec37f40e9286bafd1de82dbbc8f"
+   "ts": "2026-11-28T20:50:23+00:00",
+   "sha1": "08af7a3d5904d8bc221aec0b3b900a39a5839c4b"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2024-roku-i60467": {
    "status": 200,
-   "ts": "2026-11-28T20:04:49+00:00",
-   "sha1": "1bb6a197bb35ea476a455b8b7c90015d0ced90d0"
+   "ts": "2026-11-28T20:50:25+00:00",
+   "sha1": "1fc28a4e0863efa0c8e6f573f787ea8a15145e1a"
   },
   "https://imi.org.ua/monitorings/z-pochatku-roku-imi-zafiksuvav-chotyry-osnovni-tendentsiyi-shhodo-diyalnosti-blogeriv-v-ukrayini-i60212": {
    "status": 200,
-   "ts": "2026-11-28T20:04:51+00:00",
-   "sha1": "e8c28802e48c3207f3e81f77cee0d8e47111abb2"
+   "ts": "2026-11-28T20:50:27+00:00",
+   "sha1": "dcf2245071c669625dba69d1f7cac479925040fc"
   },
   "https://imi.org.ua/monitorings/575-zlochyniv-vchynyla-rf-proty-media-ta-zhurnalistiv-za-dva-roky-i-misyats-povnomasshtabnoyi-vijny-i60153": {
    "status": 200,
-   "ts": "2026-11-28T20:04:54+00:00",
-   "sha1": "dc3f3d3b36210b2e65c23aca44ccb162cc3adb0a"
+   "ts": "2026-11-28T20:50:29+00:00",
+   "sha1": "3517259a930b1d9712e0a337e22829d4082fde24"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2024-roku-i59878": {
    "status": 200,
-   "ts": "2026-11-28T20:04:55+00:00",
-   "sha1": "e14df1b409ec7df755189c0b30d246069d0fbe4d"
+   "ts": "2026-11-28T20:50:31+00:00",
+   "sha1": "025a76fed0ac4f75c1ac5c7bbb4e68a28e4b012a"
   },
   "https://imi.org.ua/monitorings/dva-roky-z-pochatku-vtorgnennya-rosiya-vchynyla-567-zlochyniv-proty-zhurnalistiv-ta-media-v-ukrayini-i59422": {
    "status": 200,
-   "ts": "2026-11-28T20:04:57+00:00",
-   "sha1": "1d589c5cb0a1dc4b1437ecc817be0b8b77a03825"
+   "ts": "2026-11-28T20:50:33+00:00",
+   "sha1": "832497675a391a0c768d2a2565456e3032c18c09"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2024-roku-i59031": {
    "status": 200,
-   "ts": "2026-11-28T20:04:59+00:00",
-   "sha1": "a89ab5bd512862d17fcc31a21acaf7ce6d51b138"
+   "ts": "2026-11-28T20:50:35+00:00",
+   "sha1": "ac9e182421a96956b2316a01cdcd324c2cc472b8"
   },
   "https://imi.org.ua/monitorings/558-zlochyniv-proty-media-ta-zhurnalistiv-skoyila-rf-za-rik-i-odynadtsyat-misyatsiv-velykoyi-vijny-i58673": {
    "status": 200,
-   "ts": "2026-11-28T20:05:02+00:00",
-   "sha1": "c62eacd16229548061314efcdf45aad7d760c27b"
+   "ts": "2026-11-28T20:50:37+00:00",
+   "sha1": "758456ca47199ba1a1a32f1e69781959c3b1da6a"
   },
   "https://imi.org.ua/monitorings/rik-svobody-slova-v-blogosferi-propagandysty-publikatsiya-roboty-ppo-tsenzura-platform-i58448": {
    "status": 200,
-   "ts": "2026-11-28T20:05:03+00:00",
-   "sha1": "654af6d1dad95140f173f4c6e3b0f5b3310f9dd5"
+   "ts": "2026-11-28T20:50:39+00:00",
+   "sha1": "30c5ada8e0cff432e03c96db26905c4be17c1b74"
   },
   "https://imi.org.ua/monitorings/150-porushen-svobody-slova-zafiksuvav-imi-v-ukrayini-v-2023-rotsi-majzhe-polovynu-vchynyla-rosiya-i58397": {
    "status": 200,
-   "ts": "2026-11-28T20:05:05+00:00",
-   "sha1": "46ba95da2cc5f4562a6b558529686e983322aa1c"
+   "ts": "2026-11-28T20:50:41+00:00",
+   "sha1": "66653ddd3b65774e299211c5c67aa00590db91e4"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2023-roku-i58152": {
    "status": 200,
-   "ts": "2026-11-28T20:05:07+00:00",
-   "sha1": "ba73c5a6c94a6b2f260c311f803b6455be756962"
+   "ts": "2026-11-28T20:50:43+00:00",
+   "sha1": "0916f42e4a12b81868c9b991495c9640a9e626c5"
   },
   "https://imi.org.ua/monitorings/546-zlochyniv-proty-media-ta-zhurnalistiv-vchynyla-rf-za-rik-i-desyat-misyatsiv-velykoyi-vijny-i57888": {
    "status": 200,
-   "ts": "2026-11-28T20:05:09+00:00",
-   "sha1": "fe152ac5867256d909e4b87e370e38b4012af312"
+   "ts": "2026-11-28T20:50:45+00:00",
+   "sha1": "5a0345daaebe0f24a8cc748f8d872108e7681011"
   },
   "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-lystopad-2023-roku-i57337": {
    "status": 200,
-   "ts": "2026-11-28T20:05:11+00:00",
-   "sha1": "6510f5eb6d29208dd1c5c7b317595c0f6a4881b5"
+   "ts": "2026-11-28T20:50:47+00:00",
+   "sha1": "163d4bb03c4cc2becdbd231c07ac84f7e67cced0"
   },
   "https://imi.org.ua/monitorings/543-zlochyny-proty-media-ta-zhurnalistiv-vchynyla-rf-za-rik-i-dev-yat-misyatsiv-velykoyi-vijny-i57169": {
    "status": 200,
-   "ts": "2026-11-28T20:05:13+00:00",
-   "sha1": "76de3170088ef52eddcdc314623f82b8983f87b5"
+   "ts": "2026-11-28T20:50:49+00:00",
+   "sha1": "a29a629e983b4b2ea5feb74a6453b051259bfd31"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2023-roku-i56783": {
    "status": 200,
-   "ts": "2026-11-28T20:05:15+00:00",
-   "sha1": "15b0244c3ccd783f4631aeeec801d104c13abd32"
+   "ts": "2026-11-28T20:50:50+00:00",
+   "sha1": "f5a56cdf08a58fd3080f9e79114273756400739c"
   },
   "https://imi.org.ua/monitorings/540-zlochyniv-proty-media-ta-zhurnalistiv-skoyila-rosiya-za-rik-ta-visim-misyatsiv-velykoyi-vijny-i56304": {
    "status": 200,
-   "ts": "2026-11-28T20:05:17+00:00",
-   "sha1": "139b2c655563cf41b044dcf40cda5bad1a38227e"
+   "ts": "2026-11-28T20:50:53+00:00",
+   "sha1": "fa04540ed7507d19c8005a1c3dd8a42b84abe7f9"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2023-roku-i56091": {
    "status": 200,
-   "ts": "2026-11-28T20:05:19+00:00",
-   "sha1": "0d2e6d1f4d02c7c9bab69e9c2feb829a1673651e"
+   "ts": "2026-11-28T20:50:54+00:00",
+   "sha1": "3322d97691c53482bbc40904d7da9113082a234d"
   },
   "https://imi.org.ua/monitorings/imi-zafiksuvav-try-osnovni-tendentsiyi-shhodo-diyalnosti-blogeriv-v-ukrayini-barometr-blogosfery-i55745": {
    "status": 200,
-   "ts": "2026-11-28T20:05:21+00:00",
-   "sha1": "3d01a447435098d1f240b36f0dc016e45dbdc1c5"
+   "ts": "2026-11-28T20:50:56+00:00",
+   "sha1": "7fd1bf3cfdab9e54c191fb1a101ef59c6338b9c0"
   },
   "https://imi.org.ua/monitorings/za-rik-ta-sim-misyatsiv-velykoyi-vijny-rosiya-skoyila-536-zlochyniv-proty-media-ta-zhurnalistiv": {
    "status": 200,
-   "ts": "2026-11-28T20:05:23+00:00",
-   "sha1": "bf8b09cc3559373faec128a537f6031cecd08bdb"
+   "ts": "2026-11-28T20:50:58+00:00",
+   "sha1": "758a76df10def62ab4739b13750be538e24b3c4c"
   },
   "https://imi.org.ua/monitorings/za-rik-ta-sim-misyatsiv-velykoyi-vijny-rosiya-skoyila-536-zlochyniv-proty-media-ta-zhurnalistiv-i55617": {
    "status": 200,
-   "ts": "2026-11-28T20:05:25+00:00",
-   "sha1": "93a8a09582fa0533fc28b790f38830ed262e21c8"
+   "ts": "2026-11-28T20:51:00+00:00",
+   "sha1": "65a2a519afd0f418a4674fccf2295d883270157e"
   },
   "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-serpen-2023-roku-i55158": {
    "status": 200,
-   "ts": "2026-11-28T20:05:27+00:00",
-   "sha1": "0bc429e630827f69e8de29d8f316428e87efefd8"
+   "ts": "2026-11-28T20:51:02+00:00",
+   "sha1": "f07352f4695614a4188a725186760d5adac63961"
   },
   "https://imi.org.ua/monitorings/pivtora-roky-velykoyi-vijny-529-zlochyniv-skoyila-rf-proty-zhurnalistiv-ta-media-v-ukrayini-i54862": {
    "status": 200,
-   "ts": "2026-11-28T20:05:29+00:00",
-   "sha1": "d56753d7736aa1f474e2c9d6f984cf9ac583225e"
+   "ts": "2026-11-28T20:51:04+00:00",
+   "sha1": "ee3287ce35dc3a4a296038844fe509b61124176f"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2023-roku-i54547": {
    "status": 200,
-   "ts": "2026-11-28T20:05:31+00:00",
-   "sha1": "5745a9830703b14392f1d025d850c4fec2c439eb"
+   "ts": "2026-11-28T20:51:06+00:00",
+   "sha1": "b9bb6992e77c5fa565fed8348fa97796af5b9b4c"
   },
   "https://imi.org.ua/monitorings/524-zlochyny-skoyila-rf-proty-zhurnalistiv-ta-media-v-ukrayini-za-rik-ta-p-yat-misyatsiv-velykoyi-i54215": {
    "status": 200,
-   "ts": "2026-11-28T20:05:33+00:00",
-   "sha1": "329ace5cdbd8d625ccf94ef07adc8a179a44e783"
+   "ts": "2026-11-28T20:51:08+00:00",
+   "sha1": "bd18b3d24fbe093008540eda26c6a554b9b7e099"
   },
   "https://imi.org.ua/monitorings/imi-zafiksuvav-chotyry-osnovni-tendentsiyi-shho-stosuyutsya-diyalnosti-blogeriv-v-ukrayini-barometr-i53845": {
    "status": 200,
-   "ts": "2026-11-28T20:05:35+00:00",
-   "sha1": "bb2b3cb9ac8890b7f58ee9917f723d4e0d9e35e5"
+   "ts": "2026-11-28T20:51:10+00:00",
+   "sha1": "eecf575362ac71896db64846a293ad8d187e41e5"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2023-roku-i53818": {
    "status": 200,
-   "ts": "2026-11-28T20:05:37+00:00",
-   "sha1": "8b212dff54bf7298358104d318baa5776aee9670"
+   "ts": "2026-11-28T20:51:12+00:00",
+   "sha1": "fec98f06895403599e197f057ac362515eb2b3a1"
   },
   "https://imi.org.ua/monitorings/519-zlochyniv-skoyila-rf-proty-zhurnalistiv-ta-media-v-ukrayini-za-rik-ta-chotyry-misyatsi-velykoyi-i53624": {
    "status": 200,
-   "ts": "2026-11-28T20:05:39+00:00",
-   "sha1": "6566e9a50feb22882dbf158fae74ffe7767c9534"
+   "ts": "2026-11-28T20:51:14+00:00",
+   "sha1": "476bc0cd1b9311ca1b79ca3b041792cad0707db3"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2023-roku-i53322": {
    "status": 200,
-   "ts": "2026-11-28T20:05:40+00:00",
-   "sha1": "56e9e320be4140e4d2ed89498429bdc04988fb10"
+   "ts": "2026-11-28T20:51:16+00:00",
+   "sha1": "dc42427fc263d09543cde42faac92d2e88c98910"
   },
   "https://imi.org.ua/monitorings/za-rik-ta-try-misyatsi-velykoyi-vijny-rf-skoyila-514-zlochyniv-proty-zhurnalistiv-ta-media-v-i53046": {
    "status": 200,
-   "ts": "2026-11-28T20:05:43+00:00",
-   "sha1": "99842a12ed97002bf7b8a6201a3c3d23b05dabbf"
+   "ts": "2026-11-28T20:51:18+00:00",
+   "sha1": "84857620b03557063441621cfe92c901b6753224"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2023-roku-i52507": {
    "status": 200,
-   "ts": "2026-11-28T20:05:44+00:00",
-   "sha1": "41b7057fbaacdb929f132e2692c12fb97ac765fc"
+   "ts": "2026-11-28T20:51:20+00:00",
+   "sha1": "1de56f35df6aa4146060b5f58fbb73f658802def"
   },
   "https://imi.org.ua/monitorings/za-rik-ta-dva-misyatsi-z-pochatku-vtorgnennya-rf-skoyila-509-zlochyniv-proty-zhurnalistiv-ta-media-i52295": {
    "status": 200,
-   "ts": "2026-11-28T20:05:46+00:00",
-   "sha1": "c665430c588c907b6132581794a2cf1e0375b747"
+   "ts": "2026-11-28T20:51:22+00:00",
+   "sha1": "d0c008751c100640f2797b1af205cff2b82d4614"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2023-roku-i51900": {
    "status": 200,
-   "ts": "2026-11-28T20:05:48+00:00",
-   "sha1": "b794a4c7add5bade3af1faf08ca3bd67c0c4a6d7"
+   "ts": "2026-11-28T20:51:24+00:00",
+   "sha1": "7dd89e0f61907a93cd605656b1456e8630fe9141"
   },
   "https://imi.org.ua/monitorings/za-rik-ta-misyats-z-pochatku-vtorgnennya-rf-skoyila-504-zlochyny-proty-zhurnalistiv-ta-media-v-i51590": {
    "status": 200,
-   "ts": "2026-11-28T20:05:50+00:00",
-   "sha1": "e3978a2bf98c8c00077eeca141ce504f7f478747"
+   "ts": "2026-11-28T20:51:26+00:00",
+   "sha1": "c27497c28a1b0f14f4516dc4b4127055d0be32d8"
   },
   "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-lyutyj-2023-roku-i51225": {
    "status": 200,
-   "ts": "2026-11-28T20:05:52+00:00",
-   "sha1": "eecf90d26b4c29a093d54d43d73586a50a2d31df"
+   "ts": "2026-11-28T20:51:28+00:00",
+   "sha1": "b80f46704c4658b1fd1c4959a26e0fb12ff4519e"
   },
   "https://imi.org.ua/monitorings/protyagom-12-go-misyatsya-vijny-na-fronti-zagynuly-chotyry-medijnyka-i51000": {
    "status": 200,
-   "ts": "2026-11-28T20:05:54+00:00",
-   "sha1": "350aa442247fda2dc5ea27024a7e003e3b3a467d"
+   "ts": "2026-11-28T20:51:30+00:00",
+   "sha1": "116fef351fa91485cc61cd47628b365e6a0867ff"
   },
   "https://imi.org.ua/monitorings/rik-velykoyi-vijny-rf-skoyila-497-zlochyniv-proty-zhurnalistiv-ta-media-v-ukrayini-i50995": {
    "status": 200,
-   "ts": "2026-11-28T20:05:56+00:00",
-   "sha1": "1817d868a49f6e32bc245c60252d9744b96d32c5"
+   "ts": "2026-11-28T20:51:32+00:00",
+   "sha1": "1face581b15294cc6326c5a3d73f10e546a7c864"
   },
   "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-sichen-2023-roku-i50528": {
    "status": 200,
-   "ts": "2026-11-28T20:05:58+00:00",
-   "sha1": "c49c6c7e1124506aedcf5e6b099c8d90985b9d37"
+   "ts": "2026-11-28T20:51:34+00:00",
+   "sha1": "0645ef051524b89541e0f636415666036cc3f83b"
   },
   "https://imi.org.ua/monitorings/za-11-misyatsiv-vijny-rosiya-vchynyla-477-zlochyniv-proty-zhurnalistiv-ta-media-v-ukrayini-i50332": {
    "status": 200,
-   "ts": "2026-11-28T20:06:00+00:00",
-   "sha1": "ca647242c5d80efa6db73221d41fe26593165660"
+   "ts": "2026-11-28T20:51:36+00:00",
+   "sha1": "d38c9abab3beaf1611a15dff612c9b1e7a15dc58"
   },
   "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055": {
    "status": 200,
-   "ts": "2026-11-28T20:06:02+00:00",
-   "sha1": "a25672d4aec7f2ea65295413348a7cc5c96f3bbb"
+   "ts": "2026-11-28T20:51:37+00:00",
+   "sha1": "4f5046c6b056076b7cddee4a56ae5fa2a06a4857"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2022-roku-i49936": {
    "status": 200,
-   "ts": "2026-11-28T20:06:04+00:00",
-   "sha1": "5faeefff2a477daf8c620aba51d6eb8256724e4e"
+   "ts": "2026-11-28T20:51:39+00:00",
+   "sha1": "c3633cbcd3f0ecbcfb34da89aaf2dd102b94a852"
   },
   "https://imi.org.ua/monitorings/za-desyat-misyatsiv-vijny-rosiya-vchynyla-466-zlochyniv-proty-zhurnalistiv-ta-media-v-ukrayini-i49704": {
    "status": 200,
-   "ts": "2026-11-28T20:06:06+00:00",
-   "sha1": "f486a585d4016585c743585bcbbce05ed5672a98"
+   "ts": "2026-11-28T20:51:41+00:00",
+   "sha1": "898db07d9d1f6b21cbfd32e9fd969c3032d5a801"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2022-roku-i49475": {
    "status": 200,
-   "ts": "2026-11-28T20:06:08+00:00",
-   "sha1": "a5ef614e16a67132d6b7bb69f8be96d76f02ed20"
+   "ts": "2026-11-28T20:51:43+00:00",
+   "sha1": "4a4de76abb6564e909ce6d1ed8594a160e4ed873"
   },
   "https://imi.org.ua/monitorings/za-dev-yat-misyatsiv-vijny-rosiya-vchynyla-462-zlochyny-proty-zhurnalistiv-ta-media-v-ukrayini-i49264": {
    "status": 200,
-   "ts": "2026-11-28T20:06:10+00:00",
-   "sha1": "92cb2fa80500419040169eb5af3d7fc43fa6b546"
+   "ts": "2026-11-28T20:51:45+00:00",
+   "sha1": "49a1e15491ea694aeaea28acbfbca1663e2703b3"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2022-roku-i48831": {
    "status": 200,
-   "ts": "2026-11-28T20:06:11+00:00",
-   "sha1": "31729955b8fccedab28e470f17bf49c060851046"
+   "ts": "2026-11-28T20:51:47+00:00",
+   "sha1": "97f0be68b47659c0cd151d12d4de4e5ce7f2bfb0"
   },
   "https://imi.org.ua/monitorings/za-visim-misyatsiv-vijny-rosiya-skoyila-457-zlochyniv-proty-zhurnalistiv-ta-media-v-ukrayini-imi-i48551": {
    "status": 200,
-   "ts": "2026-11-28T20:06:14+00:00",
-   "sha1": "7b05f4396c46867fa177e38e79b42913389f8614"
+   "ts": "2026-11-28T20:51:49+00:00",
+   "sha1": "00b304a6cae811fd65eb528544d9453cb3c41c3a"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2022-roku-i48276": {
    "status": 200,
-   "ts": "2026-11-28T20:06:15+00:00",
-   "sha1": "7db33bfbb1be436a5e3c194e1db7a545b1edb3fb"
+   "ts": "2026-11-28T20:51:51+00:00",
+   "sha1": "c360c26261b6025d1596df34c020f7d70f9af946"
   },
   "https://imi.org.ua/monitorings/454-zlochyny-skoyila-rosiya-za-sim-misyatsiv-proty-zhurnalistiv-ta-media-v-ukrayini-imi-i47938": {
    "status": 200,
-   "ts": "2026-11-28T20:06:17+00:00",
-   "sha1": "d0434d56629cf4cc6a769218b9186952d8a27c42"
+   "ts": "2026-11-28T20:51:53+00:00",
+   "sha1": "02dc6f82ba1eb910b081c485180b587ab785e827"
   },
   "https://imi.org.ua/monitorings/pid-chas-okupatsiyi-novyh-mist-luganshhyny-rosiyany-trymaly-troh-zhurnalistok-u-zastinkah-mgb-lnr-i47901": {
    "status": 200,
-   "ts": "2026-11-28T20:06:19+00:00",
-   "sha1": "065a2f3d6e79b76d2fa215391e35ca8adbd22899"
+   "ts": "2026-11-28T20:51:55+00:00",
+   "sha1": "2a8f11910c4c3bbb15e1619223c7d60ca40ab521"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2022-roku-i47492": {
    "status": 200,
-   "ts": "2026-11-28T20:06:21+00:00",
-   "sha1": "bbf549dddb51ed7d1de0c175bc31a22c0f8cdbb2"
+   "ts": "2026-11-28T20:51:57+00:00",
+   "sha1": "a4ac53a55fdeb53cd62b3628dfee801d411f7c1f"
   },
   "https://imi.org.ua/monitorings/za-piv-roku-vtorgnennya-rosiya-vchynyla-435-zlochyniv-proty-zhurnalistiv-ta-media-imi-i47307": {
    "status": 200,
-   "ts": "2026-11-28T20:06:23+00:00",
-   "sha1": "53036b9c0524ea6e2ed5c66a7b1467e686c544dc"
+   "ts": "2026-11-28T20:51:59+00:00",
+   "sha1": "e5d4abf30def764b4aea3f378be69b8773024e34"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2022-roku-i47078": {
    "status": 200,
-   "ts": "2026-11-28T20:06:25+00:00",
-   "sha1": "b11deca22f286609f4dbf6bdff0642a02eb0c9a1"
+   "ts": "2026-11-28T20:52:01+00:00",
+   "sha1": "e32511d01b0e60d28c255b3b3c73d4206e67f80a"
   },
   "https://imi.org.ua/monitorings/428-medijnyh-zlochyniv-vchynyla-rosiya-za-p-yat-misyatsiv-z-pochatku-vtorgnennya-imi-i46928": {
    "status": 200,
-   "ts": "2026-11-28T20:06:27+00:00",
-   "sha1": "3fe5c9ff536ae538002631f743a2b3fb208ba96f"
+   "ts": "2026-11-28T20:52:03+00:00",
+   "sha1": "4edf5f340d90d8fdd8b706ac1b808ed9c2c9c067"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2022-roku-i46595": {
    "status": 200,
-   "ts": "2026-11-28T20:06:29+00:00",
-   "sha1": "e910fa05d29824590131a730b311ebcd4f7ba40e"
+   "ts": "2026-11-28T20:52:04+00:00",
+   "sha1": "c9425ba29ed59aa3c5b8a15415a900bde8ec6c62"
   },
   "https://imi.org.ua/monitorings/413-zlochyniv-proty-zhurnalistiv-ta-media-skoyila-rosiya-v-ukrayini-za-chotyry-misyatsi-vijny-i46365": {
    "status": 200,
-   "ts": "2026-11-28T20:06:31+00:00",
-   "sha1": "d972312f812b0f55de5dc120c5c6a931945b3d2d"
+   "ts": "2026-11-28T20:52:06+00:00",
+   "sha1": "021beaeeda6a7bd9b4e4440dfc04b49c2721525b"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2022-roku-i46020": {
    "status": 200,
-   "ts": "2026-11-28T20:06:33+00:00",
-   "sha1": "72900c08d5e9496a7bdbe0ccbd1516fad317e358"
+   "ts": "2026-11-28T20:52:08+00:00",
+   "sha1": "51457f5a5fc8308a19005b6d00d9bfe50122f324"
   },
   "https://imi.org.ua/monitorings/280-zlochyniv-proty-zhurnalistiv-ta-media-skoyila-rosiya-v-ukrayini-za-try-misyatsi-vijny-i45739": {
    "status": 200,
-   "ts": "2026-11-28T20:06:35+00:00",
-   "sha1": "fb4b27b0c3996c0b5271c884f6e06e800985be19"
+   "ts": "2026-11-28T20:52:10+00:00",
+   "sha1": "15aeb579a0aad9af92ae283942098087ee7032ec"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2022-roku-i45439": {
    "status": 200,
-   "ts": "2026-11-28T20:06:37+00:00",
-   "sha1": "457c6b78000ab86991185f3acdab44a9555a0f18"
+   "ts": "2026-11-28T20:52:12+00:00",
+   "sha1": "7c9ed9ed7d87d6452da008796c9fe842913b8969"
   },
   "https://imi.org.ua/monitorings/243-zlochyny-proty-zhurnalistiv-ta-media-skoyila-rosiya-v-ukrayini-za-dva-misyatsi-vijny-i45175": {
    "status": 200,
-   "ts": "2026-11-28T20:06:39+00:00",
-   "sha1": "2566e864065c124a1f5c39bb94489b2ffe8aa461"
+   "ts": "2026-11-28T20:52:14+00:00",
+   "sha1": "6bfac8c2827c585bce74da6d15cedeea784cfddc"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2022-roku-i44967": {
    "status": 200,
-   "ts": "2026-11-28T20:06:41+00:00",
-   "sha1": "c1282eed3b89e2a3ac268ed3cf386b551b34f8ca"
+   "ts": "2026-11-28T20:52:16+00:00",
+   "sha1": "b4ab0d9d18e8ad70bba08a044268f0c09705305d"
   },
   "https://imi.org.ua/monitorings/rosiya-skoyila-148-zlochyniv-proty-zhurnalistiv-ta-media-v-ukrayini-za-misyats-napadu-i44595": {
    "status": 200,
-   "ts": "2026-11-28T20:06:43+00:00",
-   "sha1": "ee05a654d5b217e9c5b6ca9c4cacd8f3e8a33c90"
+   "ts": "2026-11-28T20:52:18+00:00",
+   "sha1": "67219a2eef4f85d0cd46f20ccc70a504acdd0906"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2022-roku-i44489": {
    "status": 200,
-   "ts": "2026-11-28T20:06:45+00:00",
-   "sha1": "b68389cee16da67356f479b1ce6502ae267efcce"
+   "ts": "2026-11-28T20:52:20+00:00",
+   "sha1": "9b8ac2cece39137db1876756520db4280a946b3e"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2022-roku-i43661": {
    "status": 200,
-   "ts": "2026-11-28T20:06:47+00:00",
-   "sha1": "a06c5595a724e38c3b8622f3811bee65e3074511"
+   "ts": "2026-11-28T20:52:22+00:00",
+   "sha1": "afe8a2c93c70b5c133cda707a7a71d1d1c4fe61c"
   },
   "https://imi.org.ua/monitorings/reaktsiya-vlady-na-porushennya-prav-zhurnalistiv-pidsumky-2021-i43450": {
    "status": 200,
-   "ts": "2026-11-28T20:06:48+00:00",
-   "sha1": "e9d84e92dcde6bd5922e0a7b816e66e8e9421ad9"
+   "ts": "2026-11-28T20:52:24+00:00",
+   "sha1": "590857d2605492e4633e7f525abf18c8751ed1ce"
   },
   "https://imi.org.ua/monitorings/politsiya-podala-sudovyj-pozov-na-zhurnalistku-hoche-sprostuvannya-informatsiyi-pro-habari-i43320": {
    "status": 200,
-   "ts": "2026-11-28T20:06:50+00:00",
-   "sha1": "f1bc33e02392e45a852a4b5b1823b6068e91248a"
+   "ts": "2026-11-28T20:52:25+00:00",
+   "sha1": "f0e045c404b41bd66767c92b393dd6a46b192b99"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2021-roku-i43165": {
    "status": 200,
-   "ts": "2026-11-28T20:06:52+00:00",
-   "sha1": "4e4d6428b7dc71135f8ba5e02d8c960074bbc726"
+   "ts": "2026-11-28T20:52:27+00:00",
+   "sha1": "6e6200c9c1e0be1e894f3d0a716d29d1493e500a"
   },
   "https://imi.org.ua/monitorings/reaktsiya-zhurnalistskoyi-spilnoty-pidsumky-2021-roku-i42961": {
    "status": 200,
-   "ts": "2026-11-28T20:06:54+00:00",
-   "sha1": "cacdbc7667629c6f97451a6702aac89b0a7ce2bc"
+   "ts": "2026-11-28T20:52:29+00:00",
+   "sha1": "5f3af1988a3534b0d7740b9fffea00a054aa4dfb"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2021-roku-i42645": {
    "status": 200,
-   "ts": "2026-11-28T20:06:56+00:00",
-   "sha1": "0354911cc67dbde4b2995dbbbed59f997934b429"
+   "ts": "2026-11-28T20:52:31+00:00",
+   "sha1": "87ef638c0762078986872cdf6c0aa8c809aee45a"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2021-roku-i42108": {
    "status": 200,
-   "ts": "2026-11-28T20:06:58+00:00",
-   "sha1": "6eaae40e8517f58ec168c4c6406e7e8f9bda6c2e"
+   "ts": "2026-11-28T20:52:33+00:00",
+   "sha1": "2feab2d2fd7d09345b34e0d5e57ec869b6e10f1c"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2021-roku-i41596": {
    "status": 200,
-   "ts": "2026-11-28T20:07:00+00:00",
-   "sha1": "0ea4b0911b839a1d36d30c77a1e0a2aa73c549ae"
+   "ts": "2026-11-28T20:52:35+00:00",
+   "sha1": "709c0819bc1218428eb40ea88583b18b53cd7d80"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2021-roku-i41059": {
    "status": 200,
-   "ts": "2026-11-28T20:07:02+00:00",
-   "sha1": "4402ca39104948e9d4fc00b685f0f1bfe856593f"
+   "ts": "2026-11-28T20:52:37+00:00",
+   "sha1": "3ab8de6da1af400248859d7b70a7b180bf3e7a59"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2021-roku-i40534": {
    "status": 200,
-   "ts": "2026-11-28T20:07:03+00:00",
-   "sha1": "f629c4e02d88028ce5fb2a24809e06ae17ae8cff"
+   "ts": "2026-11-28T20:52:39+00:00",
+   "sha1": "07fe514d0520e169f18cf6c7046b8d0b9e2d7f8e"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2021-roku-i40149": {
    "status": 200,
-   "ts": "2026-11-28T20:07:05+00:00",
-   "sha1": "19e4caf49be56ce2e7d4864d3a5924d01a309117"
+   "ts": "2026-11-28T20:52:40+00:00",
+   "sha1": "1a01aa74561d441e2edf0bb795bd8e1e27fe099e"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2021-roku-i39465": {
    "status": 200,
-   "ts": "2026-11-28T20:07:07+00:00",
-   "sha1": "a89eb683200989fee2f9d5bed80c0b17bd8bc1e4"
+   "ts": "2026-11-28T20:52:42+00:00",
+   "sha1": "0b8e067ebbb4a97c3f1c17515510e9483804e06c"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2021-roku-i38957": {
    "status": 200,
-   "ts": "2026-11-28T20:07:09+00:00",
-   "sha1": "30eb1cc6496709b267e0c9d77990748f559e7da0"
+   "ts": "2026-11-28T20:52:44+00:00",
+   "sha1": "a3c1e108364c7340417cb43569b94ca533a0c785"
   },
   "https://imi.org.ua/monitorings/oglyad-stanu-rozsliduvan-zlochyniv-proty-zhurnalistiv-i38544": {
    "status": 200,
-   "ts": "2026-11-28T20:07:11+00:00",
-   "sha1": "7418ebd85aa84f9af611323dfa35dfde29bba720"
+   "ts": "2026-11-28T20:52:46+00:00",
+   "sha1": "762665909280b931e6faf89b39fa72256fee5801"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2021-roku-i38469": {
    "status": 200,
-   "ts": "2026-11-28T20:07:13+00:00",
-   "sha1": "5857fce31b66e9796a9d522bd1a70e2992a5aba2"
+   "ts": "2026-11-28T20:52:48+00:00",
+   "sha1": "b963b2afac0ebb2b41d849926d8b73d2d489b35d"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2021-roku-i37963": {
    "status": 200,
-   "ts": "2026-11-28T20:07:15+00:00",
-   "sha1": "6fdebf46e1028c1ab76970d559d24bc1dd011870"
+   "ts": "2026-11-28T20:52:50+00:00",
+   "sha1": "4844608001fe311db679482558b2b90a8140c629"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2021-roku-i37389": {
    "status": 200,
-   "ts": "2026-11-28T20:07:17+00:00",
-   "sha1": "5b01518f12d8ffab4a0ce0820f94f88fe7d49b6b"
+   "ts": "2026-11-28T20:52:52+00:00",
+   "sha1": "316da576beeb7e1603d8380bd244ff64ce8e8e94"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2020-roku-i37065": {
    "status": 200,
-   "ts": "2026-11-28T20:07:18+00:00",
-   "sha1": "933c535b3b08bdb5080336df4a2aa82bd1d4f047"
+   "ts": "2026-11-28T20:52:54+00:00",
+   "sha1": "24142ed5f0e78b5817722b02f8ac58da8a86ecaf"
   },
   "https://imi.org.ua/monitorings/229-vypadkiv-porushen-svobody-slova-imi-zafiksuvav-v-ukrayini-u-2020-rotsi-i36905": {
    "status": 200,
-   "ts": "2026-11-28T20:07:20+00:00",
-   "sha1": "160a91d783d0941b9d7c124765ced8d4fec1b2ec"
+   "ts": "2026-11-28T20:52:56+00:00",
+   "sha1": "8e1f9fa1ce9cbf2b1633fc7e56b01f3bf9e4d664"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2020-roku-i36524": {
    "status": 200,
-   "ts": "2026-11-28T20:07:22+00:00",
-   "sha1": "85f76dd5351169887daf06edf07bbb838fe21a8f"
+   "ts": "2026-11-28T20:52:58+00:00",
+   "sha1": "7e07821111de112b9adee887dba930e66ab0ab15"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2020-roku-i36006": {
    "status": 200,
-   "ts": "2026-11-28T20:07:24+00:00",
-   "sha1": "e9336027a5112d10e0d13646041f61aad6c75b00"
+   "ts": "2026-11-28T20:53:00+00:00",
+   "sha1": "f117d658a47bc8b2fb460d5777d86be430483124"
   },
   "https://imi.org.ua/monitorings/u-veresni-imi-zafiksuvav-15-porushen-prav-zhurnalistiv-pogrozhuvaly-nozhem-ta-pistoletom-i35458": {
    "status": 200,
-   "ts": "2026-11-28T20:07:26+00:00",
-   "sha1": "0339c672fcd8ee363de0f0c517c9f67f132a652f"
+   "ts": "2026-11-28T20:53:02+00:00",
+   "sha1": "52918074b23b7d55bb3afe02057d4cae211c0964"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2020-roku-i35457": {
    "status": 200,
-   "ts": "2026-11-28T20:07:28+00:00",
-   "sha1": "269fdd8c8a37bcf91db95175684a43eff4fbea15"
+   "ts": "2026-11-28T20:53:04+00:00",
+   "sha1": "d55bfbd3e1c653e8eae7818ee070347955cba318"
   },
   "https://imi.org.ua/monitorings/u-serpni-imi-zafiksuvav-v-ukrayini-12-vypadkiv-porushen-svobody-slova-i35456": {
    "status": 200,
-   "ts": "2026-11-28T20:07:29+00:00",
-   "sha1": "e0cf44793c81b0ab308e9c95f05dd34ae895f78d"
+   "ts": "2026-11-28T20:53:06+00:00",
+   "sha1": "f9e37cf5693d057cfb2b588965d60d7c7d4e871c"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2020-roku-i34866": {
    "status": 200,
-   "ts": "2026-11-28T20:07:31+00:00",
-   "sha1": "a8563f95193c0914264263d27050eb37cc18bd84"
+   "ts": "2026-11-28T20:53:07+00:00",
+   "sha1": "8f77dd4c869abf1cca32196b5c2ab88c6ccfb913"
   },
   "https://imi.org.ua/monitorings/u-lypni-imi-zafiksuvav-v-ukrayini-13-vypadkiv-porushen-svobody-slova-i34371": {
    "status": 200,
-   "ts": "2026-11-28T20:07:33+00:00",
-   "sha1": "a6243d2f42c000d3494c0f5525514cb6c30797bb"
+   "ts": "2026-11-28T20:53:09+00:00",
+   "sha1": "990272980e9d9f8e8ff8601e543a245c87329e57"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2020-roku-i34362": {
    "status": 200,
-   "ts": "2026-11-28T20:07:35+00:00",
-   "sha1": "61612dc63ec21615a4dc263cee3c8f66f651099c"
+   "ts": "2026-11-28T20:53:11+00:00",
+   "sha1": "04d962ec9e37d2a0ba1f2c28460f01eb15e7ea70"
   },
   "https://imi.org.ua/monitorings/112-vypadkiv-porushen-svobody-slova-zafiksovano-v-ukrayini-za-pershe-pivrichchya-2020-roku-imi-i33952": {
    "status": 200,
-   "ts": "2026-11-28T20:07:37+00:00",
-   "sha1": "6e9aeaaa1813555ca341fb60177af41aabfc8b17"
+   "ts": "2026-11-28T20:53:13+00:00",
+   "sha1": "abb39420cb2c86ee08dc5bb8a56697c4b1ce4851"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2020-roku-i33914": {
    "status": 200,
-   "ts": "2026-11-28T20:07:39+00:00",
-   "sha1": "df8f3971f4b370e8466ee16b253fbf76b895d208"
+   "ts": "2026-11-28T20:53:15+00:00",
+   "sha1": "f03a9ff6fd2b1e6f094be88b77a96017b4f27231"
   },
   "https://imi.org.ua/monitorings/imi-zafiksuvav-31-porushennya-svobody-slova-pov-yazane-z-karantynom-i33685": {
    "status": 200,
-   "ts": "2026-11-28T20:07:40+00:00",
-   "sha1": "aee6700e5d10c8e0d69ec3de7318c8dc6bd6e4c4"
+   "ts": "2026-11-28T20:53:17+00:00",
+   "sha1": "bbabe6c6aec473bb1c3047e5b5f1f789d557ea0a"
   },
   "https://imi.org.ua/monitorings/u-travni-imi-zafiksuvav-v-ukrayini-11-porushen-svobody-slova-i33527": {
    "status": 200,
-   "ts": "2026-11-28T20:07:42+00:00",
-   "sha1": "3d3cec235b1d12d7872bf76cb36db1d502257c1a"
+   "ts": "2026-11-28T20:53:18+00:00",
+   "sha1": "55fe583ee8870d97502444511a356350a7f200e9"
   },
   "https://imi.org.ua/monitorings/imi-zafiksuvav-30-porushen-svobody-slova-pov-yazanyh-z-karantynom-i33526": {
    "status": 200,
-   "ts": "2026-11-28T20:07:44+00:00",
-   "sha1": "9676614c97c21c3857b99e065de8f3538f5016e9"
+   "ts": "2026-11-28T20:53:20+00:00",
+   "sha1": "e598eec57b46d2596a140eadaea94989223b2391"
   },
   "https://imi.org.ua/monitorings/z-pochatku-diyi-obmezhuvalnyh-zahodiv-imi-zafiksuvav-25-karantynnyh-porushen-svobody-slova-i33525": {
    "status": 200,
-   "ts": "2026-11-28T20:07:46+00:00",
-   "sha1": "fdf21863fc00567deee37155198e7be1be7b1a15"
+   "ts": "2026-11-28T20:53:22+00:00",
+   "sha1": "e8f0fc50d41c2bbba64383bc435af4f6d48a6e3a"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2020-roku-i33385": {
    "status": 200,
-   "ts": "2026-11-28T20:07:48+00:00",
-   "sha1": "0df56f688fcbc5645c1d92c11002d677b4b12d14"
+   "ts": "2026-11-28T20:53:24+00:00",
+   "sha1": "ae2620c0c46a4b7c4e52c70418f519cce527e140"
   },
   "https://imi.org.ua/monitorings/u-kvitni-imi-zafiksuvav-v-ukrayini-18-vypadkiv-porushen-svobody-slova-i32982": {
    "status": 200,
-   "ts": "2026-11-28T20:07:49+00:00",
-   "sha1": "2d2933897ca99cd1e4f7a9327a991a2ed72d02b8"
+   "ts": "2026-11-28T20:53:26+00:00",
+   "sha1": "5990a28ef21d96ac716f4f61c24de14dbf827b46"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2020-roku-i32940": {
    "status": 200,
-   "ts": "2026-11-28T20:07:51+00:00",
-   "sha1": "4d83f05a8c26e0507482144195723d71ce518184"
+   "ts": "2026-11-28T20:53:27+00:00",
+   "sha1": "21a74ae766025d2df2dda942383e7b999194b8a9"
   },
   "https://imi.org.ua/monitorings/kilkist-karantynnyh-porushen-svobody-slova-zrostaye-imi-i32918": {
    "status": 200,
-   "ts": "2026-11-28T20:07:53+00:00",
-   "sha1": "2b484b541d2f848791d8f7c9563e35d55dd2555e"
+   "ts": "2026-11-28T20:53:29+00:00",
+   "sha1": "5b8b5eb000f84ba76786df048f0ef83ddc3b8af1"
   },
   "https://imi.org.ua/monitorings/imi-zafiksuvav-62-porushennya-svobody-slova-v-pershomu-kvartali-z-nyh-9-pov-yazani-z-karantynom-i32662": {
    "status": 200,
-   "ts": "2026-11-28T20:07:55+00:00",
-   "sha1": "51a98ec2a654cb90c100607d94d9b1e6f60eac2f"
+   "ts": "2026-11-28T20:53:31+00:00",
+   "sha1": "49644d45693cd6cd62babb28a605a2ac1f9f953f"
   },
   "https://imi.org.ua/monitorings/15-karantynnyh-porushen-svobody-slova-zafiksovano-v-ukrayini-imi-i32643": {
    "status": 200,
-   "ts": "2026-11-28T20:07:57+00:00",
-   "sha1": "dab829d95c0e6c4bd3e3b01d6d7e35e33345e257"
+   "ts": "2026-11-28T20:53:33+00:00",
+   "sha1": "776479e3ca66f4b44f354b3c4f4e94f1c9dfbc9e"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2020-roku-i32469": {
    "status": 200,
-   "ts": "2026-11-28T20:07:58+00:00",
-   "sha1": "f1afa699ebee64577e69ac65c1d194cf7c71a574"
+   "ts": "2026-11-28T20:53:35+00:00",
+   "sha1": "cdb369abf6daa035e46fb7e02255dff837d06792"
   },
   "https://imi.org.ua/monitorings/u-lyutomu-imi-zafiksuvav-v-ukrayini-18-vypadkiv-porushen-svobody-slova-i32111": {
    "status": 200,
-   "ts": "2026-11-28T20:08:00+00:00",
-   "sha1": "4dd23d1bc59603a73753c2b867c7402bb1eb2418"
+   "ts": "2026-11-28T20:53:37+00:00",
+   "sha1": "1065dcb6d2e7d7dc172e071c5bc699d313315526"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2020-roku-i32067": {
    "status": 200,
-   "ts": "2026-11-28T20:08:02+00:00",
-   "sha1": "e3a401fe89f25f3fd0d3e7ec00dfcdd8f56a8654"
+   "ts": "2026-11-28T20:53:38+00:00",
+   "sha1": "b5c80723e691fa617391f3d7ccb6926b3c67f18c"
   },
   "https://imi.org.ua/monitorings/u-sichni-imi-zafiksuvav-v-ukrayini-19-vypadkiv-porushen-svobody-slova-i31627": {
    "status": 200,
-   "ts": "2026-11-28T20:08:04+00:00",
-   "sha1": "18f4386c1d8f15a8b0cea9f1046d7cda94459387"
+   "ts": "2026-11-28T20:53:40+00:00",
+   "sha1": "deed1fd5b13f9a312dae4392f96e5ddddeda4827"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2020-roku-i31625": {
    "status": 200,
-   "ts": "2026-11-28T20:08:06+00:00",
-   "sha1": "d5413997c42eb7fbe26b4d22e8c0ab9085f2d1c7"
+   "ts": "2026-11-28T20:53:42+00:00",
+   "sha1": "a0a4e20349b5016f8f0bb6a511d3956466c36fed"
   },
   "https://imi.org.ua/monitorings/svoboda-slova-v-ukrayini-u-2019-rotsi-pogirshylasya-imi-i31267": {
    "status": 200,
-   "ts": "2026-11-28T20:08:08+00:00",
-   "sha1": "501aff4d4dd190e9981a1edd21662fb72df906b3"
+   "ts": "2026-11-28T20:53:44+00:00",
+   "sha1": "80db0d7cf257226eaf29ad31de94dda781a3b122"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2019-roku-i31215": {
    "status": 200,
-   "ts": "2026-11-28T20:08:09+00:00",
-   "sha1": "0636f51a0130fe051e56a077ff0eeaa458e9fc90"
+   "ts": "2026-11-28T20:53:46+00:00",
+   "sha1": "aeca7f454141efa8eabb06a985ca1065222b506e"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2019-roku-i30743": {
    "status": 200,
-   "ts": "2026-11-28T20:08:11+00:00",
-   "sha1": "dc3b2deb9e19d042590705ce3e7bfe1dbfa1a16d"
+   "ts": "2026-11-28T20:53:48+00:00",
+   "sha1": "a8806d362f8a27918c933de06597a1da9bf7d7a3"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2019-i30348": {
    "status": 200,
-   "ts": "2026-11-28T20:08:13+00:00",
-   "sha1": "55abcc32936b59bf5fe333b37d0caea4f0e91e35"
+   "ts": "2026-11-28T20:53:49+00:00",
+   "sha1": "9bee57466b2cfe658c5696c3c633e76050248e11"
   },
   "https://imi.org.ua/monitorings/75-porushen-svobody-slova-zafiksovano-v-ukrayini-u-tretomu-kvartali-2019-roku-imi-i29933": {
    "status": 200,
-   "ts": "2026-11-28T20:08:15+00:00",
-   "sha1": "07d0b17b9140c531947230b04777529158a0a77e"
+   "ts": "2026-11-28T20:53:51+00:00",
+   "sha1": "f0efefd8ce978c9c33d4113c16fd0a3b8d3dfb88"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2019-roku-i29848": {
    "status": 200,
-   "ts": "2026-11-28T20:08:17+00:00",
-   "sha1": "14df879d26a4eb4eb9968730ea70b6494e551250"
+   "ts": "2026-11-28T20:53:53+00:00",
+   "sha1": "63d99dc4c3043c0f3a7768593e1e5e492a992658"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2019-roku-i29437": {
    "status": 200,
-   "ts": "2026-11-28T20:08:19+00:00",
-   "sha1": "250fe7ebd2c79c116e4686f46032c72b16567c1c"
+   "ts": "2026-11-28T20:53:55+00:00",
+   "sha1": "5b28ecbcc32ce3a7795a8c32f476c54eac2af8b6"
   },
   "https://imi.org.ua/monitorings/barometr-za-lipen-2008-roku-2-i28808": {
    "status": 200,
-   "ts": "2026-11-28T20:08:21+00:00",
-   "sha1": "c61ee21ae95d028e55aa0e82cbb80af15df943d5"
+   "ts": "2026-11-28T20:53:57+00:00",
+   "sha1": "baba66d3786cb66ddabd08bd1056c8a3204eb591"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2019-roku-i28971": {
    "status": 200,
-   "ts": "2026-11-28T20:08:23+00:00",
-   "sha1": "b3f3e1efc8ff16c23ceb36bdfd4be7843b395c7d"
+   "ts": "2026-11-28T20:53:59+00:00",
+   "sha1": "4b9fa25e77a22ffc15f513f07a0c0007b085c777"
   },
   "https://imi.org.ua/monitorings/116-porushen-svobody-slova-zafiksovano-v-ukraini-za-pershe-pivrichchia-ts-oho-roku-imi-i28278": {
    "status": 200,
-   "ts": "2026-11-28T20:08:24+00:00",
-   "sha1": "d284fe4ec6be9d59d608e01d7a328700712b522d"
+   "ts": "2026-11-28T20:54:01+00:00",
+   "sha1": "7d98dd289ddcf2c366b64f8f906a06ddcd1a782f"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2019-roku-i28279": {
    "status": 200,
-   "ts": "2026-11-28T20:08:26+00:00",
-   "sha1": "c713570797abdfebc245ee7db9700093bd6a5f57"
+   "ts": "2026-11-28T20:54:02+00:00",
+   "sha1": "a019c13ca25203e8f2f152784fb99d4ea37ff81c"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2019-roku-i28286": {
    "status": 200,
-   "ts": "2026-11-28T20:08:28+00:00",
-   "sha1": "b4b75523ac89a1f8c2ecdb4c2d088c080fdd40da"
+   "ts": "2026-11-28T20:54:04+00:00",
+   "sha1": "8085b1e7b784d027617a0b189d7a244ca5273904"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2019-roku-i28295": {
    "status": 200,
-   "ts": "2026-11-28T20:08:30+00:00",
-   "sha1": "ddee9e852787e260a193ba6e374a14cbfc92367e"
+   "ts": "2026-11-28T20:54:06+00:00",
+   "sha1": "6245e7d84bfab81a1968fd6d24d3dd7ed868d4e7"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2019-roku-i28300": {
    "status": 200,
-   "ts": "2026-11-28T20:08:32+00:00",
-   "sha1": "64efb69b1e3fdab948e6b4fc8472ef5345b70c1b"
+   "ts": "2026-11-28T20:54:08+00:00",
+   "sha1": "f6098a688b5191905f136373f9d84a8e509e6850"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-liutyy-2019-roku-i28314": {
    "status": 200,
-   "ts": "2026-11-28T20:08:34+00:00",
-   "sha1": "7636ed1f8380fd183a46eb0d4b06b54ea749e6f5"
+   "ts": "2026-11-28T20:54:10+00:00",
+   "sha1": "7cc7f3c772633455a1ec85b053667d40664a665b"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2019-roku-i28316": {
    "status": 200,
-   "ts": "2026-11-28T20:08:36+00:00",
-   "sha1": "26526e8779d53ba4022aefa24cfe4d922e0da5f1"
+   "ts": "2026-11-28T20:54:12+00:00",
+   "sha1": "4dc253b4d101c6d626428305e37eda1b85ee9dfe"
   },
   "https://imi.org.ua/monitorings/235-porushen-svobody-slova-zafiksovano-v-ukraini-u-2018-rotsi-doslidzhennia-imi-i28320": {
    "status": 200,
-   "ts": "2026-11-28T20:08:37+00:00",
-   "sha1": "57aa50a5883d34a0b6bc0276d6cb6405f678c07e"
+   "ts": "2026-11-28T20:54:14+00:00",
+   "sha1": "b92a2096a2017a13a541e4fc55dc307a34320574"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2018-roku-i28322": {
    "status": 200,
-   "ts": "2026-11-28T20:08:39+00:00",
-   "sha1": "f18f344edadfd9ebdbe116d220cc02d397a828f0"
+   "ts": "2026-11-28T20:54:15+00:00",
+   "sha1": "c7fd5780842581e920f3d39c5854c346a6c0278e"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2018-roku-i28326": {
    "status": 200,
-   "ts": "2026-11-28T20:08:41+00:00",
-   "sha1": "31a16dc66e253f582e14df93baf985d4ba700efa"
+   "ts": "2026-11-28T20:54:17+00:00",
+   "sha1": "3a17d1e94eba00b0084729989d465de3a8f1b6b0"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2018-roku-i28328": {
    "status": 200,
-   "ts": "2026-11-28T20:08:43+00:00",
-   "sha1": "cd5e34933f232150af3f42e8214a1ec8b4ae152c"
+   "ts": "2026-11-28T20:54:19+00:00",
+   "sha1": "cbbb66feafca2cfd18ef91a2727ca57c0db3dc26"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2018-roku-i28330": {
    "status": 200,
-   "ts": "2026-11-28T20:08:45+00:00",
-   "sha1": "4baad01204c64a73ac2c6afb51349f22c0c7f1cf"
+   "ts": "2026-11-28T20:54:21+00:00",
+   "sha1": "64eed32129e834414c16020e476ce9ed45e48fb4"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2018-roku-i28334": {
    "status": 200,
-   "ts": "2026-11-28T20:08:47+00:00",
-   "sha1": "d4bc40995b38450708684635af9eb54e767e6478"
+   "ts": "2026-11-28T20:54:23+00:00",
+   "sha1": "6ca043eeeba568f19fdd3afd91c10f6cc5baaaff"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2018-roku-i28338": {
    "status": 200,
-   "ts": "2026-11-28T20:08:49+00:00",
-   "sha1": "3e2eaac15d847a070aa213d7b153582fef420f6c"
+   "ts": "2026-11-28T20:54:25+00:00",
+   "sha1": "cd504dd5d93a99d2a12691f166604d938efc8332"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2018-roku-i28343": {
    "status": 200,
-   "ts": "2026-11-28T20:08:50+00:00",
-   "sha1": "e8716fb9db56354017803227af6ed17c3bce95bc"
+   "ts": "2026-11-28T20:54:27+00:00",
+   "sha1": "23de642bdf7da4d53e8e9cfad1eeab0ada9c8c7c"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2018-roku-i28350": {
    "status": 200,
-   "ts": "2026-11-28T20:08:52+00:00",
-   "sha1": "a960fdd4671fba954ba8337c70a39b513aabe0ac"
+   "ts": "2026-11-28T20:54:29+00:00",
+   "sha1": "cff5e41ad9fff6ac3f52e2959ee413788c90dbd1"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2018-roku-i28351": {
    "status": 200,
-   "ts": "2026-11-28T20:08:54+00:00",
-   "sha1": "6b1c3c7e9877d6fa025eb7288423706efcd633cb"
+   "ts": "2026-11-28T20:54:30+00:00",
+   "sha1": "cfaa4940aeb9b1f8a9afb5e1e81ab431ecf9500c"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2018-roku-i28355": {
    "status": 200,
-   "ts": "2026-11-28T20:08:56+00:00",
-   "sha1": "0de363232e8313605cb7dde2f66f13e07c8ae9a3"
+   "ts": "2026-11-28T20:54:32+00:00",
+   "sha1": "8b38f4f92e1d90f8dbca9b2f27bc8e5780db4d4f"
   },
   "https://imi.org.ua/monitorings/povnyj-perelik-fizychnoji-ahresiji-za-2017-rik-i28357": {
    "status": 200,
-   "ts": "2026-11-28T20:08:58+00:00",
-   "sha1": "edfb7c862db6bffcc321df98927f57a60ed8974e"
+   "ts": "2026-11-28T20:54:34+00:00",
+   "sha1": "f16defa9c551443ee52703813b4c8207a97b2ade"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2018-roku-i28360": {
    "status": 200,
-   "ts": "2026-11-28T20:09:00+00:00",
-   "sha1": "1189c0ebf350de9333ba083d98c9c62df65df915"
+   "ts": "2026-11-28T20:54:36+00:00",
+   "sha1": "1a0b912157dc25cf0aa23ce689bbd673f1fcd1d7"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2018-roku-i28362": {
    "status": 200,
-   "ts": "2026-11-28T20:09:02+00:00",
-   "sha1": "4a8c6ed7ced73014255c9f1c6119b5c7389bea97"
+   "ts": "2026-11-28T20:54:38+00:00",
+   "sha1": "44b65a177740075ed08ca6871ce8235919304add"
   },
   "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364": {
    "status": 200,
-   "ts": "2026-11-28T20:09:04+00:00",
-   "sha1": "64c7c1ef25e63b10c468542264ddb9490b779781"
+   "ts": "2026-11-28T20:54:40+00:00",
+   "sha1": "2976efe036af4e2b5d61080228b042aaa2ecd0a9"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2017-roku-i28368": {
    "status": 200,
-   "ts": "2026-11-28T20:09:06+00:00",
-   "sha1": "0942e982c7faf7903c66226665e8c437815f50e8"
+   "ts": "2026-11-28T20:54:42+00:00",
+   "sha1": "fb7af5dd6555ba368fdd6229d6cfbb54ef3f57ab"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2017-roku-i28373": {
    "status": 200,
-   "ts": "2026-11-28T20:09:08+00:00",
-   "sha1": "9a9a6fe884e6077a41848062366a9a51efcc783a"
+   "ts": "2026-11-28T20:54:44+00:00",
+   "sha1": "f4688c1754181b05e95e7e43ea18d2d757287545"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2017-roku-i28378": {
    "status": 200,
-   "ts": "2026-11-28T20:09:10+00:00",
-   "sha1": "064e66cc8bd5b5c27e03009cf4f0c97435c8a3bd"
+   "ts": "2026-11-28T20:54:46+00:00",
+   "sha1": "62acdecaf1802c63bf0a0bb8d4b5ee8e9822a1c9"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2017-roku-i28381": {
    "status": 200,
-   "ts": "2026-11-28T20:09:11+00:00",
-   "sha1": "562e8fb85200b14f0e00d8a404e8146b2d9ab965"
+   "ts": "2026-11-28T20:54:48+00:00",
+   "sha1": "b8dd4a3823fe00247ecae3cd38f8396294414fc1"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2017-roku-i28390": {
    "status": 200,
-   "ts": "2026-11-28T20:09:13+00:00",
-   "sha1": "5ff6ea58ac8bf13c0839f80131b6e75d458d7db9"
+   "ts": "2026-11-28T20:54:49+00:00",
+   "sha1": "45b1ae8b56256795e4bb683d953991a1d2d8fb9e"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2016-roku-2-i28392": {
    "status": 200,
-   "ts": "2026-11-28T20:09:15+00:00",
-   "sha1": "83d3ef42fd286bf2424a39a69b9a49c34f78fdbc"
+   "ts": "2026-11-28T20:54:51+00:00",
+   "sha1": "ffb007eafc3907321fda5c5ab9d795a261e10cfa"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2017-roku-i28394": {
    "status": 200,
-   "ts": "2026-11-28T20:09:17+00:00",
-   "sha1": "4153911c747948fd50f802f28e19a5e6f171473f"
+   "ts": "2026-11-28T20:54:53+00:00",
+   "sha1": "b3669fb8fb8f1c33cc16dd7a691e6ce92c14f719"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2017-roku-i28401": {
    "status": 200,
-   "ts": "2026-11-28T20:09:19+00:00",
-   "sha1": "7f0e8e0000c0ef5ba7ddc211a4d3fa25855d42bf"
+   "ts": "2026-11-28T20:54:55+00:00",
+   "sha1": "3c5877dd4fd00f5071bccd95354181d4b53248b5"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2017-roku-i28402": {
    "status": 200,
-   "ts": "2026-11-28T20:09:21+00:00",
-   "sha1": "2b6f229a8bd118ffda7f044de1ebcaee979fd9ea"
+   "ts": "2026-11-28T20:54:57+00:00",
+   "sha1": "e4cb3836bd88c53e058f1dd948addd4697a5f3e2"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2017-roku-i28407": {
    "status": 200,
-   "ts": "2026-11-28T20:09:23+00:00",
-   "sha1": "349ff86f6a73f1738cda6ca6d5ed452e9bf7f4eb"
+   "ts": "2026-11-28T20:54:59+00:00",
+   "sha1": "88305cbd28fc0c8c4d6131c30f3e0ab217c39222"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2017-roku-i28411": {
    "status": 200,
-   "ts": "2026-11-28T20:09:25+00:00",
-   "sha1": "18c8f48b1efd5f447ca22d73e9f52e69b54f4ec3"
+   "ts": "2026-11-28T20:55:01+00:00",
+   "sha1": "599e7b3afef74d5df60620a2de80de9692861e1c"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2016-roku-i28413": {
    "status": 200,
-   "ts": "2026-11-28T20:09:27+00:00",
-   "sha1": "efe49b64de8ed8a8f813754d2faf06fd596aad2c"
+   "ts": "2026-11-28T20:55:03+00:00",
+   "sha1": "c9ef1869520aefc2e8c98405b96dd15e3e2ab62e"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2016-roku-i28414": {
    "status": 200,
-   "ts": "2026-11-28T20:09:29+00:00",
-   "sha1": "2a0c7650308bc04c867aad229d2c015a3e2e5b0e"
+   "ts": "2026-11-28T20:55:05+00:00",
+   "sha1": "87b52c480998b2e81d579a1ccbdd5a065029e6ee"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2016-roku-i28418": {
    "status": 200,
-   "ts": "2026-11-28T20:09:31+00:00",
-   "sha1": "fae047d9763652c41795885b97544f7c8a63c9e0"
+   "ts": "2026-11-28T20:55:07+00:00",
+   "sha1": "8f088ee9ab000b67d20be1555399fee197f42d32"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2016-roku-i28420": {
    "status": 200,
-   "ts": "2026-11-28T20:09:33+00:00",
-   "sha1": "0e54840fda6bd797f76cc4d8df3357f907062e67"
+   "ts": "2026-11-28T20:55:08+00:00",
+   "sha1": "5a751cf2a798f0b43c2ce7bda96d54087d7eafa7"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2016-roku-i28422": {
    "status": 200,
-   "ts": "2026-11-28T20:09:34+00:00",
-   "sha1": "91042c9f3e65dbb7876b408e2bbb4247b73e852c"
+   "ts": "2026-11-28T20:55:10+00:00",
+   "sha1": "2e06485a57c60bb15f78d5e4f4a89e05d75f1996"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2016-roku-i28423": {
    "status": 200,
-   "ts": "2026-11-28T20:09:36+00:00",
-   "sha1": "16ac8848eebfa6bcde310a6a884e0fab6a45b5cd"
+   "ts": "2026-11-28T20:55:12+00:00",
+   "sha1": "d64211f2385d8fcc98f5d3462b3c6b0bfbc9e2ae"
   },
   "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2016-roku-i28426": {
    "status": 200,
-   "ts": "2026-11-28T20:09:38+00:00",
-   "sha1": "475e1bcfe1607703930a1a6220fa778a9d05fb42"
+   "ts": "2026-11-28T20:55:14+00:00",
+   "sha1": "25377b2b0ffc3dab0040598ac791cd088b7dad2b"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2016-roku-i28430": {
    "status": 200,
-   "ts": "2026-11-28T20:09:40+00:00",
-   "sha1": "fb2e13cbdf3c142b1cb36a32e2cb0b1aa7ce02fc"
+   "ts": "2026-11-28T20:55:16+00:00",
+   "sha1": "a6ef45cfa1f9b4d9fe18e50ce44a71822f87ddca"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2016-roku-i28434": {
    "status": 200,
-   "ts": "2026-11-28T20:09:42+00:00",
-   "sha1": "6404880cc109374390d117935c4acb42bb401f54"
+   "ts": "2026-11-28T20:55:18+00:00",
+   "sha1": "bcee93f16ab476c40f57c6f02a5c83b39e0f9645"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2016-roku-i28436": {
    "status": 200,
-   "ts": "2026-11-28T20:09:44+00:00",
-   "sha1": "1daa507c0617b715f53f6f1d3b11705730acecb3"
+   "ts": "2026-11-28T20:55:20+00:00",
+   "sha1": "71879958b6cff01f18645b45d040d3aacbd0aa39"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2016-roku-i28440": {
    "status": 200,
-   "ts": "2026-11-28T20:09:46+00:00",
-   "sha1": "5dcb25140ec7024ff1dcb33b3ea02d6a406f53c8"
+   "ts": "2026-11-28T20:55:22+00:00",
+   "sha1": "bfbdb803d3b2e5083f65dcdf7247916682432b81"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2016-roku-i28443": {
    "status": 200,
-   "ts": "2026-11-28T20:09:48+00:00",
-   "sha1": "4716400f36aa40533ad02d0428301f813b8e8e20"
+   "ts": "2026-11-28T20:55:24+00:00",
+   "sha1": "764dc337ce1b42901480b77d49ba890f5513baf3"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2015-roku-i28448": {
    "status": 200,
-   "ts": "2026-11-28T20:09:50+00:00",
-   "sha1": "c7c89769da13d08121335fe79e24bb96aa3405e5"
+   "ts": "2026-11-28T20:55:26+00:00",
+   "sha1": "2605b6904b881e110c76a2face581fed366630eb"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2015-roku-i28449": {
    "status": 200,
-   "ts": "2026-11-28T20:09:52+00:00",
-   "sha1": "1b3f7bbc84c36a3797fe1c0e8492f50efae3f62e"
+   "ts": "2026-11-28T20:55:28+00:00",
+   "sha1": "3d8a0541fa5568299ddf82999bd6b4a8f397dc53"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2015-roku-i28452": {
    "status": 200,
-   "ts": "2026-11-28T20:09:54+00:00",
-   "sha1": "8fc7d9b362500350307016e550fa307f95423e52"
+   "ts": "2026-11-28T20:55:30+00:00",
+   "sha1": "d8c5f029ff2bbe7b7b213164bb663773fcdcd51e"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2015-roku-i28455": {
    "status": 200,
-   "ts": "2026-11-28T20:09:55+00:00",
-   "sha1": "855565fc9a6dc23dde0ecbaac2223d0253ab7941"
+   "ts": "2026-11-28T20:55:31+00:00",
+   "sha1": "353582df2dd9619c3e6e63a8d4b5e9ba39233cd1"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2015-roku-i28458": {
    "status": 200,
-   "ts": "2026-11-28T20:09:57+00:00",
-   "sha1": "f4ccf658a8f47a679b11e4d7699f10642dd1b9ce"
+   "ts": "2026-11-28T20:55:33+00:00",
+   "sha1": "3705c05d28529d2be3fa4358154a589f2082aea5"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2015-roku-i28461": {
    "status": 200,
-   "ts": "2026-11-28T20:09:59+00:00",
-   "sha1": "ef37eebdd5b764d5b36bb9282bf4b6b94d6f07c8"
+   "ts": "2026-11-28T20:55:35+00:00",
+   "sha1": "b8b7789dc0a2d3d6e58e0579d62142ea301ef4aa"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-cherven-2015-roku-i28464": {
    "status": 200,
-   "ts": "2026-11-28T20:10:01+00:00",
-   "sha1": "db9e1d8837e7da93f98fb6785aa4d479d044a9be"
+   "ts": "2026-11-28T20:55:37+00:00",
+   "sha1": "0c9172cc4017a83758777505790fc81c9c058f75"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2015-roku-i28467": {
    "status": 200,
-   "ts": "2026-11-28T20:10:03+00:00",
-   "sha1": "875e5eef72beab53a7286b6d6082ff451f6b0c25"
+   "ts": "2026-11-28T20:55:39+00:00",
+   "sha1": "704643ae72833ee3a82722f3e8af8d0bc5364e0d"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2015-roku-i28469": {
    "status": 200,
-   "ts": "2026-11-28T20:10:05+00:00",
-   "sha1": "4213209611fb7cc327b5a914b7c43caa2a740b23"
+   "ts": "2026-11-28T20:55:41+00:00",
+   "sha1": "e49b76a36b2f0f06934bfc8eb703e2f5907f2411"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2015-roku-i28473": {
    "status": 200,
-   "ts": "2026-11-28T20:10:07+00:00",
-   "sha1": "fdfd3b548311af31f805709489d55ed1c2ceac56"
+   "ts": "2026-11-28T20:55:43+00:00",
+   "sha1": "e746b630f8c425c78bba23b67ef1c68081029024"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2015-roku-i28476": {
    "status": 200,
-   "ts": "2026-11-28T20:10:08+00:00",
-   "sha1": "4bae9d2d95b3aae734cf132f55d01c528947d45c"
+   "ts": "2026-11-28T20:55:44+00:00",
+   "sha1": "0c5e24454aed19c36830b6c83391ec5c91a5f0d3"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2015-roku-i28479": {
    "status": 200,
-   "ts": "2026-11-28T20:10:10+00:00",
-   "sha1": "2a885bb3dfe67339a8ded242b4985f12df718129"
+   "ts": "2026-11-28T20:55:46+00:00",
+   "sha1": "8c5b9874d6c7310f8a7141e954f238c665f2b643"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2014-roku-i28482": {
    "status": 200,
-   "ts": "2026-11-28T20:10:12+00:00",
-   "sha1": "205317b9585fbdbb1ee195e9e7319d13f41d2373"
+   "ts": "2026-11-28T20:55:48+00:00",
+   "sha1": "71ba2e87cd0ffe844f3cf2e0c98aa46a1a8fdc3c"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2014-roku-i28484": {
    "status": 200,
-   "ts": "2026-11-28T20:10:14+00:00",
-   "sha1": "d6d5693dcf8c1fc723ef3d49acebee29b71a7a24"
+   "ts": "2026-11-28T20:55:50+00:00",
+   "sha1": "7779214a3571cbde373c6a69042f18f989694637"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2014-roku-i28488": {
    "status": 200,
-   "ts": "2026-11-28T20:10:16+00:00",
-   "sha1": "aa9c2a65c8bcb13b75dc3b04f626cd5eafb65f8d"
+   "ts": "2026-11-28T20:55:52+00:00",
+   "sha1": "5b6a56d1cc1839cda6698ab316f056060bc606fb"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2014-roku-i28491": {
    "status": 200,
-   "ts": "2026-11-28T20:10:18+00:00",
-   "sha1": "b9fa1cc2a424ad6f0f7508be3ab8e92b96ac6dcc"
+   "ts": "2026-11-28T20:55:54+00:00",
+   "sha1": "47919bec640f0fc45d424ad33b3e2e8682e21432"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2014-roku-i28494": {
    "status": 200,
-   "ts": "2026-11-28T20:10:19+00:00",
-   "sha1": "82b96e88c11d91af5f5850f50b900fc93a0e1755"
+   "ts": "2026-11-28T20:55:55+00:00",
+   "sha1": "4903b56d9e9e0b0ec493fc32352561c0db58e526"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2014-roku-i28497": {
    "status": 200,
-   "ts": "2026-11-28T20:10:21+00:00",
-   "sha1": "bc9c51508d3d75785f71ba55837cee49157f6a9e"
+   "ts": "2026-11-28T20:55:57+00:00",
+   "sha1": "21ef17798c9192999ca3a58f1015f64472bf578e"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-cherven-2014-roku-i28501": {
    "status": 200,
-   "ts": "2026-11-28T20:10:23+00:00",
-   "sha1": "7f1de52ec078fc2eb5037f84d0c8696f1d443b5b"
+   "ts": "2026-11-28T20:55:59+00:00",
+   "sha1": "867caae12ed0aceadd6b863f2e4bb906fc154789"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2014-roku-i28505": {
    "status": 200,
-   "ts": "2026-11-28T20:10:25+00:00",
-   "sha1": "21895b6c719bb7d486ebd6f73c346e7027d74be4"
+   "ts": "2026-11-28T20:56:01+00:00",
+   "sha1": "85c2872d9fcd21f8a976100e7cbcf5ea44f54ef1"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2014-roku-i28510": {
    "status": 200,
-   "ts": "2026-11-28T20:10:27+00:00",
-   "sha1": "ac04abb059129a3631a0c3305092124075bc8f2e"
+   "ts": "2026-11-28T20:56:03+00:00",
+   "sha1": "e2958b89e73ed8232715d9161297f82e26983272"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2014-roku-i28515": {
    "status": 200,
-   "ts": "2026-11-28T20:10:28+00:00",
-   "sha1": "7936b1a5af13bd3bb212bdf634dd20d7861e5941"
+   "ts": "2026-11-28T20:56:04+00:00",
+   "sha1": "f52c88c21c09c9dc4aaee6fa2c3471f7af8cf90d"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2014-roku-i28520": {
    "status": 200,
-   "ts": "2026-11-28T20:10:30+00:00",
-   "sha1": "df3416bc1cd8ab4065eb6e0d50a60844b1f75b43"
+   "ts": "2026-11-28T20:56:06+00:00",
+   "sha1": "1327426d14b0fa1ddc54a754203849133caf5a1a"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2014-roku-i28523": {
    "status": 200,
-   "ts": "2026-11-28T20:10:32+00:00",
-   "sha1": "4771349fbc3e97dc84635bc705f9fd712ad98e85"
+   "ts": "2026-11-28T20:56:08+00:00",
+   "sha1": "28bc58dd985a705cc2f7cfec34d040557926b5f6"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2013-roku-i28526": {
    "status": 200,
-   "ts": "2026-11-28T20:10:34+00:00",
-   "sha1": "a198d366ab3bb7ed63784198e95923649ea8ca3a"
+   "ts": "2026-11-28T20:56:10+00:00",
+   "sha1": "73a73b0fac287d8fd30ebfda82abb2a1fb9ddc87"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopada-2013-roku-i28530": {
    "status": 200,
-   "ts": "2026-11-28T20:10:36+00:00",
-   "sha1": "faab5a1fc8432e86471be1928c38f8371635f7e6"
+   "ts": "2026-11-28T20:56:12+00:00",
+   "sha1": "b2888157652a97c55cd8e633bcd22b2f5fddf97a"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2013-roku-i28534": {
    "status": 200,
-   "ts": "2026-11-28T20:10:38+00:00",
-   "sha1": "22aaa1c5bbb137fdeb30fde91c7a81bd770040e2"
+   "ts": "2026-11-28T20:56:14+00:00",
+   "sha1": "3c867305ea36d55c2bfc00b44ee8bad6d3cb1fb7"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2013-roku-i28539": {
    "status": 200,
-   "ts": "2026-11-28T20:10:40+00:00",
-   "sha1": "7681f4afac8858540b31c6d3ba0f719b2ca82995"
+   "ts": "2026-11-28T20:56:16+00:00",
+   "sha1": "079e463393e9db040d1d490691c542d1879a4736"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2013-roku-i28543": {
    "status": 200,
-   "ts": "2026-11-28T20:10:41+00:00",
-   "sha1": "f398bfb196df3437554d75e5ae53b12120269ae0"
+   "ts": "2026-11-28T20:56:17+00:00",
+   "sha1": "1b69b05b4f2fa4da59cfd550a5773e1b3c9f2162"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2013-roku-i28546": {
    "status": 200,
-   "ts": "2026-11-28T20:10:43+00:00",
-   "sha1": "65185f7a1d7ceb1be3832a0c8a2c49159e81b724"
+   "ts": "2026-11-28T20:56:19+00:00",
+   "sha1": "10c4563e6a9dcde322f5ab537c08976f15389e5f"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-cherven-2013-roku-i28549": {
    "status": 200,
-   "ts": "2026-11-28T20:10:45+00:00",
-   "sha1": "d90345f3cdad6311c82229d312ba43ef47751955"
+   "ts": "2026-11-28T20:56:21+00:00",
+   "sha1": "ce3aa6772b18cb1827431e05c0707c07bf1bad55"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2013-roku-i28553": {
    "status": 200,
-   "ts": "2026-11-28T20:10:47+00:00",
-   "sha1": "2091914e336b3096fb70371ce932001a0e0a8aa7"
+   "ts": "2026-11-28T20:56:23+00:00",
+   "sha1": "7f96468a362c69eb322a1ce7e1c4fee51e1a9c38"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2013-roku-i28556": {
    "status": 200,
-   "ts": "2026-11-28T20:10:49+00:00",
-   "sha1": "5801ea1aef48f1c4ff3602f3c2fea160edf9ffc2"
+   "ts": "2026-11-28T20:56:25+00:00",
+   "sha1": "523dc52b8eed9e627eb14f46652df1265b7a5d61"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2013-roku-i28559": {
    "status": 200,
-   "ts": "2026-11-28T20:10:51+00:00",
-   "sha1": "bf4959dc00b400af10ac16c7e8d8fab85d5011a7"
+   "ts": "2026-11-28T20:56:27+00:00",
+   "sha1": "9711a7fb929791ba7be10c63e7e1e9ed87ea84e7"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2013-roku-i28562": {
    "status": 200,
-   "ts": "2026-11-28T20:10:53+00:00",
-   "sha1": "28aefc3b9b0be9b2bd9cc8ae3685ae5ceb5f9778"
+   "ts": "2026-11-28T20:56:29+00:00",
+   "sha1": "663b7dbfea4717dce6707a39a3e943d9e86047e8"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2013-roku-i28565": {
    "status": 200,
-   "ts": "2026-11-28T20:10:54+00:00",
-   "sha1": "5dc4cf88ea03987a3508661e1b2438617914b72f"
+   "ts": "2026-11-28T20:56:30+00:00",
+   "sha1": "bb59f12316b2292a361cc8d71f9e319c10dbf7cf"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2012-roku-i28567": {
    "status": 200,
-   "ts": "2026-11-28T20:10:56+00:00",
-   "sha1": "da731b14e49ef3e54fe9777860bc0728cfc3c612"
+   "ts": "2026-11-28T20:56:32+00:00",
+   "sha1": "59a77cda73bc3452bdf8d8fd2a9102177314f3f6"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2012-roku-i28571": {
    "status": 200,
-   "ts": "2026-11-28T20:10:58+00:00",
-   "sha1": "d6fc28fdc438e927cd92ef18352abdfc39f47dcf"
+   "ts": "2026-11-28T20:56:34+00:00",
+   "sha1": "fa415db57542fbf3d5f5fde3e11ee09969035e14"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2012-roku-i28573": {
    "status": 200,
-   "ts": "2026-11-28T20:11:00+00:00",
-   "sha1": "9a6618fba94e71ad22d238c7e239ae98160848b5"
+   "ts": "2026-11-28T20:56:36+00:00",
+   "sha1": "2dee5f90cd708feda0d5575eb3d5d67996336dfb"
   },
   "https://imi.org.ua/monitorings/vibori-2012-za-tri-misyatsi-185-vipadkiv-porushen-prav-jurnalistiv-i28575": {
    "status": 200,
-   "ts": "2026-11-28T20:11:02+00:00",
-   "sha1": "bf52ae74a5e5db0fc94891ce4d6220a23755d29b"
+   "ts": "2026-11-28T20:56:38+00:00",
+   "sha1": "009fc000752a795e7ede03a9b7775f6f0a9fa768"
   },
   "https://imi.org.ua/monitorings/den-viboriv-v-ukrajini-18-faktiv-porushen-prav-jurnalistiv-i28576": {
    "status": 200,
-   "ts": "2026-11-28T20:11:03+00:00",
-   "sha1": "aba6453857af974cdc8fb6ab62a469212631e511"
+   "ts": "2026-11-28T20:56:39+00:00",
+   "sha1": "54e95bba362868e6643f004053422460dbe0e405"
   },
   "https://imi.org.ua/monitorings/za-dva-tijni-do-viboriv-zafiksovano-14-vipadkiv-pereshkodjannya-jurnalistam-i28577": {
    "status": 200,
-   "ts": "2026-11-28T20:11:05+00:00",
-   "sha1": "b9f1a35fc341f836f7612c74e58af2fc2f46e176"
+   "ts": "2026-11-28T20:56:41+00:00",
+   "sha1": "c113e50be4879887307317ccf937a03a44c59fac"
   },
   "https://imi.org.ua/monitorings/vibori-2012-u-jovtni-kandidati-v-deputati-stali-menshe-porushuvati-prava-jurnalistiv-i28578": {
    "status": 200,
-   "ts": "2026-11-28T20:11:07+00:00",
-   "sha1": "58fe9e3e310f1e1181be49b26627fed3a9840207"
+   "ts": "2026-11-28T20:56:43+00:00",
+   "sha1": "1e039e59aa2d6cfcaa33815f0ef3ec7eb1f9345b"
   },
   "https://imi.org.ua/monitorings/vibori-2012-kandidati-u-nardepi-podali-18-pozoviv-na-jurnalistiv-i28579": {
    "status": 200,
-   "ts": "2026-11-28T20:11:09+00:00",
-   "sha1": "39dbc5ad56a50887b4116fb224d679631148c2da"
+   "ts": "2026-11-28T20:56:45+00:00",
+   "sha1": "03c4e8efbd78dba698c6d24770d3526daef44a63"
   },
   "https://imi.org.ua/monitorings/u-veresni-v-ukrajini-osnovnim-porushennyam-prav-jurnalistiv-stali-vipadki-pereshkodjannya-i28582": {
    "status": 200,
-   "ts": "2026-11-28T20:11:11+00:00",
-   "sha1": "8f95d51a09d737aec1764839cc64538b21422ed6"
+   "ts": "2026-11-28T20:56:47+00:00",
+   "sha1": "514398cb367ddb2832dbb57a8ab542acf3ade5c0"
   },
   "https://imi.org.ua/monitorings/zvit-pro-tipovi-porushennya-prav-jurnalistiv-v-hodi-viborchoji-kampaniji-druga-polovina-veresnya-i28583": {
    "status": 200,
-   "ts": "2026-11-28T20:11:12+00:00",
-   "sha1": "5ea2f583ffed462ffac9c5214fdb75848e169626"
+   "ts": "2026-11-28T20:56:49+00:00",
+   "sha1": "ad7e1b8b83f69832c25fd75e72327c8dbb85d357"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2012-roku-i28585": {
    "status": 200,
-   "ts": "2026-11-28T20:11:14+00:00",
-   "sha1": "e59d3b57bed4ae81be59422b4df3630998f986c2"
+   "ts": "2026-11-28T20:56:50+00:00",
+   "sha1": "2c6d0c24dc6c7a1bf22871207708e20668e3590c"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2012-roku-i28589": {
    "status": 200,
-   "ts": "2026-11-28T20:11:16+00:00",
-   "sha1": "fa65a49110d164030488c8f1380d61dee768ab35"
+   "ts": "2026-11-28T20:56:52+00:00",
+   "sha1": "3264269e7983400038ded06b0f1e478bc13efcc0"
   },
   "https://imi.org.ua/monitorings/u-chervni-zafiksovano-znachne-zrostannya-kilkosti-vipadkiv-porushennya-prav-jurnalistiv-barometr-i28592": {
    "status": 200,
-   "ts": "2026-11-28T20:11:18+00:00",
-   "sha1": "98118e68c185c63342d621b486f38e9185128332"
+   "ts": "2026-11-28T20:56:54+00:00",
+   "sha1": "0a49fbf0dbb908e61c44c687f23d105bfe1eb7e8"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2012-roku-i28595": {
    "status": 200,
-   "ts": "2026-11-28T20:11:20+00:00",
-   "sha1": "b1024c4c1fb68941524d5c16cdc3e6bd3060b2eb"
+   "ts": "2026-11-28T20:56:56+00:00",
+   "sha1": "fa160fb479d04904d6979dcefd4184f292f42f18"
   },
   "https://imi.org.ua/monitorings/hronika-svobodi-slova-2011rik-i28596": {
    "status": 200,
-   "ts": "2026-11-28T20:11:22+00:00",
-   "sha1": "aad9bb994d1b9ca8a6392c6b96b249a59b67a099"
+   "ts": "2026-11-28T20:56:58+00:00",
+   "sha1": "d0528d4be57571d1733babc49120669983515296"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2012-roku-i28597": {
    "status": 200,
-   "ts": "2026-11-28T20:11:23+00:00",
-   "sha1": "47c4151c480fbeb461495f62df72dd0c4b3158e1"
+   "ts": "2026-11-28T20:56:59+00:00",
+   "sha1": "725cc5993815f01eea4beb3f01a2f7d9524c04c6"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2012-i28600": {
    "status": 200,
-   "ts": "2026-11-28T20:11:25+00:00",
-   "sha1": "58c7b3ebe402aa4ef7993252d73f749606c264bc"
+   "ts": "2026-11-28T20:57:01+00:00",
+   "sha1": "cd6b33ed91f01c53dfc8cd1067e715c86cb8a4bb"
   },
   "https://imi.org.ua/monitorings/barometr-za-lyutiy-2012-roku-i28604": {
    "status": 200,
-   "ts": "2026-11-28T20:11:27+00:00",
-   "sha1": "817040027f5e0b2186c9c8a9e0053bcd04e781b4"
+   "ts": "2026-11-28T20:57:03+00:00",
+   "sha1": "0feb9315f5af49b76b5adb8f5c94fa884d52506e"
   },
   "https://imi.org.ua/monitorings/barometr-za-sichen-2012-i28606": {
    "status": 200,
-   "ts": "2026-11-28T20:11:29+00:00",
-   "sha1": "b39b158c87bf14082481d20d82b56bcf34ec00f1"
+   "ts": "2026-11-28T20:57:05+00:00",
+   "sha1": "c284e832c8cca10961054144cd9684e9705443ba"
   },
   "https://imi.org.ua/monitorings/barometr-porushen-prav-jurnalistiv-za-grudn-2011-roku-i28609": {
    "status": 200,
-   "ts": "2026-11-28T20:11:31+00:00",
-   "sha1": "2281224a6cdb19225224331a5ae9e6c787ea5f75"
+   "ts": "2026-11-28T20:57:07+00:00",
+   "sha1": "b8755c7d2377b780e11d49fbc6002f45bab37db3"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2011-roku-i28612": {
    "status": 200,
-   "ts": "2026-11-28T20:11:33+00:00",
-   "sha1": "6c91a9ba25096ba0f75f7d181030f47cebab2e04"
+   "ts": "2026-11-28T20:57:08+00:00",
+   "sha1": "576a0c879610e1bf55c55594f6a35c2eba594e53"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-lipen-2011-roku-i28616": {
    "status": 200,
-   "ts": "2026-11-28T20:11:34+00:00",
-   "sha1": "2e4e848621f4a96de61ebe3e02d230bf695289a2"
+   "ts": "2026-11-28T20:57:10+00:00",
+   "sha1": "096c71e2db4cc01f53825050af3681efa58d7fbd"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-cherven-2011-roku-i28619": {
    "status": 200,
-   "ts": "2026-11-28T20:11:36+00:00",
-   "sha1": "92faa8d44f799f7f3b94d2798e276a33d27bece3"
+   "ts": "2026-11-28T20:57:12+00:00",
+   "sha1": "a48cc9cde7e0e0dc892178d7bc2a66ef644568a3"
   },
   "https://imi.org.ua/monitorings/barometr-za-traven-2011-roku-i28621": {
    "status": 200,
-   "ts": "2026-11-28T20:11:38+00:00",
-   "sha1": "2f1975c9a85c2bf468ef4f6fad5d4e8eb8230705"
+   "ts": "2026-11-28T20:57:14+00:00",
+   "sha1": "d38378e946fcfb853afb6d2156e297f0fabb8579"
   },
   "https://imi.org.ua/monitorings/barometr-za-kviten-2011-roku-i28630": {
    "status": 200,
-   "ts": "2026-11-28T20:11:40+00:00",
-   "sha1": "09105dd14035b9d45a47cc90c2cb381597c56266"
+   "ts": "2026-11-28T20:57:16+00:00",
+   "sha1": "45822db088f218991fe31aa861c4883200612283"
   },
   "https://imi.org.ua/monitorings/barometr-za-berezen-2011-roku-i28636": {
    "status": 200,
-   "ts": "2026-11-28T20:11:42+00:00",
-   "sha1": "4b69b63725f19ba566ca70ec95a053cdd30a98f5"
+   "ts": "2026-11-28T20:57:17+00:00",
+   "sha1": "f107f506ad4c071a5ed49276229281ae6db57669"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2011-roku-i28638": {
    "status": 200,
-   "ts": "2026-11-28T20:11:43+00:00",
-   "sha1": "1359da0d1316c095b6c9c98c6db92716c03d35b1"
+   "ts": "2026-11-28T20:57:19+00:00",
+   "sha1": "3c7cb34e21fb3cfc2120329fd788a6d33844f151"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2011-roku-i28641": {
    "status": 200,
-   "ts": "2026-11-28T20:11:45+00:00",
-   "sha1": "9bd951ad1f75e30e85313e1c4a43295126c3c57e"
+   "ts": "2026-11-28T20:57:21+00:00",
+   "sha1": "becbd697ece446a5361a5b1788a333695aba25a8"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2010-roku-i28642": {
    "status": 200,
-   "ts": "2026-11-28T20:11:47+00:00",
-   "sha1": "c15249605ea5f2df0b895371339a5cf02fd925a8"
+   "ts": "2026-11-28T20:57:23+00:00",
+   "sha1": "1141b2b3f416af882cb49f88c6a104f1cf54d338"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2010-roku-i28653": {
    "status": 200,
-   "ts": "2026-11-28T20:11:49+00:00",
-   "sha1": "a3640481361868d58db69e3eb2ac1c4cbf31cfed"
+   "ts": "2026-11-28T20:57:25+00:00",
+   "sha1": "8530b5573e17101090671b7367a36c1c16396263"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2010-roku-i28654": {
    "status": 200,
-   "ts": "2026-11-28T20:11:51+00:00",
-   "sha1": "f48d22f8f4d06aba7834e3e283232338b117c5e1"
+   "ts": "2026-11-28T20:57:26+00:00",
+   "sha1": "4ed1bf7059e27c8ca96e57c982ea6f0ca63bd87b"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2010-roku-i28660": {
    "status": 200,
-   "ts": "2026-11-28T20:11:52+00:00",
-   "sha1": "20b1fcd4c2482c72aea2832e22a5a7a384087f28"
+   "ts": "2026-11-28T20:57:28+00:00",
+   "sha1": "83e6a453f6f1b5ddf75e606d09df166fa703a101"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2010-roku-i28665": {
    "status": 200,
-   "ts": "2026-11-28T20:11:54+00:00",
-   "sha1": "efb38588bc484ba7706eb37531e74f3f2d928429"
+   "ts": "2026-11-28T20:57:30+00:00",
+   "sha1": "83d6423d0808a285fe72eb6d29dc07ae4f3db958"
   },
   "https://imi.org.ua/monitorings/barometr-za-lipen-2010-roku-i28666": {
    "status": 200,
-   "ts": "2026-11-28T20:11:56+00:00",
-   "sha1": "b89cb0ad0666731028d018158e606ea647206daa"
+   "ts": "2026-11-28T20:57:32+00:00",
+   "sha1": "cfac182b873f9609511a0501efed44b04b429dcf"
   },
   "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-cherven-2010-roku-i28668": {
    "status": 200,
-   "ts": "2026-11-28T20:11:58+00:00",
-   "sha1": "dafbc8eada2f0a4b5c258ce3b473cebc238ae186"
+   "ts": "2026-11-28T20:57:34+00:00",
+   "sha1": "f67d695b9cb2d2efd5ea910b16a4ce41141e31b5"
   },
   "https://imi.org.ua/monitorings/barometr-za-traven-2010-roku-i28669": {
    "status": 200,
-   "ts": "2026-11-28T20:12:00+00:00",
-   "sha1": "11d13d896dc4de3991c99ecac58b38ac762cb287"
+   "ts": "2026-11-28T20:57:36+00:00",
+   "sha1": "23b624850674b3481365c8e5aef060b37997ea27"
   },
   "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2010-roku-i28671": {
    "status": 200,
-   "ts": "2026-11-28T20:12:01+00:00",
-   "sha1": "669b88cf99f43bf7245c782813afedfb61df681e"
+   "ts": "2026-11-28T20:57:38+00:00",
+   "sha1": "a5b921e883a36bc1ef72c40c9757023ee432bedf"
   },
   "https://imi.org.ua/monitorings/barometr-za-berezen-2010-roku-i28682": {
    "status": 200,
-   "ts": "2026-11-28T20:12:03+00:00",
-   "sha1": "fe16184e24cb97057b86fa58fb32308bc79a4b07"
+   "ts": "2026-11-28T20:57:39+00:00",
+   "sha1": "38e64477f703b1b6632e09d21e85a52f62dbdf34"
   },
   "https://imi.org.ua/monitorings/barometr-za-lyutiy-2010-roku-i28683": {
    "status": 200,
-   "ts": "2026-11-28T20:12:05+00:00",
-   "sha1": "7e7f311877d4a97ba630801a50952843f4e85653"
+   "ts": "2026-11-28T20:57:41+00:00",
+   "sha1": "28b572f002f18edf205ce8e5b501a563b03778eb"
   },
   "https://imi.org.ua/monitorings/barometr-za-sichen-2010-roku-i28694": {
    "status": 200,
-   "ts": "2026-11-28T20:12:07+00:00",
-   "sha1": "57655d6e6aea54aefc0734bfa0e8c62b415539f3"
+   "ts": "2026-11-28T20:57:43+00:00",
+   "sha1": "3fa94d1cb34c01b846479e7e9679017dcc835ffd"
   },
   "https://imi.org.ua/monitorings/barometr-za-gruden-2009-roku-i28695": {
    "status": 200,
-   "ts": "2026-11-28T20:12:09+00:00",
-   "sha1": "89194fcccbcd0e4db71a77296f97a2081dc94916"
+   "ts": "2026-11-28T20:57:45+00:00",
+   "sha1": "8b95e2f3e8e417c70e6f86e643e5779ffe511b6d"
   },
   "https://imi.org.ua/monitorings/barometr-za-listopad-2009-roku-i28707": {
    "status": 200,
-   "ts": "2026-11-28T20:12:11+00:00",
-   "sha1": "fa252f63364bb7386eac187de6bbe164dadc0daa"
+   "ts": "2026-11-28T20:57:47+00:00",
+   "sha1": "cf5cc51eb65167f5af73287c3c4f4c53ab6aa62a"
   },
   "https://imi.org.ua/monitorings/barometr-za-jovten-2009-roku-2-i28709": {
    "status": 200,
-   "ts": "2026-11-28T20:12:12+00:00",
-   "sha1": "5ae52c2dba245e31af29c0e0070fa4fcda1ae39f"
+   "ts": "2026-11-28T20:57:48+00:00",
+   "sha1": "43a70e20afd3c788d9f4c661c7f57f0a5cdb80fd"
   },
   "https://imi.org.ua/monitorings/barometr-za-veresen-2009-roku-i28715": {
    "status": 200,
-   "ts": "2026-11-28T20:12:14+00:00",
-   "sha1": "a3141c853d3935ff1d40a7f7c2ff452b5f74bd72"
+   "ts": "2026-11-28T20:57:50+00:00",
+   "sha1": "1886554798cda7cb8795127fe54413ba9140a5e0"
   },
   "https://imi.org.ua/monitorings/barometr-za-serpen-2009-roku-i28721": {
    "status": 200,
-   "ts": "2026-11-28T20:12:16+00:00",
-   "sha1": "0fb8d6e6aa5b925a4100c14524b95e1f2c23ee27"
+   "ts": "2026-11-28T20:57:52+00:00",
+   "sha1": "bb832f9ec0363238c9c9ae41d54e2b2a2284d2f0"
   },
   "https://imi.org.ua/monitorings/barometr-za-lipen-2009-roku-i28722": {
    "status": 200,
-   "ts": "2026-11-28T20:12:18+00:00",
-   "sha1": "a02f2d9d8c00f596047596c6a9bf91e3c8d07b43"
+   "ts": "2026-11-28T20:57:54+00:00",
+   "sha1": "d177e4f9afc47cbcdcfbf558aed331df4e1a1077"
   },
   "https://imi.org.ua/monitorings/barometr-za-cherven-2009-roku-i28727": {
    "status": 200,
-   "ts": "2026-11-28T20:12:20+00:00",
-   "sha1": "2254e60336dd7066f935c1305913bac697c647e3"
+   "ts": "2026-11-28T20:57:56+00:00",
+   "sha1": "c0f50987ec4307f61d5b7a9a82fde3847ec93329"
   },
   "https://imi.org.ua/monitorings/barometr-za-traven-2009-roku-i28728": {
    "status": 200,
-   "ts": "2026-11-28T20:12:21+00:00",
-   "sha1": "6b5bf97a411104d03516c0e7016ec81cfe959ed4"
+   "ts": "2026-11-28T20:57:57+00:00",
+   "sha1": "8e2f54adac7f3f4839b170ebe889cf42fff78941"
   },
   "https://imi.org.ua/monitorings/barometr-za-kviten-2009-roku-i28729": {
    "status": 200,
-   "ts": "2026-11-28T20:12:23+00:00",
-   "sha1": "fb805a72130a1769f3bad80c1f59705b62c90a6d"
+   "ts": "2026-11-28T20:57:59+00:00",
+   "sha1": "83a0c0171c14d6f5c9fbff475864d5e296bf951f"
   },
   "https://imi.org.ua/monitorings/barometr-za-berezen-2009-roku-i28730": {
    "status": 200,
-   "ts": "2026-11-28T20:12:25+00:00",
-   "sha1": "eef7c3f40a079c5a9042f747c62e61bf4cd2d25f"
+   "ts": "2026-11-28T20:58:01+00:00",
+   "sha1": "eb0006e3693cda8caf5fe65713c8d1cddce8b27a"
   },
   "https://imi.org.ua/monitorings/barometr-za-lyutiy-2009-roku-i28740": {
    "status": 200,
-   "ts": "2026-11-28T20:12:27+00:00",
-   "sha1": "51c02d36fccc1565e0abc567c0e927439ad7402d"
+   "ts": "2026-11-28T20:58:03+00:00",
+   "sha1": "7158c219f3e9dfd2bfd0bd2585e28100efcf737b"
   },
   "https://imi.org.ua/monitorings/barometr-za-sichen-2009-roku-i28741": {
    "status": 200,
-   "ts": "2026-11-28T20:12:29+00:00",
-   "sha1": "0fc07cda979b6b9ce35f1bc5cbfb166d4a40699c"
+   "ts": "2026-11-28T20:58:05+00:00",
+   "sha1": "21047bd1e834da27bd913319b99e38abfb9daf62"
   },
   "https://imi.org.ua/monitorings/barometr-za-gruden-2008-roku-i28742": {
    "status": 200,
-   "ts": "2026-11-28T20:12:30+00:00",
-   "sha1": "e349204b034c05c9764feb87064bf2a53085af2d"
+   "ts": "2026-11-28T20:58:06+00:00",
+   "sha1": "9ac2f705fe61acebd2ba31bfa5f7b4621a9fe945"
   },
   "https://imi.org.ua/monitorings/barometr-za-gruden-2008-go-roku-i28753": {
    "status": 200,
-   "ts": "2026-11-28T20:12:32+00:00",
-   "sha1": "e423120ef5efef2a14a095ebbe4e0a541f2cd86b"
+   "ts": "2026-11-28T20:58:08+00:00",
+   "sha1": "ba4ff8cfe5b859a38f7a65119fa94d3aeafbf9b1"
   },
   "https://imi.org.ua/monitorings/barometr-za-listopad-2008-roku-i28764": {
    "status": 200,
-   "ts": "2026-11-28T20:12:34+00:00",
-   "sha1": "bc6da78c30ead303568ce5ea4327b2a7210ac892"
+   "ts": "2026-11-28T20:58:10+00:00",
+   "sha1": "67f4c98b32eb96cab491129c40a010dff70c4765"
   },
   "https://imi.org.ua/monitorings/barometr-za-jovten-2008-roku-i28795": {
    "status": 200,
-   "ts": "2026-11-28T20:12:36+00:00",
-   "sha1": "fcb44ca6f8f5a54b76b88e36a41574155c3bbdc5"
+   "ts": "2026-11-28T20:58:12+00:00",
+   "sha1": "c9c874b54aa5b448c678d93b23de786e5e5f12a4"
   },
   "https://imi.org.ua/monitorings/barometr-za-veresen-2008-i28805": {
    "status": 200,
-   "ts": "2026-11-28T20:12:38+00:00",
-   "sha1": "673e4399bac512f979b6cfee1008cba6dbb76f7d"
+   "ts": "2026-11-28T20:58:14+00:00",
+   "sha1": "7e750ac178e9daed3600e0af4ca0bc23ee9c0509"
   },
   "https://imi.org.ua/monitorings/barometr-za-serpen-2008-roku-i28806": {
    "status": 200,
-   "ts": "2026-11-28T20:12:40+00:00",
-   "sha1": "7e4986edfbb6c7ad18082bdcce63e5a85095bb82"
+   "ts": "2026-11-28T20:58:15+00:00",
+   "sha1": "171fa6a8d3a2556e43a7cc0c1376cb1803cf0549"
   },
   "https://imi.org.ua/monitorings/barometr-za-lipen-2008-roku-2-i28808-2": {
    "status": 200,
-   "ts": "2026-11-28T20:12:42+00:00",
-   "sha1": "5949db04eff1dcc0497e6d018c2cc976b886583b"
+   "ts": "2026-11-28T20:58:17+00:00",
+   "sha1": "1e2bd3f2c49aeeb79613580cb7669eccbdb4d1e0"
   },
   "https://imi.org.ua/monitorings/barometr-za-cherven-2008-roku-i28809": {
    "status": 200,
-   "ts": "2026-11-28T20:12:43+00:00",
-   "sha1": "39ddd0ada7f4f144f17771b591075a15a3314d46"
+   "ts": "2026-11-28T20:58:19+00:00",
+   "sha1": "1d52402d86f624401e9fce4e40ebe5d8148cd1bf"
   },
   "https://imi.org.ua/monitorings/barometr-za-traven-2008-roku-i28810": {
    "status": 200,
-   "ts": "2026-11-28T20:12:45+00:00",
-   "sha1": "5ca9c2d43a483650549659a7586d72512b7cbda2"
+   "ts": "2026-11-28T20:58:21+00:00",
+   "sha1": "08e2f92fd3c881cc3a9d01ff029e8f9c901f2e5a"
   },
   "https://imi.org.ua/monitorings/barometr-za-kviten-2008-roku-i28811": {
    "status": 200,
-   "ts": "2026-11-28T20:12:47+00:00",
-   "sha1": "796370650929fffab73011c4453fc4539472481c"
+   "ts": "2026-11-28T20:58:23+00:00",
+   "sha1": "cd991629726fbecfd5c250d9bc032e4987ac0d8d"
   },
   "https://imi.org.ua/monitorings/barometr-za-berezen-2008-roku-i28812": {
    "status": 200,
-   "ts": "2026-11-28T20:12:49+00:00",
-   "sha1": "32c5027e95037829a3587858e35d474c35026823"
+   "ts": "2026-11-28T20:58:24+00:00",
+   "sha1": "9f3d7b8f8374590e73d57a4d5305b57f318a0b2d"
   },
   "https://imi.org.ua/monitorings/barometr-za-lyutiy-2008-roku-i28813": {
    "status": 200,
-   "ts": "2026-11-28T20:12:51+00:00",
-   "sha1": "f66f5dc3901405665afad11290823167171a3e97"
+   "ts": "2026-11-28T20:58:26+00:00",
+   "sha1": "5e92ec4f062888c3b5c1f5ae1afb814fcd0e9bed"
   },
   "https://imi.org.ua/monitorings/barometr-za-sichen-2008-roku-i28814": {
    "status": 200,
-   "ts": "2026-11-28T20:12:52+00:00",
-   "sha1": "e8a22c26c20e8d0f07c8d3fd54e7657def645a00"
+   "ts": "2026-11-28T20:58:28+00:00",
+   "sha1": "ab6f7662eb523ecceb699f36c25d23d53ec819a9"
   },
   "https://imi.org.ua/monitorings/barometr-za-gruden-2007-roku-i28815": {
    "status": 200,
-   "ts": "2026-11-28T20:12:54+00:00",
-   "sha1": "ffd1916a9b493f3eac017f139bd784724ac08a80"
+   "ts": "2026-11-28T20:58:30+00:00",
+   "sha1": "c9ddf841360d5548d5419f3a9e0f8aad2c6c7309"
   },
   "https://imi.org.ua/monitorings/barometr-za-listopad-2007-roku-i28816": {
    "status": 200,
-   "ts": "2026-11-28T20:12:56+00:00",
-   "sha1": "8fd0fc31558e0e0d10f64641be7c60953d1a82df"
+   "ts": "2026-11-28T20:58:32+00:00",
+   "sha1": "5c713c716aade8280d4ac5926df032235ac92d34"
   },
   "https://imi.org.ua/monitorings/barometr-za-jovten-2007-roku-i28817": {
    "status": 200,
-   "ts": "2026-11-28T20:12:58+00:00",
-   "sha1": "d4d85893919aaac6a409a888fe0d77b1e22fb986"
+   "ts": "2026-11-28T20:58:34+00:00",
+   "sha1": "dbbb3b723653eba2a3eaa983cee01bb20d7251da"
   },
   "https://imi.org.ua/monitorings/barometr-za-veresen-2007-roku-i28818": {
    "status": 200,
-   "ts": "2026-11-28T20:13:00+00:00",
-   "sha1": "f350a638f3063febaaf52ca393490d4a72dec30e"
+   "ts": "2026-11-28T20:58:36+00:00",
+   "sha1": "0de87a0b3ba1b5dc8ed9f7b129fa4c35f0eae8b4"
   },
   "https://imi.org.ua/monitorings/barometr-za-serpen-2007-roku-2-i28820": {
    "status": 200,
-   "ts": "2026-11-28T20:13:01+00:00",
-   "sha1": "aad5df858e8ef5f9caa6bac45b0cf45377a4638a"
+   "ts": "2026-11-28T20:58:37+00:00",
+   "sha1": "6a09d8cc68c76e697304a81fe2f3c3a444a1985c"
   },
   "https://imi.org.ua/monitorings/barometr-za-serpen-2007-roku-i28819": {
    "status": 200,
-   "ts": "2026-11-28T20:13:03+00:00",
-   "sha1": "f8f590160af1f95544b7cf46e24b9ff85bf9c01f"
+   "ts": "2026-11-28T20:58:39+00:00",
+   "sha1": "a9bd1452a1130a90c065d4ff931376fe1ad51b46"
   },
   "https://imi.org.ua/monitorings/barometr-za-lipen-2007-roku-i28821": {
    "status": 200,
-   "ts": "2026-11-28T20:13:05+00:00",
-   "sha1": "844a759eb3b339463ccd663f00ec24db468b16b4"
+   "ts": "2026-11-28T20:58:41+00:00",
+   "sha1": "4a971a9f5d37b7fb033b1f14c5b0e3c7769fbfc0"
   },
   "https://imi.org.ua/monitorings/barometr-za-cherven-2007roku-i28822": {
    "status": 200,
-   "ts": "2026-11-28T20:13:07+00:00",
-   "sha1": "22bac246024d3913507c2b2a5e75ef393a0e2c1d"
+   "ts": "2026-11-28T20:58:43+00:00",
+   "sha1": "b8766e10c3ce9a8da47e3f0e34374be93471ec84"
   },
   "https://imi.org.ua/monitorings/barometr-za-traven-2007-roku-i28823": {
    "status": 200,
-   "ts": "2026-11-28T20:13:09+00:00",
-   "sha1": "a62ec94517409067fac787e13af207e0ccceb820"
+   "ts": "2026-11-28T20:58:45+00:00",
+   "sha1": "ab7aab91f1cb0936c34ad8267326410ae3aa4ccf"
   },
   "https://imi.org.ua/monitorings/barometr-za-kviten-2007-roku-i28824": {
    "status": 200,
-   "ts": "2026-11-28T20:13:10+00:00",
-   "sha1": "9d252e4ad2a00ef9ab121a6f04a7560a42586707"
+   "ts": "2026-11-28T20:58:46+00:00",
+   "sha1": "2aa3ba192df77ba03c0a575b859d20bc4cd4c4f4"
   },
   "https://imi.org.ua/monitorings/barometr-za-berezen-2007-roku-i28825": {
    "status": 200,
-   "ts": "2026-11-28T20:13:12+00:00",
-   "sha1": "df54526ea2974cb5a57686bca9ae5dd6eeb16424"
+   "ts": "2026-11-28T20:58:48+00:00",
+   "sha1": "a9bd717823c0fddf28c16e21834a2e5962c849aa"
   },
   "https://imi.org.ua/monitorings/barometr-za-lyutiy-2007-roku-i28826": {
    "status": 200,
-   "ts": "2026-11-28T20:13:14+00:00",
-   "sha1": "492028f7101048c0fb47a371d883d12a86095d93"
+   "ts": "2026-11-28T20:58:50+00:00",
+   "sha1": "6f535ef1a749141fd78cfff6ee5df2b7eb2400b8"
   },
   "https://imi.org.ua/monitorings/barometr-za-sichen-2007-roku-i28827": {
    "status": 200,
-   "ts": "2026-11-28T20:13:16+00:00",
-   "sha1": "55bfc50d32373378d3a68c4ee2ff1728409bd897"
+   "ts": "2026-11-28T20:58:52+00:00",
+   "sha1": "770c0e327c792ceaf6ac948064ec64854ac1124e"
   },
   "https://imi.org.ua/monitorings/barometr-za-gruden-2006-roku-i28828": {
    "status": 200,
-   "ts": "2026-11-28T20:13:18+00:00",
-   "sha1": "2b762ae326f08f687dd8faf4897b7b215d2b0398"
+   "ts": "2026-11-28T20:58:54+00:00",
+   "sha1": "b40382d55d988184ff16e9ce96dcf2ffe4e62e44"
   },
   "https://imi.org.ua/monitorings/barometr-za-listopad-2006-roku-i28829": {
    "status": 200,
-   "ts": "2026-11-28T20:13:20+00:00",
-   "sha1": "8d84cf53fdbe050497d9c2bc293bf24e9d23f26c"
+   "ts": "2026-11-28T20:58:55+00:00",
+   "sha1": "63a66f1d7e1002df8015283d66793083ca55a4e5"
   },
   "https://imi.org.ua/monitorings/barometr-za-veresen-2006-roku-i28830": {
    "status": 200,
-   "ts": "2026-11-28T20:13:21+00:00",
-   "sha1": "2508295a60b7943ab76a06eda262f6f625f65b5e"
+   "ts": "2026-11-28T20:58:57+00:00",
+   "sha1": "78b6004bdf3d3322f84c0b2d41168bc586ce14eb"
   },
   "https://imi.org.ua/monitorings/barometrza-serpen-2006-roku-i28831": {
    "status": 200,
-   "ts": "2026-11-28T20:13:23+00:00",
-   "sha1": "a9a9a9a57da9ddeb3040101cf1c237bd06726ddd"
+   "ts": "2026-11-28T20:58:59+00:00",
+   "sha1": "4b45d10561b0c8f5f2461446eb5c5faca153ef91"
   },
   "https://imi.org.ua/monitorings/barometr-za-lipen-2006-roku-i28832": {
    "status": 200,
-   "ts": "2026-11-28T20:13:25+00:00",
-   "sha1": "2f685595a51fc6f49c7ea48760c320740172938a"
+   "ts": "2026-11-28T20:59:01+00:00",
+   "sha1": "7817295d255841bebda62280e61bfbc7ce795234"
   },
   "https://imi.org.ua/monitorings/barometr-za-cherven-2006-roku-i28833": {
    "status": 200,
-   "ts": "2026-11-28T20:13:27+00:00",
-   "sha1": "9eb68e6cec7523bc93f326e2250181490148e6b9"
+   "ts": "2026-11-28T20:59:03+00:00",
+   "sha1": "d2c06a201777144e550dbe62e8b437744ae4e21b"
   },
   "https://imi.org.ua/monitorings/barometr-za-traven-2006-roku-i28834": {
    "status": 200,
-   "ts": "2026-11-28T20:13:29+00:00",
-   "sha1": "41c9afb5d722fd68936eb4acf71541f2068efd2a"
+   "ts": "2026-11-28T20:59:04+00:00",
+   "sha1": "9bcd7e844e1a6d1dd8ba96a1bb1a20665e417f56"
   },
   "https://imi.org.ua/monitorings/barometr-za-kviten-2006-roku-i28835": {
    "status": 200,
-   "ts": "2026-11-28T20:13:30+00:00",
-   "sha1": "0674bafd0947205a8d2533cd78835e6b778813e4"
+   "ts": "2026-11-28T20:59:06+00:00",
+   "sha1": "3a17c0f89bf4f9943ad44af3360d8da336aad75c"
   },
   "https://imi.org.ua/monitorings/barometr-za-berezen-2006-roku-i28836": {
    "status": 200,
-   "ts": "2026-11-28T20:13:32+00:00",
-   "sha1": "845080f2aa97af97c43d280db3bb150c6d4ee06d"
+   "ts": "2026-11-28T20:59:08+00:00",
+   "sha1": "a6227450314ca6f0c797f4bcf5259e8cd4c5d095"
   },
   "https://imi.org.ua/monitorings/barometr-za-lyutiy-2006-roku-i28837": {
    "status": 200,
-   "ts": "2026-11-28T20:13:34+00:00",
-   "sha1": "ea4c424509080978496c708da7f4d82e7a7856d8"
+   "ts": "2026-11-28T20:59:10+00:00",
+   "sha1": "0a78bd9be90fed0d4365821ee2e97cff2f94b446"
   },
   "https://imi.org.ua/monitorings/barometr-za-sichen-2006-roku-i28838": {
    "status": 200,
-   "ts": "2026-11-28T20:13:36+00:00",
-   "sha1": "0b9f723af88c126e40713cb46afacd544fd95343"
+   "ts": "2026-11-28T20:59:12+00:00",
+   "sha1": "1739c433082ca8ef75f2a80d63df7081a30ce63e"
   },
   "https://imi.org.ua/monitorings/barometr-za-gruden-2005-roku-i28839": {
    "status": 200,
-   "ts": "2026-11-28T20:13:38+00:00",
-   "sha1": "f2e2e9a837282d929a2733ce66c8666feafe51bd"
+   "ts": "2026-11-28T20:59:13+00:00",
+   "sha1": "64ef577fbf99f52379cce749738790623871f6db"
   },
   "https://imi.org.ua/monitorings/barometr-za-listopad-2005-roku-i28840": {
    "status": 200,
-   "ts": "2026-11-28T20:13:40+00:00",
-   "sha1": "c91dc4967451cd7af91f3e28307453a5d9331ac6"
+   "ts": "2026-11-28T20:59:15+00:00",
+   "sha1": "cfc36911ee99b458927ce1c20dd8e17170608186"
   },
   "https://imi.org.ua/monitorings/barometr-za-jovten-2005-roku-i28841": {
    "status": 200,
-   "ts": "2026-11-28T20:13:42+00:00",
-   "sha1": "f9d6a116a9b0166ec1c60ff4d1d16310950c908d"
+   "ts": "2026-11-28T20:59:17+00:00",
+   "sha1": "8c575a3a7385c25c30885cfcad886c1ba885b942"
   },
   "https://imi.org.ua/monitorings/barometr-za-veresen-2005-roku-i28842": {
    "status": 200,
-   "ts": "2026-11-28T20:13:43+00:00",
-   "sha1": "61873f3fb46b41d842e07aa70fca294d2614c708"
+   "ts": "2026-11-28T20:59:19+00:00",
+   "sha1": "2e6aedae771dc7594ab8016a2373449ba8c4ebf5"
   },
   "https://imi.org.ua/monitorings/barometr-za-serpen-2005-roku-i28843": {
    "status": 200,
-   "ts": "2026-11-28T20:13:45+00:00",
-   "sha1": "c59ef2023c8dc6d3e8af3563b3a7c467f9da7577"
+   "ts": "2026-11-28T20:59:21+00:00",
+   "sha1": "2d7c5ac4446682d8959246e7a53490a0786fd220"
   },
   "https://imi.org.ua/monitorings/barometr-za-lipen-2005-roku-i28844": {
    "status": 200,
-   "ts": "2026-11-28T20:13:47+00:00",
-   "sha1": "ef4d922b81661365db041e3c0858326a1067088a"
+   "ts": "2026-11-28T20:59:22+00:00",
+   "sha1": "c00a5b3f055863d55143c33434188da3ce395a0d"
   },
   "https://imi.org.ua/monitorings/barometr-za-cherven-2005-roku-i28845": {
    "status": 200,
-   "ts": "2026-11-28T20:13:49+00:00",
-   "sha1": "4f7449515153a82a966da64c35d39321a02fb840"
+   "ts": "2026-11-28T20:59:24+00:00",
+   "sha1": "0e3ba9b67e3b0036643ddf6148525c6adc62e0b3"
   },
   "https://imi.org.ua/monitorings/barometr-za-traven-2005-roku-i28846": {
    "status": 200,
-   "ts": "2026-11-28T20:13:51+00:00",
-   "sha1": "69212ae3d725100df29c9064520bd0b48691668c"
+   "ts": "2026-11-28T20:59:26+00:00",
+   "sha1": "95dd4e96b6a191435a3c7d96676aff539e69c2c3"
   },
   "https://imi.org.ua/monitorings/barometr-za-kviten-2005-roku-i28847": {
    "status": 200,
-   "ts": "2026-11-28T20:13:52+00:00",
-   "sha1": "6748ff28247e66cc72c55584122c293f34b0a2cd"
+   "ts": "2026-11-28T20:59:28+00:00",
+   "sha1": "649566ead4b7290dc3b8a7bbd20a629c9691a96f"
   },
   "https://imi.org.ua/monitorings/barometr-za-berezen-2005-roku-i28848": {
    "status": 200,
-   "ts": "2026-11-28T20:13:54+00:00",
-   "sha1": "d87dd701c9245202a2d373ba06f5c202a5f339fe"
+   "ts": "2026-11-28T20:59:30+00:00",
+   "sha1": "60cb1fe53ae7c9087948be5d33655e90e94aec05"
   },
   "https://imi.org.ua/monitorings/barometr-za-lyutiy-2005-roku-i28849": {
    "status": 200,
-   "ts": "2026-11-28T20:13:56+00:00",
-   "sha1": "da5d3b2f3a5276ba03a7bcd61386086d01440b5c"
+   "ts": "2026-11-28T20:59:31+00:00",
+   "sha1": "96b2ad3b72dc56bf8b791754d90ade1016389cec"
   },
   "https://imi.org.ua/monitorings/barometr-za-sichen-2005-roku-i28850": {
    "status": 200,
-   "ts": "2026-11-28T20:13:58+00:00",
-   "sha1": "448f6966a15300e51ff14d5c51b25044c975f938"
+   "ts": "2026-11-28T20:59:33+00:00",
+   "sha1": "a2719a90366dc43f184f8888be29c2dd2d36a264"
   },
   "https://imi.org.ua/monitorings/barometr-za-gruden-2004-roku-i28851": {
    "status": 200,
-   "ts": "2026-11-28T20:14:00+00:00",
-   "sha1": "0a661d9a5ecd8490e94fcadf65372cf43d532e23"
+   "ts": "2026-11-28T20:59:35+00:00",
+   "sha1": "c7155ae1e74d79d7c8669ef3bf740491ea3d5cd1"
   },
   "https://imi.org.ua/monitorings/barometr-za-listopad-2004-roku-i28852": {
    "status": 200,
-   "ts": "2026-11-28T20:14:01+00:00",
-   "sha1": "2c532e8a5b3761be6d7c6ab236a69b1eb0a8b173"
+   "ts": "2026-11-28T20:59:37+00:00",
+   "sha1": "e1eee2a87eb4a84764e846990cc05c0c98eccef5"
   },
   "https://imi.org.ua/monitorings/barometr-za-jovten-2004-roku-i28853": {
    "status": 200,
-   "ts": "2026-11-28T20:14:03+00:00",
-   "sha1": "3334126f26825a7867d8e9fd23f198236ecbda1c"
+   "ts": "2026-11-28T20:59:39+00:00",
+   "sha1": "280800c27fbce28867b157ee7119658432f0db08"
   },
   "https://imi.org.ua/monitorings/barometr-za-veresen-2004-roku-i28854": {
    "status": 200,
-   "ts": "2026-11-28T20:14:05+00:00",
-   "sha1": "a56b9cdeccb73ce5e9177c5e24511fb72dff9b50"
+   "ts": "2026-11-28T20:59:41+00:00",
+   "sha1": "8d567d16870271ecb7514e61937d7e78f9c108a0"
   },
   "https://imi.org.ua/monitorings/barometr-za-serpen-2004-roku-i28855": {
    "status": 200,
-   "ts": "2026-11-28T20:14:07+00:00",
-   "sha1": "1538f6560c467137639da988021d3aed15123bd8"
+   "ts": "2026-11-28T20:59:42+00:00",
+   "sha1": "c87f6626fcae9d75c85909756a9dcd3ff78177e4"
   },
   "https://imi.org.ua/monitorings/barometr-za-lipen-2004-roku-i28856": {
    "status": 200,
-   "ts": "2026-11-28T20:14:08+00:00",
-   "sha1": "3c5c774c006f759b11316aaf18f7b07b9d849589"
+   "ts": "2026-11-28T20:59:44+00:00",
+   "sha1": "b9175d160bb269b71b5abc4dff03a720ebaf4912"
   },
   "https://imi.org.ua/monitorings/barometr-za-cherven-2004-roku-i28857": {
    "status": 200,
-   "ts": "2026-11-28T20:14:10+00:00",
-   "sha1": "f0223bc7927ef86d89882d21b1c78a853f0587b9"
+   "ts": "2026-11-28T20:59:46+00:00",
+   "sha1": "b97391e15ee6a3796bac2d8846985e8806e2ec2b"
   },
   "https://imi.org.ua/monitorings/barometr-za-traven-2004-roku-i28858": {
    "status": 200,
-   "ts": "2026-11-28T20:14:12+00:00",
-   "sha1": "2f57a049902a153376c292075952f14dbb1cbe96"
+   "ts": "2026-11-28T20:59:48+00:00",
+   "sha1": "b5206e4e77147c502ddd9ebaeadba7aeba7f945b"
   },
   "https://imi.org.ua/monitorings/barometr-za-kviten-2004-roku-i28859": {
    "status": 200,
-   "ts": "2026-11-28T20:14:14+00:00",
-   "sha1": "ceef9e4ba0e4c3b82efb619f75e857ec6b2cf614"
+   "ts": "2026-11-28T20:59:49+00:00",
+   "sha1": "3a5a8b3db6ba70655c8a1cf7ded58a33c21d6d19"
   },
   "https://imi.org.ua/monitorings/barometr-za-berezen-2004-roku-i28860": {
    "status": 200,
-   "ts": "2026-11-28T20:14:16+00:00",
-   "sha1": "5451e448adb5a3c8bec2902bdd585b81e76bdda9"
+   "ts": "2026-11-28T20:59:51+00:00",
+   "sha1": "07c45e2a3e6a863bc67b63bca08db954ac30bcc8"
   },
   "https://imi.org.ua/monitorings/barometr-za-lyutiy-2004-roku-i28861": {
    "status": 200,
-   "ts": "2026-11-28T20:14:17+00:00",
-   "sha1": "e8f19e5befd79c01aee80e1f1c0780937d7533a3"
+   "ts": "2026-11-28T20:59:53+00:00",
+   "sha1": "3a128094f6f2897ae4b8d6afa59da47892e1d0ce"
   },
   "https://imi.org.ua/monitorings/barometr-za-sichen-2004-roku-i28862": {
    "status": 200,
-   "ts": "2026-11-28T20:14:19+00:00",
-   "sha1": "e9216e53f31bde402f966799e91e50ae3cd2cc7b"
+   "ts": "2026-11-28T20:59:55+00:00",
+   "sha1": "798d2e8d83c472614713c2228f74f712bfc82ab9"
   },
   "https://imi.org.ua/monitorings/barometr-za-gruden-2003-roku-i28863": {
    "status": 200,
-   "ts": "2026-11-28T20:14:21+00:00",
-   "sha1": "66a96c02c002e4dc93be116734d0632944ff8564"
+   "ts": "2026-11-28T20:59:57+00:00",
+   "sha1": "a38103704e9068f979f0332098c9a6c78992fd9e"
   },
   "https://imi.org.ua/monitorings/barometr-za-listopad-2003-roku-i28864": {
    "status": 200,
-   "ts": "2026-11-28T20:14:23+00:00",
-   "sha1": "760f64712b498146364e8a9a6d9e5501d87e7727"
+   "ts": "2026-11-28T20:59:59+00:00",
+   "sha1": "dfbea0ad715fec475a927cd3c7d633baced7a2b5"
   },
   "https://imi.org.ua/monitorings/barometr-za-serpen-2003-roku-i28865": {
    "status": 200,
-   "ts": "2026-11-28T20:14:25+00:00",
-   "sha1": "1f0299b77acfcfef780ae2edf8d134a3b6d9446e"
+   "ts": "2026-11-28T21:00:00+00:00",
+   "sha1": "e5a316f972381ecdcb88de61d71d6122f9aa4219"
   }
  },
  "runs": [
@@ -1919,6 +1919,16 @@
   {
    "cmd": "fetch",
    "ts": "2026-11-28T20:14:25+00:00",
+   "n": 380
+  },
+  {
+   "cmd": "list",
+   "ts": "2026-11-28T20:48:08+00:00",
+   "items": 380
+  },
+  {
+   "cmd": "fetch",
+   "ts": "2026-11-28T21:00:00+00:00",
    "n": 380
   }
  ]

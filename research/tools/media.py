@@ -26,7 +26,12 @@ TODAY = date.today().isoformat()
 ex = json.loads((DATA / "extracted.json").read_text(encoding="utf-8"))
 en = json.loads((DATA / "documents_en.json").read_text(encoding="utf-8")) if (DATA / "documents_en.json").exists() else []
 manifest_path = ROOT / "media-manifest.json"
-old = {m["original_url"]: m for m in json.loads(manifest_path.read_text(encoding="utf-8"))["items"]} if manifest_path.exists() else {}
+old = {}
+if manifest_path.exists():
+    for m_ in json.loads(manifest_path.read_text(encoding="utf-8"))["items"]:
+        old[m_["original_url"]] = m_
+        if m_.get("displayed_url"):
+            old[m_["displayed_url"]] = m_
 
 
 def kind_of(src, caption, page_type):
@@ -43,7 +48,7 @@ def kind_of(src, caption, page_type):
 
 def lang_of(src, page_lang):
     s = src.lower()
-    if re.search(r"(_|-)(eng?|en)(\b|[-_.])", s):
+    if re.search(r"(_|-)(eng?|en|anhl)(\b|[-_.])", s):
         return "en"
     return page_lang
 
@@ -81,8 +86,10 @@ for url, lang, ptype, y, mth, imgs in pages:
         }
         prev = old.get(src)
         if prev and (prev.get("sha256") or prev.get("broken")):
-            for f in ("bytes", "sha256", "pixel_size", "downloaded", "local_cache", "broken", "broken_note", "http_status"):
-                rec[f] = prev.get(f)
+            for f in ("bytes", "sha256", "pixel_size", "downloaded", "local_cache", "broken", "broken_note",
+                      "http_status", "original_url", "displayed_url", "full_size_note", "repo_path", "terms"):
+                if f in prev:
+                    rec[f] = prev[f]
         elif k in ("infographic", "header_image"):
             r = None
             try:
@@ -117,6 +124,11 @@ for url, lang, ptype, y, mth, imgs in pages:
         if len(items) % 25 == 0:
             print(len(items), flush=True)
 
+uk_srcs = {i["displayed_url"] if i.get("displayed_url") else i["original_url"] for i in items if i["publication_type"] != "english_version"}
+for i in items:
+    s0 = i.get("displayed_url") or i["original_url"]
+    if not re.search(r"(_|-)(eng?|en|anhl)(\b|[-_.])", s0.lower()) and s0 in uk_srcs:
+        i["language"] = "uk"
 manifest = {"generated": TODAY,
             "note": "Оригінали не змінювалися. Файли інфографік збережено лише в локальному кеші дослідження для контрольних сум; у репозиторій вони не потрапляють, доки ІМІ не підтвердить права на повторну публікацію.",
             "count": len(items), "items": items}

@@ -1206,5 +1206,79 @@
    "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
    "note": "Річного звіту за 2021 рік у рубриці не знайдено; число 197 наведено у звіті за 2022 рік"
   }
+ ],
+ "annual_totals_from_later_sources": [
+  {
+   "year": 2012,
+   "total": 324,
+   "status": "stated_in_later_report",
+   "evidence": {
+    "url": "https://imi.org.ua/monitorings/235-porushen-svobody-slova-zafiksovano-v-ukraini-u-2018-rotsi-doslidzhennia-imi-i28320",
+    "fragment": "Графік «Динаміка свободи слова в роках» на інфографіці річного підсумку 2018 року: 2012 — 324",
+    "section": "інфографіка",
+    "extracted_at": "2026-11-28",
+    "verification": "manual",
+    "computed": false,
+    "infographic": "infographics/2018/2018_annual_uk_barometr_2018.png"
+   },
+   "note": "Прочитано з інфографіки вручну; у тексті звітів цього числа немає"
+  },
+  {
+   "year": 2013,
+   "total": 496,
+   "status": "stated_in_later_report",
+   "evidence": {
+    "url": "https://imi.org.ua/monitorings/235-porushen-svobody-slova-zafiksovano-v-ukraini-u-2018-rotsi-doslidzhennia-imi-i28320",
+    "fragment": "Графік «Динаміка свободи слова в роках» на інфографіці річного підсумку 2018 року: 2013 — 496",
+    "section": "інфографіка",
+    "extracted_at": "2026-11-28",
+    "verification": "manual",
+    "computed": false,
+    "infographic": "infographics/2018/2018_annual_uk_barometr_2018.png"
+   },
+   "note": "Прочитано з інфографіки вручну; у тексті звітів цього числа немає"
+  },
+  {
+   "year": 2014,
+   "total": 995,
+   "status": "stated_in_later_report",
+   "evidence": {
+    "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+    "fragment": "У 2017 році на неокупованій території України ІМІ зафіксував 281 випадок порушень свободи слова, що незначно більше, ніж минулого року (у 2016 році – 264 випадків, у 2015 році – 310 випадків, у 2014 році – 995 випадків).",
+    "section": "вступ",
+    "extracted_at": "2026-11-28",
+    "verification": "auto_extracted",
+    "computed": false,
+    "infographic": null
+   }
+  },
+  {
+   "year": 2015,
+   "total": 310,
+   "status": "stated_in_later_report",
+   "evidence": {
+    "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+    "fragment": "У 2017 році на неокупованій території України ІМІ зафіксував 281 випадок порушень свободи слова, що незначно більше, ніж минулого року (у 2016 році – 264 випадків, у 2015 році – 310 випадків, у 2014 році – 995 випадків).",
+    "section": "вступ",
+    "extracted_at": "2026-11-28",
+    "verification": "auto_extracted",
+    "computed": false,
+    "infographic": null
+   }
+  },
+  {
+   "year": 2016,
+   "total": 264,
+   "status": "stated_in_later_report",
+   "evidence": {
+    "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+    "fragment": "У 2017 році на неокупованій території України ІМІ зафіксував 281 випадок порушень свободи слова, що незначно більше, ніж минулого року (у 2016 році – 264 випадків, у 2015 році – 310 випадків, у 2014 році – 995 випадків).",
+    "section": "вступ",
+    "extracted_at": "2026-11-28",
+    "verification": "auto_extracted",
+    "computed": false,
+    "infographic": null
+   }
+  }
  ]
 }

@@ -534,7 +534,23 @@ for key, rx, label, kind, mcat in X.CATS:
 
 # ---------------- запис ----------------
 dump("monthly-reports.json", {"generated": TODAY, "count": len(monthly), "reports": monthly})
-dump("annual-reports.json", {"generated": TODAY, "reports": annual, "checks_vs_monthly": annual_checks})
+hist = []
+a17 = next((a for a in annual if a["period"] == "2017" and "total" in a["figures"]), None)
+if a17:
+    for y in ("2014", "2015", "2016"):
+        f = a17["figures"].get("ref_" + y)
+        if f and f["value"] is not None:
+            hist.append({"year": int(y), "total": f["value"], "status": "stated_in_later_report", "evidence": f["evidence"]})
+a18 = next((a for a in annual if a["period"] == "2018"), None)
+for y, v in ((2012, 324), (2013, 496)):
+    hist.append({"year": y, "total": v, "status": "stated_in_later_report",
+                 "evidence": {"url": a18["url"] if a18 else None, "fragment": f"Графік «Динаміка свободи слова в роках» на інфографіці річного підсумку 2018 року: {y} — {v}",
+                              "section": "інфографіка", "extracted_at": TODAY, "verification": "manual", "computed": False,
+                              "infographic": "infographics/2018/2018_annual_uk_barometr_2018.png"},
+                 "note": "Прочитано з інфографіки вручну; у тексті звітів цього числа немає"})
+hist.sort(key=lambda h: h["year"])
+dump("annual-reports.json", {"generated": TODAY, "reports": annual, "checks_vs_monthly": annual_checks,
+                             "annual_totals_from_later_sources": hist})
 dump("coverage.json", coverage)
 dump("sources.json", {"generated": TODAY, "count": len(sources), "sources": sources})
 dump("category-mapping.json", {"generated": TODAY, "note": "Нормалізовані назви — робоча класифікація дослідження, не офіційна методологія ІМІ. Оригінальні назви збережено.", "categories": mapping})
@@ -565,37 +581,7 @@ with open(ROOT / "summary.csv", "w", newline="", encoding="utf-8-sig") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
     w.writeheader()
     w.writerows(rows)
-try:
-    from openpyxl import Workbook
-    from openpyxl.styles import Font, PatternFill, Alignment
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Місячні звіти"
-    ws.append(list(rows[0].keys()))
-    for rr in rows:
-        ws.append(list(rr.values()))
-    for c in ws[1]:
-        c.font = Font(bold=True, color="FFFFFF")
-        c.fill = PatternFill("solid", fgColor="0B3563")
-        c.alignment = Alignment(wrap_text=True, vertical="top")
-    ws.freeze_panes = "B2"
-    for col, wdt in zip("ABCDEFGHIJKLMNOPQRSTU", (9, 6, 7, 9, 22, 12, 12, 8, 18, 12, 18, 10, 16, 16, 12, 10, 14, 40, 60)):
-        ws.column_dimensions[col].width = wdt
-    ws2 = wb.create_sheet("Річні звірки")
-    ws2.append(["період", "показник", "річне число ІМІ", "сума місяців", "статус", "url"])
-    for a in annual_checks:
-        ws2.append([a["period"], a["field"], a["annual_value"], a["monthly_sum"], a["status"], a["url"]])
-    for c in ws2[1]:
-        c.font = Font(bold=True)
-    ws3 = wb.create_sheet("Покриття")
-    ws3.append(["рік"] + [MONTH_LABEL[i] for i in range(1, 13)])
-    for y, d in cov_years.items():
-        ws3.append([int(y)] + [d["months"][str(i)]["status"] for i in range(1, 13)])
-    for c in ws3[1]:
-        c.font = Font(bold=True)
-    wb.save(ROOT / "summary.xlsx")
-except ImportError:
-    pass
+# summary.xlsx будує окремий скрипт tools/report_xlsx.py
 
 print("monthly", len(monthly), "annual", len(annual), "cases", len(cases), "rc", len(rc), "sources", len(sources))
 print("completeness", Counter(m["completeness"] for m in monthly if not m.get("duplicate_of")))

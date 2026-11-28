@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-28",
- "note": "Оригінали не змінювалися. Файли інфографік збережено лише в локальному кеші дослідження для контрольних сум; у репозиторій вони не потрапляють, доки ІМІ не підтвердить права на повторну публікацію.",
+ "note": "Інфографіку скопійовано в infographics/ байт у байт, як на сайті ІМІ (для 11 зменшених копій — повнорозмірний оригінал з медіатеки). Контрольна сума SHA-256 збігається з файлом на сайті на дату завантаження.",
  "count": 431,
  "items": [
   {
@@ -37,7 +37,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3250",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7114265,
    "sha256": "e7f2cd8701436c1f7ade4f577245e4af8e3962baea6054d2455d5f5c7f36bb44",
    "pixel_size": [
@@ -45,7 +45,9 @@
     3250
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/e7f2cd8701436c1f.png"
+   "local_cache": ".cache/media/e7f2cd8701436c1f.png",
+   "repo_path": "infographics/2026/2026-10_uk_barometer_october_26-1.png",
+   "period_label": "2026-10"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/10/cover-480.png",
@@ -121,7 +123,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4029",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 5591910,
    "sha256": "b6a862a364cfb8a435536c00e8dc2e5250000cd70151bf48501732c6152084d6",
    "pixel_size": [
@@ -129,7 +131,9 @@
     4029
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/b6a862a364cfb8a4.jpg"
+   "local_cache": ".cache/media/b6a862a364cfb8a4.jpg",
+   "repo_path": "infographics/2026/2026-09_uk_barometer_september_26.jpg",
+   "period_label": "2026-09"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/09/cover-454.png",
@@ -205,7 +209,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4029",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 5566365,
    "sha256": "869e76c4268dc5ccc3ccb81c076d5d7103b47d420cb21c370830d90a695e49ec",
    "pixel_size": [
@@ -213,7 +217,9 @@
     4029
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/869e76c4268dc5cc.jpg"
+   "local_cache": ".cache/media/869e76c4268dc5cc.jpg",
+   "repo_path": "infographics/2026/2026-08_uk_barometer_august_26.jpg",
+   "period_label": "2026-08"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/08/cover-433.png",
@@ -269,7 +275,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3267",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 4212209,
    "sha256": "2eb088016745202203f5b14ec675fbbcd637bd645b6a22389eea7eee6be7326c",
    "pixel_size": [
@@ -277,7 +283,9 @@
     3267
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/2eb0880167452022.jpg"
+   "local_cache": ".cache/media/2eb0880167452022.jpg",
+   "repo_path": "infographics/2026/2026-07_uk_barometer_july_26.jpg",
+   "period_label": "2026-07"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/07/cover-412-1024x581.png",
@@ -333,7 +341,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4029",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 5922532,
    "sha256": "fd4ffee540e1c9581eb3423e9a91bb0188e0f92b24ae6f50d926804b176894c0",
    "pixel_size": [
@@ -341,7 +349,9 @@
     4029
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/fd4ffee540e1c958.jpg"
+   "local_cache": ".cache/media/fd4ffee540e1c958.jpg",
+   "repo_path": "infographics/2026/2026-06_uk_barometer_june_26.jpg",
+   "period_label": "2026-06"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/06/4-roky-i-4-misyatsi-povnomasshtabnoyi-vijny.jpg",
@@ -377,7 +387,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4029",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 4443152,
    "sha256": "9462a78081e4b6b090afa106ac2fb2df57f86c0720f843329e79ca711f36092b",
    "pixel_size": [
@@ -385,7 +395,9 @@
     4029
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/9462a78081e4b6b0.jpg"
+   "local_cache": ".cache/media/9462a78081e4b6b0.jpg",
+   "repo_path": "infographics/2026/2026-05_uk_barometer_may_26.jpg",
+   "period_label": "2026-05"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/05/4-roky-i-3-misyatsi-povnomasshtabnoyi-vijny-1-573x1024.jpg",
@@ -421,7 +433,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3250",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7343947,
    "sha256": "2b062a64d77cf0324f1ef6ca3f467c7bfaab332f1c6f9d13ee71243c1a05570d",
    "pixel_size": [
@@ -429,7 +441,9 @@
     3250
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/2b062a64d77cf032.png"
+   "local_cache": ".cache/media/2b062a64d77cf032.png",
+   "repo_path": "infographics/2026/2026-04_uk_barometer_april_26.png",
+   "period_label": "2026-04"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/04/4-roky-i-2-misyatsi-povnomasshtabnoyi-vijny.jpg",
@@ -465,7 +479,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4600",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 5050609,
    "sha256": "da6076c94dd1cf87b6860066168b1041e157ac89f9d624383bef16f9bf830db3",
    "pixel_size": [
@@ -473,7 +487,9 @@
     4600
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/da6076c94dd1cf87.jpg"
+   "local_cache": ".cache/media/da6076c94dd1cf87.jpg",
+   "repo_path": "infographics/2026/2026-03_uk_barometer_march_26-1.jpg",
+   "period_label": "2026-03"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/03/4-roky-i-1-misyats-povnomasshtabnoyi-vijny.jpg",
@@ -509,7 +525,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3954",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9782469,
    "sha256": "c6fe2d8ea5c8d6aebb4dc710b3031e454b94f33230938425d22d2473d72c7d1e",
    "pixel_size": [
@@ -517,7 +533,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/c6fe2d8ea5c8d6ae.png"
+   "local_cache": ".cache/media/c6fe2d8ea5c8d6ae.png",
+   "repo_path": "infographics/2026/2026-02_uk_barometer_february_26-1.png",
+   "period_label": "2026-02"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/02/4-roky-povnomasshtabnoyi-vijny.jpg",
@@ -553,7 +571,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3954",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9937053,
    "sha256": "5c448235850c0f627343e264272b35a20e905702326814e149ef4e27f24fbd71",
    "pixel_size": [
@@ -561,7 +579,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/5c448235850c0f62.png"
+   "local_cache": ".cache/media/5c448235850c0f62.png",
+   "repo_path": "infographics/2026/2026-01_uk_barometer_january_26.png",
+   "period_label": "2026-01"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/02/shyrokomasshtabne-vtorgnennya-rosiyi-v-ukrayinu-1.jpg",
@@ -617,7 +637,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3364",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7935795,
    "sha256": "fee1f2fb75594935fb6ba5d4b827a0ef4590f3e06e64da176f3ab8cf3f90c152",
    "pixel_size": [
@@ -625,7 +645,9 @@
     3364
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/fee1f2fb75594935.png"
+   "local_cache": ".cache/media/fee1f2fb75594935.png",
+   "repo_path": "infographics/2025/2025-12_uk_barometer_december_25.png",
+   "period_label": "2025-12"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2025/12/image-45.jpeg",
@@ -661,7 +683,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3954",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9586824,
    "sha256": "b532f003ecbff8933bb4fef80bdd811fb89d1e4f8520c5fb245eed90f1e510da",
    "pixel_size": [
@@ -669,7 +691,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/b532f003ecbff893.png"
+   "local_cache": ".cache/media/b532f003ecbff893.png",
+   "repo_path": "infographics/2025/2025-11_uk_barometer_november_25.png",
+   "period_label": "2025-11"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2025/11/shyrokomasshtabne-vtorgnennya-rosiyi-v-ukrayinu.jpg",
@@ -705,7 +729,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4683",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 4620805,
    "sha256": "043bd871b47494c7be3dec34c93991bccfc5d3937f8c0578e475b7f91210fbf2",
    "pixel_size": [
@@ -713,7 +737,9 @@
     4683
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/043bd871b47494c7.jpg"
+   "local_cache": ".cache/media/043bd871b47494c7.jpg",
+   "repo_path": "infographics/2025/2025-10_uk_barometer_october_25.jpg",
+   "period_label": "2025-10"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2025/10/shyrokomasshtabne-vtorgnennya-rosiyi-v-ukrayinu-1.png",
@@ -749,7 +775,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3248",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7663483,
    "sha256": "d8106eb62f60ae82d9a57df2a2031b9b865cebf6ffa4e03dae94994238fef2ce",
    "pixel_size": [
@@ -757,7 +783,9 @@
     3248
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/d8106eb62f60ae82.png"
+   "local_cache": ".cache/media/d8106eb62f60ae82.png",
+   "repo_path": "infographics/2025/2025-09_uk_barometer_september_25.png",
+   "period_label": "2025-09"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2025/09/shyrokomasshtabne-vtorgnennya-rosiyi-v-ukrayinu-2.png",
@@ -793,7 +821,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3213",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7318934,
    "sha256": "c47009c12f7839aae8b64fb5629d5e5b1c6e40be978b5a5b83e311336e835d63",
    "pixel_size": [
@@ -801,7 +829,9 @@
     3213
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/c47009c12f7839aa.png"
+   "local_cache": ".cache/media/c47009c12f7839aa.png",
+   "repo_path": "infographics/2025/2025-08_uk_barometer_august_25.png",
+   "period_label": "2025-08"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2025/08/shyrokomasshtabne-vtorgnennya-rosiyi-v-ukrayinu-1.avif",
@@ -857,7 +887,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 8545748,
    "sha256": "5008fc41c35b22d940d8e01afc2fe459e9144476642e40c714596fb848d62e6b",
    "pixel_size": [
@@ -865,7 +895,9 @@
     3363
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/5008fc41c35b22d9.png"
+   "local_cache": ".cache/media/5008fc41c35b22d9.png",
+   "repo_path": "infographics/2025/2025-07_uk_68920cecd6f63-barometer-july-25.png",
+   "period_label": "2025-07"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/07/22/687f5b7c5bd31-shyrokomasshtabne-vtorgnennya-rosii-v-ukrai-nu.png",
@@ -901,7 +933,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9649374,
    "sha256": "ece536303de362dc83adf15a92a9b6701a6f74600232992e1429f74ad48c0335",
    "pixel_size": [
@@ -909,7 +941,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/ece536303de362dc.png"
+   "local_cache": ".cache/media/ece536303de362dc.png",
+   "repo_path": "infographics/2025/2025-06_uk_686537fbeb3e5-barometer-june-25.png",
+   "period_label": "2025-06"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/06/23/68595fcc0ecca-shyrokomasshtabne-vtorgnennya-rosii-v-ukrai-nu.png",
@@ -945,7 +979,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9658918,
    "sha256": "7edbc002ff76860ee357b852459b54a0fe58c94f9ca56e53c0770604b99e9145",
    "pixel_size": [
@@ -953,7 +987,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/7edbc002ff76860e.png"
+   "local_cache": ".cache/media/7edbc002ff76860e.png",
+   "repo_path": "infographics/2025/2025-05_uk_684293d9c26af-barometer-may-25.png",
+   "period_label": "2025-05"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/05/23/683072857abfb-shyrokomasshtabne-vtorgnennya-rosii-v-ukrai-nu-1.png",
@@ -989,7 +1025,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7593862,
    "sha256": "c8ad7596d25a08e6352f9daa167d658f2f806466fc7e7fb787e73bcc12b2980b",
    "pixel_size": [
@@ -997,7 +1033,9 @@
     3240
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/c8ad7596d25a08e6.png"
+   "local_cache": ".cache/media/c8ad7596d25a08e6.png",
+   "repo_path": "infographics/2025/2025-04_uk_681320ffedbe8-barometer-april-25.png",
+   "period_label": "2025-04"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/04/23/6808dc289160a-shyrokomasshtabne-vtorgnennya-rosii-v-ukrai-nu.png",
@@ -1033,7 +1071,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 4570705,
    "sha256": "d03a2299435f7810f08b6d0af1887de5cffd71ab17a33ecc9033893b362d4c7b",
    "pixel_size": [
@@ -1041,7 +1079,9 @@
     3240
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/d03a2299435f7810.jpg"
+   "local_cache": ".cache/media/d03a2299435f7810.jpg",
+   "repo_path": "infographics/2025/2025-03_uk_67ef96a71b40c-barometer-march-25-1.jpg",
+   "period_label": "2025-03"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/03/24/67e136176ab89-shyrokomasshtabne-vtorgnennya-rosii-v-ukrai-nu.png",
@@ -1117,7 +1157,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2664376,
    "sha256": "4cc5fb6549054f81eb7dfc948f12d7f3fe75163d4bd7b7eab95722cbbcb9f936",
    "pixel_size": [
@@ -1125,7 +1165,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/4cc5fb6549054f81.jpg"
+   "local_cache": ".cache/media/4cc5fb6549054f81.jpg",
+   "repo_path": "infographics/2025/2025-01_uk_67a479946310c-barometr-sichen-2025.jpg",
+   "period_label": "2025-01"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/01/24/67935b0c836cb-imi-ruscrimes-2years-of-war-ukr.png",
@@ -1161,7 +1203,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1942753,
    "sha256": "8cb6672c5ed75336cd145bfd6606bb8012c022a1e631157cefd4f6e6725228bd",
    "pixel_size": [
@@ -1169,7 +1211,9 @@
     2122
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/8cb6672c5ed75336.png"
+   "local_cache": ".cache/media/8cb6672c5ed75336.png",
+   "repo_path": "infographics/2024/2024_annual_uk_6781227c5fda7-barometr-svobody-slova-2024.png",
+   "period_label": "2024_annual"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/01/08/677e3bd796cac-barometr-gruden-2024.jpg",
@@ -1185,7 +1229,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2925243,
    "sha256": "a84b38df1e8bdbab3924ba84abb6921dcc84d87721aa21ed1165fa52e59f5a06",
    "pixel_size": [
@@ -1193,7 +1237,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a84b38df1e8bdbab.jpg"
+   "local_cache": ".cache/media/a84b38df1e8bdbab.jpg",
+   "repo_path": "infographics/2024/2024-12_uk_677e3bd796cac-barometr-gruden-2024.jpg",
+   "period_label": "2024-12"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/12/24/676a73e5c7343-imi-ruscrimes-2years-of-war-ukr.png",
@@ -1229,7 +1275,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2878088,
    "sha256": "033d2769d9f6ebb022f78dbbdfe00ea479a510a678696e06cb9411f97e5e0e9b",
    "pixel_size": [
@@ -1237,7 +1283,9 @@
     2758
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/033d2769d9f6ebb0.jpg"
+   "local_cache": ".cache/media/033d2769d9f6ebb0.jpg",
+   "repo_path": "infographics/2024/2024-11_uk_6750b4c671a22-barometr-lystopad-2024.jpg",
+   "period_label": "2024-11"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/11/22/674098464b4db-imi-ruscrimes-2years-of-war-ukr.png",
@@ -1293,7 +1341,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3539003,
    "sha256": "74829d40ba8c9de8ea7718376a5bfa08f8aba7eac8dee43569cc68e1bcb2096d",
    "pixel_size": [
@@ -1301,7 +1349,9 @@
     3234
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/74829d40ba8c9de8.jpg"
+   "local_cache": ".cache/media/74829d40ba8c9de8.jpg",
+   "repo_path": "infographics/2024/2024-10_uk_672c7977b85db-barometr-zhovten-2024.jpg",
+   "period_label": "2024-10"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/11/04/6728c2e4dd776-112-zhurnalistiv-pobuvaly-u-poloni-spysok.jpeg",
@@ -1357,7 +1407,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3213181,
    "sha256": "24e351a77e06502834c2cf18d3ff85966fc917fd1c16d3bcc16d5d8f7d8cecff",
    "pixel_size": [
@@ -1365,7 +1415,9 @@
     2798
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/24e351a77e065028.jpg"
+   "local_cache": ".cache/media/24e351a77e065028.jpg",
+   "repo_path": "infographics/2024/2024-09_uk_66fd0060e307b-barometr-veresen-2025.jpg",
+   "period_label": "2024-09"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/09/24/66f266977ca1d-imi-ruscrimes-2years-of-war-ukr-2.png",
@@ -1401,7 +1453,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3610539,
    "sha256": "5e311a8b344fa019daf20a87194f648168fc24a28930ac8b52db3d0f650c903d",
    "pixel_size": [
@@ -1409,7 +1461,9 @@
     3234
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/5e311a8b344fa019.jpg"
+   "local_cache": ".cache/media/5e311a8b344fa019.jpg",
+   "repo_path": "infographics/2024/2024-08_uk_66d849ed1987a-barometr-serpen-2024.jpg",
+   "period_label": "2024-08"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/08/27/66cd964028e08-imi-ruscrimes-2years-of-war-ukr-1.png",
@@ -1445,7 +1499,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2961540,
    "sha256": "be8a5849c7ee3ff64c52f7b3a195650441e740d72b0839dc012713fbc47da6d0",
    "pixel_size": [
@@ -1453,7 +1507,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/be8a5849c7ee3ff6.jpg"
+   "local_cache": ".cache/media/be8a5849c7ee3ff6.jpg",
+   "repo_path": "infographics/2024/2024-07_uk_66accb577ac76-barometr-lypen-2024.jpg",
+   "period_label": "2024-07"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/07/23/669f8c9f4047e-imi-ruscrimes-2years-of-war-ukr-2.png",
@@ -1489,7 +1545,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2822384,
    "sha256": "558d48ff4ddb375115b7a8fc05d7cbfa72df9ad8257e1a5447ff8d5a3af2c8e2",
    "pixel_size": [
@@ -1497,7 +1553,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/558d48ff4ddb3751.jpg"
+   "local_cache": ".cache/media/558d48ff4ddb3751.jpg",
+   "repo_path": "infographics/2024/2024-06_uk_668be46a8daa8-barometr-cherven-2024.jpg",
+   "period_label": "2024-06"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/06/22/6676a4dfe3e47-imi-ruscrimes-2years-of-war-ukr.png",
@@ -1533,7 +1591,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3139063,
    "sha256": "737e487adf8dd171f8e0f1d1a94919a0d00664ae433682c6965f82a93fe7cc90",
    "pixel_size": [
@@ -1541,7 +1599,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/737e487adf8dd171.jpg"
+   "local_cache": ".cache/media/737e487adf8dd171.jpg",
+   "repo_path": "infographics/2024/2024-05_uk_6661654db6ee3-barometr-traven.jpg",
+   "period_label": "2024-05"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/05/23/664f87d1a9693-imi-ruscrimes-2years-of-war-ukr-4.png",
@@ -1617,7 +1677,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2807441,
    "sha256": "7f1d9ad52232043203944e12afc006e5c7a419b7297b30d8a6a3169c02d958d7",
    "pixel_size": [
@@ -1625,7 +1685,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/7f1d9ad522320432.jpg"
+   "local_cache": ".cache/media/7f1d9ad522320432.jpg",
+   "repo_path": "infographics/2024/2024-03_uk_660fa7483714e-barometr-berezen-2024.jpg",
+   "period_label": "2024-03"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/03/23/65feee0875825-imi-ruscrimes-2years-of-war-ukr.png",
@@ -1661,7 +1723,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 6350700,
    "sha256": "a8230c5df6bcf1ff7b1a843766f1f78d9179f22a181033c65f6da043b44777bd",
    "pixel_size": [
@@ -1669,7 +1731,9 @@
     4050
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a8230c5df6bcf1ff.jpg"
+   "local_cache": ".cache/media/a8230c5df6bcf1ff.jpg",
+   "repo_path": "infographics/2024/2024-02_uk_65f0584cb6ac0-barometr-lyutyj-2024.jpg",
+   "period_label": "2024-02"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/02/22/65d798755769a-imi-ruscrimes-2years-of-war-ukr.png",
@@ -1705,7 +1769,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 21133835,
    "sha256": "88936622ebfe606033a4d0b61b1f4e69596026cfb19f09f9b9da03816f219741",
    "pixel_size": [
@@ -1713,7 +1777,9 @@
     10182
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/88936622ebfe6060.jpg"
+   "local_cache": ".cache/media/88936622ebfe6060.jpg",
+   "repo_path": "infographics/2024/2024-01_uk_65f1a285d1310-barometr-sichen-24.jpg",
+   "period_label": "2024-01"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/02/21/65d6571504e40-imi-january-ruscrime2024-ukr.png",
@@ -2029,7 +2095,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2453852,
    "sha256": "81de2adbb0d48164141c5b8cc1b56ef85542a4dcefce9921f37876b3d95fbb41",
    "pixel_size": [
@@ -2037,7 +2103,9 @@
     2200
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/81de2adbb0d48164.png"
+   "local_cache": ".cache/media/81de2adbb0d48164.png",
+   "repo_path": "infographics/2023/2023-06_uk_64a408dd1a3eb-barometr-svobody-slova-4.png",
+   "period_label": "2023-06"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2023/06/23/649548daf0aa4-imi-june-ruscrime2023-ukr.png",
@@ -2073,7 +2141,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2417644,
    "sha256": "aa9eed552438d972340faf17ed648257c0ef620d14d23cf2638b441208a2fd22",
    "pixel_size": [
@@ -2081,7 +2149,9 @@
     2200
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/aa9eed552438d972.png"
+   "local_cache": ".cache/media/aa9eed552438d972.png",
+   "repo_path": "infographics/2023/2023-05_uk_647de239e0567-barometr-svobody-slova.png",
+   "period_label": "2023-05"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2023/05/23/646cb6674ef06-imi-may-ruscrime2023-ukr.png",
@@ -2277,7 +2347,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 251637,
    "sha256": "1fba2dff5462b483a2c6cc86974b611d44069f1ca436d33e70abf6230cacc670",
    "pixel_size": [
@@ -2285,7 +2355,9 @@
     2299
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/1fba2dff5462b483.png"
+   "local_cache": ".cache/media/1fba2dff5462b483.png",
+   "repo_path": "infographics/2022/2022_annual_uk_63bbce2750830-imi-barometer-year-2022.png",
+   "period_label": "2022_annual"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2023/01/09/63bbce267b6e3-imi-brmtr-december-2022.png",
@@ -2821,7 +2893,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 128847,
    "sha256": "9e66886ddbbf60678412657220448f1cea5ed49ce56570e662c9d0cae0127c88",
    "pixel_size": [
@@ -2829,7 +2901,9 @@
     1692
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/9e66886ddbbf6067.png"
+   "local_cache": ".cache/media/9e66886ddbbf6067.png",
+   "repo_path": "infographics/2021/2021-08_uk_61deb33a948ae-barometr-serpen-2021.png",
+   "period_label": "2021-08"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2021/08/03/61090e7f1fda4-imi-barometr-july-2021.png",
@@ -2845,7 +2919,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 132056,
    "sha256": "2f9f1f2ea8286a81b2cb70d00f6cecd2d9433c96903a81e453043d767450dd02",
    "pixel_size": [
@@ -2853,7 +2927,9 @@
     1691
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/2f9f1f2ea8286a81.png"
+   "local_cache": ".cache/media/2f9f1f2ea8286a81.png",
+   "repo_path": "infographics/2021/2021-07_uk_61090e7f1fda4-imi-barometr-july-2021.png",
+   "period_label": "2021-07"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/01/12/61dea63fc1bc5-imi-barometr-june-2021.png",
@@ -2869,7 +2945,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 121911,
    "sha256": "4dbb2df2acefbd97e0c9dd7f56dac5f3aad86ab60ec713d85897d60f2a5c62b8",
    "pixel_size": [
@@ -2877,7 +2953,9 @@
     1517
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/4dbb2df2acefbd97.png"
+   "local_cache": ".cache/media/4dbb2df2acefbd97.png",
+   "repo_path": "infographics/2021/2021-06_uk_61dea63fc1bc5-imi-barometr-june-2021.png",
+   "period_label": "2021-06"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/01/11/61dda7c3b1fff-brmtr-may-2021.png",
@@ -2913,7 +2991,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 143164,
    "sha256": "1c67c35569d9cef36bec843e6c4d5026c8a3677fe035d48c777d3792180d51fd",
    "pixel_size": [
@@ -2921,7 +2999,9 @@
     1691
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/1c67c35569d9cef3.png"
+   "local_cache": ".cache/media/1c67c35569d9cef3.png",
+   "repo_path": "infographics/2021/2021-04_uk_6093c5a2e064f-imi-barometr-april-2021.png",
+   "period_label": "2021-04"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/01/11/61dda4758f324-brmtr-march-2021.png",
@@ -2957,7 +3037,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 113395,
    "sha256": "24e6471c057333901c5cff74c63ec187200e4335c82ce2d1391ba668f433bc89",
    "pixel_size": [
@@ -2965,7 +3045,9 @@
     924
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/24e6471c05733390.png"
+   "local_cache": ".cache/media/24e6471c05733390.png",
+   "repo_path": "infographics/2021/2021-02_uk_61dea568a55f7-barometr-lyutyj2021.png",
+   "period_label": "2021-02"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/01/12/61dea568dcfef-barometr-sichen-2021.png",
@@ -2981,7 +3063,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 109046,
    "sha256": "d285f220d0f85e2870973c1f86bbe70fb2001fe725eda2f2eb016b55ced243c4",
    "pixel_size": [
@@ -2989,7 +3071,9 @@
     895
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/d285f220d0f85e28.png"
+   "local_cache": ".cache/media/d285f220d0f85e28.png",
+   "repo_path": "infographics/2021/2021-01_uk_61dea568dcfef-barometr-sichen-2021.png",
+   "period_label": "2021-01"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2021/01/12/5ffdf584a06dc-138735834-3136183586608164-2156267432326131049-n.jpg",
@@ -3025,7 +3109,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 411770,
    "sha256": "b4a1948d08807a20b0637513480f5b45358f8db89ed234c9956413f8e3573ad8",
    "pixel_size": [
@@ -3033,7 +3117,9 @@
     1415
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/b4a1948d08807a20.jpg"
+   "local_cache": ".cache/media/b4a1948d08807a20.jpg",
+   "repo_path": "infographics/2020/2020_annual_uk_5fe9c3e477cb8-barometr-richnyj-2020.jpg",
+   "period_label": "2020_annual"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/12/04/5fca48fc0d94c-barometr-lystopad-2020.jpg",
@@ -3049,7 +3135,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 132044,
    "sha256": "4a432d94b74a7aa9d8e16412a06c7e2e5c07561d44c7a93b23c0a59173600694",
    "pixel_size": [
@@ -3057,7 +3143,9 @@
     681
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/4a432d94b74a7aa9.jpg"
+   "local_cache": ".cache/media/4a432d94b74a7aa9.jpg",
+   "repo_path": "infographics/2020/2020-11_uk_5fca48fc0d94c-barometr-lystopad-2020.jpg",
+   "period_label": "2020-11"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/12/04/5fca4bce5135c-barometr-lystopad-2020-regiony.jpg",
@@ -3073,7 +3161,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 242231,
    "sha256": "c6121898035ab49bde995e615f443801b7a97efc760014274f999e62e0b00299",
    "pixel_size": [
@@ -3081,7 +3169,9 @@
     659
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/c6121898035ab49b.jpg"
+   "local_cache": ".cache/media/c6121898035ab49b.jpg",
+   "repo_path": "infographics/2020/2020-11_uk_5fca4bce5135c-barometr-lystopad-2020-regiony.jpg",
+   "period_label": "2020-11"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/11/04/5fa24bae27fa2-barometr-zhovten-2020-03.jpg",
@@ -3097,7 +3187,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 829778,
    "sha256": "7526a0c7153eae093f8407eda957ebd3a9334e68f49beee82d798bea9e937583",
    "pixel_size": [
@@ -3105,7 +3195,9 @@
     2591
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/7526a0c7153eae09.jpg"
+   "local_cache": ".cache/media/7526a0c7153eae09.jpg",
+   "repo_path": "infographics/2020/2020-10_uk_5fa24bae27fa2-barometr-zhovten-2020-03.jpg",
+   "period_label": "2020-10"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/10/06/5f7c45a9b8fe1-barometer-2020-september.png",
@@ -3121,7 +3213,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "800",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 240007,
    "sha256": "f0c248d0d0bbf838ce9c1b4e160414d30cf60210584404c762e43b13fcfd611a",
    "pixel_size": [
@@ -3129,7 +3221,9 @@
     2068
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/f0c248d0d0bbf838.png"
+   "local_cache": ".cache/media/f0c248d0d0bbf838.png",
+   "repo_path": "infographics/2020/2020-09_uk_5f7c45a9b8fe1-barometer-2020-september.png",
+   "period_label": "2020-10-06_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/10/06/5f7c45a9b8fe1-barometer-2020-september.png",
@@ -3145,7 +3239,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "800",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 240007,
    "sha256": "f0c248d0d0bbf838ce9c1b4e160414d30cf60210584404c762e43b13fcfd611a",
    "pixel_size": [
@@ -3153,7 +3247,9 @@
     2068
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/f0c248d0d0bbf838.png"
+   "local_cache": ".cache/media/f0c248d0d0bbf838.png",
+   "repo_path": "infographics/2020/2020-09_uk_5f7c45a9b8fe1-barometer-2020-september.png",
+   "period_label": "2020-09"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/10/06/5f7c3f6135fbb-barometer-2020-august-upd.png",
@@ -3169,7 +3265,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 316658,
    "sha256": "5169e7017523e1ef715ca04e2e805e02f26eed38cbd6229fe44b9e3368070851",
    "pixel_size": [
@@ -3177,7 +3273,9 @@
     2481
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/5169e7017523e1ef.png"
+   "local_cache": ".cache/media/5169e7017523e1ef.png",
+   "repo_path": "infographics/2020/2020-08_uk_5f7c3f6135fbb-barometer-2020-august-upd.png",
+   "period_label": "2020-10-06_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/10/06/5f7c3f6135fbb-barometer-2020-august-upd.png",
@@ -3193,7 +3291,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 316658,
    "sha256": "5169e7017523e1ef715ca04e2e805e02f26eed38cbd6229fe44b9e3368070851",
    "pixel_size": [
@@ -3201,7 +3299,9 @@
     2481
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/5169e7017523e1ef.png"
+   "local_cache": ".cache/media/5169e7017523e1ef.png",
+   "repo_path": "infographics/2020/2020-08_uk_5f7c3f6135fbb-barometer-2020-august-upd.png",
+   "period_label": "2020-08"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/08/04/5f294ef981006-barometer-2020-july.png",
@@ -3217,7 +3317,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": "905",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 209905,
    "sha256": "731e90a4ef05519e0798efc4bcfa41590301fbc14620139510712d091c9a94c4",
    "pixel_size": [
@@ -3225,7 +3325,9 @@
     1900
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/731e90a4ef05519e.png"
+   "local_cache": ".cache/media/731e90a4ef05519e.png",
+   "repo_path": "infographics/2020/2020-07_uk_5f294ef981006-barometer-2020-july.png",
+   "period_label": "2020-08-05_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/08/04/5f294ef981006-barometer-2020-july.png",
@@ -3241,7 +3343,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": "905",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 209905,
    "sha256": "731e90a4ef05519e0798efc4bcfa41590301fbc14620139510712d091c9a94c4",
    "pixel_size": [
@@ -3249,7 +3351,9 @@
     1900
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/731e90a4ef05519e.png"
+   "local_cache": ".cache/media/731e90a4ef05519e.png",
+   "repo_path": "infographics/2020/2020-07_uk_5f294ef981006-barometer-2020-july.png",
+   "period_label": "2020-07"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/07/03/5eff36dfd34a7-barometr-2-quarter-2020.png",
@@ -3265,7 +3369,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 408162,
    "sha256": "eaed263667df801e9eb504d202bf67ca2fdb48f1d63bf1a43983ad3abfb1b7cd",
    "pixel_size": [
@@ -3273,7 +3377,9 @@
     1357
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/eaed263667df801e.png"
+   "local_cache": ".cache/media/eaed263667df801e.png",
+   "repo_path": "infographics/2020/2020-H1_interim_uk_5eff36dfd34a7-barometr-2-quarter-2020.png",
+   "period_label": "2020-H1_interim"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/07/03/5eff351f7955e-barometer-2020-june.png",
@@ -3289,7 +3395,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 308332,
    "sha256": "0f0f632505eef40200387a820a1c20750f2467e6c13c5b705eb60eadc7d52d2a",
    "pixel_size": [
@@ -3297,7 +3403,9 @@
     2481
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/0f0f632505eef402.png"
+   "local_cache": ".cache/media/0f0f632505eef402.png",
+   "repo_path": "infographics/2020/2020-06_uk_5eff351f7955e-barometer-2020-june.png",
+   "period_label": "2020-06"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/06/23/5ef1400a4adad-kar-por-23-06-2020.png",
@@ -3333,7 +3441,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "735",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 227273,
    "sha256": "99eb7da12f4c90df8b56953b81e221ea198c94974c1d46069f7fb3d7d9de6238",
    "pixel_size": [
@@ -3341,7 +3449,9 @@
     2000
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/99eb7da12f4c90df.png"
+   "local_cache": ".cache/media/99eb7da12f4c90df.png",
+   "repo_path": "infographics/2020/2020-05_uk_5ed8b70ba5864-barometer-2020-may-1.png",
+   "period_label": "2020-06-12_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/06/12/5ee37b31854ab-kar-por-12-06-2020.png",
@@ -3377,7 +3487,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "735",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 129086,
    "sha256": "c4edcd8a4935ed81580486ea0d637a50041ac04d288839f4524ca21773780eee",
    "pixel_size": [
@@ -3385,7 +3495,9 @@
     1272
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/c4edcd8a4935ed81.png"
+   "local_cache": ".cache/media/c4edcd8a4935ed81.png",
+   "repo_path": "infographics/2020/2020_interim_uk_5ec3fd04924f2-covid-barometr.png",
+   "period_label": "2020_interim"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/06/04/5ed8b70ba5864-barometer-2020-may-1.png",
@@ -3401,7 +3513,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "735",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 227273,
    "sha256": "99eb7da12f4c90df8b56953b81e221ea198c94974c1d46069f7fb3d7d9de6238",
    "pixel_size": [
@@ -3409,7 +3521,9 @@
     2000
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/99eb7da12f4c90df.png"
+   "local_cache": ".cache/media/99eb7da12f4c90df.png",
+   "repo_path": "infographics/2020/2020-05_uk_5ed8b70ba5864-barometer-2020-may-1.png",
+   "period_label": "2020-05"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/05/06/5eb2b1f86f6ec-barometer-2020-april.png",
@@ -3425,7 +3539,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "725",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 218921,
    "sha256": "87aa31409fbd2ebbebe1805a13c91d29aa63c2f159147a5aa661b773936430d6",
    "pixel_size": [
@@ -3433,7 +3547,9 @@
     1800
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/87aa31409fbd2ebb.png"
+   "local_cache": ".cache/media/87aa31409fbd2ebb.png",
+   "repo_path": "infographics/2020/2020-04_uk_5eb2b1f86f6ec-barometer-2020-april.png",
+   "period_label": "2020-05-07_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/05/06/5eb2b1f86f6ec-barometer-2020-april.png",
@@ -3449,7 +3565,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "725",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 218921,
    "sha256": "87aa31409fbd2ebbebe1805a13c91d29aa63c2f159147a5aa661b773936430d6",
    "pixel_size": [
@@ -3457,7 +3573,9 @@
     1800
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/87aa31409fbd2ebb.png"
+   "local_cache": ".cache/media/87aa31409fbd2ebb.png",
+   "repo_path": "infographics/2020/2020-04_uk_5eb2b1f86f6ec-barometer-2020-april.png",
+   "period_label": "2020-04"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/04/29/5ea964d7def8f-corona-count.png",
@@ -3493,7 +3611,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "735",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 226276,
    "sha256": "086fd7147a71ce8395540c67030e17db8ee3aa870717d858fdd3ee5bee84d15e",
    "pixel_size": [
@@ -3501,7 +3619,9 @@
     1800
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/086fd7147a71ce83.png"
+   "local_cache": ".cache/media/086fd7147a71ce83.png",
+   "repo_path": "infographics/2020/2020-Q1_quarterly_uk_5e8b291d532f3-barometr-i-q-2020.png",
+   "period_label": "2020-Q1_quarterly"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/04/06/5e8b5da7edf66-1.png",
@@ -3537,7 +3657,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "735",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 169049,
    "sha256": "a157d6955aac9f4eeef9dcdb1dbd8e1d1a3d969982984e1e29ca542c9e05fd7c",
    "pixel_size": [
@@ -3545,7 +3665,9 @@
     1601
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a157d6955aac9f4e.png"
+   "local_cache": ".cache/media/a157d6955aac9f4e.png",
+   "repo_path": "infographics/2020/2020-02_uk_5e61fd76caab0-barometer-2020-february.png",
+   "period_label": "2020-03-06_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/03/06/5e61fd76caab0-barometer-2020-february.png",
@@ -3561,7 +3683,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "735",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 169049,
    "sha256": "a157d6955aac9f4eeef9dcdb1dbd8e1d1a3d969982984e1e29ca542c9e05fd7c",
    "pixel_size": [
@@ -3569,7 +3691,9 @@
     1601
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a157d6955aac9f4e.png"
+   "local_cache": ".cache/media/a157d6955aac9f4e.png",
+   "repo_path": "infographics/2020/2020-02_uk_5e61fd76caab0-barometer-2020-february.png",
+   "period_label": "2020-02"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/02/10/5e4136e877055-barometer-2020-january-v3.png",
@@ -3585,7 +3709,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 512918,
    "sha256": "8721727c76b119d9e394f2fcbc160531f290b73e76a32b552f15b799c2322b05",
    "pixel_size": [
@@ -3593,7 +3717,9 @@
     1920
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/8721727c76b119d9.png"
+   "local_cache": ".cache/media/8721727c76b119d9.png",
+   "repo_path": "infographics/2020/2020-01_uk_5e4136e877055-barometer-2020-january-v3.png",
+   "period_label": "2020-02-10_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/02/10/5e4136e877055-barometer-2020-january-v3.png",
@@ -3609,7 +3735,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 512918,
    "sha256": "8721727c76b119d9e394f2fcbc160531f290b73e76a32b552f15b799c2322b05",
    "pixel_size": [
@@ -3617,7 +3743,9 @@
     1920
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/8721727c76b119d9.png"
+   "local_cache": ".cache/media/8721727c76b119d9.png",
+   "repo_path": "infographics/2020/2020-01_uk_5e4136e877055-barometer-2020-january-v3.png",
+   "period_label": "2020-01"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/01/15/5e1f673b7d1fe-infografika-richna-2019.png",
@@ -3653,7 +3781,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 243566,
    "sha256": "aa980368350ff0e4f411f77c2c4195a647ab19e7b51b3ca8fd8d45d45a7418da",
    "pixel_size": [
@@ -3661,7 +3789,9 @@
     1075
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/aa980368350ff0e4.png"
+   "local_cache": ".cache/media/aa980368350ff0e4.png",
+   "repo_path": "infographics/2019/2019-12_uk_5e1d971948b77-barometr-december-2019.png",
+   "period_label": "2019-12"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2019/12/05/5de8c68bd88d5-barometr-november-2019.png",
@@ -3677,7 +3807,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "745",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 318765,
    "sha256": "d77f2df222fd51a9f8616841aa0eb26f97889cf620365ea57f48cadbcb07e1aa",
    "pixel_size": [
@@ -3685,7 +3815,9 @@
     1075
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/d77f2df222fd51a9.png"
+   "local_cache": ".cache/media/d77f2df222fd51a9.png",
+   "repo_path": "infographics/2019/2019-11_uk_5de8c68bd88d5-barometr-november-2019.png",
+   "period_label": "2019-11"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2019/11/07/5dc4296fed941-barometr-october-2019.png",
@@ -3701,7 +3833,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "735",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 282362,
    "sha256": "ed57654e27d22f48fded91e2fb55284f17aeac1ef1d53e6473c48253e3aeec52",
    "pixel_size": [
@@ -3709,7 +3841,9 @@
     1075
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/ed57654e27d22f48.png"
+   "local_cache": ".cache/media/ed57654e27d22f48.png",
+   "repo_path": "infographics/2019/2019-10_uk_5dc4296fed941-barometr-october-2019.png",
+   "period_label": "2019-10"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2019/10/03/5d95bb4e31952-barometr-iii-q-2019.png",
@@ -3725,7 +3859,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "727",
    "html_height": "475",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 217771,
    "sha256": "27d470f5c379c70ffcfcf0d4eabac80f10dda63366291aa45da742b4f4b3193c",
    "pixel_size": [
@@ -3733,7 +3867,9 @@
     1160
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/27d470f5c379c70f.png"
+   "local_cache": ".cache/media/27d470f5c379c70f.png",
+   "repo_path": "infographics/2019/2019-Q3_quarterly_uk_5d95bb4e31952-barometr-iii-q-2019.png",
+   "period_label": "2019-Q3_quarterly"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2019/10/03/5d95b288a6cc1-barometr-september-2019.png",
@@ -3749,7 +3885,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "832",
    "html_height": "576",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 280746,
    "sha256": "ac07d01eaeab86e809305b24f05cdad51cbc09821bc2aa336f9f18b196357ce6",
    "pixel_size": [
@@ -3757,7 +3893,9 @@
     1290
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/ac07d01eaeab86e8.png"
+   "local_cache": ".cache/media/ac07d01eaeab86e8.png",
+   "repo_path": "infographics/2019/2019-09_uk_5d95b288a6cc1-barometr-september-2019.png",
+   "period_label": "2019-09"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2019/09/06/5d721a90a8460-barometr-august-2019.png",
@@ -3773,7 +3911,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 270139,
    "sha256": "06a60f954cbb6782850143e1eb77b60711054dd6c357b08ebb684f0324edcfcb",
    "pixel_size": [
@@ -3781,7 +3919,9 @@
     1290
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/06a60f954cbb6782.png"
+   "local_cache": ".cache/media/06a60f954cbb6782.png",
+   "repo_path": "infographics/2019/2019-08_uk_5d721a90a8460-barometr-august-2019.png",
+   "period_label": "2019-08"
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/boussole2.jpg",
@@ -3817,7 +3957,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1920",
    "html_height": "1290",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 328601,
    "sha256": "3c99a01cbbce34b8f33897679e008fa0fdcc921aed051cff6b2822d310342482",
    "pixel_size": [
@@ -3825,7 +3965,9 @@
     1290
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/3c99a01cbbce34b8.png"
+   "local_cache": ".cache/media/3c99a01cbbce34b8.png",
+   "repo_path": "infographics/2019/2019-07_uk_barometr_July_2019.png",
+   "period_label": "2019-07"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2019/07/barometr_II_q_2019.png",
@@ -3841,7 +3983,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1920",
    "html_height": "1080",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 231525,
    "sha256": "e9bb1f8fd5af8ac1993e461f59be5ab66373a480e09b30e2a5677cd86c3cca5f",
    "pixel_size": [
@@ -3849,7 +3991,9 @@
     1080
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/e9bb1f8fd5af8ac1.png"
+   "local_cache": ".cache/media/e9bb1f8fd5af8ac1.png",
+   "repo_path": "infographics/2019/2019-H1_interim_uk_barometr_II_q_2019.png",
+   "period_label": "2019-H1_interim"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2019/07/barometr_June_2019.png",
@@ -3865,7 +4009,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1920",
    "html_height": "1290",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 308159,
    "sha256": "468a84ce099232e2f023e9a43ff4ca9ebe9a5c95374bd6aa5fe84b8bc3528aaf",
    "pixel_size": [
@@ -3873,7 +4017,9 @@
     1290
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/468a84ce099232e2.png"
+   "local_cache": ".cache/media/468a84ce099232e2.png",
+   "repo_path": "infographics/2019/2019-06_uk_barometr_June_2019.png",
+   "period_label": "2019-06"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2019/06/barometr_may_2019-1.png",
@@ -3889,7 +4035,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1920",
    "html_height": "1290",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 306846,
    "sha256": "53ae45fd7c3150cbef3f1da7a49d6ebe88baf3da84dbb64dc001e514cdd297f9",
    "pixel_size": [
@@ -3897,7 +4043,9 @@
     1290
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/53ae45fd7c3150cb.png"
+   "local_cache": ".cache/media/53ae45fd7c3150cb.png",
+   "repo_path": "infographics/2019/2019-05_uk_barometr_may_2019-1.png",
+   "period_label": "2019-05"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2019/04/barometr_march_2019.png",
@@ -3913,7 +4061,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1920",
    "html_height": "1290",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 244453,
    "sha256": "721c2849e2f021cfb1fb737bf2372f37fbf52dc73abe18e55e363c135481b63e",
    "pixel_size": [
@@ -3921,7 +4069,9 @@
     1290
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/721c2849e2f021cf.png"
+   "local_cache": ".cache/media/721c2849e2f021cf.png",
+   "repo_path": "infographics/2019/2019-03_uk_barometr_march_2019.png",
+   "period_label": "2019-03"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/10/1-29.png",
@@ -3944,7 +4094,7 @@
    "downloaded": false
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2019/03/barometr_february_2019-1022x687.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2019/03/barometr_february_2019.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-liutyy-2019-roku-i28314",
    "publication_type": "monthly_report",
    "year": 2019,
@@ -3957,15 +4107,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "430",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 231125,
-   "sha256": "09f7b84eb4694c0f51f11f5300cb242f5260991328f150acfc247581cf5436c6",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 247301,
+   "sha256": "d5fe2c2da0ccf1259b20bf27fc73e7da15f42678e7abab4ada74828d35c4331d",
    "pixel_size": [
-    1022,
-    687
+    1920,
+    1290
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/09f7b84eb4694c0f.png"
+   "local_cache": ".cache/media/d5fe2c2da0ccf125.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2019/03/barometr_february_2019-1022x687.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2019/2019-02_uk_barometr_february_2019.png",
+   "period_label": "2019-02"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2019/02/barometr-sichen-2019.png",
@@ -3981,7 +4135,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2507",
    "html_height": "3083",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1305721,
    "sha256": "31701f623873d85267299fc9b350c6b1681cbdfccc462f8857a18209f8a333fc",
    "pixel_size": [
@@ -3989,7 +4143,9 @@
     3083
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/31701f623873d852.png"
+   "local_cache": ".cache/media/31701f623873d852.png",
+   "repo_path": "infographics/2019/2019-01_uk_barometr-sichen-2019.png",
+   "period_label": "2019-01"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2019/04/barometr_2018.png",
@@ -4005,7 +4161,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2505",
    "html_height": "3508",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 483646,
    "sha256": "a8f1f8fdc9f2faf1e3c2b85ee5d58768d79589cb26c4dacb3cf60821904d4f95",
    "pixel_size": [
@@ -4013,7 +4169,9 @@
     3508
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a8f1f8fdc9f2faf1.png"
+   "local_cache": ".cache/media/a8f1f8fdc9f2faf1.png",
+   "repo_path": "infographics/2018/2018_annual_uk_barometr_2018.png",
+   "period_label": "2018_annual"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2019/01/barometr-hruden-2018.png",
@@ -4036,8 +4194,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/12/Barometr-lystopad-2018.png",
@@ -4053,7 +4211,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1000",
    "html_height": "1135",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1021548,
    "sha256": "445659996592efb02fa633d0f75087f28d320d27dc5b304125fa61feb4a5b052",
    "pixel_size": [
@@ -4061,7 +4219,9 @@
     1135
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/445659996592efb0.png"
+   "local_cache": ".cache/media/445659996592efb0.png",
+   "repo_path": "infographics/2018/2018-11_uk_Barometr-lystopad-2018.png",
+   "period_label": "2018-11"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/11/Barometr-zhovten-2018.png",
@@ -4077,7 +4237,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "981",
    "html_height": "1118",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 981657,
    "sha256": "2ceb5324635e7c336ca93672ad4e03f3ecd19664d3b679a86ffe5a8d8b13e6bc",
    "pixel_size": [
@@ -4085,7 +4245,9 @@
     1118
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/2ceb5324635e7c33.png"
+   "local_cache": ".cache/media/2ceb5324635e7c33.png",
+   "repo_path": "infographics/2018/2018-10_uk_Barometr-zhovten-2018.png",
+   "period_label": "2018-10"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/05/1-3.jpg",
@@ -4121,7 +4283,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "988",
    "html_height": "1255",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1128096,
    "sha256": "522ee7eaf70268f4d052a6899b1af3d1f9e13fa908cb42a1e15e7de85021c03b",
    "pixel_size": [
@@ -4129,7 +4291,9 @@
     1255
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/522ee7eaf70268f4.png"
+   "local_cache": ".cache/media/522ee7eaf70268f4.png",
+   "repo_path": "infographics/2018/2018-09_uk_Barometr-veresen-2018.png",
+   "period_label": "2018-09"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/08/Barometr-LYPEN-2018-small.png",
@@ -4145,7 +4309,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "694",
    "html_height": "813",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1212017,
    "sha256": "ee3449500d1e79489152e1e7d6f1dd687bb7b88dde2309e2767f4eae4cfb02f9",
    "pixel_size": [
@@ -4153,7 +4317,9 @@
     1271
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/ee3449500d1e7948.png"
+   "local_cache": ".cache/media/ee3449500d1e7948.png",
+   "repo_path": "infographics/2018/2018-07_uk_Barometr-LYPEN-2018-small.png",
+   "period_label": "2018-07"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/photos/2016_03/1457686386.gif",
@@ -4189,7 +4355,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "730",
    "html_height": "686",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1001987,
    "sha256": "90fb9221ef746c49ecdd72421f33ae251cd2990d2881f99bcb26c3c507157dd8",
    "pixel_size": [
@@ -4197,7 +4363,9 @@
     1111
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/90fb9221ef746c49.png"
+   "local_cache": ".cache/media/90fb9221ef746c49.png",
+   "repo_path": "infographics/2018/2018-06_uk_Barometr-cherven-2018-small.png",
+   "period_label": "2018-06"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/06/Barometr-traven-2018-small.png",
@@ -4213,7 +4381,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1000",
    "html_height": "1343",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1226450,
    "sha256": "9fac30716e5ef4d673036cf6fc26e0b3a38b1817cc8ca6288ddd25d9fe62a007",
    "pixel_size": [
@@ -4221,7 +4389,9 @@
     1343
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/9fac30716e5ef4d6.png"
+   "local_cache": ".cache/media/9fac30716e5ef4d6.png",
+   "repo_path": "infographics/2018/2018-05_uk_Barometr-traven-2018-small.png",
+   "period_label": "2018-05"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/05/Barometr-kviten-2018.png",
@@ -4237,7 +4407,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1000",
    "html_height": "1178",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1063276,
    "sha256": "a12758f25c1cdf42bf6c58c3fd760849dc93fa94944d16c8e17d365a61a7a204",
    "pixel_size": [
@@ -4245,7 +4415,9 @@
     1178
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a12758f25c1cdf42.png"
+   "local_cache": ".cache/media/a12758f25c1cdf42.png",
+   "repo_path": "infographics/2018/2018-04_uk_Barometr-kviten-2018.png",
+   "period_label": "2018-04"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/photos/2016_04/1460107300.jpg",
@@ -4268,7 +4440,7 @@
    "downloaded": false
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2018/04/Barometr-berezen-2018_1-1022x1219.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2018/04/Barometr-berezen-2018_1.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2018-roku-i28355",
    "publication_type": "monthly_report",
    "year": 2018,
@@ -4281,15 +4453,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "763",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 1141204,
-   "sha256": "5ee631a5a1cce481ad0f50e0d97a52a16fdc0e757434658dd4a6897d0554cab8",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1347895,
+   "sha256": "e3b4de4173c82ea702abebe417a8cf651429e85b451bcee48bed414e25725a3c",
    "pixel_size": [
-    1022,
-    1219
+    1099,
+    1311
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/5ee631a5a1cce481.png"
+   "local_cache": ".cache/media/e3b4de4173c82ea7.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2018/04/Barometr-berezen-2018_1-1022x1219.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2018/2018-03_uk_Barometr-berezen-2018_1.png",
+   "period_label": "2018-03"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/photos/2016_04/1460107300.jpg",
@@ -4325,7 +4501,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "868",
    "html_height": "1136",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1321302,
    "sha256": "a1793a55025d351fad57b98883d021f13b052818ea6783065bd721841f603919",
    "pixel_size": [
@@ -4333,10 +4509,12 @@
     1326
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a1793a55025d351f.png"
+   "local_cache": ".cache/media/a1793a55025d351f.png",
+   "repo_path": "infographics/2018/2018-02_uk_Barometr-lyutyj-2018.png",
+   "period_label": "2018-02"
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2018/02/Barometr-sichen-2018-1022x1133.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2018/02/Barometr-sichen-2018.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2018-roku-i28362",
    "publication_type": "monthly_report",
    "year": 2018,
@@ -4349,15 +4527,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "710",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 1084421,
-   "sha256": "259e05677a72139e7ddb74512955b2a70b7b4a34aba9a034e4dd563787bf3f13",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1417011,
+   "sha256": "70c497c11109935d1a6889dacd75bb131f2c453f23dbbb8471b4ee26f9e81ad3",
    "pixel_size": [
-    1022,
-    1133
+    1228,
+    1361
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/259e05677a72139e.png"
+   "local_cache": ".cache/media/70c497c11109935d.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2018/02/Barometr-sichen-2018-1022x1133.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2018/2018-01_uk_Barometr-sichen-2018.png",
+   "period_label": "2018-01"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/04/Barometr-2017-richnyj-onovlenyj-01.png",
@@ -4380,11 +4562,11 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2018/01/barometr-hruden-2017-onovl-1022x1451.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2018/01/barometr-hruden-2017-onovl.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2017-roku-i28368",
    "publication_type": "monthly_report",
    "year": 2017,
@@ -4397,15 +4579,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "909",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 1342073,
-   "sha256": "00fe4ace7a6028688a32b0e9b650b7a635902382717a5428885eba13f1e0e9f5",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1852491,
+   "sha256": "6c443bc4c8b2b4d9491d262fd12e309d7608812d5e5406643c22efe4aacf24cb",
    "pixel_size": [
-    1022,
-    1451
+    1239,
+    1759
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/00fe4ace7a602868.png"
+   "local_cache": ".cache/media/6c443bc4c8b2b4d9.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2018/01/barometr-hruden-2017-onovl-1022x1451.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2017/2017-12_uk_barometr-hruden-2017-onovl.png",
+   "period_label": "2017-12"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/photos/2015_03/1425473426.gif",
@@ -4428,7 +4614,7 @@
    "downloaded": false
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2017/11/barometr-lystopad-2017-1022x1443.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2017/11/barometr-lystopad-2017.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2017-roku-i28373",
    "publication_type": "monthly_report",
    "year": 2017,
@@ -4441,15 +4627,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "904",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 1322420,
-   "sha256": "cc007f12024413b5506156b3c1782ffb3790131a610bc2b068e3e7f89b5645a9",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1860182,
+   "sha256": "b01cf798cfd4f5701c0ee8da6aeeba009d6be2e9491158b6300d2f95054c9e3d",
    "pixel_size": [
-    1022,
-    1443
+    1246,
+    1759
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/cc007f12024413b5.png"
+   "local_cache": ".cache/media/b01cf798cfd4f570.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2017/11/barometr-lystopad-2017-1022x1443.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2017/2017-11_uk_barometr-lystopad-2017.png",
+   "period_label": "2017-11"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2017/11/1.jpg",
@@ -4485,7 +4675,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1263",
    "html_height": "1759",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 661896,
    "sha256": "5099955bd4398358f1b88a364a7eda17472d25efd66abac043db2478f985cbee",
    "pixel_size": [
@@ -4493,7 +4683,9 @@
     1759
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/5099955bd4398358.png"
+   "local_cache": ".cache/media/5099955bd4398358.png",
+   "repo_path": "infographics/2017/2017-10_uk_barometr-zhovten-novyj_1.png",
+   "period_label": "2017-10"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2017/09/1-138.gif",
@@ -4529,7 +4721,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "1743",
    "html_height": "1238",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 834379,
    "sha256": "ab6fe0d90eff110e356493524620074544ab2255e80f7b45a1db786bbd066b56",
    "pixel_size": [
@@ -4537,7 +4729,9 @@
     1238
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/ab6fe0d90eff110e.png"
+   "local_cache": ".cache/media/ab6fe0d90eff110e.png",
+   "repo_path": "infographics/2017/2017-09_uk_barometr-veresen-2017_onovlenyj.png",
+   "period_label": "2017-09"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2017/09/1-31.gif",
@@ -4560,7 +4754,7 @@
    "downloaded": false
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr-serpen-2017-onovl-018-1022x726.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr-serpen-2017-onovl-018.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2017-roku-i28390",
    "publication_type": "monthly_report",
    "year": 2017,
@@ -4573,15 +4767,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "455",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 798084,
-   "sha256": "3023c1c14bad475b6cc235d95da2096ff6adcf55939774256cdaf6cee69ae703",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1233681,
+   "sha256": "184a7d862378bb2850bfcb30085384915f1a02cf3aa5422cc6b1e23321bdb5e9",
    "pixel_size": [
-    1022,
-    726
+    1394,
+    990
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/3023c1c14bad475b.png"
+   "local_cache": ".cache/media/184a7d862378bb28.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr-serpen-2017-onovl-018-1022x726.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2017/2017-08_uk_1_barometr-serpen-2017-onovl-018.png",
+   "period_label": "2017-08"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2017/08/1-18.gif",
@@ -4617,7 +4815,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1723745,
    "sha256": "a9f6d0736f0cfcf4d5acb559b28533e703a08f35bfa2395a7dc01c07e553ce7b",
    "pixel_size": [
@@ -4625,7 +4823,9 @@
     2476
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a9f6d0736f0cfcf4.png"
+   "local_cache": ".cache/media/a9f6d0736f0cfcf4.png",
+   "repo_path": "infographics/2017/2017-07_uk_barometr-jule-new_2017.png",
+   "period_label": "2017-07"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2017/07/barometr_cherven_2017.png",
@@ -4641,7 +4841,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "3485",
    "html_height": "2476",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1745037,
    "sha256": "a0703d19fe3a593ae3696a8416e4802c245b13a15761b24fba46737924f8d1c4",
    "pixel_size": [
@@ -4649,10 +4849,12 @@
     2476
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a0703d19fe3a593a.png"
+   "local_cache": ".cache/media/a0703d19fe3a593a.png",
+   "repo_path": "infographics/2017/2017-06_uk_barometr_cherven_2017.png",
+   "period_label": "2017-06"
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_traven_2017-onovl-2018-1022x726.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_traven_2017-onovl-2018.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2017-roku-i28401",
    "publication_type": "monthly_report",
    "year": 2017,
@@ -4665,18 +4867,22 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "455",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 790817,
-   "sha256": "1e33c657f6569311506cb2ce45118540176ae92633a0d9d6ef3e8fcfb28105d6",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1210094,
+   "sha256": "1bdaa711413b1945da4de524070b317069dc5fba2eaae79442ca307eb8fb4ca8",
    "pixel_size": [
-    1022,
-    726
+    1394,
+    990
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/1e33c657f6569311.png"
+   "local_cache": ".cache/media/1bdaa711413b1945.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_traven_2017-onovl-2018-1022x726.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2017/2017-05_uk_1_barometr_traven_2017-onovl-2018.png",
+   "period_label": "2017-05"
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_kviten_2017-onovoleno-2018-1022x726.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_kviten_2017-onovoleno-2018.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2017-roku-i28402",
    "publication_type": "monthly_report",
    "year": 2017,
@@ -4689,15 +4895,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "455",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 802416,
-   "sha256": "ac0da175a442cdac447a81d8b97df81ed5eb204cd7ee5651a02b2394e6cc4e97",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1236166,
+   "sha256": "566a77fc8acd302e5d7099e5f7438211feaa2cefa858d8050aa8482754831559",
    "pixel_size": [
-    1022,
-    726
+    1394,
+    990
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/ac0da175a442cdac.png"
+   "local_cache": ".cache/media/566a77fc8acd302e.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_kviten_2017-onovoleno-2018-1022x726.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2017/2017-04_uk_1_barometr_kviten_2017-onovoleno-2018.png",
+   "period_label": "2017-04"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_lyutyj2017-onovl-2018.png",
@@ -4713,7 +4923,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "992",
    "html_height": "1402",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 335303,
    "sha256": "d231df9235e5e58f2f576bc61bf8524f5f54de9eac6ba481822c7e962d64139e",
    "pixel_size": [
@@ -4721,10 +4931,12 @@
     1402
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/d231df9235e5e58f.png"
+   "local_cache": ".cache/media/d231df9235e5e58f.png",
+   "repo_path": "infographics/2017/2017-02_uk_1_barometr_lyutyj2017-onovl-2018.png",
+   "period_label": "2017-02"
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_sichen_2017-onovleno-2018-1022x726.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_sichen_2017-onovleno-2018.png",
    "publication_url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2017-roku-i28411",
    "publication_type": "monthly_report",
    "year": 2017,
@@ -4737,15 +4949,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "455",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 759524,
-   "sha256": "e1add16470f972d4fd8015a2ef05c4a61aea20e816eeddf31aed436d08e838c9",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1439649,
+   "sha256": "e6f2b54278f2e69dc8e7e8790d0e08b1ffd5494c0aade8617ced36ca267809f8",
    "pixel_size": [
-    1022,
-    726
+    1568,
+    1114
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/e1add16470f972d4.png"
+   "local_cache": ".cache/media/e6f2b54278f2e69d.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2018/03/1_barometr_sichen_2017-onovleno-2018-1022x726.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2017/2017-01_uk_1_barometr_sichen_2017-onovleno-2018.png",
+   "period_label": "2017-01"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2017/06/1494509826.jpg",
@@ -5548,8 +5764,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/files/Gistograma05(1).gif",
@@ -5612,8 +5828,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5636,8 +5852,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5660,8 +5876,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5684,8 +5900,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5708,8 +5924,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5732,8 +5948,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5756,8 +5972,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5780,8 +5996,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5804,8 +6020,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5828,8 +6044,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5852,8 +6068,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5876,8 +6092,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5900,8 +6116,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5924,8 +6140,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/boussole2.jpg",
@@ -5968,8 +6184,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -5992,8 +6208,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6016,8 +6232,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/boussole2.jpg",
@@ -6060,8 +6276,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6084,8 +6300,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6108,8 +6324,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6132,8 +6348,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6156,8 +6372,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6180,8 +6396,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6204,8 +6420,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6228,8 +6444,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6252,8 +6468,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6276,8 +6492,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6300,8 +6516,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6324,8 +6540,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6348,8 +6564,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/sites/default/files/images/barometr.jpg",
@@ -6372,8 +6588,8 @@
    "downloaded": false,
    "local_cache": null,
    "broken": true,
-   "http_status": 200,
-   "broken_note": "сервер повертає HTML головної сторінки замість зображення"
+   "broken_note": "сервер повертає HTML головної сторінки замість зображення",
+   "http_status": 200
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/11/cover-494-760x420.png",
@@ -6541,7 +6757,7 @@
    "publication_type": "english_version",
    "year": null,
    "month": null,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -6721,7 +6937,7 @@
    "publication_type": "english_version",
    "year": null,
    "month": null,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -7181,7 +7397,7 @@
    "publication_type": "english_version",
    "year": null,
    "month": null,
-   "language": "en",
+   "language": "uk",
    "type": "cover",
    "format": "png",
    "caption": "Illustration by IMI, created using AI tools. Featuring photos by Suspilne Zaporizhzhia, Zakon i Biznes",
@@ -7269,7 +7485,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4029",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 5933442,
    "sha256": "b2f1a27e6b1473cc4858d1c314758aa89f9bcad5f1203ac97ee8a898622753b0",
    "pixel_size": [
@@ -7277,7 +7493,9 @@
     4029
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/b2f1a27e6b1473cc.jpg"
+   "local_cache": ".cache/media/b2f1a27e6b1473cc.jpg",
+   "repo_path": "infographics/2026/2026-06_en_barometer_june_26_eng-1.jpg",
+   "period_label": "2026-06"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/06/barometer_may_26_eng.png",
@@ -7293,7 +7511,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4029",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9585954,
    "sha256": "86366cf39cfa845a509b1587408e3112f453003fb87a7a7e4c368d89ff5595d5",
    "pixel_size": [
@@ -7301,7 +7519,9 @@
     4029
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/86366cf39cfa845a.png"
+   "local_cache": ".cache/media/86366cf39cfa845a.png",
+   "repo_path": "infographics/2026/2026-05_en_barometer_may_26_eng.png",
+   "period_label": "2026-05"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/05/06/5eb2b1f86f6ec-barometer-2020-april.png",
@@ -7309,7 +7529,7 @@
    "publication_type": "english_version",
    "year": 2020,
    "month": 4,
-   "language": "en",
+   "language": "uk",
    "type": "infographic",
    "format": "png",
    "caption": null,
@@ -7317,7 +7537,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "897",
    "html_height": "1159",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 218921,
    "sha256": "87aa31409fbd2ebbebe1805a13c91d29aa63c2f159147a5aa661b773936430d6",
    "pixel_size": [
@@ -7325,7 +7545,9 @@
     1800
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/87aa31409fbd2ebb.png"
+   "local_cache": ".cache/media/87aa31409fbd2ebb.png",
+   "repo_path": "infographics/2020/2020-04_uk_5eb2b1f86f6ec-barometer-2020-april.png",
+   "period_label": "2020-04"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/05/06/6275276d7591b-imi-brmtr-kviten-2022.png",
@@ -7333,7 +7555,7 @@
    "publication_type": "english_version",
    "year": 2022,
    "month": 4,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -7353,7 +7575,7 @@
    "publication_type": "english_version",
    "year": 2023,
    "month": 4,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -7401,7 +7623,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 8271709,
    "sha256": "0a3dc5efc7a55ed66181998ad6d18ae583f048f701f2ec3332fb3441cc112b88",
    "pixel_size": [
@@ -7409,7 +7631,9 @@
     3239
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/0a3dc5efc7a55ed6.png"
+   "local_cache": ".cache/media/0a3dc5efc7a55ed6.png",
+   "repo_path": "infographics/2025/2025-04_en_6813248c45014-barometer-april-25-eng.png",
+   "period_label": "2025-04"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/05/barometer_april_26_eng.png",
@@ -7425,7 +7649,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3250",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7319664,
    "sha256": "6f1bc1669c369ced6650ce0cfbc05e5f4f57d8dd4590e8223a879e302f1944ba",
    "pixel_size": [
@@ -7433,7 +7657,9 @@
     3250
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/6f1bc1669c369ced.png"
+   "local_cache": ".cache/media/6f1bc1669c369ced.png",
+   "repo_path": "infographics/2026/2026-04_en_barometer_april_26_eng.png",
+   "period_label": "2026-04"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/09/02/631218c1d8c7d-imi-brmtr-august-2022-eng.png",
@@ -7509,7 +7735,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3213",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7327867,
    "sha256": "f455a1b529240ebb80a9877bf66c94056be65f5d85e2d6f20967864bc82e026b",
    "pixel_size": [
@@ -7517,7 +7743,9 @@
     3213
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/f455a1b529240ebb.png"
+   "local_cache": ".cache/media/f455a1b529240ebb.png",
+   "repo_path": "infographics/2025/2025-08_en_barometer_august_25_eng-1.png",
+   "period_label": "2025-08"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/09/cover-442.png",
@@ -7553,7 +7781,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4029",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 5583338,
    "sha256": "5953415fb9f12c7f85d165973ecd2415a13cb3e0bf039b2a5d5d5cb3710722ce",
    "pixel_size": [
@@ -7561,7 +7789,9 @@
     4029
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/5953415fb9f12c7f.jpg"
+   "local_cache": ".cache/media/5953415fb9f12c7f.jpg",
+   "repo_path": "infographics/2026/2026-08_en_barometer_august_26_eng.jpg",
+   "period_label": "2026-08"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/01/14/5e1d971948b77-barometr-december-2019.png",
@@ -7569,7 +7799,7 @@
    "publication_type": "english_version",
    "year": 2019,
    "month": 12,
-   "language": "en",
+   "language": "uk",
    "type": "infographic",
    "format": "png",
    "caption": null,
@@ -7577,7 +7807,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "879",
    "html_height": "591",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 243566,
    "sha256": "aa980368350ff0e4f411f77c2c4195a647ab19e7b51b3ca8fd8d45d45a7418da",
    "pixel_size": [
@@ -7585,7 +7815,9 @@
     1075
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/aa980368350ff0e4.png"
+   "local_cache": ".cache/media/aa980368350ff0e4.png",
+   "repo_path": "infographics/2019/2019-12_uk_5e1d971948b77-barometr-december-2019.png",
+   "period_label": "2019-12"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/12/30/63aee88dc47c3-imi-brmtr-december-2022.png",
@@ -7641,7 +7873,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2954295,
    "sha256": "f87a7ff2eb10995bd088a108cec561a0394d23776403e778873cdf1516016d19",
    "pixel_size": [
@@ -7649,7 +7881,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/f87a7ff2eb10995b.jpg"
+   "local_cache": ".cache/media/f87a7ff2eb10995b.jpg",
+   "repo_path": "infographics/2024/2024-12_en_677e3ccb412e0-eng-barometr-gruden-2024.jpg",
+   "period_label": "2024-12"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/01/barometer_december_25_eng.png",
@@ -7665,7 +7899,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3364",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7913497,
    "sha256": "fa76bf4c984483b715acc268d240f686ba0fe8f61fb5f598dc5b7d6d3c716cc8",
    "pixel_size": [
@@ -7673,7 +7907,9 @@
     3364
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/fa76bf4c984483b7.png"
+   "local_cache": ".cache/media/fa76bf4c984483b7.png",
+   "repo_path": "infographics/2025/2025-12_en_barometer_december_25_eng.png",
+   "period_label": "2025-12"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/02/barometr-hruden-2017-anhl.png",
@@ -7689,7 +7925,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "985",
    "html_height": "1408",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1298993,
    "sha256": "6d19da4683b26d31974c73a7f859d205c10a9610ea716e1d4ef61d4839e9ed77",
    "pixel_size": [
@@ -7697,7 +7933,9 @@
     1408
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/6d19da4683b26d31.png"
+   "local_cache": ".cache/media/6d19da4683b26d31.png",
+   "repo_path": "infographics/2017/2017-12_en_barometr-hruden-2017-anhl.png",
+   "period_label": "2017-12"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/02/Barometr-sichen-2018-anhl.png",
@@ -7713,7 +7951,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "980",
    "html_height": "1089",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 980642,
    "sha256": "9b2880118491b3b578f845c44486568fbb217e782fc17233ba8a49e76dadcd5f",
    "pixel_size": [
@@ -7721,7 +7959,9 @@
     1089
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/9b2880118491b3b5.png"
+   "local_cache": ".cache/media/9b2880118491b3b5.png",
+   "repo_path": "infographics/2018/2018-01_en_Barometr-sichen-2018-anhl.png",
+   "period_label": "2018-01"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2023/03/06/6405ed9662fc2-brmtr-february-2023.png",
@@ -7729,7 +7969,7 @@
    "publication_type": "english_version",
    "year": 2023,
    "month": 2,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -7757,7 +7997,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 6353725,
    "sha256": "8331ff2718c20e851316f9e4f3e1c1294720c2a992663b044262a01ee2a163d7",
    "pixel_size": [
@@ -7765,7 +8005,9 @@
     4050
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/8331ff2718c20e85.jpg"
+   "local_cache": ".cache/media/8331ff2718c20e85.jpg",
+   "repo_path": "infographics/2024/2024-02_en_65f0584e024bd-eng-barometr-lyutyj-2024.jpg",
+   "period_label": "2024-02"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/03/barometer_february_26_eng-1.png",
@@ -7781,7 +8023,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3954",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9778898,
    "sha256": "bb4c7813c20e69612525487f3046641a1cbed3cb3b8243fe6d1d912e67ae4b8f",
    "pixel_size": [
@@ -7789,7 +8031,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/bb4c7813c20e6961.png"
+   "local_cache": ".cache/media/bb4c7813c20e6961.png",
+   "repo_path": "infographics/2026/2026-02_en_barometer_february_26_eng-1.png",
+   "period_label": "2026-02"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/06/Barometr-lyutyj-2018-anhl-small.png",
@@ -7805,7 +8049,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "659",
    "html_height": "921",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1212578,
    "sha256": "3d6f05f36337b4fb33ceb5136d03de3ab00beb5bd815412d31b3adc7443f473b",
    "pixel_size": [
@@ -7813,7 +8057,9 @@
     1306
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/3d6f05f36337b4fb.png"
+   "local_cache": ".cache/media/3d6f05f36337b4fb.png",
+   "repo_path": "infographics/2018/2018-02_en_Barometr-lyutyj-2018-anhl-small.png",
+   "period_label": "2018-02"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2023/02/03/63dd09ac4a673-brmtr-jn-2023.png",
@@ -7821,7 +8067,7 @@
    "publication_type": "english_version",
    "year": 2023,
    "month": 1,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -7849,7 +8095,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 4941067,
    "sha256": "03b8921c44e551ee2f68a26e980b3cfb7f7b4d985322af471da3a627fc757cbf",
    "pixel_size": [
@@ -7857,7 +8103,9 @@
     4050
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/03b8921c44e551ee.jpg"
+   "local_cache": ".cache/media/03b8921c44e551ee.jpg",
+   "repo_path": "infographics/2024/2024-01_en_65f1bb275a6f1-eng-barometr-sichen-2024.jpg",
+   "period_label": "2024-01"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/02/06/67a4799546a6a-eng-barometr-sichen-2025.jpg",
@@ -7873,7 +8121,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2724621,
    "sha256": "94dd8e02a5bbfa4c34c87d1929a868494e6f38b668abc5515c5a4cac67fae8f5",
    "pixel_size": [
@@ -7881,7 +8129,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/94dd8e02a5bbfa4c.jpg"
+   "local_cache": ".cache/media/94dd8e02a5bbfa4c.jpg",
+   "repo_path": "infographics/2025/2025-01_en_67a4799546a6a-eng-barometr-sichen-2025.jpg",
+   "period_label": "2025-01"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/02/barometer_january_26_eng.png",
@@ -7897,7 +8147,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3954",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9941322,
    "sha256": "e9244547c4945c3cf8024cdfbd61796d53b18af6b2419381725bc2dde9eae784",
    "pixel_size": [
@@ -7905,7 +8155,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/e9244547c4945c3c.png"
+   "local_cache": ".cache/media/e9244547c4945c3c.png",
+   "repo_path": "infographics/2026/2026-01_en_barometer_january_26_eng.png",
+   "period_label": "2026-01"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/08/04/62eb88cc68fa8-imi-brmtr-july-2022.png",
@@ -7913,7 +8165,7 @@
    "publication_type": "english_version",
    "year": 2022,
    "month": 7,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -7961,7 +8213,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3028651,
    "sha256": "1bf5e4cb8d08b1c4f30463730210bb557d47e3dcec84f79c1a38bda208f151ae",
    "pixel_size": [
@@ -7969,7 +8221,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/1bf5e4cb8d08b1c4.jpg"
+   "local_cache": ".cache/media/1bf5e4cb8d08b1c4.jpg",
+   "repo_path": "infographics/2024/2024-07_en_66accb56ecba9-eng-barometr-lypen-2024.jpg",
+   "period_label": "2024-07"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/08/05/68920cebbb92f-barometer-july-25-eng.png",
@@ -7985,7 +8239,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 8283979,
    "sha256": "4366217e8c7cfea8988b7ffe1a4b08e49f32bc3571c1944f9562aceac4cef4d4",
    "pixel_size": [
@@ -7993,7 +8247,9 @@
     3363
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/4366217e8c7cfea8.png"
+   "local_cache": ".cache/media/4366217e8c7cfea8.png",
+   "repo_path": "infographics/2025/2025-07_en_68920cebbb92f-barometer-july-25-eng.png",
+   "period_label": "2025-07"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/08/barometer_july_26_eng.jpg",
@@ -8009,7 +8265,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3267",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 4217133,
    "sha256": "90ef8f36cc6a5dce48178aacee452d23a1d9ecb6980a7bbc980f5dd6f051200c",
    "pixel_size": [
@@ -8017,7 +8273,9 @@
     3267
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/90ef8f36cc6a5dce.jpg"
+   "local_cache": ".cache/media/90ef8f36cc6a5dce.jpg",
+   "repo_path": "infographics/2026/2026-07_en_barometer_july_26_eng.jpg",
+   "period_label": "2026-07"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2021/07/16/60f16a269f09b-imi-barometr-june-2021-eng.png",
@@ -8033,7 +8291,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 124986,
    "sha256": "9ff44825823959acae32fa57f29eb87f1eaaa3f5d818a6f2f0d19052e76073c6",
    "pixel_size": [
@@ -8041,7 +8299,9 @@
     1517
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/9ff44825823959ac.png"
+   "local_cache": ".cache/media/9ff44825823959ac.png",
+   "repo_path": "infographics/2021/2021-06_en_60f16a269f09b-imi-barometr-june-2021-eng.png",
+   "period_label": "2021-06"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/07/07/62c6a553e45db-imi-brmtr-june-i-2022.png",
@@ -8049,7 +8309,7 @@
    "publication_type": "english_version",
    "year": 2022,
    "month": 6,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -8097,7 +8357,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2825942,
    "sha256": "c94db73c7572110cdced63c44941ce2da853f6736dd68c861bfe0e289ae962a4",
    "pixel_size": [
@@ -8105,7 +8365,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/c94db73c7572110c.jpg"
+   "local_cache": ".cache/media/c94db73c7572110c.jpg",
+   "repo_path": "infographics/2024/2024-06_en_668be46b4ff71-eng-barometr-cherven-2024.jpg",
+   "period_label": "2024-06"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/07/02/686537fd90ced-barometer-june-25-eng.png",
@@ -8121,7 +8383,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9635471,
    "sha256": "24f2814b3620ff0933c5ff05ac6b157dc662689fc291f29b6ffd356c3622d50d",
    "pixel_size": [
@@ -8129,7 +8391,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/24f2814b3620ff09.png"
+   "local_cache": ".cache/media/24f2814b3620ff09.png",
+   "repo_path": "infographics/2025/2025-06_en_686537fd90ced-barometer-june-25-eng.png",
+   "period_label": "2025-06"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/04/03/5e875322cc3d5-barometer-2020-march-2.png",
@@ -8145,7 +8409,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "953",
    "html_height": "1232",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 194199,
    "sha256": "faf15c51c0f6381dd987e214f9c7a6f44d3926a5772c5cb90da7acaf1e986597",
    "pixel_size": [
@@ -8153,7 +8417,9 @@
     1600
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/faf15c51c0f6381d.png"
+   "local_cache": ".cache/media/faf15c51c0f6381d.png",
+   "repo_path": "infographics/2020/2020-03_en_5e875322cc3d5-barometer-2020-march-2.png",
+   "period_label": "2020-03"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2023/04/03/642ae2eeaf82a-brmtr-march-2023.png",
@@ -8161,7 +8427,7 @@
    "publication_type": "english_version",
    "year": 2023,
    "month": 3,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -8189,7 +8455,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2791991,
    "sha256": "054f0d5beb5fac34f4348f14e0e776e8dd8e01488e414d65ab31c280b81e957d",
    "pixel_size": [
@@ -8197,7 +8463,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/054f0d5beb5fac34.jpg"
+   "local_cache": ".cache/media/054f0d5beb5fac34.jpg",
+   "repo_path": "infographics/2024/2024-03_en_660fa747a1f07-eng-barometr-berezen-2024.jpg",
+   "period_label": "2024-03"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/04/04/67ef9e27990d7-barometer-march-25-eng.jpg",
@@ -8213,7 +8481,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3480653,
    "sha256": "fb25252d8175bfe4db8d1f5c6e27a7633c3216e758764b2dc6fb7de44bf4c38b",
    "pixel_size": [
@@ -8221,7 +8489,9 @@
     3240
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/fb25252d8175bfe4.jpg"
+   "local_cache": ".cache/media/fb25252d8175bfe4.jpg",
+   "repo_path": "infographics/2025/2025-03_en_67ef9e27990d7-barometer-march-25-eng.jpg",
+   "period_label": "2025-03"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/04/barometer_march_26_eng.jpg",
@@ -8237,7 +8507,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4600",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 5004127,
    "sha256": "d9b2a6a73f11f5495f6b70dfb3237e4ce85724cd5627b9fd9b322d87829eb8d4",
    "pixel_size": [
@@ -8245,7 +8515,9 @@
     4600
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/d9b2a6a73f11f549.jpg"
+   "local_cache": ".cache/media/d9b2a6a73f11f549.jpg",
+   "repo_path": "infographics/2026/2026-03_en_barometer_march_26_eng.jpg",
+   "period_label": "2026-03"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/06/08/62a0605cd7aed-imi-brmtr-may-eng-2022.png",
@@ -8273,7 +8545,7 @@
    "publication_type": "english_version",
    "year": 2023,
    "month": 5,
-   "language": "en",
+   "language": "uk",
    "type": "infographic",
    "format": "png",
    "caption": null,
@@ -8281,7 +8553,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2417644,
    "sha256": "aa9eed552438d972340faf17ed648257c0ef620d14d23cf2638b441208a2fd22",
    "pixel_size": [
@@ -8289,7 +8561,9 @@
     2200
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/aa9eed552438d972.png"
+   "local_cache": ".cache/media/aa9eed552438d972.png",
+   "repo_path": "infographics/2023/2023-05_uk_647de239e0567-barometr-svobody-slova.png",
+   "period_label": "2023-05"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/06/06/6661654d1ab86-eng-barometr-traven.jpg",
@@ -8305,7 +8579,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3161271,
    "sha256": "6dfa59a6275c6099bddcd22e02186f07b48f21406dc58598ddeb36bbe400abc3",
    "pixel_size": [
@@ -8313,7 +8587,9 @@
     2700
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/6dfa59a6275c6099.jpg"
+   "local_cache": ".cache/media/6dfa59a6275c6099.jpg",
+   "repo_path": "infographics/2024/2024-05_en_6661654d1ab86-eng-barometr-traven.jpg",
+   "period_label": "2024-05"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/06/06/684293d87a025-barometer-may-25-eng.png",
@@ -8329,7 +8605,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 9660580,
    "sha256": "eb897a214a3ffebb1526ec9295e62c45d0f9c260c6bbf6298f586b3fa905ad63",
    "pixel_size": [
@@ -8337,7 +8613,9 @@
     3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/eb897a214a3ffebb.png"
+   "local_cache": ".cache/media/eb897a214a3ffebb.png",
+   "repo_path": "infographics/2025/2025-05_en_684293d87a025-barometer-may-25-eng.png",
+   "period_label": "2025-05"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/12/06/638f249d52072-imi-brmtr-lystopad-ukr-2022.png",
@@ -8345,7 +8623,7 @@
    "publication_type": "english_version",
    "year": 2022,
    "month": 11,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -8393,7 +8671,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2969169,
    "sha256": "46b5d312fd38c7571922fd69427f9c5378de67f5f6100c9ed3bd842ae7fb7620",
    "pixel_size": [
@@ -8401,10 +8679,12 @@
     2758
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/46b5d312fd38c757.jpg"
+   "local_cache": ".cache/media/46b5d312fd38c757.jpg",
+   "repo_path": "infographics/2024/2024-11_en_6750b4c5e2e52-eng-barometr-lystopad-2024.jpg",
+   "period_label": "2024-11"
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2025/12/barometer_november_25_eng-626x1024.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2025/12/barometer_november_25_eng.png",
    "publication_url": "https://imi.org.ua/en/monitorings/freedom-of-speech-barometer-for-november-2025",
    "publication_type": "english_version",
    "year": 2025,
@@ -8417,15 +8697,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "626",
    "html_height": "1024",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 779332,
-   "sha256": "c626ea4475a4489905d3dd190d63168b107580f31fca9d71623c7ae504c69c68",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 9579268,
+   "sha256": "38720c9ab8bc0fccfa997a7f7aca6f9c2b0344926017b218dd70bbba2874fe4a",
    "pixel_size": [
-    626,
-    1024
+    2418,
+    3954
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/c626ea4475a44899.png"
+   "local_cache": ".cache/media/38720c9ab8bc0fcc.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2025/12/barometer_november_25_eng-626x1024.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2025/2025-11_en_barometer_november_25_eng.png",
+   "period_label": "2025-11"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/11/07/636906e62a50a-imi-brmtr-october-2022.png",
@@ -8433,7 +8717,7 @@
    "publication_type": "english_version",
    "year": 2022,
    "month": 10,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -8481,7 +8765,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3631648,
    "sha256": "e1fa84eeb5f69bb2a9c6d8714eac21dc60c6e7a739233109bcb3ad88545b1169",
    "pixel_size": [
@@ -8489,7 +8773,9 @@
     3234
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/e1fa84eeb5f69bb2.jpg"
+   "local_cache": ".cache/media/e1fa84eeb5f69bb2.jpg",
+   "repo_path": "infographics/2024/2024-10_en_672c79771f175-eng-barometr-zhovten-2024.jpg",
+   "period_label": "2024-10"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2025/11/barometer_october_25_eng.jpg",
@@ -8505,7 +8791,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4683",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 4596461,
    "sha256": "dfd2f94c98a2bd3921ac870c47a7d8521716a60b2e82f139be00e4e3fcc8a7a8",
    "pixel_size": [
@@ -8513,7 +8799,9 @@
     4683
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/dfd2f94c98a2bd39.jpg"
+   "local_cache": ".cache/media/dfd2f94c98a2bd39.jpg",
+   "repo_path": "infographics/2025/2025-10_en_barometer_october_25_eng.jpg",
+   "period_label": "2025-10"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/11/cover-488.png",
@@ -8549,7 +8837,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "3250",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 7097065,
    "sha256": "c94823d048eaaf4805376be91b578babd110c816f93674712514e2013e5707e5",
    "pixel_size": [
@@ -8557,7 +8845,9 @@
     3250
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/c94823d048eaaf48.png"
+   "local_cache": ".cache/media/c94823d048eaaf48.png",
+   "repo_path": "infographics/2026/2026-10_en_barometer_october_26_eng-1.png",
+   "period_label": "2026-10"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2022/10/11/6345314015196-imi-brmtr-september-2022-ukr.png",
@@ -8565,7 +8855,7 @@
    "publication_type": "english_version",
    "year": 2022,
    "month": 9,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -8613,7 +8903,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 3230991,
    "sha256": "acf21c23e9be090c6a55edfc87c9a4345a9cdead09f29a1249f384e7b53b6d79",
    "pixel_size": [
@@ -8621,7 +8911,9 @@
     2798
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/acf21c23e9be090c.jpg"
+   "local_cache": ".cache/media/acf21c23e9be090c.jpg",
+   "repo_path": "infographics/2024/2024-09_en_66fd0061718a2-eng-barometr-veresen-2025.jpg",
+   "period_label": "2024-09"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2025/10/barometer_september_25_eng.png",
@@ -8637,7 +8929,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2419",
    "html_height": "3248",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 6802335,
    "sha256": "a06300eec150c528298e7fd8e1e8029a783ced43ae04c4ddfc466095b1936756",
    "pixel_size": [
@@ -8645,7 +8937,9 @@
     3248
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a06300eec150c528.png"
+   "local_cache": ".cache/media/a06300eec150c528.png",
+   "repo_path": "infographics/2025/2025-09_en_barometer_september_25_eng.png",
+   "period_label": "2025-09"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/10/cover-460.png",
@@ -8681,7 +8975,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "2418",
    "html_height": "4029",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 5621434,
    "sha256": "ac5b6ac1289714445c98c2447366f4f601510fac92a16013697344251b89f1ef",
    "pixel_size": [
@@ -8689,7 +8983,9 @@
     4029
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/ac5b6ac128971444.jpg"
+   "local_cache": ".cache/media/ac5b6ac128971444.jpg",
+   "repo_path": "infographics/2026/2026-09_en_barometer_september_26_eng.jpg",
+   "period_label": "2026-09"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/05/Barometr-kviten-2018-anhl-small.png",
@@ -8705,7 +9001,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "638",
    "html_height": "659",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1109989,
    "sha256": "d6a539ebe5488e44cb439f74a3353af4bedd6bd7346c063506f228cb40f8a59e",
    "pixel_size": [
@@ -8713,7 +9009,9 @@
     1172
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/d6a539ebe5488e44.png"
+   "local_cache": ".cache/media/d6a539ebe5488e44.png",
+   "repo_path": "infographics/2018/2018-04_en_Barometr-kviten-2018-anhl-small.png",
+   "period_label": "2018-04"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2018/06/Barometr-berezen-2018-anhl-small.png",
@@ -8729,7 +9027,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "527",
    "html_height": "565",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 1136677,
    "sha256": "4b8df575bc38b09c4b62f260ff6747ff7b36ee7c0c30828d1086027fa76d1a45",
    "pixel_size": [
@@ -8737,10 +9035,12 @@
     1182
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/4b8df575bc38b09c.png"
+   "local_cache": ".cache/media/4b8df575bc38b09c.png",
+   "repo_path": "infographics/2018/2018-03_en_Barometr-berezen-2018-anhl-small.png",
+   "period_label": "2018-03"
   },
   {
-   "original_url": "https://imi.org.ua/wp-content/uploads/2017/12/barometr-lystopad-2017-anhl-1022x1446.png",
+   "original_url": "https://imi.org.ua/wp-content/uploads/2017/12/barometr-lystopad-2017-anhl.png",
    "publication_url": "https://imi.org.ua/en/monitorings/freedom-of-speech-barometer-summary-for-november-2017-i28914",
    "publication_type": "english_version",
    "year": 2017,
@@ -8753,15 +9053,19 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "640",
    "html_height": "906",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
-   "bytes": 1366157,
-   "sha256": "277f4286752bdda75a3ca899c799fe78f54f07c9901c15bc79660ec1fc3c34b6",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
+   "bytes": 1859889,
+   "sha256": "75d9029cf8cba096e33094378a296eaa2ec624350621311943427dfe66a93a3a",
    "pixel_size": [
-    1022,
-    1446
+    1243,
+    1759
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/277f4286752bdda7.png"
+   "local_cache": ".cache/media/75d9029cf8cba096.png",
+   "displayed_url": "https://imi.org.ua/wp-content/uploads/2017/12/barometr-lystopad-2017-anhl-1022x1446.png",
+   "full_size_note": "на сторінці показано зменшену копію; збережено повнорозмірний оригінал з медіатеки",
+   "repo_path": "infographics/2017/2017-11_en_barometr-lystopad-2017-anhl.png",
+   "period_label": "2017-11"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2025/01/10/678123e79f9b9-eng-barometr-svobody-slova-2024.png",
@@ -8777,7 +9081,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 2014837,
    "sha256": "506259e4c7b3b9ba0a2de99d84ce6b372f77aa9dec0831049767be9fd3a862a1",
    "pixel_size": [
@@ -8785,7 +9089,9 @@
     2122
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/506259e4c7b3b9ba.png"
+   "local_cache": ".cache/media/506259e4c7b3b9ba.png",
+   "repo_path": "infographics/2024/2024_annual_en_678123e79f9b9-eng-barometr-svobody-slova-2024.png",
+   "period_label": "2024_annual"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/01/16/5e20095f66d48-barometr-anual-2019-eng.png",
@@ -8801,7 +9107,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "700",
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 267993,
    "sha256": "0fc3ddcdf26a2896b60fa922d992cf829dcd29a836673eb7af5ca2f74fe2f92c",
    "pixel_size": [
@@ -8809,7 +9115,9 @@
     1900
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/0fc3ddcdf26a2896.png"
+   "local_cache": ".cache/media/0fc3ddcdf26a2896.png",
+   "repo_path": "infographics/2019/2019_annual_en_5e20095f66d48-barometr-anual-2019-eng.png",
+   "period_label": "2019_annual"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/06/23/5ef1400a4adad-kar-por-23-06-2020.png",
@@ -8817,7 +9125,7 @@
    "publication_type": "english_version",
    "year": null,
    "month": null,
-   "language": "en",
+   "language": "uk",
    "type": "illustration",
    "format": "png",
    "caption": null,
@@ -8865,7 +9173,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "742",
    "html_height": "1084",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 456065,
    "sha256": "ef651f5931c233b1b2475352596eba6041cc0240eeff509f84cfcc9ee9f21089",
    "pixel_size": [
@@ -8873,7 +9181,9 @@
     1415
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/ef651f5931c233b1.png"
+   "local_cache": ".cache/media/ef651f5931c233b1.png",
+   "repo_path": "infographics/2017/2017_annual_en_Barometr-2017-richnyj-anhl-small.png",
+   "period_label": "2017_annual"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/12/28/5fe9c3e477cb8-barometr-richnyj-2020.jpg",
@@ -8881,7 +9191,7 @@
    "publication_type": "english_version",
    "year": null,
    "month": null,
-   "language": "en",
+   "language": "uk",
    "type": "infographic",
    "format": "jpg",
    "caption": null,
@@ -8889,7 +9199,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": null,
    "html_height": null,
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 411770,
    "sha256": "b4a1948d08807a20b0637513480f5b45358f8db89ed234c9956413f8e3573ad8",
    "pixel_size": [
@@ -8897,7 +9207,9 @@
     1415
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/b4a1948d08807a20.jpg"
+   "local_cache": ".cache/media/b4a1948d08807a20.jpg",
+   "repo_path": "infographics/2020/2020_annual_uk_5fe9c3e477cb8-barometr-richnyj-2020.jpg",
+   "period_label": "2020_annual"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/03/06/5e61fd76caab0-barometer-2020-february.png",
@@ -8905,7 +9217,7 @@
    "publication_type": "english_version",
    "year": 2020,
    "month": 2,
-   "language": "en",
+   "language": "uk",
    "type": "infographic",
    "format": "png",
    "caption": null,
@@ -8913,7 +9225,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "947",
    "html_height": "1341",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 169049,
    "sha256": "a157d6955aac9f4eeef9dcdb1dbd8e1d1a3d969982984e1e29ca542c9e05fd7c",
    "pixel_size": [
@@ -8921,7 +9233,9 @@
     1601
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/a157d6955aac9f4e.png"
+   "local_cache": ".cache/media/a157d6955aac9f4e.png",
+   "repo_path": "infographics/2020/2020-02_uk_5e61fd76caab0-barometer-2020-february.png",
+   "period_label": "2020-03-06_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2020/06/04/5ed8b70ba5864-barometer-2020-may-1.png",
@@ -8929,7 +9243,7 @@
    "publication_type": "english_version",
    "year": 2020,
    "month": 5,
-   "language": "en",
+   "language": "uk",
    "type": "infographic",
    "format": "png",
    "caption": null,
@@ -8937,7 +9251,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "938",
    "html_height": "1210",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 227273,
    "sha256": "99eb7da12f4c90df8b56953b81e221ea198c94974c1d46069f7fb3d7d9de6238",
    "pixel_size": [
@@ -8945,7 +9259,9 @@
     2000
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/99eb7da12f4c90df.png"
+   "local_cache": ".cache/media/99eb7da12f4c90df.png",
+   "repo_path": "infographics/2020/2020-05_uk_5ed8b70ba5864-barometer-2020-may-1.png",
+   "period_label": "2020-06-12_monthly_news"
   },
   {
    "original_url": "https://imi.org.ua/upload/media/2024/11/04/6728c81f141e7-eng-1080h1350-poloneni-4-11-2024.png",
@@ -8973,7 +9289,7 @@
    "publication_type": "english_version",
    "year": 2019,
    "month": 8,
-   "language": "en",
+   "language": "uk",
    "type": "infographic",
    "format": "png",
    "caption": null,
@@ -8981,7 +9297,7 @@
    "authorship": "ІМІ (вказано не на зображенні, а за місцем публікації)",
    "html_width": "925",
    "html_height": "621",
-   "terms": "права на повторну публікацію не встановлено; файл не включено до публічної збірки",
+   "terms": "зберігається в репозиторії з дозволу ІМІ (Ігор, аналітичний відділ, 28.11.2026); файл не змінювався",
    "bytes": 270139,
    "sha256": "06a60f954cbb6782850143e1eb77b60711054dd6c357b08ebb684f0324edcfcb",
    "pixel_size": [
@@ -8989,7 +9305,9 @@
     1290
    ],
    "downloaded": true,
-   "local_cache": ".cache/media/06a60f954cbb6782.png"
+   "local_cache": ".cache/media/06a60f954cbb6782.png",
+   "repo_path": "infographics/2019/2019-08_uk_5d721a90a8460-barometr-august-2019.png",
+   "period_label": "2019-08"
   },
   {
    "original_url": "https://imi.org.ua/wp-content/uploads/2026/01/pidsumki-stanu-svobodi-slova-v-ukraїni-u-2025-roczi_eng.jpg",
@@ -9317,7 +9635,7 @@
    "publication_type": "english_version",
    "year": null,
    "month": null,
-   "language": "en",
+   "language": "uk",
    "type": "cover",
    "format": "png",
    "caption": "Illustration by IMI, created using AI tools",

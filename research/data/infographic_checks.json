@@ -1,0 +1,1465 @@
+{
+ "checks": [
+  {
+   "id": "2026-10",
+   "image": "infographics/2026/2026-10_uk_barometer_october_26-1.png",
+   "infographic": {
+    "total": 15,
+    "russia": 4,
+    "ukraine_side": null
+   },
+   "text": {
+    "total": 15,
+    "russia": 4,
+    "ukraine_side": 11
+   },
+   "status": "збігається",
+   "note": "усього 15, Росія 4",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-09",
+   "image": "infographics/2026/2026-09_uk_barometer_september_26.jpg",
+   "infographic": {
+    "total": 21,
+    "russia": 13,
+    "ukraine_side": 8
+   },
+   "text": {
+    "total": 21,
+    "russia": 13,
+    "ukraine_side": 8
+   },
+   "status": "збігається",
+   "note": "усього 21, Росія 13, українська сторона 8",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-08",
+   "image": "infographics/2026/2026-08_uk_barometer_august_26.jpg",
+   "infographic": {
+    "total": 15,
+    "russia": null,
+    "ukraine_side": 9
+   },
+   "text": {
+    "total": 15,
+    "russia": 6,
+    "ukraine_side": 9
+   },
+   "status": "збігається",
+   "note": "усього 15, українська сторона 9",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-07",
+   "image": "infographics/2026/2026-07_uk_barometer_july_26.jpg",
+   "infographic": {
+    "total": null,
+    "russia": 7,
+    "ukraine_side": 4
+   },
+   "text": {
+    "total": 11,
+    "russia": 7,
+    "ukraine_side": 4
+   },
+   "status": "збігається",
+   "note": "Росія 7, українська сторона 4",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-06",
+   "image": "infographics/2026/2026-06_uk_barometer_june_26.jpg",
+   "infographic": {
+    "total": 16,
+    "russia": null,
+    "ukraine_side": 13
+   },
+   "text": {
+    "total": 16,
+    "russia": 3,
+    "ukraine_side": 13
+   },
+   "status": "збігається",
+   "note": "усього 16, українська сторона 13",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-05",
+   "image": "infographics/2026/2026-05_uk_barometer_may_26.jpg",
+   "infographic": {
+    "total": 23,
+    "russia": 10,
+    "ukraine_side": 13
+   },
+   "text": {
+    "total": 23,
+    "russia": 10,
+    "ukraine_side": 13
+   },
+   "status": "збігається",
+   "note": "усього 23, Росія 10, українська сторона 13",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-04",
+   "image": "infographics/2026/2026-04_uk_barometer_april_26.png",
+   "infographic": {
+    "total": 14,
+    "russia": 9,
+    "ukraine_side": 5
+   },
+   "text": {
+    "total": 14,
+    "russia": 9,
+    "ukraine_side": 5
+   },
+   "status": "збігається",
+   "note": "усього 14, Росія 9, українська сторона 5",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-03",
+   "image": "infographics/2026/2026-03_uk_barometer_march_26-1.jpg",
+   "infographic": {
+    "total": 17,
+    "russia": 6,
+    "ukraine_side": 11
+   },
+   "text": {
+    "total": 17,
+    "russia": 6,
+    "ukraine_side": 11
+   },
+   "status": "збігається",
+   "note": "усього 17, Росія 6, українська сторона 11",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-02",
+   "image": "infographics/2026/2026-02_uk_barometer_february_26-1.png",
+   "infographic": {
+    "total": 14,
+    "russia": 8,
+    "ukraine_side": 6
+   },
+   "text": {
+    "total": 14,
+    "russia": 8,
+    "ukraine_side": 6
+   },
+   "status": "збігається",
+   "note": "усього 14, Росія 8, українська сторона 6",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2026-01",
+   "image": "infographics/2026/2026-01_uk_barometer_january_26.png",
+   "infographic": {
+    "total": 26,
+    "russia": 18,
+    "ukraine_side": 8
+   },
+   "text": {
+    "total": 26,
+    "russia": 18,
+    "ukraine_side": 8
+   },
+   "status": "збігається",
+   "note": "усього 26, Росія 18, українська сторона 8",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-12",
+   "image": "infographics/2025/2025-12_uk_barometer_december_25.png",
+   "infographic": {
+    "total": 8,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "text": {
+    "total": 8,
+    "russia": 0,
+    "ukraine_side": 8
+   },
+   "status": "збігається",
+   "note": "усього 8",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-11",
+   "image": "infographics/2025/2025-11_uk_barometer_november_25.png",
+   "infographic": {
+    "total": 14,
+    "russia": 7,
+    "ukraine_side": null
+   },
+   "text": {
+    "total": 14,
+    "russia": 7,
+    "ukraine_side": 7
+   },
+   "status": "збігається",
+   "note": "усього 14, Росія 7",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-10",
+   "image": "infographics/2025/2025-10_uk_barometer_october_25.jpg",
+   "infographic": {
+    "total": 21,
+    "russia": 14,
+    "ukraine_side": 7
+   },
+   "text": {
+    "total": 21,
+    "russia": 14,
+    "ukraine_side": 7
+   },
+   "status": "збігається",
+   "note": "усього 21, Росія 14, українська сторона 7",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-09",
+   "image": "infographics/2025/2025-09_uk_barometer_september_25.png",
+   "infographic": {
+    "total": 9,
+    "russia": 5,
+    "ukraine_side": 4
+   },
+   "text": {
+    "total": 9,
+    "russia": 5,
+    "ukraine_side": 4
+   },
+   "status": "збігається",
+   "note": "усього 9, Росія 5, українська сторона 4",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-08",
+   "image": "infographics/2025/2025-08_uk_barometer_august_25.png",
+   "infographic": {
+    "total": 6,
+    "russia": 4,
+    "ukraine_side": 2
+   },
+   "text": {
+    "total": 6,
+    "russia": 4,
+    "ukraine_side": 2
+   },
+   "status": "збігається",
+   "note": "усього 6, Росія 4, українська сторона 2",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-07",
+   "image": "infographics/2025/2025-07_uk_68920cecd6f63-barometer-july-25.png",
+   "infographic": {
+    "total": 10,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "text": {
+    "total": 10,
+    "russia": 0,
+    "ukraine_side": 10
+   },
+   "status": "збігається",
+   "note": "усього 10",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-06",
+   "image": "infographics/2025/2025-06_uk_686537fbeb3e5-barometer-june-25.png",
+   "infographic": {
+    "total": 7,
+    "russia": 2,
+    "ukraine_side": 5
+   },
+   "text": {
+    "total": 7,
+    "russia": 2,
+    "ukraine_side": 5
+   },
+   "status": "збігається",
+   "note": "усього 7, Росія 2, українська сторона 5",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-05",
+   "image": "infographics/2025/2025-05_uk_684293d9c26af-barometer-may-25.png",
+   "infographic": {
+    "total": 10,
+    "russia": 4,
+    "ukraine_side": 6
+   },
+   "text": {
+    "total": 10,
+    "russia": 4,
+    "ukraine_side": 6
+   },
+   "status": "збігається",
+   "note": "усього 10, Росія 4, українська сторона 6",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-04",
+   "image": "infographics/2025/2025-04_uk_681320ffedbe8-barometer-april-25.png",
+   "infographic": {
+    "total": 11,
+    "russia": 5,
+    "ukraine_side": 6
+   },
+   "text": {
+    "total": 11,
+    "russia": 5,
+    "ukraine_side": 6
+   },
+   "status": "збігається",
+   "note": "усього 11, Росія 5, українська сторона 6",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2025-03",
+   "image": "infographics/2025/2025-03_uk_67ef96a71b40c-barometer-march-25-1.jpg",
+   "infographic": {
+    "total": 9,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 9
+   },
+   "text": {
+    "total": 9,
+    "russia": 6,
+    "ukraine_side": 3
+   },
+   "status": "збігається",
+   "note": "9 = 6 + 3, категорії збігаються",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2025-01",
+   "image": "infographics/2025/2025-01_uk_67a479946310c-barometr-sichen-2025.jpg",
+   "infographic": {
+    "total": 12,
+    "russia": 8,
+    "ukraine_side": 4
+   },
+   "text": {
+    "total": 12,
+    "russia": 8,
+    "ukraine_side": 4
+   },
+   "status": "збігається",
+   "note": "усього 12, Росія 8, українська сторона 4",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-12",
+   "image": "infographics/2024/2024-12_uk_677e3bd796cac-barometr-gruden-2024.jpg",
+   "infographic": {
+    "total": 30,
+    "russia": 23,
+    "ukraine_side": 7
+   },
+   "text": {
+    "total": 30,
+    "russia": 23,
+    "ukraine_side": 7
+   },
+   "status": "збігається",
+   "note": "усього 30, Росія 23, українська сторона 7",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-11",
+   "image": "infographics/2024/2024-11_uk_6750b4c671a22-barometr-lystopad-2024.jpg",
+   "infographic": {
+    "total": 27,
+    "russia": 19,
+    "ukraine_side": 8
+   },
+   "text": {
+    "total": 27,
+    "russia": 19,
+    "ukraine_side": 8
+   },
+   "status": "збігається",
+   "note": "усього 27, Росія 19, українська сторона 8",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-10",
+   "image": "infographics/2024/2024-10_uk_672c7977b85db-barometr-zhovten-2024.jpg",
+   "infographic": {
+    "total": 41,
+    "russia": 26,
+    "ukraine_side": 15
+   },
+   "text": {
+    "total": 41,
+    "russia": 26,
+    "ukraine_side": 15
+   },
+   "status": "збігається",
+   "note": "усього 41, Росія 26, українська сторона 15",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-09",
+   "image": "infographics/2024/2024-09_uk_66fd0060e307b-barometr-veresen-2025.jpg",
+   "infographic": {
+    "total": 23,
+    "russia": 11,
+    "ukraine_side": 12
+   },
+   "text": {
+    "total": 23,
+    "russia": 11,
+    "ukraine_side": 12
+   },
+   "status": "збігається",
+   "note": "усього 23, Росія 11, українська сторона 12",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-08",
+   "image": "infographics/2024/2024-08_uk_66d849ed1987a-barometr-serpen-2024.jpg",
+   "infographic": {
+    "total": 28,
+    "russia": 19,
+    "ukraine_side": 9
+   },
+   "text": {
+    "total": 28,
+    "russia": 19,
+    "ukraine_side": 9
+   },
+   "status": "збігається",
+   "note": "усього 28, Росія 19, українська сторона 9",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-07",
+   "image": "infographics/2024/2024-07_uk_66accb577ac76-barometr-lypen-2024.jpg",
+   "infographic": {
+    "total": 16,
+    "russia": 9,
+    "ukraine_side": 7
+   },
+   "text": {
+    "total": 16,
+    "russia": 9,
+    "ukraine_side": 7
+   },
+   "status": "збігається",
+   "note": "усього 16, Росія 9, українська сторона 7",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-06",
+   "image": "infographics/2024/2024-06_uk_668be46a8daa8-barometr-cherven-2024.jpg",
+   "infographic": {
+    "total": 13,
+    "russia": 2,
+    "ukraine_side": 11
+   },
+   "text": {
+    "total": 13,
+    "russia": 2,
+    "ukraine_side": 11
+   },
+   "status": "збігається",
+   "note": "усього 13, Росія 2, українська сторона 11",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-05",
+   "image": "infographics/2024/2024-05_uk_6661654db6ee3-barometr-traven.jpg",
+   "infographic": {
+    "total": 16,
+    "russia": 11,
+    "ukraine_side": 5
+   },
+   "text": {
+    "total": 16,
+    "russia": 11,
+    "ukraine_side": 5
+   },
+   "status": "збігається",
+   "note": "усього 16, Росія 11, українська сторона 5",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-03",
+   "image": "infographics/2024/2024-03_uk_660fa7483714e-barometr-berezen-2024.jpg",
+   "infographic": {
+    "total": 16,
+    "russia": 7,
+    "ukraine_side": 9
+   },
+   "text": {
+    "total": 16,
+    "russia": 7,
+    "ukraine_side": 9
+   },
+   "status": "збігається",
+   "note": "усього 16, Росія 7, українська сторона 9",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-02",
+   "image": "infographics/2024/2024-02_uk_65f0584cb6ac0-barometr-lyutyj-2024.jpg",
+   "infographic": {
+    "total": 16,
+    "russia": 8,
+    "ukraine_side": 8
+   },
+   "text": {
+    "total": 16,
+    "russia": 8,
+    "ukraine_side": 8
+   },
+   "status": "збігається",
+   "note": "усього 16, Росія 8, українська сторона 8",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2024-01",
+   "image": "infographics/2024/2024-01_uk_65f1a285d1310-barometr-sichen-24.jpg",
+   "infographic": {
+    "total": 23,
+    "russia": 7,
+    "ukraine_side": 16
+   },
+   "text": {
+    "total": 23,
+    "russia": 7,
+    "ukraine_side": 16
+   },
+   "status": "збігається",
+   "note": "усього 23, Росія 7, українська сторона 16",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2023-06",
+   "image": "infographics/2023/2023-06_uk_64a408dd1a3eb-barometr-svobody-slova-4.png",
+   "infographic": {
+    "total": 14,
+    "russia": 6,
+    "ukraine_side": 8
+   },
+   "text": {
+    "total": 14,
+    "russia": 6,
+    "ukraine_side": 8
+   },
+   "status": "збігається",
+   "note": "усього 14, Росія 6, українська сторона 8",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2023-05",
+   "image": "infographics/2023/2023-05_uk_647de239e0567-barometr-svobody-slova.png",
+   "infographic": {
+    "total": 11,
+    "russia": 4,
+    "ukraine_side": 7
+   },
+   "text": {
+    "total": 11,
+    "russia": 4,
+    "ukraine_side": 7
+   },
+   "status": "збігається",
+   "note": "усього 11, Росія 4, українська сторона 7",
+   "method": "розпізнано автоматично"
+  },
+  {
+   "id": "2021-08",
+   "image": "infographics/2021/2021-08_uk_61deb33a948ae-barometr-serpen-2021.png",
+   "infographic": {
+    "total": 21,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 21
+   },
+   "text": {
+    "total": 21,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "21",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2021-07",
+   "image": "infographics/2021/2021-07_uk_61090e7f1fda4-imi-barometr-july-2021.png",
+   "infographic": {
+    "total": 14,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 14
+   },
+   "text": {
+    "total": 14,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "14",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2021-06",
+   "image": "infographics/2021/2021-06_uk_61dea63fc1bc5-imi-barometr-june-2021.png",
+   "infographic": {
+    "total": 9,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 9
+   },
+   "text": {
+    "total": 9,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "9",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2021-04",
+   "image": "infographics/2021/2021-04_uk_6093c5a2e064f-imi-barometr-april-2021.png",
+   "infographic": {
+    "total": 24,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 24
+   },
+   "text": {
+    "total": 24,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "24",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2021-02",
+   "image": "infographics/2021/2021-02_uk_61dea568a55f7-barometr-lyutyj2021.png",
+   "infographic": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 18
+   },
+   "text": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "18",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2021-01",
+   "image": "infographics/2021/2021-01_uk_61dea568dcfef-barometr-sichen-2021.png",
+   "infographic": {
+    "total": 14,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 14
+   },
+   "text": {
+    "total": 14,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "14",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-11",
+   "image": "infographics/2020/2020-11_uk_5fca48fc0d94c-barometr-lystopad-2020.jpg",
+   "infographic": {
+    "total": 19,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 19
+   },
+   "text": {
+    "total": 19,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "19",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-11",
+   "image": "infographics/2020/2020-11_uk_5fca4bce5135c-barometr-lystopad-2020-regiony.jpg",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": null
+   },
+   "text": {
+    "total": 19,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "Карта регіонів: сума регіонів 19, як у тексті",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-10",
+   "image": "infographics/2020/2020-10_uk_5fa24bae27fa2-barometr-zhovten-2020-03.jpg",
+   "infographic": {
+    "total": 34,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 34
+   },
+   "text": {
+    "total": 34,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "34",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-09",
+   "image": "infographics/2020/2020-09_uk_5f7c45a9b8fe1-barometer-2020-september.png",
+   "infographic": {
+    "total": 15,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 15
+   },
+   "text": {
+    "total": 15,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "15",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-08",
+   "image": "infographics/2020/2020-08_uk_5f7c3f6135fbb-barometer-2020-august-upd.png",
+   "infographic": {
+    "total": 12,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 12
+   },
+   "text": {
+    "total": 12,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "12",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-07",
+   "image": "infographics/2020/2020-07_uk_5f294ef981006-barometer-2020-july.png",
+   "infographic": {
+    "total": 13,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 13
+   },
+   "text": {
+    "total": 13,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "13",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-06",
+   "image": "infographics/2020/2020-06_uk_5eff351f7955e-barometer-2020-june.png",
+   "infographic": {
+    "total": 21,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 21
+   },
+   "text": {
+    "total": 21,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "21",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-05",
+   "image": "infographics/2020/2020-05_uk_5ed8b70ba5864-barometer-2020-may-1.png",
+   "infographic": {
+    "total": 11,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 11
+   },
+   "text": {
+    "total": 11,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "11",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-04",
+   "image": "infographics/2020/2020-04_uk_5eb2b1f86f6ec-barometer-2020-april.png",
+   "infographic": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 18
+   },
+   "text": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "18",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-02",
+   "image": "infographics/2020/2020-02_uk_5e61fd76caab0-barometer-2020-february.png",
+   "infographic": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 18
+   },
+   "text": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "18",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2020-01",
+   "image": "infographics/2020/2020-01_uk_5e4136e877055-barometer-2020-january-v3.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 20
+   },
+   "text": {
+    "total": 19,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "розбіжність",
+   "note": "Загальної кількості на зображенні немає; сума плиток 20 (пошкодження майна — 2), у тексті 19 (пошкодження майна — 1)",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-12",
+   "image": "infographics/2019/2019-12_uk_5e1d971948b77-barometr-december-2019.png",
+   "infographic": {
+    "total": 17,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 17
+   },
+   "text": {
+    "total": 17,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "17",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-11",
+   "image": "infographics/2019/2019-11_uk_5de8c68bd88d5-barometr-november-2019.png",
+   "infographic": {
+    "total": 17,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 17
+   },
+   "text": {
+    "total": 17,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "17",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-10",
+   "image": "infographics/2019/2019-10_uk_5dc4296fed941-barometr-october-2019.png",
+   "infographic": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 18
+   },
+   "text": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "18",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-09",
+   "image": "infographics/2019/2019-09_uk_5d95b288a6cc1-barometr-september-2019.png",
+   "infographic": {
+    "total": 21,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 21
+   },
+   "text": {
+    "total": 21,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "21",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-08",
+   "image": "infographics/2019/2019-08_uk_5d721a90a8460-barometr-august-2019.png",
+   "infographic": {
+    "total": 29,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 29
+   },
+   "text": {
+    "total": 29,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "29",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-07",
+   "image": "infographics/2019/2019-07_uk_barometr_July_2019.png",
+   "infographic": {
+    "total": 25,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 25
+   },
+   "text": {
+    "total": 25,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "25",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-06",
+   "image": "infographics/2019/2019-06_uk_barometr_June_2019.png",
+   "infographic": {
+    "total": 17,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 17
+   },
+   "text": {
+    "total": 17,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "17",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-05",
+   "image": "infographics/2019/2019-05_uk_barometr_may_2019-1.png",
+   "infographic": {
+    "total": 13,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 13
+   },
+   "text": {
+    "total": 13,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "13",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-03",
+   "image": "infographics/2019/2019-03_uk_barometr_march_2019.png",
+   "infographic": {
+    "total": 27,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 27
+   },
+   "text": {
+    "total": 27,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "27",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-02",
+   "image": "infographics/2019/2019-02_uk_barometr_february_2019.png",
+   "infographic": {
+    "total": 29,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 29
+   },
+   "text": {
+    "total": 29,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "29",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2019-01",
+   "image": "infographics/2019/2019-01_uk_barometr-sichen-2019.png",
+   "infographic": {
+    "total": 16,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 16
+   },
+   "text": {
+    "total": 16,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "16",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-11",
+   "image": "infographics/2018/2018-11_uk_Barometr-lystopad-2018.png",
+   "infographic": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 18
+   },
+   "text": {
+    "total": 18,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "18",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-10",
+   "image": "infographics/2018/2018-10_uk_Barometr-zhovten-2018.png",
+   "infographic": {
+    "total": 12,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 12
+   },
+   "text": {
+    "total": 12,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "12",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-09",
+   "image": "infographics/2018/2018-09_uk_Barometr-veresen-2018.png",
+   "infographic": {
+    "total": 21,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 21
+   },
+   "text": {
+    "total": 21,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "21",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-07",
+   "image": "infographics/2018/2018-07_uk_Barometr-LYPEN-2018-small.png",
+   "infographic": {
+    "total": 28,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 28
+   },
+   "text": {
+    "total": 28,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "28",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-06",
+   "image": "infographics/2018/2018-06_uk_Barometr-cherven-2018-small.png",
+   "infographic": {
+    "total": 9,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 9
+   },
+   "text": {
+    "total": 9,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "9",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-05",
+   "image": "infographics/2018/2018-05_uk_Barometr-traven-2018-small.png",
+   "infographic": {
+    "total": 29,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 29
+   },
+   "text": {
+    "total": 29,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "29",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-04",
+   "image": "infographics/2018/2018-04_uk_Barometr-kviten-2018.png",
+   "infographic": {
+    "total": 17,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 17
+   },
+   "text": {
+    "total": 17,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "17",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-03",
+   "image": "infographics/2018/2018-03_uk_Barometr-berezen-2018_1.png",
+   "infographic": {
+    "total": 24,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 24
+   },
+   "text": {
+    "total": 24,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "24",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-02",
+   "image": "infographics/2018/2018-02_uk_Barometr-lyutyj-2018.png",
+   "infographic": {
+    "total": 34,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 34
+   },
+   "text": {
+    "total": 34,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "34",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2018-01",
+   "image": "infographics/2018/2018-01_uk_Barometr-sichen-2018.png",
+   "infographic": {
+    "total": 13,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 13
+   },
+   "text": {
+    "total": 13,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "13",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-12",
+   "image": "infographics/2017/2017-12_uk_barometr-hruden-2017-onovl.png",
+   "infographic": {
+    "total": 24,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 24
+   },
+   "text": {
+    "total": 24,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "Графік на зображенні: січень 15, лютий 21, березень 16, квітень 26, травень 24, червень 20, липень 28, серпень 24, вересень 40, жовтень 25, листопад 20, грудень 24",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-11",
+   "image": "infographics/2017/2017-11_uk_barometr-lystopad-2017.png",
+   "infographic": {
+    "total": 20,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 20
+   },
+   "text": {
+    "total": 20,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "20",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-10",
+   "image": "infographics/2017/2017-10_uk_barometr-zhovten-novyj_1.png",
+   "infographic": {
+    "total": 25,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 25
+   },
+   "text": {
+    "total": 25,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "25",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-09",
+   "image": "infographics/2017/2017-09_uk_barometr-veresen-2017_onovlenyj.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 40
+   },
+   "text": {
+    "total": 40,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "Сума плиток 40 включає 1 судовий позов від журналістів (категорія «Захист свободи слова»); без нього 39, як у додатку тексту",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-08",
+   "image": "infographics/2017/2017-08_uk_1_barometr-serpen-2017-onovl-018.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 24
+   },
+   "text": {
+    "total": 25,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "розбіжність",
+   "note": "Сума плиток 24: «юридичний тиск» — 1; у тексті «Інші види юридичного тиску» — 2 і загальна кількість 25",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-07",
+   "image": "infographics/2017/2017-07_uk_barometr-jule-new_2017.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 28
+   },
+   "text": {
+    "total": 27,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "розбіжність",
+   "note": "Сума плиток 28 включає 1 судовий позов від журналістів; у тексті 27 без нього",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-06",
+   "image": "infographics/2017/2017-06_uk_barometr_cherven_2017.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 20
+   },
+   "text": {
+    "total": 20,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "20",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-05",
+   "image": "infographics/2017/2017-05_uk_1_barometr_traven_2017-onovl-2018.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 25
+   },
+   "text": {
+    "total": 25,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "25",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-04",
+   "image": "infographics/2017/2017-04_uk_1_barometr_kviten_2017-onovoleno-2018.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 27
+   },
+   "text": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "розбіжність",
+   "note": "Сума плиток 27 включає 3 судові позови від журналістів; порушень без них 24; графіки пізніших інфографік дають за квітень 26",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-02",
+   "image": "infographics/2017/2017-02_uk_1_barometr_lyutyj2017-onovl-2018.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 22
+   },
+   "text": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "збігається",
+   "note": "Сума плиток 22, як і сума категорій у тексті; графіки пізніших інфографік дають за лютий 21",
+   "method": "прочитано вручну"
+  },
+  {
+   "id": "2017-01",
+   "image": "infographics/2017/2017-01_uk_1_barometr_sichen_2017-onovleno-2018.png",
+   "infographic": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null,
+    "categories_sum": 16
+   },
+   "text": {
+    "total": null,
+    "russia": null,
+    "ukraine_side": null
+   },
+   "status": "розбіжність",
+   "note": "Сума плиток 16 включає 1 судовий позов; порушень без нього 15, як у графіках пізніших інфографік",
+   "method": "прочитано вручну"
+  }
+ ]
+}

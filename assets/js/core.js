@@ -32,7 +32,9 @@ export function readURL() {
 let urlExtras = null;
 /** Окремі сторінки додають до адреси власні параметри (наприклад, a і b на сторінці порівняння) */
 export function setURLExtras(fn) { urlExtras = fn; }
-export function writeURL(extra = {}) {
+/** Зміна періоду, масштабу чи вигляду додає крок в історію браузера (кнопка «Назад» повертає попередній стан); фільтри й пошук лише оновлюють адресу */
+const HISTORY_KEYS = new Set(["m", "scope", "view"]);
+export function writeURL(extra = {}, push = false) {
   const u = new URLSearchParams();
   if (urlExtras) for (const [k, v] of Object.entries(urlExtras())) if (v !== null && v !== undefined && v !== "") u.set(k, v);
   for (const [k, v] of Object.entries(state)) {
@@ -42,16 +44,26 @@ export function writeURL(extra = {}) {
   }
   for (const [k, v] of Object.entries(extra)) if (v !== null && v !== undefined && v !== "") u.set(k, v);
   const s = u.toString();
-  history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+  const url = location.pathname + (s ? "?" + s : "") + location.hash;
+  if (push && url !== location.pathname + location.search + location.hash) history.pushState(null, "", url);
+  else history.replaceState(null, "", url);
 }
 export function setState(patch, opts = {}) {
   const changed = Object.keys(patch).filter((k) => state[k] !== patch[k]);
   if (!changed.length) return;
   Object.assign(state, patch);
   if (changed.includes("lang")) I = makeI18n(state.lang);
-  if (!opts.silentURL) writeURL(opts.extra);
+  if (!opts.silentURL) writeURL(opts.extra, opts.push ?? changed.some((k) => HISTORY_KEYS.has(k)));
   listeners.forEach((fn) => fn(changed));
 }
+/** «Назад» і «Вперед»: стан читається з адреси, перемальовуються лише змінені частини */
+if (typeof window !== "undefined") window.addEventListener("popstate", () => {
+  const before = { ...state };
+  Object.assign(state, DEFAULTS);
+  readURL();
+  const changed = Object.keys(DEFAULTS).filter((k) => before[k] !== state[k]);
+  if (changed.length) listeners.forEach((fn) => fn(changed));
+});
 
 export async function loadData() {
   const [data, map, archive] = await Promise.all(

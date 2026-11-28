@@ -1,0 +1,2382 @@
+{
+ "generated": "2026-11-28",
+ "statuses": {
+  "verified_full": "є офіційна загальна кількість, і вона збігається із сумою категорій у звіті (з 2022 — також частки Росії та української сторони)",
+  "verified_totals": "є офіційна загальна кількість, але категорії відсутні або не сходяться",
+  "partial": "загальної кількості немає, є лише кількості за категоріями (сума — наша, орієнтовна)",
+  "text_only": "є текст звіту без структурованих чисел",
+  "inaccessible": "сторінка звіту порожня або повний текст винесено у файл, який більше не відкривається",
+  "not_found": "звіту за цей місяць у рубриці не знайдено",
+  "not_reviewed": "не переглянуто",
+  "not_published_yet": "звіт ще не мав бути опублікований"
+ },
+ "note": "Статус «verified_*» означає, що число взято з тексту ІМІ з фрагментом-доказом і звірено з іншими місцями того самого звіту. Незалежної перевірки редакцією ІМІ ще не було.",
+ "years": {
+  "1998": {
+   "months": {
+    "1": {
+     "status": "not_found"
+    },
+    "2": {
+     "status": "not_found"
+    },
+    "3": {
+     "status": "not_found"
+    },
+    "4": {
+     "status": "not_found"
+    },
+    "5": {
+     "status": "not_found"
+    },
+    "6": {
+     "status": "not_found"
+    },
+    "7": {
+     "status": "not_found"
+    },
+    "8": {
+     "status": "not_found"
+    },
+    "9": {
+     "status": "not_found"
+    },
+    "10": {
+     "status": "not_found"
+    },
+    "11": {
+     "status": "not_found"
+    },
+    "12": {
+     "status": "not_found"
+    }
+   },
+   "summary": {
+    "not_found": 12
+   }
+  },
+  "1999": {
+   "months": {
+    "1": {
+     "status": "not_found"
+    },
+    "2": {
+     "status": "not_found"
+    },
+    "3": {
+     "status": "not_found"
+    },
+    "4": {
+     "status": "not_found"
+    },
+    "5": {
+     "status": "not_found"
+    },
+    "6": {
+     "status": "not_found"
+    },
+    "7": {
+     "status": "not_found"
+    },
+    "8": {
+     "status": "not_found"
+    },
+    "9": {
+     "status": "not_found"
+    },
+    "10": {
+     "status": "not_found"
+    },
+    "11": {
+     "status": "not_found"
+    },
+    "12": {
+     "status": "not_found"
+    }
+   },
+   "summary": {
+    "not_found": 12
+   }
+  },
+  "2000": {
+   "months": {
+    "1": {
+     "status": "not_found"
+    },
+    "2": {
+     "status": "not_found"
+    },
+    "3": {
+     "status": "not_found"
+    },
+    "4": {
+     "status": "not_found"
+    },
+    "5": {
+     "status": "not_found"
+    },
+    "6": {
+     "status": "not_found"
+    },
+    "7": {
+     "status": "not_found"
+    },
+    "8": {
+     "status": "not_found"
+    },
+    "9": {
+     "status": "not_found"
+    },
+    "10": {
+     "status": "not_found"
+    },
+    "11": {
+     "status": "not_found"
+    },
+    "12": {
+     "status": "not_found"
+    }
+   },
+   "summary": {
+    "not_found": 12
+   }
+  },
+  "2001": {
+   "months": {
+    "1": {
+     "status": "not_found"
+    },
+    "2": {
+     "status": "not_found"
+    },
+    "3": {
+     "status": "not_found"
+    },
+    "4": {
+     "status": "not_found"
+    },
+    "5": {
+     "status": "not_found"
+    },
+    "6": {
+     "status": "not_found"
+    },
+    "7": {
+     "status": "not_found"
+    },
+    "8": {
+     "status": "not_found"
+    },
+    "9": {
+     "status": "not_found"
+    },
+    "10": {
+     "status": "not_found"
+    },
+    "11": {
+     "status": "not_found"
+    },
+    "12": {
+     "status": "not_found"
+    }
+   },
+   "summary": {
+    "not_found": 12
+   }
+  },
+  "2002": {
+   "months": {
+    "1": {
+     "status": "not_found"
+    },
+    "2": {
+     "status": "not_found"
+    },
+    "3": {
+     "status": "not_found"
+    },
+    "4": {
+     "status": "not_found"
+    },
+    "5": {
+     "status": "not_found"
+    },
+    "6": {
+     "status": "not_found"
+    },
+    "7": {
+     "status": "not_found"
+    },
+    "8": {
+     "status": "not_found"
+    },
+    "9": {
+     "status": "not_found"
+    },
+    "10": {
+     "status": "not_found"
+    },
+    "11": {
+     "status": "not_found"
+    },
+    "12": {
+     "status": "not_found"
+    }
+   },
+   "summary": {
+    "not_found": 12
+   }
+  },
+  "2003": {
+   "months": {
+    "1": {
+     "status": "not_found"
+    },
+    "2": {
+     "status": "not_found"
+    },
+    "3": {
+     "status": "not_found"
+    },
+    "4": {
+     "status": "not_found"
+    },
+    "5": {
+     "status": "not_found"
+    },
+    "6": {
+     "status": "not_found"
+    },
+    "7": {
+     "status": "not_found"
+    },
+    "8": {
+     "status": "text_only",
+     "report": "2003-08",
+     "url": "https://imi.org.ua/monitorings/barometr-za-serpen-2003-roku-i28865",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "not_found"
+    },
+    "10": {
+     "status": "not_found"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2003-11",
+     "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2003-roku-i28864",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "text_only",
+     "report": "2003-12",
+     "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2003-roku-i28863",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "not_found": 9,
+    "text_only": 2,
+    "partial": 1
+   }
+  },
+  "2004": {
+   "months": {
+    "1": {
+     "status": "text_only",
+     "report": "2004-01",
+     "url": "https://imi.org.ua/monitorings/barometr-za-sichen-2004-roku-i28862",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "text_only",
+     "report": "2004-02",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lyutiy-2004-roku-i28861",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "text_only",
+     "report": "2004-03",
+     "url": "https://imi.org.ua/monitorings/barometr-za-berezen-2004-roku-i28860",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "text_only",
+     "report": "2004-04",
+     "url": "https://imi.org.ua/monitorings/barometr-za-kviten-2004-roku-i28859",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "text_only",
+     "report": "2004-05",
+     "url": "https://imi.org.ua/monitorings/barometr-za-traven-2004-roku-i28858",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2004-06",
+     "url": "https://imi.org.ua/monitorings/barometr-za-cherven-2004-roku-i28857",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "inaccessible",
+     "report": "2004-07",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2004-roku-i28856",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "inaccessible",
+     "report": "2004-08",
+     "url": "https://imi.org.ua/monitorings/barometr-za-serpen-2004-roku-i28855",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2004-09",
+     "url": "https://imi.org.ua/monitorings/barometr-za-veresen-2004-roku-i28854",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "partial",
+     "report": "2004-10",
+     "url": "https://imi.org.ua/monitorings/barometr-za-jovten-2004-roku-i28853",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2004-11",
+     "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2004-roku-i28852",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "partial",
+     "report": "2004-12",
+     "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2004-roku-i28851",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "text_only": 5,
+    "partial": 5,
+    "inaccessible": 2
+   }
+  },
+  "2005": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2005-01",
+     "url": "https://imi.org.ua/monitorings/barometr-za-sichen-2005-roku-i28850",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "partial",
+     "report": "2005-02",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lyutiy-2005-roku-i28849",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2005-03",
+     "url": "https://imi.org.ua/monitorings/barometr-za-berezen-2005-roku-i28848",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2005-04",
+     "url": "https://imi.org.ua/monitorings/barometr-za-kviten-2005-roku-i28847",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2005-05",
+     "url": "https://imi.org.ua/monitorings/barometr-za-traven-2005-roku-i28846",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2005-06",
+     "url": "https://imi.org.ua/monitorings/barometr-za-cherven-2005-roku-i28845",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "text_only",
+     "report": "2005-07",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2005-roku-i28844",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "partial",
+     "report": "2005-08",
+     "url": "https://imi.org.ua/monitorings/barometr-za-serpen-2005-roku-i28843",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2005-09",
+     "url": "https://imi.org.ua/monitorings/barometr-za-veresen-2005-roku-i28842",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "partial",
+     "report": "2005-10",
+     "url": "https://imi.org.ua/monitorings/barometr-za-jovten-2005-roku-i28841",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2005-11",
+     "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2005-roku-i28840",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "partial",
+     "report": "2005-12",
+     "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2005-roku-i28839",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "partial": 11,
+    "text_only": 1
+   }
+  },
+  "2006": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2006-01",
+     "url": "https://imi.org.ua/monitorings/barometr-za-sichen-2006-roku-i28838",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "partial",
+     "report": "2006-02",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lyutiy-2006-roku-i28837",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2006-03",
+     "url": "https://imi.org.ua/monitorings/barometr-za-berezen-2006-roku-i28836",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2006-04",
+     "url": "https://imi.org.ua/monitorings/barometr-za-kviten-2006-roku-i28835",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2006-05",
+     "url": "https://imi.org.ua/monitorings/barometr-za-traven-2006-roku-i28834",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2006-06",
+     "url": "https://imi.org.ua/monitorings/barometr-za-cherven-2006-roku-i28833",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "partial",
+     "report": "2006-07",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2006-roku-i28832",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "partial",
+     "report": "2006-08",
+     "url": "https://imi.org.ua/monitorings/barometrza-serpen-2006-roku-i28831",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2006-09",
+     "url": "https://imi.org.ua/monitorings/barometr-za-veresen-2006-roku-i28830",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "not_found"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2006-11",
+     "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2006-roku-i28829",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "text_only",
+     "report": "2006-12",
+     "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2006-roku-i28828",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "partial": 10,
+    "not_found": 1,
+    "text_only": 1
+   }
+  },
+  "2007": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2007-01",
+     "url": "https://imi.org.ua/monitorings/barometr-za-sichen-2007-roku-i28827",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "partial",
+     "report": "2007-02",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lyutiy-2007-roku-i28826",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "text_only",
+     "report": "2007-03",
+     "url": "https://imi.org.ua/monitorings/barometr-za-berezen-2007-roku-i28825",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2007-04",
+     "url": "https://imi.org.ua/monitorings/barometr-za-kviten-2007-roku-i28824",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2007-05",
+     "url": "https://imi.org.ua/monitorings/barometr-za-traven-2007-roku-i28823",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2007-06",
+     "url": "https://imi.org.ua/monitorings/barometr-za-cherven-2007roku-i28822",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "partial",
+     "report": "2007-07",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2007-roku-i28821",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "partial",
+     "report": "2007-08",
+     "url": "https://imi.org.ua/monitorings/barometr-za-serpen-2007-roku-i28819",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2007-09",
+     "url": "https://imi.org.ua/monitorings/barometr-za-veresen-2007-roku-i28818",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "partial",
+     "report": "2007-10",
+     "url": "https://imi.org.ua/monitorings/barometr-za-jovten-2007-roku-i28817",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2007-11",
+     "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2007-roku-i28816",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "partial",
+     "report": "2007-12",
+     "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2007-roku-i28815",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "partial": 11,
+    "text_only": 1
+   }
+  },
+  "2008": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2008-01",
+     "url": "https://imi.org.ua/monitorings/barometr-za-sichen-2008-roku-i28814",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "partial",
+     "report": "2008-02",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lyutiy-2008-roku-i28813",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2008-03",
+     "url": "https://imi.org.ua/monitorings/barometr-za-berezen-2008-roku-i28812",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2008-04",
+     "url": "https://imi.org.ua/monitorings/barometr-za-kviten-2008-roku-i28811",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2008-05",
+     "url": "https://imi.org.ua/monitorings/barometr-za-traven-2008-roku-i28810",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2008-06",
+     "url": "https://imi.org.ua/monitorings/barometr-za-cherven-2008-roku-i28809",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "partial",
+     "report": "2008-07",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2008-roku-2-i28808-2",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "partial",
+     "report": "2008-08",
+     "url": "https://imi.org.ua/monitorings/barometr-za-serpen-2008-roku-i28806",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2008-09",
+     "url": "https://imi.org.ua/monitorings/barometr-za-veresen-2008-i28805",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "partial",
+     "report": "2008-10",
+     "url": "https://imi.org.ua/monitorings/barometr-za-jovten-2008-roku-i28795",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2008-11",
+     "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2008-roku-i28764",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "partial",
+     "report": "2008-12",
+     "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2008-go-roku-i28753",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "partial": 12
+   }
+  },
+  "2009": {
+   "months": {
+    "1": {
+     "status": "text_only",
+     "report": "2009-01",
+     "url": "https://imi.org.ua/monitorings/barometr-za-sichen-2009-roku-i28741",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "partial",
+     "report": "2009-02",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lyutiy-2009-roku-i28740",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2009-03",
+     "url": "https://imi.org.ua/monitorings/barometr-za-berezen-2009-roku-i28730",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2009-04",
+     "url": "https://imi.org.ua/monitorings/barometr-za-kviten-2009-roku-i28729",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2009-05",
+     "url": "https://imi.org.ua/monitorings/barometr-za-traven-2009-roku-i28728",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "text_only",
+     "report": "2009-06",
+     "url": "https://imi.org.ua/monitorings/barometr-za-cherven-2009-roku-i28727",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "text_only",
+     "report": "2009-07",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2009-roku-i28722",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "partial",
+     "report": "2009-08",
+     "url": "https://imi.org.ua/monitorings/barometr-za-serpen-2009-roku-i28721",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2009-09",
+     "url": "https://imi.org.ua/monitorings/barometr-za-veresen-2009-roku-i28715",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "partial",
+     "report": "2009-10",
+     "url": "https://imi.org.ua/monitorings/barometr-za-jovten-2009-roku-2-i28709",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2009-11",
+     "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2009-roku-i28707",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "partial",
+     "report": "2009-12",
+     "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2009-roku-i28695",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "text_only": 3,
+    "partial": 9
+   }
+  },
+  "2010": {
+   "months": {
+    "1": {
+     "status": "text_only",
+     "report": "2010-01",
+     "url": "https://imi.org.ua/monitorings/barometr-za-sichen-2010-roku-i28694",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "partial",
+     "report": "2010-02",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lyutiy-2010-roku-i28683",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2010-03",
+     "url": "https://imi.org.ua/monitorings/barometr-za-berezen-2010-roku-i28682",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2010-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2010-roku-i28671",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "text_only",
+     "report": "2010-05",
+     "url": "https://imi.org.ua/monitorings/barometr-za-traven-2010-roku-i28669",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2010-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-cherven-2010-roku-i28668",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "text_only",
+     "report": "2010-07",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2010-roku-i28666",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "text_only",
+     "report": "2010-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2010-roku-i28665",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "inaccessible",
+     "report": "2010-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2010-roku-i28660",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "text_only",
+     "report": "2010-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2010-roku-i28654",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2010-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2010-roku-i28653",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "text_only",
+     "report": "2010-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2010-roku-i28642",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "text_only": 6,
+    "partial": 5,
+    "inaccessible": 1
+   }
+  },
+  "2011": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2011-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2011-roku-i28641",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "inaccessible",
+     "report": "2011-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2011-roku-i28638",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2011-03",
+     "url": "https://imi.org.ua/monitorings/barometr-za-berezen-2011-roku-i28636",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "text_only",
+     "report": "2011-04",
+     "url": "https://imi.org.ua/monitorings/barometr-za-kviten-2011-roku-i28630",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2011-05",
+     "url": "https://imi.org.ua/monitorings/barometr-za-traven-2011-roku-i28621",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2011-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-cherven-2011-roku-i28619",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "text_only",
+     "report": "2011-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-lipen-2011-roku-i28616",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "not_found"
+    },
+    "9": {
+     "status": "not_found"
+    },
+    "10": {
+     "status": "not_found"
+    },
+    "11": {
+     "status": "text_only",
+     "report": "2011-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2011-roku-i28612",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "text_only",
+     "report": "2011-12",
+     "url": "https://imi.org.ua/monitorings/barometr-porushen-prav-jurnalistiv-za-grudn-2011-roku-i28609",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "partial": 4,
+    "inaccessible": 1,
+    "text_only": 4,
+    "not_found": 3
+   }
+  },
+  "2012": {
+   "months": {
+    "1": {
+     "status": "text_only",
+     "report": "2012-01",
+     "url": "https://imi.org.ua/monitorings/barometr-za-sichen-2012-i28606",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "text_only",
+     "report": "2012-02",
+     "url": "https://imi.org.ua/monitorings/barometr-za-lyutiy-2012-roku-i28604",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "verified_totals",
+     "report": "2012-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2012-i28600",
+     "total": 15,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "text_only",
+     "report": "2012-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2012-roku-i28597",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2012-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2012-roku-i28595",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "text_only",
+     "report": "2012-06",
+     "url": "https://imi.org.ua/monitorings/u-chervni-zafiksovano-znachne-zrostannya-kilkosti-vipadkiv-porushennya-prav-jurnalistiv-barometr-i28592",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "partial",
+     "report": "2012-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2012-roku-i28589",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "text_only",
+     "report": "2012-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2012-roku-i28585",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "text_only",
+     "report": "2012-09",
+     "url": "https://imi.org.ua/monitorings/u-veresni-v-ukrajini-osnovnim-porushennyam-prav-jurnalistiv-stali-vipadki-pereshkodjannya-i28582",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "text_only",
+     "report": "2012-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2012-roku-i28573",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2012-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2012-roku-i28571",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "partial",
+     "report": "2012-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2012-roku-i28567",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "text_only": 7,
+    "verified_totals": 1,
+    "partial": 4
+   }
+  },
+  "2013": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2013-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2013-roku-i28565",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "partial",
+     "report": "2013-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2013-roku-i28562",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2013-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2013-roku-i28559",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2013-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2013-roku-i28556",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2013-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2013-roku-i28553",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2013-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-cherven-2013-roku-i28549",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "partial",
+     "report": "2013-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2013-roku-i28546",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "partial",
+     "report": "2013-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2013-roku-i28543",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2013-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2013-roku-i28539",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "partial",
+     "report": "2013-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2013-roku-i28534",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2013-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopada-2013-roku-i28530",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "text_only",
+     "report": "2013-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2013-roku-i28526",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "partial": 11,
+    "text_only": 1
+   }
+  },
+  "2014": {
+   "months": {
+    "1": {
+     "status": "text_only",
+     "report": "2014-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2014-roku-i28523",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "text_only",
+     "report": "2014-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2014-roku-i28520",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "text_only",
+     "report": "2014-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2014-roku-i28515",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "text_only",
+     "report": "2014-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2014-roku-i28510",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "text_only",
+     "report": "2014-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2014-roku-i28505",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "text_only",
+     "report": "2014-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-cherven-2014-roku-i28501",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "text_only",
+     "report": "2014-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2014-roku-i28497",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "text_only",
+     "report": "2014-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2014-roku-i28494",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "text_only",
+     "report": "2014-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2014-roku-i28491",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "text_only",
+     "report": "2014-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2014-roku-i28488",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "text_only",
+     "report": "2014-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2014-roku-i28484",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "text_only",
+     "report": "2014-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2014-roku-i28482",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "text_only": 12
+   }
+  },
+  "2015": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2015-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2015-roku-i28479",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "text_only",
+     "report": "2015-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2015-roku-i28476",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2015-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2015-roku-i28473",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "text_only",
+     "report": "2015-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2015-roku-i28469",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2015-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2015-roku-i28467",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2015-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-cherven-2015-roku-i28464",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "partial",
+     "report": "2015-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2015-roku-i28461",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "partial",
+     "report": "2015-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2015-roku-i28458",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2015-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2015-roku-i28455",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "partial",
+     "report": "2015-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-jovten-2015-roku-i28452",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2015-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-listopad-2015-roku-i28449",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "partial",
+     "report": "2015-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-gruden-2015-roku-i28448",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "partial": 10,
+    "text_only": 2
+   }
+  },
+  "2016": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2016-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-sichen-2016-roku-i28443",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "2": {
+     "status": "partial",
+     "report": "2016-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2016-roku-i28440",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "3": {
+     "status": "partial",
+     "report": "2016-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-berezen-2016-roku-i28436",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2016-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2016-roku-i28434",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "5": {
+     "status": "partial",
+     "report": "2016-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-traven-2016-roku-i28430",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "6": {
+     "status": "partial",
+     "report": "2016-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2016-roku-i28426",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "7": {
+     "status": "partial",
+     "report": "2016-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2016-roku-i28423",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "8": {
+     "status": "partial",
+     "report": "2016-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2016-roku-i28422",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "9": {
+     "status": "partial",
+     "report": "2016-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2016-roku-i28420",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "10": {
+     "status": "partial",
+     "report": "2016-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2016-roku-i28418",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "11": {
+     "status": "partial",
+     "report": "2016-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2016-roku-i28414",
+     "total": null,
+     "total_status": "unavailable"
+    },
+    "12": {
+     "status": "partial",
+     "report": "2016-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2016-roku-i28413",
+     "total": null,
+     "total_status": "unavailable"
+    }
+   },
+   "summary": {
+    "partial": 12
+   }
+  },
+  "2017": {
+   "months": {
+    "1": {
+     "status": "partial",
+     "report": "2017-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2017-roku-i28411",
+     "total": null,
+     "total_status": "unavailable",
+     "total_in_later_report": 15
+    },
+    "2": {
+     "status": "partial",
+     "report": "2017-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2017-roku-i28407",
+     "total": null,
+     "total_status": "unavailable",
+     "total_in_later_report": 21
+    },
+    "3": {
+     "status": "not_found",
+     "total_in_later_report": 16,
+     "source_of_number": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2017-roku-i28381"
+    },
+    "4": {
+     "status": "partial",
+     "report": "2017-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2017-roku-i28402",
+     "total": null,
+     "total_status": "unavailable",
+     "total_in_later_report": 26
+    },
+    "5": {
+     "status": "verified_full",
+     "report": "2017-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2017-roku-i28401",
+     "total": 25,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2017-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2017-roku-i28394",
+     "total": 20,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2017-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2016-roku-2-i28392",
+     "total": 27,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2017-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2017-roku-i28390",
+     "total": 25,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_totals",
+     "report": "2017-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2017-roku-i28381",
+     "total": 40,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2017-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2017-roku-i28378",
+     "total": 25,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2017-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2017-roku-i28373",
+     "total": 20,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2017-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2017-roku-i28368",
+     "total": 24,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "partial": 3,
+    "not_found": 1,
+    "verified_full": 7,
+    "verified_totals": 1
+   }
+  },
+  "2018": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2018-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2018-roku-i28362",
+     "total": 13,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_full",
+     "report": "2018-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2018-roku-i28360",
+     "total": 34,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_full",
+     "report": "2018-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2018-roku-i28355",
+     "total": 24,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2018-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2018-roku-i28351",
+     "total": 17,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_totals",
+     "report": "2018-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2018-roku-i28350",
+     "total": 29,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2018-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2018-roku-i28343",
+     "total": 9,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2018-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2018-roku-i28338",
+     "total": 28,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2018-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2018-roku-i28334",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2018-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2018-roku-i28330",
+     "total": 21,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2018-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2018-roku-i28328",
+     "total": 12,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2018-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2018-roku-i28326",
+     "total": 18,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2018-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2018-roku-i28322",
+     "total": 16,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "verified_full": 11,
+    "verified_totals": 1
+   }
+  },
+  "2019": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2019-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2019-roku-i28316",
+     "total": 16,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_full",
+     "report": "2019-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-liutyy-2019-roku-i28314",
+     "total": 29,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_full",
+     "report": "2019-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2019-roku-i28300",
+     "total": 27,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2019-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2019-roku-i28295",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_full",
+     "report": "2019-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2019-roku-i28286",
+     "total": 13,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2019-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2019-roku-i28279",
+     "total": 17,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2019-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2019-roku-i28971",
+     "total": 25,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2019-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2019-roku-i29437",
+     "total": 29,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2019-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2019-roku-i29848",
+     "total": 21,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2019-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2019-i30348",
+     "total": 18,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2019-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2019-roku-i30743",
+     "total": 17,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2019-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2019-roku-i31215",
+     "total": 17,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "verified_full": 12
+   }
+  },
+  "2020": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2020-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2020-roku-i31625",
+     "total": 19,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_full",
+     "report": "2020-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2020-roku-i32067",
+     "total": 18,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_full",
+     "report": "2020-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2020-roku-i32469",
+     "total": 25,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2020-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2020-roku-i32940",
+     "total": 18,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_full",
+     "report": "2020-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2020-roku-i33385",
+     "total": 11,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2020-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2020-roku-i33914",
+     "total": 21,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2020-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2020-roku-i34362",
+     "total": 13,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2020-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2020-roku-i34866",
+     "total": 12,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2020-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2020-roku-i35457",
+     "total": 15,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_totals",
+     "report": "2020-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2020-roku-i36006",
+     "total": 34,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2020-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2020-roku-i36524",
+     "total": 19,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2020-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2020-roku-i37065",
+     "total": 24,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "verified_full": 11,
+    "verified_totals": 1
+   }
+  },
+  "2021": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2021-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2021-roku-i37389",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_full",
+     "report": "2021-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2021-roku-i37963",
+     "total": 18,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_full",
+     "report": "2021-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2021-roku-i38469",
+     "total": 23,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2021-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2021-roku-i38957",
+     "total": 24,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_totals",
+     "report": "2021-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2021-roku-i39465",
+     "total": 20,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2021-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2021-roku-i40149",
+     "total": 9,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2021-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2021-roku-i40534",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2021-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2021-roku-i41059",
+     "total": 21,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2021-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2021-roku-i41596",
+     "total": 13,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2021-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2021-roku-i42108",
+     "total": 15,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2021-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2021-roku-i42645",
+     "total": 13,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2021-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2021-roku-i43165",
+     "total": 13,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "verified_full": 11,
+    "verified_totals": 1
+   }
+  },
+  "2022": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2022-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2022-roku-i43661",
+     "total": 19,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_totals",
+     "report": "2022-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2022-roku-i44489",
+     "total": 19,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_totals",
+     "report": "2022-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2022-roku-i44967",
+     "total": 166,
+     "total_status": "computed"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2022-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2022-roku-i45439",
+     "total": 91,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_full",
+     "report": "2022-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2022-roku-i46020",
+     "total": 49,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2022-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2022-roku-i46595",
+     "total": 28,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2022-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2022-roku-i47078",
+     "total": 18,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2022-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2022-roku-i47492",
+     "total": 17,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2022-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2022-roku-i48276",
+     "total": 19,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2022-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2022-roku-i48831",
+     "total": 8,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2022-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2022-roku-i49475",
+     "total": 13,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2022-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2022-roku-i49936",
+     "total": 10,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "verified_full": 10,
+    "verified_totals": 2
+   }
+  },
+  "2023": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2023-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-sichen-2023-roku-i50528",
+     "total": 10,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_full",
+     "report": "2023-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-lyutyj-2023-roku-i51225",
+     "total": 9,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_full",
+     "report": "2023-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2023-roku-i51900",
+     "total": 20,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2023-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2023-roku-i52507",
+     "total": 10,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_full",
+     "report": "2023-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2023-roku-i53322",
+     "total": 11,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2023-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2023-roku-i53818",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2023-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2023-roku-i54547",
+     "total": 11,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2023-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-serpen-2023-roku-i55158",
+     "total": 10,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2023-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2023-roku-i56091",
+     "total": 13,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2023-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2023-roku-i56783",
+     "total": 12,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2023-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-lystopad-2023-roku-i57337",
+     "total": 11,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2023-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2023-roku-i58152",
+     "total": 19,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "verified_full": 12
+   }
+  },
+  "2024": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2024-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2024-roku-i59031",
+     "total": 23,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_full",
+     "report": "2024-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2024-roku-i59878",
+     "total": 16,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_full",
+     "report": "2024-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2024-roku-i60467",
+     "total": 16,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2024-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2024-roku-i61119",
+     "total": 19,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_full",
+     "report": "2024-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2024-roku-i61833",
+     "total": 16,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2024-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2024-roku-i62337",
+     "total": 13,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2024-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2024-roku-i62872",
+     "total": 16,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2024-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2024-roku-i63424",
+     "total": 28,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2024-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2024-roku-i63998",
+     "total": 23,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2024-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2024-roku-i64741",
+     "total": 41,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2024-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2024-roku-i65259",
+     "total": 27,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2024-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2024-roku-i65890",
+     "total": 30,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "verified_full": 12
+   }
+  },
+  "2025": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2025-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2025-roku-i66465",
+     "total": 12,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_full",
+     "report": "2025-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2025-roku-i66970",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_full",
+     "report": "2025-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2025-roku-i67528",
+     "total": 9,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2025-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2025-roku-i67970",
+     "total": 11,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_full",
+     "report": "2025-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2025-roku-i68690",
+     "total": 10,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2025-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2025-roku-i69180",
+     "total": 7,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2025-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2025-roku-i69715",
+     "total": 10,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2025-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2025-roku",
+     "total": 6,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2025-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2025-roku",
+     "total": 9,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2025-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2025-roku",
+     "total": 21,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "verified_full",
+     "report": "2025-11",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2025-roku",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "12": {
+     "status": "verified_full",
+     "report": "2025-12",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2025-roku",
+     "total": 8,
+     "total_status": "stated"
+    }
+   },
+   "summary": {
+    "verified_full": 12
+   }
+  },
+  "2026": {
+   "months": {
+    "1": {
+     "status": "verified_full",
+     "report": "2026-01",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2026-roku",
+     "total": 26,
+     "total_status": "stated"
+    },
+    "2": {
+     "status": "verified_full",
+     "report": "2026-02",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2026-roku",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "3": {
+     "status": "verified_full",
+     "report": "2026-03",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2026-roku",
+     "total": 17,
+     "total_status": "stated"
+    },
+    "4": {
+     "status": "verified_full",
+     "report": "2026-04",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2026-roku",
+     "total": 14,
+     "total_status": "stated"
+    },
+    "5": {
+     "status": "verified_full",
+     "report": "2026-05",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2026-roku",
+     "total": 23,
+     "total_status": "stated"
+    },
+    "6": {
+     "status": "verified_full",
+     "report": "2026-06",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2026-roku",
+     "total": 16,
+     "total_status": "stated"
+    },
+    "7": {
+     "status": "verified_full",
+     "report": "2026-07",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2026-roku",
+     "total": 11,
+     "total_status": "stated"
+    },
+    "8": {
+     "status": "verified_full",
+     "report": "2026-08",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2026-roku",
+     "total": 15,
+     "total_status": "stated"
+    },
+    "9": {
+     "status": "verified_full",
+     "report": "2026-09",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2026-roku",
+     "total": 21,
+     "total_status": "stated"
+    },
+    "10": {
+     "status": "verified_full",
+     "report": "2026-10",
+     "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2026-roku",
+     "total": 15,
+     "total_status": "stated"
+    },
+    "11": {
+     "status": "not_published_yet"
+    },
+    "12": {
+     "status": "not_published_yet"
+    }
+   },
+   "summary": {
+    "verified_full": 10,
+    "not_published_yet": 2
+   }
+  }
+ }
+}

@@ -1,0 +1,1210 @@
+{
+ "generated": "2026-11-28",
+ "reports": [
+  {
+   "url": "https://imi.org.ua/monitorings/hronika-svobodi-slova-2011rik-i28596",
+   "title_original": "Хроніка свободи слова 2011рік",
+   "doc_type": "historical_report",
+   "subtype": "chronicle",
+   "published": "2012-05-14T00:59:49+03:00",
+   "updated": "2025-11-17T22:50:12+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2012",
+   "figures": {
+    "headline": {
+     "value": null,
+     "status": "unavailable"
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/zvit-pro-tipovi-porushennya-prav-jurnalistiv-v-hodi-viborchoji-kampaniji-druga-polovina-veresnya-i28583",
+   "title_original": "Звіт про типові порушення прав журналістів в ході виборчої кампанії (друга половина вересня 2012)",
+   "doc_type": "interim_report",
+   "subtype": "elections_2012",
+   "published": "2012-10-08T04:03:18+03:00",
+   "updated": "2025-11-17T22:49:35+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2012",
+   "figures": {
+    "headline": {
+     "value": null,
+     "status": "unavailable"
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/vibori-2012-kandidati-u-nardepi-podali-18-pozoviv-na-jurnalistiv-i28579",
+   "title_original": "Вибори-2012: кандидати у нардепи подали 18 позовів на журналістів",
+   "doc_type": "interim_report",
+   "subtype": "elections_2012",
+   "published": "2012-10-16T03:41:10+03:00",
+   "updated": "2025-11-17T22:49:24+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2012",
+   "figures": {
+    "headline": {
+     "value": 18,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/vibori-2012-kandidati-u-nardepi-podali-18-pozoviv-na-jurnalistiv-i28579",
+      "fragment": "Вибори-2012: кандидати у нардепи подали 18 позовів на журналістів",
+      "section": "заголовок",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/vibori-2012-u-jovtni-kandidati-v-deputati-stali-menshe-porushuvati-prava-jurnalistiv-i28578",
+   "title_original": "Вибори 2012: У жовтні кандидати в депутати стали менше порушувати права журналістів",
+   "doc_type": "interim_report",
+   "subtype": "elections_2012",
+   "published": "2012-10-19T05:50:46+03:00",
+   "updated": "2025-11-17T22:49:22+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2012",
+   "figures": {
+    "headline": {
+     "value": null,
+     "status": "unavailable"
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/za-dva-tijni-do-viboriv-zafiksovano-14-vipadkiv-pereshkodjannya-jurnalistam-i28577",
+   "title_original": "За два тижні до виборів зафіксовано 14 випадків перешкоджання журналістам",
+   "doc_type": "interim_report",
+   "subtype": "elections_2012",
+   "published": "2012-10-26T01:58:03+03:00",
+   "updated": "2025-11-17T22:49:20+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2012",
+   "figures": {
+    "headline": {
+     "value": 14,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/za-dva-tijni-do-viboriv-zafiksovano-14-vipadkiv-pereshkodjannya-jurnalistam-i28577",
+      "fragment": "За два тижні до виборів зафіксовано 14 випадків перешкоджання журналістам",
+      "section": "заголовок",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/den-viboriv-v-ukrajini-18-faktiv-porushen-prav-jurnalistiv-i28576",
+   "title_original": "День виборів в Україні: 18 фактів порушень прав журналістів",
+   "doc_type": "interim_report",
+   "subtype": "elections_2012",
+   "published": "2012-10-30T07:13:42+02:00",
+   "updated": "2025-11-17T22:49:17+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2012",
+   "figures": {
+    "headline": {
+     "value": 18,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/den-viboriv-v-ukrajini-18-faktiv-porushen-prav-jurnalistiv-i28576",
+      "fragment": "День виборів в Україні: 18 фактів порушень прав журналістів",
+      "section": "заголовок",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/vibori-2012-za-tri-misyatsi-185-vipadkiv-porushen-prav-jurnalistiv-i28575",
+   "title_original": "Вибори 2012: за три місяці — 185 випадків порушень прав журналістів",
+   "doc_type": "interim_report",
+   "subtype": "elections_2012",
+   "published": "2012-11-01T09:04:24+02:00",
+   "updated": "2025-11-17T22:49:15+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2012",
+   "figures": {
+    "headline": {
+     "value": 185,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/vibori-2012-za-tri-misyatsi-185-vipadkiv-porushen-prav-jurnalistiv-i28575",
+      "fragment": "Вибори 2012: за три місяці — 185 випадків порушень прав журналістів",
+      "section": "заголовок",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+   "title_original": "У 2017 році в Україні зафіксовано 281 порушення свободи слова (оновлено) — ІМІ",
+   "doc_type": "annual_report",
+   "subtype": "annual_summary",
+   "published": "2018-01-11T12:22:34+02:00",
+   "updated": "2025-11-17T22:39:58+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/in-2017-in-ukraine-there-were-276-registered-freedom-of-speech-violations-imi-i28913",
+   "correction_in_title": "оновлено",
+   "period": "2017",
+   "figures": {
+    "total": {
+     "value": 281,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+      "fragment": "У 2017 році на неокупованій території України ІМІ зафіксував 281 випадок порушень свободи слова, що незначно більше, ніж минулого року (у 2016 році – 264 випадків, у 2015 році – 310 випадків, у 2014 році – 995 випадків).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2016": {
+     "value": 264,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+      "fragment": "У 2017 році на неокупованій території України ІМІ зафіксував 281 випадок порушень свободи слова, що незначно більше, ніж минулого року (у 2016 році – 264 випадків, у 2015 році – 310 випадків, у 2014 році – 995 випадків).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2015": {
+     "value": 310,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+      "fragment": "У 2017 році на неокупованій території України ІМІ зафіксував 281 випадок порушень свободи слова, що незначно більше, ніж минулого року (у 2016 році – 264 випадків, у 2015 році – 310 випадків, у 2014 році – 995 випадків).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2014": {
+     "value": 995,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+      "fragment": "У 2017 році на неокупованій території України ІМІ зафіксував 281 випадок порушень свободи слова, що незначно більше, ніж минулого року (у 2016 році – 264 випадків, у 2015 році – 310 випадків, у 2014 році – 995 випадків).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/wp-content/uploads/2018/04/Barometr-2017-richnyj-onovlenyj-01.png",
+   "checks": [
+    {
+     "period": "2017",
+     "field": "total",
+     "annual_value": 281,
+     "monthly_sum": null,
+     "status": "немає звіту 2017-03",
+     "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/povnyj-perelik-fizychnoji-ahresiji-za-2017-rik-i28357",
+   "title_original": "Повний перелік фізичної агресії за 2017 рік",
+   "doc_type": "annual_report",
+   "subtype": "annual_appendix",
+   "published": "2018-03-19T17:28:16+02:00",
+   "updated": "2025-11-17T22:39:38+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2017",
+   "figures": {
+    "physical_aggression": {
+     "value": 181,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/povnyj-perelik-fizychnoji-ahresiji-za-2017-rik-i28357",
+      "fragment": "Таким чином загальна цифра за минулий рік збільшилася до 181 випадку (замість 176) фізичної агресії (сюди входять перешкоджання, затримання, погрози, побиття, напади на офіси ЗМІ та пошкодження майна журналістів).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/235-porushen-svobody-slova-zafiksovano-v-ukraini-u-2018-rotsi-doslidzhennia-imi-i28320",
+   "title_original": "235 порушень свободи слова зафіксовано в Україні у 2018 році – дослідження ІМІ",
+   "doc_type": "annual_report",
+   "subtype": "annual_summary",
+   "published": "2019-01-17T14:00:38+02:00",
+   "updated": "2025-11-17T22:37:45+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/235-violations-of-freedom-of-press-were-registered-in-ukraine-in-2018-imi-research-i28885",
+   "correction_in_title": null,
+   "period": "2018",
+   "figures": {
+    "total": {
+     "value": 235,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/235-porushen-svobody-slova-zafiksovano-v-ukraini-u-2018-rotsi-doslidzhennia-imi-i28320",
+      "fragment": "У 2018 році на неокупованій території України ІМІ зафіксував 235 випадків порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2017": {
+     "value": 281,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/235-porushen-svobody-slova-zafiksovano-v-ukraini-u-2018-rotsi-doslidzhennia-imi-i28320",
+      "fragment": "Ця цифра є меншою, ніж за аналогічний період 2017 року, коли було зафіксовано 281 порушення (для порівняння, у 2016 році було 264 порушень, у 2015 році – 310, у 2014 році – 995).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/wp-content/uploads/2019/04/barometr_2018.png",
+   "checks": [
+    {
+     "period": "2018",
+     "field": "total",
+     "annual_value": 235,
+     "monthly_sum": 235,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/235-porushen-svobody-slova-zafiksovano-v-ukraini-u-2018-rotsi-doslidzhennia-imi-i28320"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/116-porushen-svobody-slova-zafiksovano-v-ukraini-za-pershe-pivrichchia-ts-oho-roku-imi-i28278",
+   "title_original": "116 порушень свободи слова зафіксовано в Україні за перше півріччя цього року – ІМІ",
+   "doc_type": "interim_report",
+   "subtype": "half_year",
+   "published": "2019-07-04T14:41:37+03:00",
+   "updated": "2025-11-17T22:35:52+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2019-H1",
+   "figures": {
+    "total": {
+     "value": 116,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/116-porushen-svobody-slova-zafiksovano-v-ukraini-za-pershe-pivrichchia-ts-oho-roku-imi-i28278",
+      "fragment": "За шість місяців 2019 року експерти ІМІ зафіксували в Україні 116 випадків порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2018_H1": {
+     "value": 126,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/116-porushen-svobody-slova-zafiksovano-v-ukraini-za-pershe-pivrichchia-ts-oho-roku-imi-i28278",
+      "fragment": "Для порівняння: протягом аналогічного періоду 2018 року було зафіксовано трохи більше порушень свободи слова (126, з яких 92 випадки стосувалися фізичної агресії).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/wp-content/uploads/2019/07/barometr_II_q_2019.png",
+   "checks": [
+    {
+     "period": "2019-H1",
+     "field": "total",
+     "annual_value": 116,
+     "monthly_sum": 116,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/116-porushen-svobody-slova-zafiksovano-v-ukraini-za-pershe-pivrichchia-ts-oho-roku-imi-i28278"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/75-porushen-svobody-slova-zafiksovano-v-ukrayini-u-tretomu-kvartali-2019-roku-imi-i29933",
+   "title_original": "75 порушень свободи слова зафіксовано в Україні у третьому кварталі 2019 року – ІМІ",
+   "doc_type": "quarterly_report",
+   "subtype": "quarter",
+   "published": "2019-10-08T09:03:42+03:00",
+   "updated": "2025-06-22T07:25:26+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2019-Q3",
+   "figures": {
+    "total": {
+     "value": 75,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/75-porushen-svobody-slova-zafiksovano-v-ukrayini-u-tretomu-kvartali-2019-roku-imi-i29933",
+      "fragment": "У третьому кварталі 2019 року (з липня по вересень) експерти ІМІ зафіксували 75 випадків порушень свободи слова в Україні.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ytd_2019": {
+     "value": 191,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/75-porushen-svobody-slova-zafiksovano-v-ukrayini-u-tretomu-kvartali-2019-roku-imi-i29933",
+      "fragment": "Загалом з початку 2019 року в Україні ІМІ зафіксував 191 випадок порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/upload/media/2019/10/03/5d95bb4e31952-barometr-iii-q-2019.png",
+   "checks": [
+    {
+     "period": "2019-Q3",
+     "field": "total",
+     "annual_value": 75,
+     "monthly_sum": 75,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/75-porushen-svobody-slova-zafiksovano-v-ukrayini-u-tretomu-kvartali-2019-roku-imi-i29933"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/svoboda-slova-v-ukrayini-u-2019-rotsi-pogirshylasya-imi-i31267",
+   "title_original": "Свобода слова в Україні у 2019 році погіршилася – ІМІ",
+   "doc_type": "annual_report",
+   "subtype": "annual_summary",
+   "published": "2020-01-16T14:21:38+02:00",
+   "updated": "2025-06-22T07:25:54+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/freedom-of-speech-in-ukraine-deteriorated-imi-i31288",
+   "correction_in_title": null,
+   "period": "2019",
+   "figures": {
+    "total": {
+     "value": 243,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/svoboda-slova-v-ukrayini-u-2019-rotsi-pogirshylasya-imi-i31267",
+      "fragment": "243 випадки порушень свободи слова зафіксували експерти Інституту масової інформації в Україні протягом 2019 року.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "checks": [
+    {
+     "period": "2019",
+     "field": "total",
+     "annual_value": 243,
+     "monthly_sum": 243,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/svoboda-slova-v-ukrayini-u-2019-rotsi-pogirshylasya-imi-i31267"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/15-karantynnyh-porushen-svobody-slova-zafiksovano-v-ukrayini-imi-i32643",
+   "title_original": "15 “карантинних” порушень свободи слова зафіксовано в Україні – ІМІ",
+   "doc_type": "interim_report",
+   "subtype": "quarantine",
+   "published": "2020-04-14T08:01:54+03:00",
+   "updated": "2025-06-22T07:26:40+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/15-lockdown-violations-of-freedom-of-expression-recorded-in-ukraine-imi-i32650",
+   "correction_in_title": null,
+   "period": "2020",
+   "figures": {
+    "headline": {
+     "value": 15,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/15-karantynnyh-porushen-svobody-slova-zafiksovano-v-ukrayini-imi-i32643",
+      "fragment": "15 “карантинних” порушень свободи слова зафіксовано в Україні – ІМІ",
+      "section": "заголовок",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-62-porushennya-svobody-slova-v-pershomu-kvartali-z-nyh-9-pov-yazani-z-karantynom-i32662",
+   "title_original": "ІМІ зафіксував 62 порушення свободи слова в першому кварталі, з них 9 пов’язані з карантином",
+   "doc_type": "quarterly_report",
+   "subtype": "quarter",
+   "published": "2020-04-15T07:43:34+03:00",
+   "updated": "2025-06-22T07:26:41+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2020-Q1",
+   "figures": {
+    "total": {
+     "value": 62,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-62-porushennya-svobody-slova-v-pershomu-kvartali-z-nyh-9-pov-yazani-z-karantynom-i32662",
+      "fragment": "У першому кварталі 2020 року експерти ІМІ зафіксували в Україні 62 випадки порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2019_Q1": {
+     "value": 72,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-62-porushennya-svobody-slova-v-pershomu-kvartali-z-nyh-9-pov-yazani-z-karantynom-i32662",
+      "fragment": "Для порівняння: за аналогічний період 2019 року було зафіксовано більше випадків порушень свободи слова – 72, з них 49 стосувалися фізичної агресії проти журналістів.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/upload/media/2020/04/06/5e8b291d532f3-barometr-i-q-2020.png",
+   "checks": [
+    {
+     "period": "2020-Q1",
+     "field": "total",
+     "annual_value": 62,
+     "monthly_sum": 62,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-62-porushennya-svobody-slova-v-pershomu-kvartali-z-nyh-9-pov-yazani-z-karantynom-i32662"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/kilkist-karantynnyh-porushen-svobody-slova-zrostaye-imi-i32918",
+   "title_original": "Кількість “карантинних” порушень свободи слова зростає – ІМІ",
+   "doc_type": "interim_report",
+   "subtype": "quarantine",
+   "published": "2020-05-04T12:27:41+03:00",
+   "updated": "2025-06-22T07:26:52+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2020",
+   "figures": {
+    "headline": {
+     "value": null,
+     "status": "unavailable"
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/z-pochatku-diyi-obmezhuvalnyh-zahodiv-imi-zafiksuvav-25-karantynnyh-porushen-svobody-slova-i33525",
+   "title_original": "З початку дії обмежувальних заходів ІМІ зафіксував 25 “карантинних” порушень свободи слова",
+   "doc_type": "interim_report",
+   "subtype": "quarantine",
+   "published": "2020-06-12T12:02:43+03:00",
+   "updated": "2025-06-22T07:27:13+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2020",
+   "figures": {
+    "headline": {
+     "value": 25,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/z-pochatku-diyi-obmezhuvalnyh-zahodiv-imi-zafiksuvav-25-karantynnyh-porushen-svobody-slova-i33525",
+      "fragment": "З початку дії обмежувальних заходів ІМІ зафіксував 25 “карантинних” порушень свободи слова",
+      "section": "заголовок",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/upload/media/2020/05/19/5ec3fd04924f2-covid-barometr.png",
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-30-porushen-svobody-slova-pov-yazanyh-z-karantynom-i33526",
+   "title_original": "ІМІ зафіксував 30 порушень свободи слова, пов’язаних з карантином",
+   "doc_type": "interim_report",
+   "subtype": "quarantine",
+   "published": "2020-06-12T12:05:00+03:00",
+   "updated": "2025-06-22T07:27:13+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2020",
+   "figures": {
+    "headline": {
+     "value": 30,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-30-porushen-svobody-slova-pov-yazanyh-z-karantynom-i33526",
+      "fragment": "ІМІ зафіксував 30 порушень свободи слова, пов’язаних з карантином",
+      "section": "заголовок",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-31-porushennya-svobody-slova-pov-yazane-z-karantynom-i33685",
+   "title_original": "ІМІ зафіксував 31 порушення свободи слова, пов’язане з карантином",
+   "doc_type": "interim_report",
+   "subtype": "quarantine",
+   "published": "2020-06-23T11:30:04+03:00",
+   "updated": "2025-06-22T07:27:22+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/imi-recorded-31-lockdown-related-violations-of-freedom-of-expression-i33687",
+   "correction_in_title": null,
+   "period": "2020",
+   "figures": {
+    "headline": {
+     "value": 31,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-31-porushennya-svobody-slova-pov-yazane-z-karantynom-i33685",
+      "fragment": "ІМІ зафіксував 31 порушення свободи слова, пов’язане з карантином",
+      "section": "заголовок",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "note": "Тематичний проміжний звіт; цифри не додаються до місячних підсумків"
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/112-vypadkiv-porushen-svobody-slova-zafiksovano-v-ukrayini-za-pershe-pivrichchya-2020-roku-imi-i33952",
+   "title_original": "112 випадків порушень свободи слова зафіксовано в україні за перше півріччя 2020 року – ІМІ",
+   "doc_type": "interim_report",
+   "subtype": "half_year",
+   "published": "2020-07-07T07:15:59+03:00",
+   "updated": "2025-06-22T07:27:31+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2020-H1",
+   "figures": {
+    "total": {
+     "value": 112,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/112-vypadkiv-porushen-svobody-slova-zafiksovano-v-ukrayini-za-pershe-pivrichchya-2020-roku-imi-i33952",
+      "fragment": "За шість місяців 2020 року експерти ІМІ зафіксували в Україні 112 випадків порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2019_H1": {
+     "value": 116,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/112-vypadkiv-porushen-svobody-slova-zafiksovano-v-ukrayini-za-pershe-pivrichchya-2020-roku-imi-i33952",
+      "fragment": "Для порівняння: протягом аналогічного періоду минулого року було зафіксовано 116 випадків порушень свободи слова, і теж переважно це була фізична агресія (88).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/upload/media/2020/07/03/5eff36dfd34a7-barometr-2-quarter-2020.png",
+   "checks": [
+    {
+     "period": "2020-H1",
+     "field": "total",
+     "annual_value": 112,
+     "monthly_sum": 112,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/112-vypadkiv-porushen-svobody-slova-zafiksovano-v-ukrayini-za-pershe-pivrichchya-2020-roku-imi-i33952"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/229-vypadkiv-porushen-svobody-slova-imi-zafiksuvav-v-ukrayini-u-2020-rotsi-i36905",
+   "title_original": "229 випадків порушень свободи слова ІМІ зафіксував в Україні у 2020 році",
+   "doc_type": "annual_report",
+   "subtype": "annual_summary",
+   "published": "2020-12-28T11:19:48+02:00",
+   "updated": "2025-06-22T07:28:29+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/in-2020-imi-recorded-229-cases-of-violations-of-freedom-of-speech-in-ukraine-i36909",
+   "correction_in_title": null,
+   "period": "2020",
+   "figures": {
+    "total": {
+     "value": 229,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/229-vypadkiv-porushen-svobody-slova-imi-zafiksuvav-v-ukrayini-u-2020-rotsi-i36905",
+      "fragment": "229 випадків порушень свободи слова зафіксували експерти ІМІ в Україні протягом цього року (станом на 28 грудня).",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2019": {
+     "value": 243,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/229-vypadkiv-porushen-svobody-slova-imi-zafiksuvav-v-ukrayini-u-2020-rotsi-i36905",
+      "fragment": "Для порівняння: у 2019 році загалом було зафіксовано 243 випадки порушення свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/upload/media/2020/12/28/5fe9c3e477cb8-barometr-richnyj-2020.jpg",
+   "checks": [
+    {
+     "period": "2020",
+     "field": "total",
+     "annual_value": 229,
+     "monthly_sum": 229,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/229-vypadkiv-porushen-svobody-slova-imi-zafiksuvav-v-ukrayini-u-2020-rotsi-i36905"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
+   "title_original": "567 порушень свободи слова ІМІ зафіксував у 2022 році в Україні. Понад 80% вчинила Росія",
+   "doc_type": "annual_report",
+   "subtype": "annual_summary",
+   "published": "2023-01-09T08:48:46+02:00",
+   "updated": "2025-06-22T07:32:10+00:00",
+   "en_url": null,
+   "correction_in_title": null,
+   "period": "2022",
+   "figures": {
+    "total": {
+     "value": 567,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
+      "fragment": "567 порушень свободи слова зафіксували експерти ІМІ в Україні у 2022 році.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "russia": {
+     "value": 470,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
+      "fragment": "З них 470 порушень вчинила Росія внаслідок свого повномасштабного вторгнення в Україну.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ukraine_side": {
+     "value": 97,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
+      "fragment": "Минулого року ІМІ зафіксував 97 випадків порушення свободи слова, за які відповідальна саме українська сторона.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2021": {
+     "value": 197,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
+      "fragment": "Для порівняння: 2021 року ІМІ зафіксував 197 випадків порушень свободи слова, 2020 року – 229 випадків.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2020": {
+     "value": 229,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
+      "fragment": "Для порівняння: 2021 року ІМІ зафіксував 197 випадків порушень свободи слова, 2020 року – 229 випадків.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/upload/media/2023/01/09/63bbce2750830-imi-barometer-year-2022.png",
+   "checks": [
+    {
+     "period": "2022",
+     "field": "total",
+     "annual_value": 567,
+     "monthly_sum": 457,
+     "status": "розбіжність -110",
+     "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055"
+    },
+    {
+     "period": "2022",
+     "field": "russia",
+     "annual_value": 470,
+     "monthly_sum": 373,
+     "status": "розбіжність -97",
+     "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055"
+    },
+    {
+     "period": "2022",
+     "field": "ukraine_side",
+     "annual_value": 97,
+     "monthly_sum": 97,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/150-porushen-svobody-slova-zafiksuvav-imi-v-ukrayini-v-2023-rotsi-majzhe-polovynu-vchynyla-rosiya-i58397",
+   "title_original": "150 порушень свободи слова зафіксував ІМІ в Україні у 2023 році. Майже половину вчинила Росія",
+   "doc_type": "annual_report",
+   "subtype": "annual_summary",
+   "published": "2024-01-12T08:08:23+02:00",
+   "updated": "2025-06-22T07:35:07+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/imi-records-150-freedom-of-speech-violations-in-ukraine-in-2023-nearly-half-committed-by-russia-i58406",
+   "correction_in_title": null,
+   "period": "2023",
+   "figures": {
+    "total": {
+     "value": 150,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/150-porushen-svobody-slova-zafiksuvav-imi-v-ukrayini-v-2023-rotsi-majzhe-polovynu-vchynyla-rosiya-i58397",
+      "fragment": "150 порушень свободи слова зафіксували експерти ІМІ в Україні у 2023 році.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "russia": {
+     "value": 67,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/150-porushen-svobody-slova-zafiksuvav-imi-v-ukrayini-v-2023-rotsi-majzhe-polovynu-vchynyla-rosiya-i58397",
+      "fragment": "З них 67 злочинів скоїла Росія внаслідок свого повномасштабного вторгнення в Україну.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "checks": [
+    {
+     "period": "2023",
+     "field": "total",
+     "annual_value": 150,
+     "monthly_sum": 150,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/150-porushen-svobody-slova-zafiksuvav-imi-v-ukrayini-v-2023-rotsi-majzhe-polovynu-vchynyla-rosiya-i58397"
+    },
+    {
+     "period": "2023",
+     "field": "russia",
+     "annual_value": 67,
+     "monthly_sum": 67,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/150-porushen-svobody-slova-zafiksuvav-imi-v-ukrayini-v-2023-rotsi-majzhe-polovynu-vchynyla-rosiya-i58397"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987",
+   "title_original": "Підсумки стану свободи слова в Україні у 2024 році: 268 порушень, більшість з яких вчинила РФ",
+   "doc_type": "annual_report",
+   "subtype": "annual_summary",
+   "published": "2025-01-13T08:02:48+02:00",
+   "updated": "2025-06-22T07:39:11+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/freedom-of-speech-in-ukraine-2024-summarised-268-violations-most-committed-by-russia-i66035",
+   "correction_in_title": null,
+   "period": "2024",
+   "figures": {
+    "total": {
+     "value": 268,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987",
+      "fragment": "За підсумками 2024 року, в Україні зафіксовано 268 порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "russia": {
+     "value": 155,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987",
+      "fragment": "З них 155 злочинів скоїла Росія внаслідок свого повномасштабного вторгнення в Україну.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2023": {
+     "value": 150,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987",
+      "fragment": "Для порівняння: у 2023 році ІМІ зафіксував в Україні 150 порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2023_russia": {
+     "value": 67,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987",
+      "fragment": "З них 67 злочинів скоїла Росія внаслідок свого повномасштабного вторгнення в Україну.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": "https://imi.org.ua/upload/media/2025/01/10/6781227c5fda7-barometr-svobody-slova-2024.png",
+   "checks": [
+    {
+     "period": "2024",
+     "field": "total",
+     "annual_value": 268,
+     "monthly_sum": 268,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987"
+    },
+    {
+     "period": "2024",
+     "field": "russia",
+     "annual_value": 155,
+     "monthly_sum": 156,
+     "status": "розбіжність +1",
+     "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987"
+    }
+   ]
+  },
+  {
+   "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf",
+   "title_original": "Підсумки стану свободи слова в Україні у 2025 році: 130 порушень, більшість із яких вчинила РФ",
+   "doc_type": "annual_report",
+   "subtype": "annual_summary",
+   "published": "2026-01-15T14:00:00+02:00",
+   "updated": "2026-01-15T12:15:24+00:00",
+   "en_url": "https://imi.org.ua/en/monitorings/press-freedom-in-ukraine-2025-summarised-130-violations-most-committed-by-russia",
+   "correction_in_title": null,
+   "period": "2025",
+   "figures": {
+    "total": {
+     "value": 130,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf",
+      "fragment": "За підсумками 2025 року в Україні зафіксовано 130 порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "russia": {
+     "value": 67,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf",
+      "fragment": "З них 67 злочинів скоїла Росія внаслідок свого повномасштабного вторгнення в Україну.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    },
+    "ref_2024": {
+     "value": 268,
+     "status": "stated",
+     "evidence": {
+      "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf",
+      "fragment": "Для порівняння: у 2024 році ІМІ зафіксував в Україні 268 порушень свободи слова.",
+      "section": "вступ",
+      "extracted_at": "2026-11-28",
+      "verification": "auto_extracted",
+      "computed": false,
+      "infographic": null
+     }
+    }
+   },
+   "infographic": null,
+   "checks": [
+    {
+     "period": "2025",
+     "field": "total",
+     "annual_value": 130,
+     "monthly_sum": 131,
+     "status": "розбіжність +1",
+     "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf"
+    },
+    {
+     "period": "2025",
+     "field": "russia",
+     "annual_value": 67,
+     "monthly_sum": 67,
+     "status": "збігається",
+     "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf"
+    }
+   ]
+  }
+ ],
+ "checks_vs_monthly": [
+  {
+   "period": "2017",
+   "field": "total",
+   "annual_value": 281,
+   "monthly_sum": null,
+   "status": "немає звіту 2017-03",
+   "url": "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364"
+  },
+  {
+   "period": "2018",
+   "field": "total",
+   "annual_value": 235,
+   "monthly_sum": 235,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/235-porushen-svobody-slova-zafiksovano-v-ukraini-u-2018-rotsi-doslidzhennia-imi-i28320"
+  },
+  {
+   "period": "2019-H1",
+   "field": "total",
+   "annual_value": 116,
+   "monthly_sum": 116,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/116-porushen-svobody-slova-zafiksovano-v-ukraini-za-pershe-pivrichchia-ts-oho-roku-imi-i28278"
+  },
+  {
+   "period": "2019-Q3",
+   "field": "total",
+   "annual_value": 75,
+   "monthly_sum": 75,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/75-porushen-svobody-slova-zafiksovano-v-ukrayini-u-tretomu-kvartali-2019-roku-imi-i29933"
+  },
+  {
+   "period": "2019",
+   "field": "total",
+   "annual_value": 243,
+   "monthly_sum": 243,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/svoboda-slova-v-ukrayini-u-2019-rotsi-pogirshylasya-imi-i31267"
+  },
+  {
+   "period": "2020-Q1",
+   "field": "total",
+   "annual_value": 62,
+   "monthly_sum": 62,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/imi-zafiksuvav-62-porushennya-svobody-slova-v-pershomu-kvartali-z-nyh-9-pov-yazani-z-karantynom-i32662"
+  },
+  {
+   "period": "2020-H1",
+   "field": "total",
+   "annual_value": 112,
+   "monthly_sum": 112,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/112-vypadkiv-porushen-svobody-slova-zafiksovano-v-ukrayini-za-pershe-pivrichchya-2020-roku-imi-i33952"
+  },
+  {
+   "period": "2020",
+   "field": "total",
+   "annual_value": 229,
+   "monthly_sum": 229,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/229-vypadkiv-porushen-svobody-slova-imi-zafiksuvav-v-ukrayini-u-2020-rotsi-i36905"
+  },
+  {
+   "period": "2022",
+   "field": "total",
+   "annual_value": 567,
+   "monthly_sum": 457,
+   "status": "розбіжність -110",
+   "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055"
+  },
+  {
+   "period": "2022",
+   "field": "russia",
+   "annual_value": 470,
+   "monthly_sum": 373,
+   "status": "розбіжність -97",
+   "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055"
+  },
+  {
+   "period": "2022",
+   "field": "ukraine_side",
+   "annual_value": 97,
+   "monthly_sum": 97,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055"
+  },
+  {
+   "period": "2023",
+   "field": "total",
+   "annual_value": 150,
+   "monthly_sum": 150,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/150-porushen-svobody-slova-zafiksuvav-imi-v-ukrayini-v-2023-rotsi-majzhe-polovynu-vchynyla-rosiya-i58397"
+  },
+  {
+   "period": "2023",
+   "field": "russia",
+   "annual_value": 67,
+   "monthly_sum": 67,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/150-porushen-svobody-slova-zafiksuvav-imi-v-ukrayini-v-2023-rotsi-majzhe-polovynu-vchynyla-rosiya-i58397"
+  },
+  {
+   "period": "2024",
+   "field": "total",
+   "annual_value": 268,
+   "monthly_sum": 268,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987"
+  },
+  {
+   "period": "2024",
+   "field": "russia",
+   "annual_value": 155,
+   "monthly_sum": 156,
+   "status": "розбіжність +1",
+   "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987"
+  },
+  {
+   "period": "2025",
+   "field": "total",
+   "annual_value": 130,
+   "monthly_sum": 131,
+   "status": "розбіжність +1",
+   "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf"
+  },
+  {
+   "period": "2025",
+   "field": "russia",
+   "annual_value": 67,
+   "monthly_sum": 67,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf"
+  },
+  {
+   "period": "2021",
+   "field": "total",
+   "annual_value": 197,
+   "monthly_sum": 197,
+   "status": "збігається",
+   "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
+   "note": "Річного звіту за 2021 рік у рубриці не знайдено; число 197 наведено у звіті за 2022 рік"
+  }
+ ]
+}

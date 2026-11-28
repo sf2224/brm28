@@ -1,0 +1,400 @@
+{
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2018-roku-i28343": {
+  "total": {
+   "value": 9,
+   "fragment": "У червні експерти ІМІ зафіксували найменшу з початку року кількість порушень свободи слова в Україні – 9 випадків (травень – 29, квітень – 17, березень – 24, лютий – 34, січень – 13).",
+   "note": "Шаблон автоматичного пошуку відкидає речення через слова «з початку року»; число перевірено вручну"
+  },
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2025-roku-i69715": {
+  "russia": {
+   "value": 0,
+   "fragment": "Усі ці інциденти не були пов’язані з війною Росії проти України: їх вчинили саме українські громадяни.",
+   "note": "Нуль зазначено словами: усі випадки місяця не пов’язані з війною Росії"
+  },
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2025-roku": {
+  "russia": {
+   "value": 0,
+   "fragment": "Усі ці інциденти не були пов’язані з війною Росії проти України.",
+   "note": "Нуль зазначено словами: усі випадки місяця не пов’язані з війною Росії"
+  },
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2022-roku-i44489": {
+  "notes": [
+   "Лютий 2022: 19 — випадки за звичною методикою Барометра; 13 злочинів Росії за 24–28 лютого подано в новій рубриці «Злочини росії». У тексті немає числа, яке об’єднувало б обидва. Тут загальна кількість — 19 (як у тексті), а 13 — окремо. Чи входять 13 у підсумок місяця, треба уточнити в ІМІ."
+  ],
+  "manual_verified": true,
+  "ukraine_side": {
+   "value": 19,
+   "status": "stated",
+   "fragment": "У період до наступу росії на Україну, у лютому, експерти ІМІ зафіксували 19 випадків порушень свободи слова в Україні.",
+   "note": "Це число загальної кількості з тексту; до злочинів Росії воно не належить"
+  },
+  "total": {
+   "value": 19,
+   "fragment": "У період до наступу росії на Україну, у лютому, експерти ІМІ зафіксували 19 випадків порушень свободи слова в Україні.",
+   "note": "Лише випадки до 24 лютого 2022 року. 13 злочинів Росії за 24–28 лютого подано окремою рубрикою і в це число не входять."
+  }
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2022-roku-i44967": {
+  "notes": [
+   "Березень 2022: у тексті є лише кількість злочинів Росії (155). Порушення української сторони (11) і загальна кількість (166) обчислені з додатку."
+  ],
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2017-roku-i28381": {
+  "notes": [
+   "Сума категорій у додатку — 39, у вступі — 40. Див. discrepancies.json."
+  ],
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2021-roku-i39465": {
+  "notes": [
+   "У додатку «Перешкоджання… – 15», а у вступі «16 випадків перешкоджань» і в списку 16 пунктів. Див. discrepancies.json."
+  ],
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2020-roku-i36006": {
+  "notes": [
+   "Один випадок юридичного тиску подано без підкатегорії з числом; тому сума категорій 33, а загальна кількість 34."
+  ],
+  "manual_verified": true,
+  "completeness": "verified_totals"
+ },
+ "https://imi.org.ua/monitorings/barometr-za-listopad-2006-roku-i28829": {
+  "notes": [
+   "На сторінці дата публікації 14.11.2006, але звіт містить випадки до 30.11.2006 включно."
+  ]
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2026-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2025-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2025-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2025-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2025-roku": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2025-roku-i69180": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2025-roku-i68690": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2025-roku-i67970": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2025-roku-i67528": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2025-roku-i66970": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2025-roku-i66465": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2024-roku-i65890": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2024-roku-i65259": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2024-roku-i64741": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2024-roku-i63998": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2024-roku-i63424": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2024-roku-i62872": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2024-roku-i62337": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2024-roku-i61833": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2024-roku-i61119": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2024-roku-i60467": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2024-roku-i59878": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2024-roku-i59031": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2023-roku-i58152": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-lystopad-2023-roku-i57337": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2023-roku-i56783": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2023-roku-i56091": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-serpen-2023-roku-i55158": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2023-roku-i54547": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2023-roku-i53818": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2023-roku-i53322": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2023-roku-i52507": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2023-roku-i51900": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-lyutyj-2023-roku-i51225": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-sichen-2023-roku-i50528": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2022-roku-i49936": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2022-roku-i49475": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2022-roku-i48831": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2022-roku-i48276": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2022-roku-i47492": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2022-roku-i47078": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2022-roku-i46595": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2022-roku-i46020": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2022-roku-i45439": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2022-roku-i43661": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2021-roku-i43165": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2021-roku-i42645": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2021-roku-i42108": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2021-roku-i41596": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2021-roku-i41059": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2021-roku-i40534": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2021-roku-i40149": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2021-roku-i38957": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2021-roku-i38469": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2021-roku-i37963": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2021-roku-i37389": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2020-roku-i37065": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2020-roku-i36524": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2020-roku-i35457": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2020-roku-i34866": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2020-roku-i34362": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2020-roku-i33914": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2020-roku-i33385": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2020-roku-i32940": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2020-roku-i32469": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2020-roku-i32067": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2020-roku-i31625": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2019-roku-i31215": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2019-roku-i30743": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2019-i30348": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2019-roku-i29848": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2019-roku-i29437": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2019-roku-i28971": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2019-roku-i28279": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2019-roku-i28286": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2019-roku-i28295": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2019-roku-i28300": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-liutyy-2019-roku-i28314": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2019-roku-i28316": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2018-roku-i28322": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2018-roku-i28326": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2018-roku-i28328": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2018-roku-i28330": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2018-roku-i28334": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2018-roku-i28338": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2018-roku-i28350": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2018-roku-i28351": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-berezen-2018-roku-i28355": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2018-roku-i28360": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2018-roku-i28362": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2017-roku-i28368": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2017-roku-i28373": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2017-roku-i28378": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-serpen-2017-roku-i28390": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lypen-2016-roku-2-i28392": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2017-roku-i28394": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2017-roku-i28401": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-kviten-2017-roku-i28402": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2017-roku-i28407": {
+  "manual_verified": true
+ },
+ "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2017-roku-i28411": {
+  "manual_verified": true
+ }
+}

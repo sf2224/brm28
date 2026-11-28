@@ -1,0 +1,5 @@
+research/.cache/
+research/data/documents.json
+research/data/documents_en.json
+research/data/extracted.json
+__pycache__/

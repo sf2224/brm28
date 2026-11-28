@@ -1,0 +1,704 @@
+{
+ "generated": "2026-11-28",
+ "count": 34,
+ "classes": {
+  "confirmed_error": "підтверджена помилка",
+  "probable_error": "імовірна помилка",
+  "methodological_question": "методологічне питання",
+  "technical_issue": "технічна проблема сторінки"
+ },
+ "items": [
+  {
+   "id": "D001",
+   "class": "confirmed_error",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за травень 2021 року (оновлено)",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-traven-2021-roku-i39465",
+   "period": "2021-05",
+   "original_fragments": [
+    "Цього місяця зафіксовано 16 випадків перешкоджань та по одному випадку побиття, погроз, юридичного тиску і обмеження доступу.",
+    "Перешкоджання законній журналістській діяльності – 15"
+   ],
+   "problem": "У вступі 16 випадків перешкоджання, у заголовку розділу додатка — 15. Під цим заголовком пронумеровано 16 випадків. Загальна кількість (20) сходиться саме з числом 16.",
+   "evidence": "Вступ: 16 перешкоджань + по одному побиттю, погрозі, юридичному тиску й обмеженню доступу = 20. Додаток: 1 + 1 + 15 + 1 + 1 = 19.",
+   "suggestion_or_question": "Виправити число в заголовку розділу «Перешкоджання…» на 16 або пояснити, чому один випадок не зараховано.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D002",
+   "class": "confirmed_error",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за жовтень 2026 року",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-zhovten-2026-roku",
+   "period": "2026-10",
+   "original_fragments": [
+    "У жовтні 2026 року експерти Інституту масової інформації зафіксували 15 випадків порушення свободи слова в Україні.",
+    "У жовтні 2026 року ІМІ зафіксував 14 випадків порушення свободи слова в Україні. Серед них – обстріли редакцій, погрози журналістам і обмеження доступу до інформації."
+   ],
+   "problem": "Після доповнення 11 листопада 2026 року текст та інфографіка показують 15 випадків, а опис сторінки для соцмереж і пошуковиків (og:description) досі каже 14.",
+   "evidence": "Текст: «…зафіксували 15 випадків…». Метадані сторінки: «…зафіксував 14 випадків…». Інфографіка barometer_october_26-1.png: 15 = 4 + 11. Англійська версія вже показує 15.",
+   "suggestion_or_question": "Оновити опис сторінки (SEO/og:description), щоб у прев’ю посилання не було старого числа.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D003",
+   "class": "confirmed_error",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за червень 2021 року (оновлено) / англійська версія",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2021-roku-i40149",
+   "period": "2021-06",
+   "original_fragments": [
+    "У червні експерти Інституту масової інформації зафіксували дев’ять порушень свободи слова в Україні.",
+    "recorded eight violations of freedom of speech in Ukraine."
+   ],
+   "problem": "Англійська версія не оновлена разом з українською: українська версія з позначкою «оновлено» — 9, англійська — 8.",
+   "evidence": "Українська: https://imi.org.ua/monitorings/barometr-svobody-slova-za-cherven-2021-roku-i40149. Англійська: https://imi.org.ua/en/monitorings/freedom-of-speech-barometer-for-june-2021-i40173.",
+   "suggestion_or_question": "Оновити англійську версію або додати в неї примітку про виправлення.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28",
+   "en_url": "https://imi.org.ua/en/monitorings/freedom-of-speech-barometer-for-june-2021-i40173"
+  },
+  {
+   "id": "D004",
+   "class": "confirmed_error",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за грудень 2022 року (оновлено) / англійська версія",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2022-roku-i49936",
+   "period": "2022-12",
+   "original_fragments": [
+    "У грудні експерти ІМІ зафіксували 10 злочинів проти свободи слова в Україні.",
+    "In December, IMI experts recorded nine crimes against freedom of speech in Ukraine. Five of them were committed by Russia against Ukrainian media and journalists."
+   ],
+   "problem": "Англійська версія не оновлена разом з українською: українська версія з позначкою «оновлено» — 10 (з них 6 — Росія), англійська — 9 (з них 5).",
+   "evidence": "Українська: https://imi.org.ua/monitorings/barometr-svobody-slova-za-gruden-2022-roku-i49936. Англійська: https://imi.org.ua/en/monitorings/freedom-of-speech-barometer-for-december-2022-i49943.",
+   "suggestion_or_question": "Оновити англійську версію або додати в неї примітку про виправлення.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28",
+   "en_url": "https://imi.org.ua/en/monitorings/freedom-of-speech-barometer-for-december-2022-i49943"
+  },
+  {
+   "id": "D005",
+   "class": "confirmed_error",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за лютий 2018 року (оновлено) / англійська версія",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2018-roku-i28360",
+   "period": "2018-02",
+   "original_fragments": [
+    "В лютому експерти ІМІ зафіксували загалом в Україні 34 випадки порушень свободи слова в 17 регіонах країни.",
+    "33 cases of violations of freedom of press were registered in 17 regions of the country."
+   ],
+   "problem": "Англійська версія не оновлена разом з українською: українська версія з позначкою «оновлено» — 34, англійська — 33.",
+   "evidence": "Українська: https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2018-roku-i28360. Англійська: https://imi.org.ua/en/monitorings/freedom-of-speech-barometer-for-february-of-2018-i28908.",
+   "suggestion_or_question": "Оновити англійську версію або додати в неї примітку про виправлення.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28",
+   "en_url": "https://imi.org.ua/en/monitorings/freedom-of-speech-barometer-for-february-of-2018-i28908"
+  },
+  {
+   "id": "D006",
+   "class": "confirmed_error",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр за листопад 2006 року",
+   "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2006-roku-i28829",
+   "period": "2006-11",
+   "original_fragments": [
+    "30.11.2006[/b] Вдова Георгія Гонгадзе вважає, що рішення Європейського суду з прав людини у справі \"Гонгадзе проти України\" не вик"
+   ],
+   "problem": "Дата публікації на сторінці — 14.11.2006, але у звіті є випадки, датовані до 30.11.2006 включно. Дата публікації, ймовірно, зіпсувалася під час перенесення архіву.",
+   "evidence": "Дата на сторінці: 2006-11-14T14:00:00+02:00. Найпізніша дата у тексті: 30.11.2006.",
+   "suggestion_or_question": "Перевірити й виправити дату публікації (за звичною практикою — кінець листопада або грудень 2006 року).",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D007",
+   "class": "confirmed_error",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр за грудень 2006 року.",
+   "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2006-roku-i28828",
+   "period": "2006-12",
+   "original_fragments": [
+    "21.12.2206 У середу в гаражі поруч зі своїм будинком був знайдений вбитим лідер кримського молодіжного руху \"Б"
+   ],
+   "problem": "Друкарська помилка в даті випадку: 21.12.2206 замість 21.12.2006.",
+   "evidence": "Інші випадки звіту датовані 05.12.2006–28.12.2006.",
+   "suggestion_or_question": "Виправити дату на 21.12.2006.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D008",
+   "class": "confirmed_error",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за листопад 2024 року",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lystopad-2024-roku-i65259",
+   "period": "2024-11",
+   "original_fragments": [
+    "Поховали 2 листопада 2014 року в Чернівцях. Він вважався зниклим безвісти в Донецькій області з 29 листопада 2023 року."
+   ],
+   "problem": "Дата поховання 2 листопада 2014 року неможлива: у тому самому абзаці сказано, що медійник вважався зниклим з 29 листопада 2023 року, а звіт — за листопад 2024 року.",
+   "evidence": "Логічна суперечність усередині абзацу.",
+   "suggestion_or_question": "Найімовірніше, має бути 2 листопада 2024 року. Перевірити й виправити.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D009",
+   "class": "technical_issue",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Барометр за липень 2004 року",
+   "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2004-roku-i28856",
+   "period": "2004-07",
+   "original_fragments": [
+    "Барометр за липень 2004 року"
+   ],
+   "problem": "Сторінка звіту відкривається, але текст порожній: тіло статті не містить видимого тексту (у 2010–2011 роках там лише службова розмітка Word).",
+   "evidence": "Довжина видимого тексту: 0 символів.",
+   "suggestion_or_question": "Відновити текст звіту з резервної копії або з друкованого архіву.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D010",
+   "class": "technical_issue",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Барометр за серпень 2004 року",
+   "url": "https://imi.org.ua/monitorings/barometr-za-serpen-2004-roku-i28855",
+   "period": "2004-08",
+   "original_fragments": [
+    "Барометр за серпень 2004 року"
+   ],
+   "problem": "Сторінка звіту відкривається, але текст порожній: тіло статті не містить видимого тексту (у 2010–2011 роках там лише службова розмітка Word).",
+   "evidence": "Довжина видимого тексту: 0 символів.",
+   "suggestion_or_question": "Відновити текст звіту з резервної копії або з друкованого архіву.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D011",
+   "class": "technical_issue",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за вересень 2010 року",
+   "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-veresen-2010-roku-i28660",
+   "period": "2010-09",
+   "original_fragments": [
+    "Барометр свободи слова за вересень 2010 року"
+   ],
+   "problem": "Сторінка звіту відкривається, але текст порожній: тіло статті не містить видимого тексту (у 2010–2011 роках там лише службова розмітка Word).",
+   "evidence": "Довжина видимого тексту: 0 символів.",
+   "suggestion_or_question": "Відновити текст звіту з резервної копії або з друкованого архіву.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D012",
+   "class": "technical_issue",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за лютий 2011 року",
+   "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lyutiy-2011-roku-i28638",
+   "period": "2011-02",
+   "original_fragments": [
+    "Барометр свободи слова за лютий 2011 року"
+   ],
+   "problem": "Сторінка звіту відкривається, але текст порожній: тіло статті не містить видимого тексту (у 2010–2011 роках там лише службова розмітка Word).",
+   "evidence": "Довжина видимого тексту: 0 символів.",
+   "suggestion_or_question": "Відновити текст звіту з резервної копії або з друкованого архіву.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D013",
+   "class": "technical_issue",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Барометр за липень 2007 року",
+   "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2007-roku-i28821",
+   "period": "2007-07",
+   "original_fragments": [
+    "Загиблі та зниклі журналісти-0"
+   ],
+   "problem": "Від звіту за липень 2007 року залишився тільки перший рядок; решту тексту, ймовірно, обрізала незакрита HTML-примітка під час перенесення архіву.",
+   "evidence": "Довжина видимого тексту: 80 символів.",
+   "suggestion_or_question": "Відновити повний текст.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D014",
+   "class": "technical_issue",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Звіти за липень, листопад, грудень 2011 і січень–квітень 2012 року",
+   "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-lipen-2011-roku-i28616",
+   "period": null,
+   "original_fragments": [
+    "Детальніше прочитати про всі факти порушень можна ТУТ",
+    "Цілком барометр можна переглянути ТУТ",
+    "Барометр детально можна переглянути ТУТ",
+    "Цілком Барометр можна прочитати ТУТ",
+    "Цілком \"Барометр\" мажна завантажити ТУТ",
+    "Детальніше Барометр перегляньте ТУТ",
+    "Барометр свободи слова за квітень цілком можна переглянути ТУТ"
+   ],
+   "problem": "Повні тексти цих звітів були у вкладених файлах DOC/PDF (imi.org.ua/files/…). Ці посилання тепер ведуть на головну сторінку сайту, тож повні звіти недоступні; на сторінках лишилися короткі анонси.",
+   "evidence": "Перевірені адреси: https://imi.org.ua/files/barom_2011_07.doc; https://imi.org.ua/files/Bar11_11.pdf; https://imi.org.ua/files/Bar12_11.pdf; https://imi.org.ua/files/Бар_1_12(1)_RED.pdf; https://imi.org.ua/files/Barom2_12.doc; https://imi.org.ua/files/Barometr3_12.pdf; https://imi.org.ua/files/Barometr4_12.pdf",
+   "suggestion_or_question": "Повернути файли за старими адресами або завантажити їх у медіатеку й оновити посилання.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28",
+   "affected_periods": [
+    "2011-07",
+    "2011-11",
+    "2011-12",
+    "2012-01",
+    "2012-02",
+    "2012-03",
+    "2012-04"
+   ]
+  },
+  {
+   "id": "D015",
+   "class": "technical_issue",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр за липень 2008 року (дві сторінки)",
+   "url": "https://imi.org.ua/monitorings/barometr-za-lipen-2008-roku-2-i28808",
+   "period": "2008-07",
+   "original_fragments": [
+    "Барометр за липень 2008 року",
+    "Барометр за липень 2008 року"
+   ],
+   "problem": "Звіт за липень 2008 року опубліковано двічі. Тексти майже ідентичні (збіг 99,7%). Одна копія має дату публікації 07.08.2019 і стоїть у рубриці серед звітів 2019 року.",
+   "evidence": "https://imi.org.ua/monitorings/barometr-za-lipen-2008-roku-2-i28808-2 (дата 2008-08-05) і https://imi.org.ua/monitorings/barometr-za-lipen-2008-roku-2-i28808 (дата 2019-08-07).",
+   "suggestion_or_question": "Залишити одну сторінку, другу перенаправити на неї.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D016",
+   "class": "technical_issue",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр за грудень 2008 року (дві сторінки)",
+   "url": "https://imi.org.ua/monitorings/barometr-za-gruden-2008-roku-i28742",
+   "period": "2008-12",
+   "original_fragments": [
+    "Барометр за грудень 2008-го року",
+    "Барометр за грудень 2008 року"
+   ],
+   "problem": "Звіт за грудень 2008 року опубліковано двічі (02.02.2009 і 06.02.2009) з майже ідентичним текстом (збіг 99,9%).",
+   "evidence": "https://imi.org.ua/monitorings/barometr-za-gruden-2008-go-roku-i28753 і https://imi.org.ua/monitorings/barometr-za-gruden-2008-roku-i28742.",
+   "suggestion_or_question": "Залишити одну сторінку.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D017",
+   "class": "probable_error",
+   "severity": "середня",
+   "confidence": "середня",
+   "publication_title": "Барометр за серпень 2007 року (дві різні версії)",
+   "url": "https://imi.org.ua/monitorings/barometr-za-serpen-2007-roku-i28819",
+   "period": "2007-08",
+   "original_fragments": [
+    "Побиття, напади, залякування-4",
+    "Побиття, напади, залякування-2"
+   ],
+   "problem": "Є дві сторінки за серпень 2007 року з різними числами: в одній «Побиття, напади, залякування-4», у другій «-2». Тексти збігаються приблизно на 73%. Невідомо, яка версія остаточна.",
+   "evidence": "https://imi.org.ua/monitorings/barometr-za-serpen-2007-roku-i28819 (опубліковано 2007-09-26) і https://imi.org.ua/monitorings/barometr-za-serpen-2007-roku-2-i28820 (опубліковано 2007-09-28).",
+   "suggestion_or_question": "Яку версію вважати чинною? Другу варто прибрати або позначити як попередню.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D018",
+   "class": "technical_issue",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Звіти 2003–2007 років (19 сторінок)",
+   "url": "https://imi.org.ua/monitorings/barometr-za-listopad-2003-roku-i28864",
+   "period": null,
+   "original_fragments": [
+    "[b]Факти політичного та економічного тиску на ЗМІ та журналісті"
+   ],
+   "problem": "У текстах видно службові позначки форматування [b], [/b], [i] — залишки старої розмітки.",
+   "evidence": "Сторінки: 2003-11, 2003-12, 2004-01, 2004-03, 2004-04, 2004-05, 2004-06, 2004-09, 2004-10, 2004-11, 2004-12, 2005-01, 2005-02, 2006-07, 2006-08, 2006-09, 2006-11, 2006-12, 2007-01",
+   "suggestion_or_question": "Замінити позначки на звичайне виділення або прибрати.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28",
+   "affected_periods": [
+    "2003-11",
+    "2003-12",
+    "2004-01",
+    "2004-03",
+    "2004-04",
+    "2004-05",
+    "2004-06",
+    "2004-09",
+    "2004-10",
+    "2004-11",
+    "2004-12",
+    "2005-01",
+    "2005-02",
+    "2006-07",
+    "2006-08",
+    "2006-09",
+    "2006-11",
+    "2006-12",
+    "2007-01"
+   ]
+  },
+  {
+   "id": "D019",
+   "class": "technical_issue",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Інфографіка, що не відкривається",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2018-roku-i28322",
+   "period": null,
+   "original_fragments": [
+    "https://imi.org.ua/wp-content/uploads/2019/01/barometr-hruden-2018.png",
+    "https://imi.org.ua/wp-content/uploads/2018/04/Barometr-2017-richnyj-onovlenyj-01.png",
+    "https://imi.org.ua/files/Barometr07_12.gif"
+   ],
+   "problem": "Зображення інфографіки на сторінках звітів не завантажуються: сервер повертає HTML головної сторінки замість файлу.",
+   "evidence": "https://imi.org.ua/wp-content/uploads/2019/01/barometr-hruden-2018.png (сторінка https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2018-roku-i28322); https://imi.org.ua/wp-content/uploads/2018/04/Barometr-2017-richnyj-onovlenyj-01.png (сторінка https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364); https://imi.org.ua/files/Barometr07_12.gif (сторінка https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2012-roku-i28589)",
+   "suggestion_or_question": "Відновити файли за цими адресами або оновити посилання в записах.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28",
+   "affected_pages": [
+    "https://imi.org.ua/monitorings/barometr-svobody-slova-za-hruden-2018-roku-i28322",
+    "https://imi.org.ua/monitorings/u-2017-rotsi-v-ukrajini-zafiksovano-276-porushennya-svobody-slova-imi-i28364",
+    "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-lipen-2012-roku-i28589"
+   ]
+  },
+  {
+   "id": "D020",
+   "class": "technical_issue",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Звіти 2007–2010 років: зображення-заставка",
+   "url": "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2010-roku-i28665",
+   "period": null,
+   "original_fragments": [
+    "https://imi.org.ua/sites/default/files/images/barometr.jpg"
+   ],
+   "problem": "У 31 звітах 2007–2010 років вставлено зображення за старою адресою sites/default/files/images/barometr.jpg. Воно не відкривається (сервер повертає головну сторінку).",
+   "evidence": "Сторінки: barometr-svoboda-slova-za-cherven-2010-roku-i28668, barometr-svobodi-slova-za-kviten-2010-roku-i28671, barometr-svobodi-slova-za-serpen-2010-roku-i28665, barometr-za-berezen-2008-roku-i28812, barometr-za-berezen-2009-roku-i28730, barometr-za-berezen-2010-roku-i28682, barometr-za-gruden-2007-roku-i28815, barometr-za-gruden-2008-go-roku-i28753, barometr-za-gruden-2008-roku-i28742, barometr-za-gruden-2009-roku-i28695, barometr-za-jovten-2007-roku-i28817, barometr-za-jovten-2008-roku-i28795, barometr-za-jovten-2009-roku-2-i28709, barometr-za-kviten-2008-roku-i28811, barometr-za-kviten-2009-roku-i28729, barometr-za-lipen-2009-roku-i28722, barometr-za-lipen-2010-roku-i28666, barometr-za-listopad-2007-roku-i28816, barometr-za-listopad-2008-roku-i28764, barometr-za-listopad-2009-roku-i28707, barometr-za-lyutiy-2008-roku-i28813, barometr-za-lyutiy-2010-roku-i28683, barometr-za-serpen-2008-roku-i2",
+   "suggestion_or_question": "Прибрати биті зображення або завантажити заставку в медіатеку.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28",
+   "affected_pages": [
+    "https://imi.org.ua/monitorings/barometr-svoboda-slova-za-cherven-2010-roku-i28668",
+    "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-kviten-2010-roku-i28671",
+    "https://imi.org.ua/monitorings/barometr-svobodi-slova-za-serpen-2010-roku-i28665",
+    "https://imi.org.ua/monitorings/barometr-za-berezen-2008-roku-i28812",
+    "https://imi.org.ua/monitorings/barometr-za-berezen-2009-roku-i28730",
+    "https://imi.org.ua/monitorings/barometr-za-berezen-2010-roku-i28682",
+    "https://imi.org.ua/monitorings/barometr-za-gruden-2007-roku-i28815",
+    "https://imi.org.ua/monitorings/barometr-za-gruden-2008-go-roku-i28753",
+    "https://imi.org.ua/monitorings/barometr-za-gruden-2008-roku-i28742",
+    "https://imi.org.ua/monitorings/barometr-za-gruden-2009-roku-i28695",
+    "https://imi.org.ua/monitorings/barometr-za-jovten-2007-roku-i28817",
+    "https://imi.org.ua/monitorings/barometr-za-jovten-2008-roku-i28795",
+    "https://imi.org.ua/monitorings/barometr-za-jovten-2009-roku-2-i28709",
+    "https://imi.org.ua/monitorings/barometr-za-kviten-2008-roku-i28811",
+    "https://imi.org.ua/monitorings/barometr-za-kviten-2009-roku-i28729",
+    "https://imi.org.ua/monitorings/barometr-za-lipen-2009-roku-i28722",
+    "https://imi.org.ua/monitorings/barometr-za-lipen-2010-roku-i28666",
+    "https://imi.org.ua/monitorings/barometr-za-listopad-2007-roku-i28816",
+    "https://imi.org.ua/monitorings/barometr-za-listopad-2008-roku-i28764",
+    "https://imi.org.ua/monitorings/barometr-za-listopad-2009-roku-i28707",
+    "https://imi.org.ua/monitorings/barometr-za-lyutiy-2008-roku-i28813",
+    "https://imi.org.ua/monitorings/barometr-za-lyutiy-2010-roku-i28683",
+    "https://imi.org.ua/monitorings/barometr-za-serpen-2008-roku-i28806",
+    "https://imi.org.ua/monitorings/barometr-za-serpen-2009-roku-i28721",
+    "https://imi.org.ua/monitorings/barometr-za-sichen-2009-roku-i28741",
+    "https://imi.org.ua/monitorings/barometr-za-sichen-2010-roku-i28694",
+    "https://imi.org.ua/monitorings/barometr-za-traven-2008-roku-i28810",
+    "https://imi.org.ua/monitorings/barometr-za-traven-2009-roku-i28728",
+    "https://imi.org.ua/monitorings/barometr-za-traven-2010-roku-i28669",
+    "https://imi.org.ua/monitorings/barometr-za-veresen-2008-i28805",
+    "https://imi.org.ua/monitorings/barometr-za-veresen-2009-roku-i28715"
+   ]
+  },
+  {
+   "id": "D021",
+   "class": "technical_issue",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Методологія моніторингу свободи слова",
+   "url": "https://imi.org.ua/monitorings/metodologiya-monitoringu-svobodi-slova-i28544",
+   "period": null,
+   "original_fragments": [
+    "ст. 3471 КК України",
+    "Пошкодження майна і напади на приміщення журналістів ."
+   ],
+   "problem": "На сторінці методології є друкарські помилки: «ст. 3471 КК» замість «ст. 347-1 КК»; окремий рядок «Пошкодження майна і напади на приміщення журналістів .» повторює попередній пункт.",
+   "evidence": "Текст сторінки методології.",
+   "suggestion_or_question": "Виправити номер статті й прибрати зайвий рядок.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D022",
+   "class": "probable_error",
+   "severity": "низька",
+   "confidence": "середня",
+   "publication_title": "Хто ми",
+   "url": "https://imi.org.ua/about",
+   "period": null,
+   "original_fragments": [
+    "Також Інститут масової інформації випускав друком підсумкові аналітичні хроніки моніторингу свободи слова в Україні у 2014 роках."
+   ],
+   "problem": "Фраза «у 2014 роках» граматично передбачає діапазон років; схоже, частину діапазону пропущено.",
+   "evidence": "Речення на сторінці «Хто ми».",
+   "suggestion_or_question": "Уточнити, у які роки виходили друковані хроніки (наприклад, «у 20XX–2014 роках»).",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D023",
+   "class": "probable_error",
+   "severity": "середня",
+   "confidence": "середня",
+   "publication_title": "Барометр свободи слова за вересень 2017 року (оновлено)",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2017-roku-i28381",
+   "period": "2017-09",
+   "original_fragments": [
+    "У вересні ІМІ зафіксував в Україні загалом 40 випадків порушень свободи слова та прав журналістів.",
+    "Погрози – 5",
+    "Побиття, напади – 3",
+    "Перешкоджання – 10",
+    "Доступ до інформації – 8",
+    "Політичний тиск – 1",
+    "Економічний тиск – 4",
+    "Інші види непрямого тиску – 1",
+    "Кібер-атаки – 2",
+    "Зловживання позовами проти ЗМІ – 4",
+    "Інші види юридичного тиску – 1"
+   ],
+   "problem": "У вступі 40 випадків, а сума категорій у додатку — 39. Фізична агресія (18) сходиться, різниця в інших категоріях.",
+   "evidence": "Погрози 5 + побиття 3 + перешкоджання 10 + доступ 8 + політичний тиск 1 + економічний 4 + інший непрямий 1 + кібератаки 2 + позови 4 + інший юридичний 1 = 39.",
+   "suggestion_or_question": "Перевірити, якої категорії бракує в додатку або чи правильне число 40.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D024",
+   "class": "methodological_question",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за вересень 2017 року (оновлено) і звіти за травень та серпень 2017",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2017-roku-i28381",
+   "period": "2017",
+   "original_fragments": [
+    "(січень – 15, лютий – 21, березень – 16, квітень – 26, травень – 24, червень – 20, липень – 27 , серпень – 24)",
+    "У травні ІМІ зафіксував в Україні 25 випадків порушень прав журналістів та свободи слова.",
+    "У серпні ІМІ зафіксував в Україні 25 випадки порушень свободи слова та прав журналістів."
+   ],
+   "problem": "Звіт за вересень 2017 року наводить числа за попередні місяці: травень — 24, серпень — 24. Самі звіти за травень і серпень (обидва з позначкою «оновлено») зараз показують по 25. Звіти за січень, лютий і квітень 2017 року загальної кількості не мають; звіту за березень 2017 року в рубриці немає, його число (16) відоме лише з вересневого звіту.",
+   "evidence": "Річний підсумок 2017 року — 281 (в адресі сторінки досі 276, у назві — «281 (оновлено)»). Сума за даними вересневого звіту та звітів жовтня–грудня: 15 + 21 + 16 + 26 + 24 + 20 + 27 + 24 + 40 + 25 + 20 + 24 = 282.",
+   "suggestion_or_question": "Які місячні числа за 2017 рік остаточні? Чи можна отримати звіт за березень 2017 року?",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D025",
+   "class": "methodological_question",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Підсумки стану свободи слова в Україні у 2025 році: 130 порушень, більшість із яких вчинила РФ",
+   "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2025-rotsi-130-porushen-bilshist-z-yakyh-vchynyla-rf",
+   "period": "2025",
+   "original_fragments": [
+    "За підсумками 2025 року в Україні зафіксовано 130 порушень свободи слова.",
+    "З них 67 злочинів скоїла Росія внаслідок свого повномасштабного вторгнення в Україну."
+   ],
+   "problem": "Річний підсумок 2025 року — 130, а сума дванадцяти місячних звітів — 131. Частка Росії збігається (67), різниця в порушеннях української сторони: 64 за місяцями проти 63 у річному.",
+   "evidence": "Місяці 2025: 12, 14, 9, 11, 10, 7, 10, 6, 9, 21, 14, 8 = 131. Звіт за серпень 2025 року доповнено 12 вересня одним випадком перешкоджання; можливо, річний підсумок рахувався без нього або з іншим виправленням.",
+   "suggestion_or_question": "Яке число за 2025 рік остаточне — 130 чи 131? Якщо 130, у якому місячному звіті треба зменшити кількість?",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D026",
+   "class": "methodological_question",
+   "severity": "низька",
+   "confidence": "середня",
+   "publication_title": "Підсумки стану свободи слова в Україні у 2024 році: 268 порушень, більшість з яких вчинила РФ",
+   "url": "https://imi.org.ua/monitorings/pidsumky-stanu-svobody-slova-v-ukrayini-u-2024-rotsi-268-porushen-bilshist-z-yakyh-vchynyla-rf-i65987",
+   "period": "2024",
+   "original_fragments": [
+    "З них 155 злочинів скоїла Росія внаслідок свого повномасштабного вторгнення в Україну.",
+    "Виправлення. У січневому барометрі випадок про кібератаку сайтів телеканалу Freeдом перенесено з української зони відповідальності у категорію злочинів, які вчинила РФ."
+   ],
+   "problem": "Річна кількість злочинів Росії за 2024 рік — 155, а сума місячних звітів — 156. Загальна кількість (268) збігається.",
+   "evidence": "У звіті за січень 2024 року кібератаку на сайти Freedom перенесено з порушень української сторони до злочинів Росії (7 замість 6). Якщо річний підсумок рахували до цього виправлення, різниця пояснюється саме ним.",
+   "suggestion_or_question": "Підтвердити, чи враховує річне число 155 виправлення січневого звіту.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D027",
+   "class": "methodological_question",
+   "severity": "висока",
+   "confidence": "висока",
+   "publication_title": "567 порушень свободи слова ІМІ зафіксував у 2022 році в Україні. Понад 80% вчинила Росія",
+   "url": "https://imi.org.ua/monitorings/567-porushen-svobody-slova-imi-zafiksuvav-u-2022-rotsi-v-ukrayini-ponad-80-vchynyla-rosiya-i50055",
+   "period": "2022",
+   "original_fragments": [
+    "567 порушень свободи слова зафіксували експерти ІМІ в Україні у 2022 році.",
+    "Минулого року ІМІ зафіксував 97 випадків порушення свободи слова, за які відповідальна саме українська сторона."
+   ],
+   "problem": "Річний підсумок 2022 року — 567 = 470 злочинів Росії + 97 порушень української сторони. Порушення української сторони збігаються із сумою місячних звітів (97). Злочини Росії — ні: у місячних звітах Барометра їх 373 (13 у лютому, 155 у березні, 85 у квітні, 45, 22, 13, 11, 14, 3, 6, 6).",
+   "evidence": "Число 470 близьке до показника окремого накопичувального моніторингу «Злочини Росії проти журналістів і медіа» на кінець 2022 року (467 станом на 19 грудня, 477 — на 23 січня 2023). Тож річний підсумок, імовірно, бере частку Росії з іншого моніторингу, де випадки додаються заднім числом.",
+   "suggestion_or_question": "Чи правильно, що для 2022 року частка Росії в річному Барометрі взята з моніторингу злочинів Росії? Як порівнювати 2022 рік з 2023–2025 роками, де річна частка Росії дорівнює сумі місяців?",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D028",
+   "class": "methodological_question",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за лютий 2022 року",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2022-roku-i44489",
+   "period": "2022-02",
+   "original_fragments": [
+    "У період до наступу росії на Україну, у лютому, експерти ІМІ зафіксували 19 випадків порушень свободи слова в Україні.",
+    "Тільки за останні чотири дні лютого ІМІ зафіксував 13 злочинів, які скоїла росія проти медіа і журналістів на території України."
+   ],
+   "problem": "Звіт за лютий 2022 року має два окремі числа: 19 порушень до вторгнення і 13 злочинів Росії за 24–28 лютого в новій рубриці. Загального числа для місяця немає.",
+   "evidence": "У річному підсумку 2022 року обидві частини, судячи з усього, враховано окремо (19 — у 97 порушеннях української сторони).",
+   "suggestion_or_question": "Яка загальна кількість за лютий 2022 року — 19 чи 32?",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D029",
+   "class": "methodological_question",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Звіти 2015–2026 років: Крим і окуповані території",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-sichen-2026-roku",
+   "period": null,
+   "original_fragments": [
+    "З них 18 вчинила Росія.",
+    "КРИМ – 1"
+   ],
+   "problem": "Випадки в Криму та на окупованих територіях Донеччини й Луганщини ІМІ подає окремим розділом і не додає до загальної кількості. У звітах 2024–2026 років розділ «Крим» стоїть усередині «Злочинів РФ», але до числа злочинів Росії теж не входить (наприклад, січень 2026: 18 без Криму).",
+   "evidence": "Звірка сум за 2017–2026 роки: загальна кількість щоразу дорівнює сумі категорій без Криму й окупованих територій.",
+   "suggestion_or_question": "Підтвердити це правило і, бажано, описати його в методології, бо читач бачить Крим у розділі злочинів Росії.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D030",
+   "class": "methodological_question",
+   "severity": "висока",
+   "confidence": "висока",
+   "publication_title": "Методологія моніторингу свободи слова",
+   "url": "https://imi.org.ua/monitorings/metodologiya-monitoringu-svobodi-slova-i28544",
+   "period": null,
+   "original_fragments": [
+    "Категорія 1. ФІЗИЧНА АГРЕСІЯ",
+    "* Загиблі військові не враховуються у статистиці злочинів проти медіа, проте ІМІ вшановує їх, адже це втрата для всієї медійної спільноти."
+   ],
+   "problem": "Опублікована методологія (дата на сторінці — 02.09.2013, остання зміна — 05.05.2026) описує шість категорій мирного часу. Немає опису воєнних категорій (обстріли журналістів, обстріли телевеж, вимкнення мовлення, закриття медіа, загибель медійників), поділу на злочини Росії й порушення української сторони, правила щодо Криму. Що загиблих військових-медійників не рахують, сказано лише у примітці до звіту за березень 2026 року.",
+   "evidence": "Порівняння тексту методології з категоріями звітів 2022–2026 років (див. category-mapping.json).",
+   "suggestion_or_question": "Опублікувати чинну воєнну версію методології або доповнення до неї з датою набрання чинності.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D031",
+   "class": "methodological_question",
+   "severity": "середня",
+   "confidence": "висока",
+   "publication_title": "Хто ми",
+   "url": "https://imi.org.ua/about",
+   "period": null,
+   "original_fragments": [
+    "Починаючи з 1998 року, Інститут масової інформації фіксує випадки порушення свободи слова в Україні.",
+    "20 лютого 1996-го ГО отримала офіційну реєстрацію в Міністерстві юстиції.",
+    "Починаючи з 1998 року, організація регулярно публікує «Барометр свободи слова», що фіксує випадки цензури, тиску на журналістів та обмеження медіасвободи."
+   ],
+   "problem": "1996 — рік реєстрації ІМІ, а не початку Барометра. Сторінка «Хто ми» двічі називає 1998 рік початком моніторингу. Найраніший звіт у рубриці — за серпень 2003 року; звітів за 1998 — липень 2003 року онлайн не знайдено.",
+   "evidence": "Перевірено всі 32 сторінки рубрики (380 унікальних матеріалів). Найраніший: «Барометр за серпень 2003 року», опубліковано 09.09.2003.",
+   "suggestion_or_question": "Де зберігаються звіти 1998–2003 років (друк, внутрішній архів)? Чи можна їх оцифрувати? Для «Машини часу» пропонуємо вести відлік з 1998 року з позначкою, що дані до серпня 2003 року відсутні.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D032",
+   "class": "methodological_question",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за вересень 2023 року (виправлено)",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-veresen-2023-roku-i56091",
+   "period": "2023-09",
+   "original_fragments": [
+    "Виправлення. З вересневого барометру вилучений випадок за серпень, який помилково був зарахований."
+   ],
+   "problem": "Із вересневого звіту 2023 року вилучено випадок, що стався в серпні. Незрозуміло, чи додали його до серпневого звіту: серпневий звіт позначки про зміну не має.",
+   "evidence": "Серпень 2023: 10 випадків, позначки про оновлення немає.",
+   "suggestion_or_question": "Чи враховано цей випадок у серпні 2023 року?",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D033",
+   "class": "methodological_question",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Барометр свободи слова за лютий 2026 року (виправлено)",
+   "url": "https://imi.org.ua/monitorings/barometr-svobody-slova-za-lyutyj-2026-roku",
+   "period": "2026-02",
+   "original_fragments": [
+    "Виправлено в інфографіці та тексті. Прибрано один випадок юридичного тиску, який не стосується лютого. Це не вплинуло на загальну кількість випадків за цей місяць."
+   ],
+   "problem": "Примітка каже, що прибрано один випадок юридичного тиску, але загальна кількість не змінилася. З тексту не видно, чим його замінили. Поточні текст і інфографіка узгоджені: 14 = 8 + 6.",
+   "evidence": "Інфографіка barometer_february_26-1.png: 14 випадків, 8 — Росія, 6 — українська сторона; категорії збігаються з додатком.",
+   "suggestion_or_question": "Уточнити в примітці, що саме змінилося, щоб читач міг відтворити підрахунок.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  },
+  {
+   "id": "D034",
+   "class": "methodological_question",
+   "severity": "низька",
+   "confidence": "висока",
+   "publication_title": "Моніторинг «Злочини Росії проти журналістів і медіа»",
+   "url": "https://imi.org.ua/monitorings/za-desyat-misyatsiv-vijny-rosiya-vchynyla-466-zlochyniv-proty-zhurnalistiv-ta-media-v-ukrayini-i49704",
+   "period": null,
+   "original_fragments": [
+    "За 10 місяців війни Росія вчинила 467 злочинів проти журналістів та медіа в Україні",
+    "За рік та місяць з початку вторгнення РФ скоїла 505 злочинів проти журналістів та медіа в Україні",
+    "548 злочинів проти медіа та журналістів скоїла РФ за рік і десять місяців великої війни",
+    "620 злочинів скоїла РФ проти медіа та журналістів за два з половиною роки повномасштабної війни (оновлено)",
+    "839 злочинів скоїла РФ проти журналістів та медіа в Україні за три роки й чотири місяці повномасштабної війни",
+    "848 злочинів скоїла РФ проти журналістів і медіа в Україні за три роки та сім місяців повномасштабної війни (доповнено)",
+    "За чотири роки й три місяці великої війни РФ скоїла 950 злочинів проти медіа і журналістів в Україні (оновлено)"
+   ],
+   "problem": "У кількох матеріалах окремого моніторингу злочинів Росії число в назві більше за число в адресі сторінки (назву оновлено після публікації). Це нормальна практика, але адреса вводить в оману.",
+   "evidence": "466 в адресі → 467 у назві; 504 в адресі → 505 у назві; 546 в адресі → 548 у назві; 617 в адресі → 620 у назві; 838 в адресі → 839 у назві; 847 в адресі → 848 у назві; 949 в адресі → 950 у назві",
+   "suggestion_or_question": "Інформаційно. Ці дані ми тримаємо окремо від Барометра і не підсумовуємо з ним.",
+   "verification_status": "перевірено за копією сторінки, завантаженою 28.11.2026",
+   "checked_at": "2026-11-28"
+  }
+ ]
+}

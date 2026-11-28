@@ -1,0 +1,58 @@
+[
+ {
+  "url": "https://imi.org.ua/files/barom_2011_07.doc",
+  "status": 200,
+  "final_url": "https://imi.org.ua",
+  "content_type": "text/html; charset=UTF-8",
+  "bytes": 149793
+ },
+ {
+  "url": "https://imi.org.ua/files/Bar11_11.pdf",
+  "status": 200,
+  "final_url": "https://imi.org.ua",
+  "content_type": "text/html; charset=UTF-8",
+  "bytes": 149793
+ },
+ {
+  "url": "https://imi.org.ua/files/Bar12_11.pdf",
+  "status": 200,
+  "final_url": "https://imi.org.ua",
+  "content_type": "text/html; charset=UTF-8",
+  "bytes": 149793
+ },
+ {
+  "url": "https://imi.org.ua/files/Бар_1_12(1)_RED.pdf",
+  "status": 200,
+  "final_url": "https://imi.org.ua",
+  "content_type": "text/html; charset=UTF-8",
+  "bytes": 149793
+ },
+ {
+  "url": "https://imi.org.ua/files/Barom2_12.doc",
+  "status": 200,
+  "final_url": "https://imi.org.ua",
+  "content_type": "text/html; charset=UTF-8",
+  "bytes": 149793
+ },
+ {
+  "url": "https://imi.org.ua/files/Barometr3_12.pdf",
+  "status": 200,
+  "final_url": "https://imi.org.ua",
+  "content_type": "text/html; charset=UTF-8",
+  "bytes": 149793
+ },
+ {
+  "url": "https://imi.org.ua/files/Barometr4_12.pdf",
+  "status": 200,
+  "final_url": "https://imi.org.ua",
+  "content_type": "text/html; charset=UTF-8",
+  "bytes": 149793
+ },
+ {
+  "url": "https://imi.org.ua/content/den-viboriv-v-ukraini-18-faktiv-porushen-prav-zhurnalistiv",
+  "status": 404,
+  "final_url": "https://imi.org.ua/content/den-viboriv-v-ukraini-18-faktiv-porushen-prav-zhurnalistiv",
+  "content_type": "text/html; charset=UTF-8",
+  "bytes": 54774
+ }
+]

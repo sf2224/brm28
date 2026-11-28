@@ -1,95 +1,63 @@
-// «Машина часу»: окрема сторінка історії Барометра.
-// Адреса: archive/?year=2003, archive/?year=2026&month=10, також &lang=en.
-// Спершу завантажується лише покажчик років (data/history/index.json); дані року — коли рік обрано, з кешем.
-import { $, $$, esc, I, D, state, readURL, setState, onChange, loadData, ICON, pageURL, BASE, setURLExtras, REDUCED } from "./core.js";
-import { LOGO, renderFooter } from "./shell.js";
+// «Машина часу»: 29 років моніторингу на одному екрані.
+// Огляд: мозаїка років, панель обраного року, «Тоді й зараз», епохи.
+// Рік: archive/?year=2019 (вкладки: огляд, місяці, документи, хроніка), archive/?year=2019&tab=months&month=6, також &lang=en.
+// Спершу завантажується лише покажчик (data/history/index.json); дані року — коли рік відкрито, з кешем.
+import { $, $$, esc, I, D, state, readURL, onChange, loadData, ICON, pageURL, BASE, setURLExtras, REDUCED } from "./core.js";
+import { applyShellI18n, initShell, renderFooter, updateSubpageLinks } from "./shell.js";
+import { ERAS, eraOf } from "./eras.js";
 
 const S = {
   uk: {
-    name: "Машина часу", back: "До Барометра", title: "Машина часу", lead: "Історія свободи слова в Україні крізь архіви Інституту масової інформації",
-    loading: "Завантаження архіву…", error: "Не вдалося завантажити архів. Оновіть сторінку.",
-    prev: "Попередній рік", next: "Наступний рік", latest: "Останній опублікований звіт", pick: "Обрати рік", ruler: "Шкала років моніторингу",
-    decade: (d) => `${d}-ті`,
-    legend: { verified: "звіти з перевіреною загальною кількістю", partial: "звіти з числами за розділами", text: "звіти лише текстом", none: "звітів в онлайн-архіві немає" },
-    ms: { start: "1998 · початок моніторингу", first: "2003 · перший звіт онлайн" },
-    yearline: {
-      none: "Моніторинг уже тривав, але звітів за цей рік в онлайн-архіві немає",
-      text: (n) => `${n} ${pl(n, ["звіт", "звіти", "звітів"])} в архіві, здебільшого текстом без загальної кількості`,
-      partial: (n) => `${n} ${pl(n, ["звіт", "звіти", "звітів"])} в архіві, з числами за розділами`,
-      verified: (n) => `${n} ${pl(n, ["звіт", "звіти", "звітів"])} в архіві з перевіреною загальною кількістю`
-    },
-    year: "Рік", annualOfficial: "Річний підсумок ІМІ", annualLater: "Річне число ІМІ з пізнішого звіту", noAnnual: "Річного підсумку за цей рік в архіві немає",
-    monthlySum: (n) => `Сума ${n} ${pl(n, ["місячного звіту", "місячних звітів", "місячних звітів"])}`, sumDiffers: "Сума місячних звітів відрізняється від річного підсумку; обидва числа подано як є.",
-    partialYear: (n) => `За ${n} ${pl(n, ["опублікований місяць", "опубліковані місяці", "опублікованих місяців"])}; рік ще триває`,
-    violations: ["порушення свободи слова", "порушення свободи слова", "порушень свободи слова"],
-    reports: "Звітів в архіві", withTotal: "із загальною кількістю", withSections: "лише з числами за розділами", textOnly: "лише текстом", unavailable: "сторінка недоступна", missing: "звіту немає",
-    ru: "Злочини, вчинені Росією", ua: "Порушення з боку українських громадян та інституцій", sidesNote: "За місячними звітами", sidesNa: "До 2022 року ІМІ не ділив порушення за відповідальною стороною.",
-    source: "Джерело", openReport: "Відкрити звіт на imi.org.ua", en: "Англійська версія",
-    none1998: "Звітів за 1998 — липень 2003 року в онлайн-архіві ІМІ немає. Відсутність звітів не означає відсутності порушень: моніторинг тривав, але його матеріали не оцифровано.",
-    earliest: (t) => `Найраніший звіт онлайн — «${t}»`,
-    dyn: "Динаміка за місяцями", dynNote: "Висота стовпця — загальна кількість за звітом ІМІ. Порожнє місце означає, що загальної кількості в архіві немає, а не нуль.",
-    dynLater: "світлий стовпець — число з пізнішого звіту ІМІ", noReport: "немає звіту", noTotalShort: "без підсумку", notYet: "ще не вийшов",
-    cats: "Категорії", catsNote: "Сума за повністю перевіреними місячними звітами. Назви — як у звітах ІМІ; з роками вони змінювалися.",
-    geo: "Регіони", geoNote: "За описами випадків у звітах ІМІ. Випадки в окупованому Криму ІМІ подає окремо, поза підсумком.",
-    cal: "Календар року", calLead: "Дванадцять місяців і стан кожного звіту. Відсутність звіту не означає відсутності порушень.",
-    st: { verified_full: "перевірено", verified_totals: "є загальна кількість", partial: "лише розділи", text_only: "лише текст", inaccessible: "сторінка недоступна", not_found: "звіту немає", not_published_yet: "ще не вийшов", before: "до першого звіту" },
-    later: "з пізнішого звіту ІМІ", calc: (n) => `Сума чисел у розділах звіту — ${n}. Це наш розрахунок: тоді ІМІ не наводив загальної кількості, а частина розділів описувала оновлення старих справ.`,
-    noTotal: "Загальної кількості в цьому звіті немає", published: "Опубліковано", updated: "оновлено", sections: "Розділи звіту", separate: "Окремо, поза підсумком",
-    corrLabel: "Примітка ІМІ", fileGone: "Повний текст цього звіту був у вкладеному файлі, який зараз не відкривається.", copies: "Цей звіт опубліковано двічі:",
-    monthMissing: (m, y) => `Звіту за ${m} ${y} року в онлайн-архіві немає.`, laterNum: (v) => `У пізнішому звіті ІМІ назвав за цей місяць ${v} ${pl(v, ["випадок", "випадки", "випадків"])}.`,
-    monthNotYet: "Звіт за цей місяць ще не опубліковано.", monthBefore: "Найраніший звіт в онлайн-архіві — за серпень 2003 року.",
-    docs: "Документи епохи", docsLead: "Оригінальні звіти й інфографіка ІМІ за обраний рік. Інфографіку показано без змін; натисніть, щоб відкрити на весь екран.",
-    docsNoImg: "Інфографіки до звітів ІМІ почав додавати з 2017 року. За цей рік збереглися тексти звітів.", docsNone: "Документів за цей рік в онлайн-архіві немає. Нижче — сторінка ІМІ про історію моніторингу й найраніший звіт, що зберігся.",
-    allReports: "Звіти року", method: "Методологія моніторингу свободи слова", methodDate: "сторінка ІМІ, дата публікації 02.09.2013",
-    showMore: (n) => `Показати ще ${n}`, credit: "Інфографіка: Інститут масової інформації",
-    hist: "У цей місяць в історії", histLead: "Один календарний місяць у різні роки. Методологія змінювалася, тож числа різних періодів не завжди можна порівнювати напряму.",
-    histNo: "звіту в архіві немає", histCaveat: { early: "До травня 2017 року звіти не наводили загальної кількості за місяць.", war: "З 2022 року ІМІ окремо рахує злочини Росії й порушення з боку української сторони." },
-    changed: "Як змінювався Барометр", changedLead: "Підтверджені зміни структури звітів і методології. Кожен пункт спирається на звіт або сторінку ІМІ.",
-    chron: "Хроніка року", chronCases: "Окремі випадки з описів у звітах ІМІ. Дата ліворуч — день події.", chronReports: "Окремі випадки за цей рік ще не перенесено в базу, тому хроніку складено з оригінальних звітів у порядку публікації.",
-    inReport: "у звіті за", reportFor: "Звіт за", close: "Закрити", fullscreen: "Відкрити на весь екран", toTop: "До шкали років"
+    title: "Машина часу", lead: (n) => `${n} ${pl(n, ["рік", "роки", "років"])} моніторингу свободи слова на одному екрані. Оберіть рік, щоб побачити головне число, місяці й оригінальні звіти ІМІ.`,
+    pickHint: "Роки моніторингу", loading: "Завантаження архіву…", error: "Не вдалося завантажити архів. Оновіть сторінку.",
+    annualOfficial: "річний підсумок ІМІ", annualLater: "річне число ІМІ з пізнішого звіту", monthlySum: (n) => `сума ${n} ${pl(n, ["місячного звіту", "місячних звітів", "місячних звітів"])}`,
+    partialYear: (n) => `за ${n} ${pl(n, ["місяць", "місяці", "місяців"])}, рік триває`, noReports: "звітів в онлайн-архіві немає", noAnnual: "річного підсумку немає",
+    tileNone: "без звітів", tileText: "лише звіти",
+    reportsN: (n) => `${n} ${pl(n, ["звіт", "звіти", "звітів"])} в архіві`, openYear: "Відкрити рік", compareNow: "Порівняти з сьогоденням", firstOnline: "Перший звіт онлайн",
+    violations: ["порушення", "порушення", "порушень"], ru: "Злочини Росії", ua: "Українська сторона", ruLong: "Злочини, вчинені Росією", uaLong: "Порушення з боку українських громадян та інституцій", byMonths: "Розподіл за сторонами: сума місячних звітів",
+    tn: "Тоді й зараз", tnQ: (m, y) => `Яким був ${m} ${y} року і яким він є зараз`, tnLead: "Один місяць у двох епохах. Методологія ІМІ змінювалася, тож числа різних періодів не завжди можна порівнювати напряму.",
+    year: "Рік", month: "Місяць", then: "Тоді", now: "Зараз", noReport: (m, y) => `Звіту за ${m} ${y} року в онлайн-архіві немає.`, laterNum: (v) => `У пізнішому звіті ІМІ назвав за цей місяць ${v} ${pl(v, ["випадок", "випадки", "випадків"])}.`,
+    noTotal: "загальної кількості в звіті немає", openReport: "Звіт ІМІ", topCats: "Найчастіше", sections: "Розділи звіту",
+    caveat: { early: "До травня 2017 року ІМІ не наводив загальної кількості за місяць.", war: "З 2022 року ІМІ окремо рахує злочини Росії." },
+    eras: "Як змінювався Барометр", erasLead: "П'ять епох моніторингу. Кожну зміну підтверджено звітом або сторінкою ІМІ.", source: "Джерело",
+    all: "Усі роки", prev: "Попередній рік", next: "Наступний рік", tabs: { overview: "Огляд", months: "Місяці", docs: "Документи", chron: "Хроніка" },
+    reports: "Звітів в архіві", of: "з", withTotal: "з загальною кількістю", sectionsOnly: "лише з числами розділів", textOnly: "лише текст", unavailable: "сторінка недоступна", missing: "звіту немає",
+    sumDiffers: "Сума місячних звітів відрізняється від річного підсумку ІМІ; обидва числа подано як є.", sidesNa: "До 2022 року ІМІ не ділив порушення за відповідальною стороною.",
+    dyn: "Місяць за місяцем", dynNote: "Порожнє місце означає, що загальної кількості в архіві немає, а не нуль.", dynLater: "Світлі стовпці показують числа з пізніших звітів ІМІ.", later: "з пізнішого звіту", noTotalShort: "без підсумку", notYet: "ще не вийшов", noRep: "немає звіту",
+    cats: "Категорії", catsNote: "Сума за повністю перевіреними звітами року, назви як у звітах ІМІ.", geo: "Регіони", geoNote: "За описами випадків; Крим ІМІ подає окремо.", kyiv: "м. Київ",
+    st: { verified_full: "перевірено", verified_totals: "є загальна кількість", partial: "лише розділи", text_only: "лише текст", inaccessible: "недоступний", not_found: "звіту немає", not_published_yet: "ще не вийшов", before: "до першого звіту" },
+    calc: (n) => `Сума чисел у розділах звіту становить ${n}. Це наш розрахунок: тоді ІМІ не наводив загальної кількості.`, calcShort: "обчислено з додатка звіту", published: "Опубліковано", updated: "оновлено", separate: "Окремо, поза підсумком",
+    corr: "Примітка ІМІ", fileGone: "Повний текст був у вкладеному файлі, який зараз не відкривається.", copies: "Звіт опубліковано двічі:", monthNotYet: "Звіт за цей місяць ще не вийшов.", monthBefore: "Найраніший звіт онлайн охоплює серпень 2003 року.",
+    pickMonth: "Оберіть місяць, щоб побачити звіт", docsLead: "Оригінальна інфографіка й звіти ІМІ. Інфографіку показано без змін; натисніть, щоб відкрити на весь екран.", docsNoImg: "Інфографіку ІМІ додає до звітів з 2017 року; за цей рік збереглися тексти звітів.", docsNone: "Документів за цей рік в онлайн-архіві немає.",
+    method: "Методологія моніторингу свободи слова", credit: "Інфографіка: Інститут масової інформації", close: "Закрити", full: "Відкрити на весь екран",
+    chronCases: "Окремі випадки з описів у звітах ІМІ. Ліворуч дата події.", chronReports: "Окремі випадки за цей рік ще не перенесено в базу, тож тут оригінальні звіти в порядку публікації.", inReport: "у звіті за", crimea: "Окупований Крим",
+    none1998: "Звітів за 1998 — липень 2003 року в онлайн-архіві ІМІ немає. Моніторинг тривав, але матеріали не оцифровано; відсутність звітів не означає відсутності порушень."
   },
   en: {
-    name: "Time machine", back: "Back to the Barometer", title: "Time machine", lead: "The history of press freedom in Ukraine through the archives of the Institute of Mass Information",
-    loading: "Loading the archive…", error: "Could not load the archive. Please reload the page.",
-    prev: "Previous year", next: "Next year", latest: "Latest published report", pick: "Choose a year", ruler: "Monitoring years scale",
-    decade: (d) => `${d}s`,
-    legend: { verified: "reports with a verified total", partial: "reports with counts by section", text: "text-only reports", none: "no reports in the online archive" },
-    ms: { start: "1998 · monitoring begins", first: "2003 · first report online" },
-    yearline: {
-      none: "Monitoring was under way, but no reports for this year are in the online archive",
-      text: (n) => `${n} ${n === 1 ? "report" : "reports"} in the archive, mostly text without a total`,
-      partial: (n) => `${n} ${n === 1 ? "report" : "reports"} in the archive, with counts by section`,
-      verified: (n) => `${n} ${n === 1 ? "report" : "reports"} in the archive with a verified total`
-    },
-    year: "Year", annualOfficial: "IMI annual total", annualLater: "IMI annual figure from a later report", noAnnual: "No annual total for this year in the archive",
-    monthlySum: (n) => `Sum of ${n} monthly ${n === 1 ? "report" : "reports"}`, sumDiffers: "The sum of monthly reports differs from the annual total; both figures are shown as published.",
-    partialYear: (n) => `For ${n} published ${n === 1 ? "month" : "months"}; the year is not over`,
-    violations: ["violation of freedom of speech", "violations of freedom of speech"],
-    reports: "Reports in the archive", withTotal: "with a total", withSections: "with counts by section only", textOnly: "text only", unavailable: "page unavailable", missing: "missing",
-    ru: "Crimes committed by Russia", ua: "Violations by Ukrainian citizens and institutions", sidesNote: "From monthly reports", sidesNa: "Before 2022 IMI did not split violations by responsible side.",
-    source: "Source", openReport: "Open the report on imi.org.ua", en: "English version",
-    none1998: "Reports for 1998 – July 2003 are not in IMI's online archive. Missing reports do not mean there were no violations: monitoring went on, but its materials were not digitised.",
-    earliest: (t) => `Earliest report online: “${t}”`,
-    dyn: "Month by month", dynNote: "Bar height is the total from IMI's report. An empty slot means no total is in the archive, not zero.",
-    dynLater: "light bar: figure from a later IMI report", noReport: "no report", noTotalShort: "no total", notYet: "not yet",
-    cats: "Categories", catsNote: "Sum over fully verified monthly reports. Names as in IMI reports; they changed over the years.",
-    geo: "Regions", geoNote: "From case descriptions in IMI reports. IMI lists cases in occupied Crimea separately, outside the total.",
-    cal: "The year's calendar", calLead: "Twelve months and the state of each report. A missing report does not mean there were no violations.",
-    st: { verified_full: "verified", verified_totals: "total available", partial: "sections only", text_only: "text only", inaccessible: "page unavailable", not_found: "no report", not_published_yet: "not yet out", before: "before first report" },
-    later: "from a later IMI report", calc: (n) => `Section counts in the report add up to ${n}. This is our calculation: IMI gave no monthly total then, and some sections covered updates on older cases.`,
-    noTotal: "This report gives no total", published: "Published", updated: "updated", sections: "Report sections", separate: "Listed separately, outside the total",
-    corrLabel: "IMI note", fileGone: "The full text of this report was in an attachment that no longer opens.", copies: "This report was published twice:",
-    monthMissing: (m, y) => `No report for ${m} ${y} is in the online archive.`, laterNum: (v) => `A later IMI report gives ${v} ${v === 1 ? "case" : "cases"} for this month.`,
-    monthNotYet: "The report for this month has not been published yet.", monthBefore: "The earliest report in the online archive is for August 2003.",
-    docs: "Documents of the era", docsLead: "IMI's original reports and infographics for the selected year. Infographics are shown unaltered; select one to view full screen.",
-    docsNoImg: "IMI began adding infographics to reports in 2017. For this year the report texts survive.", docsNone: "No documents for this year are in the online archive. Below are IMI's page on the monitoring's history and the earliest surviving report.",
-    allReports: "Reports of the year", method: "Methodology of press freedom monitoring", methodDate: "IMI page, published 02.09.2013",
-    showMore: (n) => `Show ${n} more`, credit: "Infographic: Institute of Mass Information",
-    hist: "This month in history", histLead: "One calendar month across the years. The methodology changed, so figures from different periods cannot always be compared directly.",
-    histNo: "no report in the archive", histCaveat: { early: "Until May 2017 reports gave no monthly total.", war: "Since 2022 IMI counts crimes by Russia and violations by the Ukrainian side separately." },
-    changed: "How the Barometer changed", changedLead: "Confirmed changes in report structure and methodology. Each item rests on an IMI report or page.",
-    chron: "Chronicle of the year", chronCases: "Individual cases from descriptions in IMI reports. The date on the left is the day of the event.", chronReports: "Individual cases for this year are not yet in the database, so the chronicle lists the original reports in order of publication.",
-    inReport: "in the report for", reportFor: "Report for", close: "Close", fullscreen: "View full screen", toTop: "Back to the years scale"
+    title: "Time machine", lead: (n) => `${n} years of press freedom monitoring on one screen. Pick a year to see the key figure, the months and IMI's original reports.`,
+    pickHint: "Years of monitoring", loading: "Loading the archive…", error: "Could not load the archive. Please reload the page.",
+    annualOfficial: "IMI annual total", annualLater: "IMI annual figure from a later report", monthlySum: (n) => `sum of ${n} monthly ${n === 1 ? "report" : "reports"}`,
+    partialYear: (n) => `for ${n} ${n === 1 ? "month" : "months"}, year in progress`, noReports: "no reports in the online archive", noAnnual: "no annual total",
+    tileNone: "no reports", tileText: "reports only",
+    reportsN: (n) => `${n} ${n === 1 ? "report" : "reports"} in the archive`, openYear: "Open the year", compareNow: "Compare with today", firstOnline: "First report online",
+    violations: ["violation", "violations"], ru: "Crimes by Russia", ua: "Ukrainian side", ruLong: "Crimes committed by Russia", uaLong: "Violations by Ukrainian citizens and institutions", byMonths: "Split by side: sum of monthly reports",
+    tn: "Then and now", tnQ: (m, y) => `What ${m} ${y} looked like, and what it looks like now`, tnLead: "One month in two eras. IMI's methodology changed, so figures from different periods cannot always be compared directly.",
+    year: "Year", month: "Month", then: "Then", now: "Now", noReport: (m, y) => `No report for ${m} ${y} is in the online archive.`, laterNum: (v) => `A later IMI report gives ${v} ${v === 1 ? "case" : "cases"} for this month.`,
+    noTotal: "the report gives no total", openReport: "IMI report", topCats: "Most frequent", sections: "Report sections",
+    caveat: { early: "Until May 2017 IMI gave no monthly total.", war: "Since 2022 IMI counts crimes by Russia separately." },
+    eras: "How the Barometer changed", erasLead: "Five eras of monitoring. Each change rests on an IMI report or page.", source: "Source",
+    all: "All years", prev: "Previous year", next: "Next year", tabs: { overview: "Overview", months: "Months", docs: "Documents", chron: "Chronicle" },
+    reports: "Reports in the archive", of: "of", withTotal: "with a total", sectionsOnly: "section counts only", textOnly: "text only", unavailable: "page unavailable", missing: "missing",
+    sumDiffers: "The sum of monthly reports differs from IMI's annual total; both are shown as published.", sidesNa: "Before 2022 IMI did not split violations by responsible side.",
+    dyn: "Month by month", dynNote: "An empty slot means no total is in the archive, not zero.", dynLater: "Light bars show figures from later IMI reports.", later: "from a later report", noTotalShort: "no total", notYet: "not yet", noRep: "no report",
+    cats: "Categories", catsNote: "Sum over fully verified reports of the year; names as in IMI reports.", geo: "Regions", geoNote: "From case descriptions; IMI lists Crimea separately.", kyiv: "Kyiv city",
+    st: { verified_full: "verified", verified_totals: "total available", partial: "sections only", text_only: "text only", inaccessible: "unavailable", not_found: "no report", not_published_yet: "not yet out", before: "before first report" },
+    calc: (n) => `Section counts add up to ${n}. This is our calculation: IMI gave no monthly total then.`, calcShort: "computed from the report appendix", published: "Published", updated: "updated", separate: "Listed separately, outside the total",
+    corr: "IMI note", fileGone: "The full text was in an attachment that no longer opens.", copies: "Published twice:", monthNotYet: "This month's report is not out yet.", monthBefore: "The earliest report online covers August 2003.",
+    pickMonth: "Pick a month to see its report", docsLead: "IMI's original infographics and reports. Infographics are shown unaltered; select one to view full screen.", docsNoImg: "IMI added infographics to reports from 2017; for this year the report texts survive.", docsNone: "No documents for this year are in the online archive.",
+    method: "Methodology of press freedom monitoring", credit: "Infographic: Institute of Mass Information", close: "Close", full: "View full screen",
+    chronCases: "Individual cases from IMI report descriptions. The date on the left is the day of the event.", chronReports: "Individual cases for this year are not in the database yet, so the original reports are listed in order of publication.", inReport: "in the report for", crimea: "Occupied Crimea",
+    none1998: "Reports for 1998 – July 2003 are not in IMI's online archive. Monitoring went on, but materials were not digitised; missing reports do not mean there were no violations."
   }
 };
 const tx = () => S[I.lang] || S.uk;
@@ -98,455 +66,406 @@ function pl(n, f) { const a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 2
 const vio = (n) => (uk() ? pl(n, tx().violations) : tx().violations[n === 1 ? 0 : 1]);
 const MN = () => (uk() ? ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]);
 const MG = () => (uk() ? ["січень", "лютий", "березень", "квітень", "травень", "червень", "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"] : MN());
+const MS = () => (uk() ? ["С", "Л", "Б", "К", "Т", "Ч", "Л", "С", "В", "Ж", "Л", "Г"] : ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]);
 const fmtDate = (iso) => (iso ? new Intl.DateTimeFormat(uk() ? "uk-UA" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z")) : "");
 const img = (p) => BASE + p;
+const langQ = () => (state.lang !== "uk" ? { lang: state.lang } : {});
 
-const H = { index: null, cache: new Map(), year: null, month: null, histMonth: null, c: 0 };
-
-/* ---------- дані ---------- */
-async function getYear(y) {
-  if (!H.cache.has(y)) H.cache.set(y, fetch(BASE + `data/history/${y}.json`).then((r) => { if (!r.ok) throw new Error(y); return r.json(); }));
+const H = { index: null, cache: new Map(), sel: null, year: null, tab: "overview", month: null, tnYear: null, tnMonth: null };
+function getYear(y) {
+  if (!H.cache.has(y)) H.cache.set(y, fetch(BASE + `data/history/${y}.json`).then((r) => { if (!r.ok) throw new Error(String(y)); return r.json(); }));
   return H.cache.get(y);
 }
 const yInfo = (y) => H.index.years.find((x) => x.y === y);
 const YEARS = () => H.index.years.map((x) => x.y);
+const latestP = () => H.index.milestones.latestReport.period;
+const eraLabel = (e) => (uk() ? e.uk : e.en);
+const eraSpan = (e) => `${e.from}–${Math.min(e.to, H.index.to)}`;
 
-/* ---------- адреса ---------- */
-function writeURL() {
-  const u = new URLSearchParams();
-  if (state.lang !== "uk") u.set("lang", state.lang);
-  u.set("year", H.year);
-  if (H.month) u.set("month", H.month);
-  history.replaceState(null, "", location.pathname + "?" + u.toString() + location.hash);
+/* ---------- адреса й історія браузера ---------- */
+function params() {
+  const o = langQ();
+  if (H.year) { o.year = H.year; if (H.tab !== "overview") o.tab = H.tab; if (H.month) o.month = H.month; }
+  return o;
+}
+function writeURL(push) {
+  const s = new URLSearchParams(params()).toString(), url = location.pathname + (s ? "?" + s : "");
+  if (url === location.pathname + location.search) return;
+  if (push) history.pushState(null, "", url); else history.replaceState(null, "", url);
+}
+function readParams() {
+  const u = new URLSearchParams(location.search), y = +u.get("year");
+  H.year = YEARS().includes(y) && yInfo(y).kind !== "none" ? y : null;
+  H.tab = ["overview", "months", "docs", "chron"].includes(u.get("tab")) ? u.get("tab") : "overview";
+  const m = +u.get("month"); H.month = H.year && m >= 1 && m <= 12 ? m : null;
+  if (H.month && !u.get("tab")) H.tab = "months";
+  H.sel = H.year || H.sel || +latestP().slice(0, 4);
 }
 
-/* ---------- каркас сторінки ---------- */
-function shell() {
+/* ---------- числа року ---------- */
+function headline(x) {
   const t = tx();
-  $("#brand").innerHTML = LOGO(I.t.publisher); $("#brand").setAttribute("aria-label", I.t.publisher);
-  $("#brand").href = pageURL("", state.lang !== "uk" ? { lang: state.lang } : {});
-  $("#tm-back").href = pageURL("", state.lang !== "uk" ? { lang: state.lang } : {});
-  $("#tm-back").innerHTML = `${ICON.chevL}<span>${esc(t.back)}</span>`;
-  $("#tm-name").textContent = t.name;
-  $$("#tm-lang [data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === I.lang)));
-  $(".skip").textContent = uk() ? "До основного змісту" : "Skip to content";
-  document.documentElement.lang = uk() ? "uk" : "en";
-  document.title = `${t.title} — ${I.t.project} — ${I.t.publisher}`;
-  const ys = YEARS(), A = ys[0], Z = ys[ys.length - 1], span = Z - A;
-  const pct = (y) => ((y - A) / span) * 100;
-  const ticks = ys.map((y) => `<span class="tm-tick ${y % 10 === 0 || y === A ? "dec" : ""}" style="left:${pct(y)}%"></span>${y % 10 === 0 || y === A || y === Z ? `<span class="tm-lab ${y === A ? "first" : ""}" style="left:${pct(y)}%">${y}</span>` : ""}`).join("");
-  const marks = H.index.years.filter((x) => x.kind !== "none").map((x) => `<i class="tm-mark ${x.kind}" style="left:${pct(x.y)}%"></i>`).join("");
-  const decs = [...new Set(ys.map((y) => Math.floor(y / 10) * 10))];
-  $("#tm-main").innerHTML = `
-  <section class="tm-hero" aria-labelledby="tm-h1">
-    <div class="tm-wrap"><h1 id="tm-h1">${esc(t.title)}</h1><p class="tm-lead">${esc(t.lead)}</p></div>
-    <div class="tm-years" id="tm-years" aria-hidden="true">${ys.map((y, i) => `<button type="button" class="tm-y" data-i="${i}" tabindex="-1">${y}</button>`).join("")}</div>
-    <div class="tm-wrap">
-      <p class="tm-yearline" id="tm-yearline" aria-live="polite"></p>
-      <div class="tm-nav">
-        <div class="tm-ruler" id="tm-ruler" role="slider" tabindex="0" aria-label="${esc(t.ruler)}" aria-valuemin="${A}" aria-valuemax="${Z}">
-          <span class="base"></span>${ticks}${marks}
-          <span class="tm-milestone" style="left:${pct(1998)}%;transform:none">${esc(t.ms.start)}</span><span class="tm-milestone" style="left:${pct(2003)}%;transform:none">${esc(t.ms.first)}</span>
-          <span class="tm-cursor" id="tm-cursor"></span>
-        </div>
-        <div class="tm-ctl">
-          <div class="grp"><button type="button" class="tm-btn" id="tm-prev" aria-label="${esc(t.prev)}">${ICON.chevL}</button><button type="button" class="tm-btn" id="tm-next" aria-label="${esc(t.next)}">${ICON.chevR}</button>
-            ${decs.map((d) => `<button type="button" class="tm-dec" data-dec="${d}">${esc(t.decade(d))}</button>`).join("")}</div>
-          <div class="grp"><label class="tm-sel"><span class="tm-sr">${esc(t.pick)}</span><select id="tm-pick">${ys.map((y) => `<option value="${y}">${y}</option>`).join("")}</select>${ICON.chevD}</label>
-            <button type="button" class="tm-btn solid" id="tm-latest">${esc(t.latest)}</button></div>
-        </div>
-        <p class="tm-legend">${["verified", "partial", "text"].map((k) => `<span><i class="tm-mark ${k}"></i>${esc(t.legend[k])}</span>`).join("")}<span><i class="tm-tick" style="height:12px;top:0;position:static;display:inline-block"></i>${esc(t.legend.none)}</span></p>
-      </div>
+  if (x.annual) return { v: x.annual.v, cap: x.annual.kind === "official" ? t.annualOfficial : t.annualLater };
+  if (x.monthlySum) { const open = x.months.some((m) => m.s === "not_published_yet"); return { v: x.monthlySum.v, cap: open ? t.partialYear(x.monthlySum.months) : t.monthlySum(x.monthlySum.months) }; }
+  return { v: null, cap: x.kind === "none" ? t.noReports : t.noAnnual };
+}
+/** Сторони за рік: спершу річні числа ІМІ, інакше сума місячних звітів (з позначкою) */
+function sides(x) {
+  if (x.y < 2022) return null;
+  const yr = (D.data.years || []).find((z) => z.year === x.y);
+  if (yr && yr.ru != null && yr.ua != null && yr.total === headline(x).v) return { ru: yr.ru, ua: yr.ua, monthly: false };
+  if (x.monthlySum?.ru != null && x.monthlySum?.ua != null) return { ru: x.monthlySum.ru, ua: x.monthlySum.ua, monthly: x.monthlySum.v !== headline(x).v || !!x.annual };
+  return null;
+}
+
+/* ---------- огляд ---------- */
+function renderOverview() {
+  const t = tx();
+  document.title = `${t.title} · ${I.t.project}`.replace(" · ", " — ");
+  $("#main").innerHTML = `
+  <section class="tm-board" aria-labelledby="tm-h1">
+    <div class="tm-intro">
+      <h1 id="tm-h1" class="tm-h1">${esc(t.title)}</h1>
+      <p class="tm-lead">${esc(t.lead(H.index.years.length))}</p>
+      <ul class="tm-key">${ERAS.map((e) => `<li style="--bg:${e.bg}" class="${e.id}"><b>${eraSpan(e)}</b><span>${esc(eraLabel(e))}</span></li>`).join("")}</ul>
     </div>
+    <div class="tm-mosaic" role="listbox" aria-label="${esc(t.pickHint)}" id="tm-mosaic">${H.index.years.map((x) => {
+      const e = eraOf(x.y), h = headline(x), sel = x.y === H.sel;
+      const val = h.v != null ? I.n(h.v) : x.kind === "none" ? t.tileNone : t.tileText;
+      return `<button type="button" class="tm-tile ${e.id}${h.v == null ? " muted" : ""}" role="option" id="tile-${x.y}" data-y="${x.y}" aria-selected="${sel}" tabindex="${sel ? 0 : -1}" style="--bg:${e.bg};--ink:${e.ink}" aria-label="${x.y}: ${esc(h.v != null ? `${h.v} ${vio(h.v)}` : h.cap)}"><b>${x.y}</b><span>${esc(val)}</span></button>`;
+    }).join("")}</div>
+    <aside class="tm-sheet" id="tm-sheet" aria-live="polite"></aside>
   </section>
-  <div id="tm-year"></div>
-  <section class="tm-sec tm-wrap" id="tm-hist" aria-labelledby="tm-hist-h"></section>
-  <section class="tm-sec tm-wrap" id="tm-changed" aria-labelledby="tm-changed-h"></section>
-  <section class="tm-sec tm-wrap" id="tm-chron-sec" aria-labelledby="tm-chron-h"></section>`;
-  bindNav();
-  layoutYears(true);
+  <section class="tm-sec" id="tm-tn" aria-labelledby="tm-tn-h"></section>
+  <section class="tm-sec" id="tm-eras" aria-labelledby="tm-eras-h"></section>`;
+  renderSheet();
+  bindMosaic();
+  renderThenNow();
+  renderEras();
 }
-
-/* ---------- карусель років: позиції обчислюються, змінюється лише transform ---------- */
-let WA = 0, GAP = 0;
-const NS = 0.42;
-function measure() { const el = $(".tm-y"); if (!el) return; const prev = el.style.transform; el.style.transform = "none"; WA = el.getBoundingClientRect().width; el.style.transform = prev; GAP = WA * 0.16; }
-function placeAt(c, snap) {
-  const near = Math.round(c);
-  $$(".tm-y").forEach((el, i) => {
-    const d = i - c, a = Math.abs(d), s = a >= 1 ? NS : 1 - (1 - NS) * a;
-    const first = WA / 2 + GAP + (WA * NS) / 2, step = WA * NS + GAP * 0.9;
-    const x = Math.sign(d) * (a <= 1 ? a * first : first + (a - 1) * step);
-    el.style.transform = `translate(calc(${x.toFixed(1)}px - 50%), -50%) scale(${s.toFixed(3)})`;
-    el.classList.toggle("on", i === near && snap);
-    el.classList.toggle("near", Math.abs(i - near) === 1 || (i === near && !snap));
-    el.style.visibility = a > 6 ? "hidden" : "";
+function renderSheet() {
+  const t = tx(), x = yInfo(H.sel), e = eraOf(x.y), h = headline(x), el = $("#tm-sheet"), sd = sides(x);
+  el.className = `tm-sheet ${e.id}`; el.style.setProperty("--bg", e.bg); el.style.setProperty("--ink", e.ink);
+  const max = Math.max(1, ...x.months.map((m) => m.v || 0));
+  const bars = x.months.map((m, i) => {
+    const has = m.v != null;
+    return `<span class="mb${has ? "" : " na"}${m.lt ? " lt" : ""}${m.s === "before" || m.s === "not_published_yet" ? " off" : ""}"><i style="--h:${has ? Math.max(0.06, m.v / max).toFixed(3) : 0}"></i><small>${MS()[i]}</small></span>`;
+  }).join("");
+  const alt = x.months.map((m, i) => `${MN()[i]}: ${m.v != null ? m.v : t.st[m.s] || "—"}`).join("; ");
+  el.innerHTML = `<p class="sh-era">${esc(eraLabel(e))}</p>
+    <p class="sh-y">${x.y}</p>
+    ${h.v != null ? `<p class="sh-n">${I.n(h.v)}</p><p class="sh-cap">${esc(vio(h.v))}, ${esc(h.cap)}</p>` : `<p class="sh-none">${esc(x.kind === "none" ? t.none1998 : t.noAnnual)}</p>`}
+    ${sd ? `<div class="sh-sides"><div class="r" style="flex:${sd.ru}"><b>${I.n(sd.ru)}</b><span>${esc(t.ru)}</span></div><div class="u" style="flex:${sd.ua}"><b>${I.n(sd.ua)}</b><span>${esc(t.ua)}</span></div></div>${sd.monthly ? `<p class="sh-fine">${esc(t.byMonths)}</p>` : ""}` : ""}
+    ${x.kind !== "none" ? `<div class="sh-months" role="img" aria-label="${esc(alt)}">${bars}</div><p class="sh-rep">${esc(t.reportsN(x.reports))}</p>` : ""}
+    <div class="sh-acts">${x.kind !== "none"
+      ? `<a class="sh-go" href="?${new URLSearchParams({ ...langQ(), year: x.y })}" data-open="${x.y}"><span>${esc(t.openYear)}</span>${ICON.chevR}</a>`
+      : `<a class="sh-go" href="${esc(H.index.milestones.earliestAvailable.url)}" target="_blank" rel="noopener"><span>${esc(t.firstOnline)}</span>${ICON.ext}</a>`}
+      ${x.y < +latestP().slice(0, 4) && x.y >= 2003 ? `<button type="button" class="sh-alt" data-tn="${x.y}">${esc(t.compareNow)}</button>` : ""}</div>`;
+  $("[data-open]", el)?.addEventListener("click", (ev) => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); openYear(x.y); });
+  $("[data-tn]", el)?.addEventListener("click", () => {
+    H.tnYear = x.y; renderThenNow();
+    $("#tm-tn").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
   });
-  const ys = YEARS(), A = ys[0], Z = ys[ys.length - 1];
-  $("#tm-cursor").style.left = ((ys[0] + c - A) / (Z - A)) * 100 + "%";
 }
-function layoutYears(first) {
-  measure();
-  H.c = YEARS().indexOf(H.year);
-  if (first) $$(".tm-y").forEach((e) => { e.style.transition = "none"; });
-  placeAt(H.c, true);
-  if (first) requestAnimationFrame(() => $$(".tm-y").forEach((e) => { e.style.transition = ""; }));
-}
-
-function bindNav() {
-  const ys = YEARS();
-  $("#tm-prev").addEventListener("click", () => go(H.year - 1));
-  $("#tm-next").addEventListener("click", () => go(H.year + 1));
-  $$("[data-dec]").forEach((b) => b.addEventListener("click", () => { const d = +b.dataset.dec; go(Math.max(ys[0], d === 1990 ? 1998 : d)); }));
-  $("#tm-pick").addEventListener("change", (e) => go(+e.target.value));
-  $("#tm-latest").addEventListener("click", () => { const p = H.index.milestones.latestReport.period; go(+p.slice(0, 4), +p.slice(5, 7), true); });
-  $$(".tm-y").forEach((b) => b.addEventListener("click", () => { if (!dragged) go(ys[+b.dataset.i]); }));
-  // перетягування років (миша й дотик); вертикальна прокрутка сторінки лишається вільною
-  const box = $("#tm-years");
-  let sx = 0, c0 = 0, active = false, dragged = false, pid = null;
-  box.addEventListener("pointerdown", (e) => { active = true; dragged = false; sx = e.clientX; c0 = H.c; pid = e.pointerId; });
-  box.addEventListener("pointermove", (e) => {
-    if (!active) return;
-    const dx = e.clientX - sx;
-    if (!dragged && Math.abs(dx) > 6) { dragged = true; box.classList.add("drag"); box.setPointerCapture(pid); }
-    if (dragged) { H.c = Math.max(0, Math.min(ys.length - 1, c0 - dx / (WA * NS + GAP))); placeAt(H.c, false); }
+function bindMosaic() {
+  const box = $("#tm-mosaic"), tiles = $$(".tm-tile", box);
+  const pick = (y, focus) => {
+    H.sel = y;
+    tiles.forEach((b) => { const on = +b.dataset.y === y; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+    renderSheet();
+    if (focus) $(`#tile-${y}`).focus();
+    if (!focus && innerWidth < 900) $("#tm-sheet").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
+  };
+  tiles.forEach((b) => {
+    b.addEventListener("click", () => pick(+b.dataset.y, false));
+    b.addEventListener("keydown", (e) => {
+      const ys = YEARS(), i = ys.indexOf(+b.dataset.y), cols = getComputedStyle(box).gridTemplateColumns.split(" ").length;
+      const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
+      if (step != null) { e.preventDefault(); pick(ys[Math.max(0, Math.min(ys.length - 1, i + step))], true); }
+      else if (e.key === "Home") { e.preventDefault(); pick(ys[0], true); }
+      else if (e.key === "End") { e.preventDefault(); pick(ys[ys.length - 1], true); }
+      else if (e.key === "Enter" && yInfo(+b.dataset.y).kind !== "none") { e.preventDefault(); openYear(+b.dataset.y); }
+    });
   });
-  const end = () => { if (!active) return; active = false; box.classList.remove("drag"); if (dragged) { go(ys[Math.round(H.c)]); setTimeout(() => { dragged = false; }, 0); } };
-  box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
-  // лінійка: клік, перетягування, клавіатура
-  const ruler = $("#tm-ruler");
-  const yAt = (x) => { const r = ruler.getBoundingClientRect(); return Math.round(ys[0] + Math.max(0, Math.min(1, (x - r.left) / r.width)) * (ys[ys.length - 1] - ys[0])); };
-  let rd = false;
-  ruler.addEventListener("pointerdown", (e) => { rd = true; ruler.setPointerCapture(e.pointerId); ruler.classList.add("drag"); const y = yAt(e.clientX); H.c = ys.indexOf(y); placeAt(H.c, false); });
-  ruler.addEventListener("pointermove", (e) => { if (!rd) return; const r = ruler.getBoundingClientRect(); H.c = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (ys.length - 1); placeAt(H.c, false); });
-  const rend = (e) => { if (!rd) return; rd = false; ruler.classList.remove("drag"); go(yAt(e.clientX)); };
-  ruler.addEventListener("pointerup", rend); ruler.addEventListener("pointercancel", () => { rd = false; ruler.classList.remove("drag"); placeAt(H.c = ys.indexOf(H.year), true); });
-  ruler.addEventListener("keydown", (e) => {
-    const k = e.key; let y = H.year;
-    if (k === "ArrowLeft" || k === "ArrowDown") y--; else if (k === "ArrowRight" || k === "ArrowUp") y++;
-    else if (k === "PageUp") y = Math.floor(y / 10) * 10 - 10; else if (k === "PageDown") y = Math.floor(y / 10) * 10 + 10;
-    else if (k === "Home") y = ys[0]; else if (k === "End") y = ys[ys.length - 1]; else return;
-    e.preventDefault(); go(Math.max(ys[0], Math.min(ys[ys.length - 1], y)));
-  });
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { measure(); placeAt(H.c, true); }, 120); });
 }
 
-/* ---------- вибір року ---------- */
-async function go(y, m = null, scroll = false) {
-  const ys = YEARS();
-  y = Math.max(ys[0], Math.min(ys[ys.length - 1], y));
-  const changed = y !== H.year;
-  H.year = y; H.month = m && m >= 1 && m <= 12 ? m : null;
-  H.c = ys.indexOf(y); placeAt(H.c, true);
-  updateNav();
-  writeURL();
-  if (changed || !$("#tm-year").dataset.y || $("#tm-year").dataset.y !== String(y)) await renderYear();
-  else renderMonth(await getYear(y));
-  if (scroll && H.month) $("#tm-cal")?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
-}
-function updateNav() {
-  const t = tx(), x = yInfo(H.year), ys = YEARS();
-  $("#tm-yearline").innerHTML = `<b>${H.year}</b> · ${esc(x.kind === "none" ? t.yearline.none : t.yearline[x.kind](x.reports))}`;
-  const r = $("#tm-ruler"); r.setAttribute("aria-valuenow", H.year); r.setAttribute("aria-valuetext", `${H.year}: ${$("#tm-yearline").textContent.replace(/^\d+ · /, "")}`);
-  $("#tm-pick").value = H.year;
-  $("#tm-prev").disabled = H.year <= ys[0]; $("#tm-next").disabled = H.year >= ys[ys.length - 1];
-  $$("[data-dec]").forEach((b) => b.setAttribute("aria-current", String(Math.floor(H.year / 10) * 10 === +b.dataset.dec)));
-}
-
-/* ---------- огляд року ---------- */
-function bigNumber(Y) {
-  const t = tx(), a = Y.annual, ms = Y.monthlySum, y = Y.year;
-  const pub = Y.months.filter((e) => e.status !== "not_published_yet" && e.status !== "before").length;
-  if (a) {
-    const cap = a.kind === "official" ? t.annualOfficial : t.annualLater;
-    return `<p class="tm-big">${I.n(a.v)}</p><p class="tm-big-cap">${esc(vio(a.v))}. ${esc(cap)}${a.note ? `. ${esc(a.note)}` : ""}</p><a class="tm-src tm-link" href="${esc(a.src)}" target="_blank" rel="noopener">${esc(a.title || t.source)}</a>`;
+/* ---------- тоді й зараз ---------- */
+function nowYearFor(m) { const lp = latestP(), ly = +lp.slice(0, 4), lm = +lp.slice(5, 7); return m <= lm ? ly : ly - 1; }
+function tnBlock(y, m, role) {
+  const t = tx(), x = yInfo(y), e = x.months[m - 1], era = eraOf(y);
+  const bg = role === "now" ? "var(--imi-blue)" : era.bg, ink = role === "now" ? "#fff" : era.ink, mname = `${MN()[m - 1]} ${y}`;
+  let body;
+  if (!e.u) body = `<p class="tn-msg">${esc(t.noReport(MG()[m - 1], y))}</p>${e.v != null ? `<p class="tn-note">${esc(t.laterNum(e.v))}</p>` : ""}`;
+  else {
+    const num = e.v != null ? `<p class="tn-n">${I.n(e.v)}</p><p class="tn-cap">${esc(vio(e.v))}${e.lt ? `, ${esc(t.later)}` : ""}</p>` : `<p class="tn-msg">${esc(t.noTotal)}</p>`;
+    const sd = e.ru != null && e.ua != null ? `<div class="tn-sides"><span class="r">${esc(t.ru)} <b>${e.ru}</b></span><span class="u">${esc(t.ua)} <b>${e.ua}</b></span></div>` : "";
+    const cats = e.c?.length ? `<p class="tn-k">${esc(e.v != null && !e.lt ? t.topCats : t.sections)}</p><ul class="tn-cats">${e.c.map(([c, v]) => `<li><span>${esc(c)}</span><b>${v}</b></li>`).join("")}</ul>` : "";
+    const cav = y < 2017 || (y === 2017 && m < 5) ? t.caveat.early : y >= 2022 ? t.caveat.war : "";
+    body = `${num}${sd}${cats}${cav ? `<p class="tn-note">${esc(cav)}</p>` : ""}
+      <div class="tn-foot"><a class="tn-link" href="${esc(e.u)}" target="_blank" rel="noopener">${ICON.ext}<span>${esc(t.openReport)}</span></a>${e.i ? `<button type="button" class="tn-img" data-full="${esc(img(e.i.replace(/-s\.webp$/, "-l.webp")))}" data-cap="${esc(mname)}" data-page="${esc(e.u)}" aria-label="${esc(t.full)}: ${esc(mname)}"><img src="${esc(img(e.i))}" alt="" loading="lazy" decoding="async"></button>` : ""}</div>`;
   }
-  if (ms) return `<p class="tm-big">${I.n(ms.v)}</p><p class="tm-big-cap">${esc(vio(ms.v))}. ${esc(pub < 12 ? t.partialYear(ms.months) : t.monthlySum(ms.months))}</p>`;
-  if (Y.kind === "none") return `<p class="tm-quote">${esc(t.none1998)}</p><a class="tm-src tm-link" href="${esc(H.index.milestones.earliestAvailable.url)}" target="_blank" rel="noopener">${esc(t.earliest(H.index.milestones.earliestAvailable.title))}</a>`;
-  return `<p class="tm-big light">—</p><p class="tm-big-cap">${esc(t.noAnnual)}</p>`;
+  return `<article class="tn-b" style="--bg:${bg};--ink:${ink}"><p class="tn-role">${esc(role === "now" ? t.now : t.then)}</p><p class="tn-y">${esc(mname)}</p>${body}</article>`;
 }
-function facts(Y) {
+function renderThenNow() {
+  const t = tx(), m = H.tnMonth || +latestP().slice(5, 7), ny = nowYearFor(m);
+  const ys = YEARS().filter((y) => y >= 2003 && y < ny);
+  // за замовчуванням найраніший рік, де за цей місяць є звіт із числами
+  const rich = ys.find((z) => { const e = yInfo(z).months[m - 1]; return e.u && (e.v != null || e.c?.length); }) ?? ys[0];
+  let y = H.tnYear && ys.includes(H.tnYear) ? H.tnYear : rich;
+  H.tnMonth = m; H.tnYear = y;
+  const focusId = document.activeElement?.closest?.("#tm-tn .select")?.querySelector("select")?.id;
+  $("#tm-tn").innerHTML = `<div class="tn-head"><div class="tn-ttl"><p class="tm-kicker">${esc(t.tn)}</p><h2 class="tm-h2" id="tm-tn-h">${esc(t.tnQ(MG()[m - 1], y))}</h2><p class="tm-lead">${esc(t.tnLead)}</p></div>
+      <div class="tn-ctl"><div class="field"><label for="tn-m">${esc(t.month)}</label><span class="select"><select id="tn-m">${MN().map((n, i) => `<option value="${i + 1}"${i + 1 === m ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>${ICON.chevD}</span></div>
+        <div class="field"><label for="tn-y">${esc(t.then)}</label><span class="select"><select id="tn-y">${ys.map((z) => `<option value="${z}"${z === y ? " selected" : ""}>${z}</option>`).join("")}</select>${ICON.chevD}</span></div></div></div>
+    <div class="tn-two">${tnBlock(y, m, "then")}<span class="tn-vs" aria-hidden="true">${ICON.chevR}</span>${tnBlock(ny, m, "now")}</div>`;
+  $("#tn-y").addEventListener("change", (e) => { H.tnYear = +e.target.value; renderThenNow(); });
+  $("#tn-m").addEventListener("change", (e) => { H.tnMonth = +e.target.value; renderThenNow(); });
+  if (focusId) requestAnimationFrame(() => { const s = $("#" + focusId); (s?.parentElement.querySelector(".dd-btn") || s)?.focus(); });
+  bindFigures($("#tm-tn"));
+}
+
+/* ---------- епохи ---------- */
+function renderEras() {
+  const t = tx(), list = H.index.eras, last = H.index.to;
+  const eraFor = (x) => eraOf(x.from === 2003 && x.to === 2003 ? 2003 : x.from);
+  $("#tm-eras").innerHTML = `<p class="tm-kicker">${esc(t.eras)}</p><h2 class="tm-h2" id="tm-eras-h">${esc(uk() ? "П'ять епох моніторингу" : "Five eras of monitoring")}</h2><p class="tm-lead">${esc(t.erasLead)}</p>
+    <ol class="er-strip">${ERAS.map((e) => `<li class="${e.id}" style="--bg:${e.bg};--ink:${e.ink};flex:${Math.min(e.to, last) - e.from + 1}"><b>${eraSpan(e)}</b><span>${esc(eraLabel(e))}</span></li>`).join("")}</ol>
+    <ol class="er-list">${list.map((x) => { const e = eraFor(x); return `<li style="--bg:${e.bg};--ink:${e.ink}"><p class="er-t"><span class="er-span ${e.id}">${x.from === x.to ? x.from : `${x.from}–${x.to}`}</span><b>${esc(uk() ? x.uk : x.en)}</b></p><p>${esc(uk() ? x.text_uk : x.text_en)}</p>${x.src ? `<a href="${esc(x.src)}" target="_blank" rel="noopener">${esc(t.source)}${ICON.ext}</a>` : ""}</li>`; }).join("")}</ol>`;
+}
+
+/* ---------- рік ---------- */
+async function openYear(y, tab = "overview", m = null) {
+  H.year = y; H.sel = y; H.tab = tab; H.month = m;
+  writeURL(true);
+  window.scrollTo({ top: 0, behavior: "auto" });
+  await renderYear();
+}
+async function renderYear() {
+  const t = tx(), x = yInfo(H.year), e = eraOf(H.year), ys = YEARS().filter((z) => yInfo(z).kind !== "none");
+  const i = ys.indexOf(H.year), prev = ys[i - 1], next = ys[i + 1], h = headline(x), sd = sides(x);
+  document.title = `${H.year} — ${t.title} — ${I.t.project}`;
+  $("#main").innerHTML = `<section class="yv-head ${e.id}" style="--bg:${e.bg};--ink:${e.ink}" aria-labelledby="yv-h">
+      <div class="yv-nav"><button type="button" class="yv-all" id="yv-all" aria-label="${esc(t.all)}">${ICON.chevL}<span aria-hidden="true">${esc(t.all)}</span></button>
+        <div class="yv-step">${prev ? `<button type="button" class="yv-p" data-go="${prev}" aria-label="${esc(t.prev)}: ${prev}">${ICON.chevL}<span>${prev}</span></button>` : ""}
+        <span class="select dark"><select id="yv-pick" aria-label="${esc(t.year)}">${ys.map((z) => `<option value="${z}"${z === H.year ? " selected" : ""}>${z}</option>`).join("")}</select>${ICON.chevD}</span>
+        ${next ? `<button type="button" class="yv-p" data-go="${next}" aria-label="${esc(t.next)}: ${next}"><span>${next}</span>${ICON.chevR}</button>` : ""}</div></div>
+      <div class="yv-main"><h1 class="yv-y" id="yv-h">${H.year}</h1>
+        <div class="yv-k">${h.v != null ? `<p class="yv-n">${I.n(h.v)}</p><p class="yv-cap">${esc(vio(h.v))}, ${esc(h.cap)}</p>` : `<p class="yv-cap big">${esc(h.cap)}</p>`}
+          ${sd ? `<p class="yv-sides"><span class="r">${esc(t.ru)} <b>${I.n(sd.ru)}</b></span><span class="u">${esc(t.ua)} <b>${I.n(sd.ua)}</b></span></p>` : ""}</div>
+        <p class="yv-era">${esc(eraLabel(e))}</p></div>
+      <div class="yv-tabs" role="tablist" aria-label="${H.year}">${Object.entries(t.tabs).map(([k, v]) => `<button type="button" role="tab" id="tab-${k}" aria-controls="yv-panel" aria-selected="${H.tab === k}" tabindex="${H.tab === k ? 0 : -1}" data-tab="${k}">${esc(v)}</button>`).join("")}</div>
+    </section>
+    <section class="yv-panel" id="yv-panel" role="tabpanel" aria-labelledby="tab-${H.tab}" tabindex="0"><p class="tm-loading">${esc(t.loading)}</p></section>`;
+  $("#yv-all").addEventListener("click", () => { H.year = null; H.month = null; H.tab = "overview"; writeURL(true); renderOverview(); window.scrollTo({ top: 0 }); $(`#tile-${H.sel}`)?.focus({ preventScroll: true }); });
+  $$("[data-go]").forEach((b) => b.addEventListener("click", () => openYear(+b.dataset.go, H.tab)));
+  $("#yv-pick").addEventListener("change", (ev) => openYear(+ev.target.value, H.tab));
+  const tabs = $$("[data-tab]");
+  tabs.forEach((b, j) => {
+    b.addEventListener("click", () => setTab(b.dataset.tab));
+    b.addEventListener("keydown", (ev) => {
+      const d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+      if (d) { ev.preventDefault(); const nb = tabs[(j + d + tabs.length) % tabs.length]; setTab(nb.dataset.tab); nb.focus(); }
+    });
+  });
+  const want = H.year;
+  let Y; try { Y = await getYear(want); } catch { $("#yv-panel").innerHTML = `<p class="tm-note">${esc(t.error)}</p>`; return; }
+  if (want !== H.year) return;
+  renderPanel(Y);
+}
+function setTab(k) {
+  H.tab = k; if (k !== "months") H.month = null;
+  $$("[data-tab]").forEach((b) => { const on = b.dataset.tab === k; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+  $("#yv-panel").setAttribute("aria-labelledby", `tab-${k}`);
+  writeURL(true);
+  getYear(H.year).then(renderPanel);
+}
+function renderPanel(Y) {
+  const p = $("#yv-panel");
+  if (!p || Y.year !== H.year) return;
+  p.innerHTML = H.tab === "months" ? monthsHTML(Y) : H.tab === "docs" ? docsHTML(Y) : H.tab === "chron" ? chronHTML(Y) : overviewHTML(Y);
+  bindPanel(Y);
+}
+
+/* огляд року */
+function overviewHTML(Y) {
   const t = tx(), c = (s) => Y.months.filter((e) => e.status === s).length;
   const tot = Y.months.filter((e) => e.url).length, pub = Y.months.filter((e) => !["not_published_yet", "before"].includes(e.status)).length;
-  const rows = [];
-  if (Y.kind !== "none") {
-    rows.push([t.reports, `${tot} <small>${uk() ? "з" : "of"} ${pub}</small>`]);
-    const parts = [[c("verified_full") + c("verified_totals"), t.withTotal], [c("partial"), t.withSections], [c("text_only"), t.textOnly], [c("inaccessible"), t.unavailable], [c("not_found"), t.missing]].filter(([n]) => n);
-    parts.forEach(([n, l]) => rows.push([l, String(n)]));
-  }
-  const a = Y.annual, ms = Y.monthlySum;
-  if (a && ms && a.v !== ms.v) rows.push([t.monthlySum(ms.months), `${I.n(ms.v)}<small>${esc(t.sumDiffers)}</small>`]);
-  const sides = [];
-  if (Y.year >= 2022) {
-    const ru = a?.ru?.v ?? ms?.ru, ua = a?.ua?.v ?? ms?.ua;
-    const note = a?.ru?.v != null ? (a.kind === "official" ? t.annualOfficial : t.annualLater) : t.sidesNote;
-    if (ru != null) sides.push(`<div class="tm-fact ru"><dt>${esc(t.ru)}</dt><dd>${I.n(ru)}<small>${esc(note)}</small></dd></div>`);
-    if (ua != null) sides.push(`<div class="tm-fact ua"><dt>${esc(t.ua)}</dt><dd>${I.n(ua)}<small>${esc(note)}</small></dd></div>`);
-  }
-  if (!rows.length && !sides.length) return "";
-  if (Y.year >= 2022 && a?.ru?.v != null) {
-    const mr = Y.months.reduce((s, e) => s + (e.ru && e.ru.v != null ? e.ru.v : 0), 0), mu = Y.months.reduce((s, e) => s + (e.ua && e.ua.v != null ? e.ua.v : 0), 0);
-    if (mr && mr !== a.ru.v) rows.unshift([`${t.ru}: ${uk() ? "сума місячних звітів" : "sum of monthly reports"}`, `${I.n(mr)}<small>${esc(t.sumDiffers)}</small>`]);
-    if (mu && a.ua?.v != null && mu !== a.ua.v && Y.months.every((e) => !e.url || (e.ua && e.ua.v != null))) rows.unshift([`${t.ua}: ${uk() ? "сума місячних звітів" : "sum of monthly reports"}`, `${I.n(mu)}<small>${esc(t.sumDiffers)}</small>`]);
-  }
-  return `<dl class="tm-facts">${sides.join("")}${rows.map(([k, v]) => `<div class="tm-fact"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>${Y.year < 2022 && Y.kind !== "none" ? `<p class="tm-note" style="margin-top:14px">${esc(t.sidesNa)}</p>` : ""}`;
+  const facts = [[t.reports, `${tot}<small> ${esc(t.of)} ${pub}</small>`]];
+  [[c("verified_full") + c("verified_totals"), t.withTotal], [c("partial"), t.sectionsOnly], [c("text_only"), t.textOnly], [c("inaccessible"), t.unavailable], [c("not_found"), t.missing]].filter(([n]) => n).forEach(([n, l]) => facts.push([l, String(n)]));
+  const a = Y.annual, ms = Y.monthlySum, notes = [];
+  if (a && ms && a.v !== ms.v) { facts.push([t.monthlySum(ms.months), I.n(ms.v)]); notes.push(t.sumDiffers); }
+  if (Y.year < 2022) notes.push(t.sidesNa);
+  const era = (Y.eras || []).map((i) => H.index.eras[i]).pop();
+  return `<div class="ov-top">
+      <dl class="ov-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      ${era ? `<div class="ov-era"><p class="tm-kicker">${esc(t.eras)}</p><h3>${esc(uk() ? era.uk : era.en)}</h3><p>${esc(uk() ? era.text_uk : era.text_en)}</p>${era.src ? `<a href="${esc(era.src)}" target="_blank" rel="noopener">${esc(t.source)}${ICON.ext}</a>` : ""}</div>` : ""}</div>
+    ${notes.length ? `<p class="tm-note">${notes.map(esc).join(" ")}</p>` : ""}
+    ${chartHTML(Y)}${catsGeoHTML(Y)}`;
 }
-function eraBlock(Y) {
-  const e = Y.eras.map((i) => H.index.eras[i]).pop();
-  if (!e) return "";
-  return `<div class="tm-era"><h3>${esc(uk() ? e.uk : e.en)}</h3><p>${esc(uk() ? e.text_uk : e.text_en)}</p>${e.src ? `<a class="tm-src tm-link" href="${esc(e.src)}" target="_blank" rel="noopener">${esc(tx().source)}</a>` : ""}</div>`;
-}
-function chart(Y) {
-  const t = tx(), W = 1200, Hh = 300, top = 34, bot = 44, ch = Hh - top - bot;
+function chartHTML(Y) {
+  const t = tx(), W = 1200, Hh = 280, top = 34, bot = 44, ch = Hh - top - bot;
   const vals = Y.months.map((e) => {
     const st = e.total && e.total.st === "stated" ? e.total.v : null;
-    return { e, v: st ?? e.later?.v ?? null, later: st == null && e.later?.v != null, ru: e.ru?.st === "stated" || e.ru?.st === "calc" ? e.ru.v : null, ua: e.ua?.st === "stated" || e.ua?.st === "calc" ? e.ua.v : null };
+    return { e, v: st ?? e.later?.v ?? null, later: st == null && e.later?.v != null, ru: ["stated", "calc"].includes(e.ru?.st) ? e.ru.v : null, ua: ["stated", "calc"].includes(e.ua?.st) ? e.ua.v : null };
   });
-  const max = Math.max(...vals.map((x) => x.v || 0), 1), cw = W / 12, bw = Math.min(44, cw * 0.42);
-  const sy = (v) => (v / max) * ch;
+  if (!vals.some((x) => x.v != null)) return "";
+  const max = Math.max(...vals.map((x) => x.v || 0), 1), cw = W / 12, bw = Math.min(56, cw * 0.56), sy = (v) => (v / max) * ch;
   const bars = vals.map((x, i) => {
-    const cx = i * cw + cw / 2, base = top + ch;
+    const cx = i * cw + cw / 2, base = top + ch, x0 = cx - bw / 2;
     let g = `<text class="ax" x="${cx}" y="${Hh - 14}" text-anchor="middle">${esc(MN()[i].slice(0, 3))}</text>`;
     if (x.v == null) {
-      const lbl = x.e.status === "not_published_yet" ? t.notYet : x.e.status === "before" ? "" : x.e.url ? t.noTotalShort : t.noReport;
-      return g + `<line x1="${cx - bw / 2}" x2="${cx + bw / 2}" y1="${base}" y2="${base}" stroke="#C5CDD8" stroke-dasharray="2 3"/>${lbl ? `<text class="gap" x="${cx}" y="${base - 10}" text-anchor="middle">${esc(lbl)}</text>` : ""}`;
+      const lbl = x.e.status === "not_published_yet" ? t.notYet : x.e.status === "before" ? "" : x.e.url ? t.noTotalShort : t.noRep;
+      return g + `<rect x="${x0}" y="${base - 8}" width="${bw}" height="8" rx="4" fill="none" stroke="#B9B0A5" stroke-dasharray="3 3"/>${lbl ? `<text class="gap" x="${cx}" y="${base - 18}" text-anchor="middle">${esc(lbl)}</text>` : ""}`;
     }
-    const h = sy(x.v), stacked = Y.year >= 2022 && x.ru != null && x.ua != null && x.ru + x.ua === x.v;
-    if (stacked) {
+    const h = sy(x.v);
+    if (Y.year >= 2022 && x.ru != null && x.ua != null && x.ru + x.ua === x.v) {
       const hr = sy(x.ru), hu = sy(x.ua);
-      g += `<rect x="${cx - bw / 2}" y="${base - hr}" width="${bw}" height="${hr}" fill="#D94343"/><rect x="${cx - bw / 2}" y="${base - hr - hu}" width="${bw}" height="${hu}" fill="#FFBF0B"/>`;
-    } else g += `<rect x="${cx - bw / 2}" y="${base - h}" width="${bw}" height="${h}" fill="${x.later ? "#C9D8EE" : "#0B3563"}"/>`;
+      g += hu > 0 ? `<path d="${topRound(x0, base - h, bw, hu, 12)}" fill="#F8C828"/><rect x="${x0}" y="${base - hr}" width="${bw}" height="${hr}" fill="#E74F38"/>` : `<path d="${topRound(x0, base - hr, bw, hr, 12)}" fill="#E74F38"/>`;
+    } else g += `<path d="${topRound(x0, base - h, bw, h, 12)}" fill="${x.later ? "#C3CCFF" : "#405BFF"}"/>`;
     return g + `<text class="vl" x="${cx}" y="${base - h - 10}" text-anchor="middle">${x.v}</text>`;
   }).join("");
-  const any = vals.some((x) => x.v != null);
-  if (!any) return "";
-  const later = vals.some((x) => x.later);
-  const alt = vals.map((x, i) => `${MN()[i]}: ${x.v == null ? (x.e.status === "not_published_yet" ? t.notYet : "—") : x.v}`).join("; ");
-  return `<div class="tm-dyn"><h3>${esc(t.dyn)}</h3><p class="tm-note" style="margin-top:8px">${esc(t.dynNote)}${later ? ` ${esc(t.dynLater)}.` : ""}</p>
-    <figure class="tm-chart"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(t.dyn)}. ${esc(alt)}"><line x1="0" x2="${W}" y1="${top + ch}" y2="${top + ch}" stroke="#101828"/>${bars}</svg></figure>
-    ${Y.year >= 2022 ? `<p class="tm-legend" style="justify-content:flex-start"><span><i style="width:10px;height:10px;border-radius:2px;background:#D94343"></i>${esc(t.ru)}</span><span><i style="width:10px;height:10px;border-radius:2px;background:#FFBF0B"></i>${esc(t.ua)}</span></p>` : ""}</div>`;
+  const alt = vals.map((x, i) => `${MN()[i]}: ${x.v == null ? "—" : x.v}`).join("; ");
+  const stacked = Y.year >= 2022 && vals.some((x) => x.ru != null && x.ua != null);
+  return `<div class="ov-blk"><h3>${esc(t.dyn)}</h3><p class="tm-note">${esc(t.dynNote)}${vals.some((x) => x.later) ? ` ${esc(t.dynLater)}` : ""}</p>
+    <figure class="ov-chart"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(t.dyn)}. ${esc(alt)}">${bars}<line x1="0" x2="${W}" y1="${top + ch}" y2="${top + ch}" stroke="#222" stroke-width="1"/></svg></figure>
+    ${stacked ? `<p class="ov-key"><span class="r">${esc(t.ru)}</span><span class="u">${esc(t.ua)}</span></p>` : ""}</div>`;
 }
-function rowsHTML(list, max) {
-  return `<div class="tm-rows">${list.map((c) => `<div class="tm-row"><span>${esc(c.name)}</span><b>${I.n(c.n)}</b><i class="${c.side || ""}" style="transform:scaleX(${Math.max(0.02, c.n / max).toFixed(3)})"></i></div>`).join("")}</div>`;
-}
-function catsGeo(Y) {
+function topRound(x, y, w, h, r) { r = Math.min(r, w / 2, h); return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`; }
+function rowsHTML(list, max, cls = "") { return `<div class="rows">${list.map((c) => `<div class="row"><span>${esc(c.name)}</span><b>${I.n(c.n)}</b><i class="${c.side || cls}" style="--w:${Math.max(0.03, c.n / max).toFixed(3)}"></i></div>`).join("")}</div>`; }
+function catsGeoHTML(Y) {
   const t = tx(), out = [];
-  if (Y.categories?.length) { const list = Y.categories.filter((c) => c.n > 0).slice(0, 12); out.push(`<div class="tm-cats"><h3>${esc(t.cats)}</h3><p class="tm-note" style="margin-top:8px">${esc(t.catsNote)}</p>${rowsHTML(list, list[0].n)}</div>`); }
+  if (Y.categories?.length) { const l = Y.categories.filter((c) => c.n > 0).slice(0, 10); if (l.length) out.push(`<div class="ov-blk"><h3>${esc(t.cats)}</h3><p class="tm-note">${esc(t.catsNote)}</p>${rowsHTML(l, l[0].n)}</div>`); }
   if (Y.cases?.length) {
     const cnt = {}; Y.cases.forEach((c) => { if (c.region && c.side !== "cr") cnt[c.region] = (cnt[c.region] || 0) + 1; });
-    const list = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([name, n]) => ({ name: name === "Київ" ? (uk() ? "м. Київ" : "Kyiv city") : name, n }));
-    if (list.length) out.push(`<div class="tm-geo"><h3>${esc(t.geo)}</h3><p class="tm-note" style="margin-top:8px">${esc(t.geoNote)}</p>${rowsHTML(list, list[0].n)}</div>`);
+    const l = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([name, n]) => ({ name: name === "Київ" ? t.kyiv : uk() ? name : D.data.regions[name] || name, n }));
+    if (l.length) out.push(`<div class="ov-blk"><h3>${esc(t.geo)}</h3><p class="tm-note">${esc(t.geoNote)}</p>${rowsHTML(l, l[0].n, "geo")}</div>`);
   }
-  return out.length ? `<div class="tm-two">${out.join("")}</div>` : "";
+  return out.length ? `<div class="ov-two">${out.join("")}</div>` : "";
 }
 
-async function renderYear() {
-  const root = $("#tm-year");
-  let Y;
-  try { Y = await getYear(H.year); } catch { root.innerHTML = `<p class="tm-wrap tm-note">${esc(tx().error)}</p>`; return; }
-  if (Y.year !== H.year) return;
+/* місяці */
+function monthsHTML(Y) {
   const t = tx();
-  root.dataset.y = String(Y.year);
-  const hasCal = Y.kind !== "none";
-  root.innerHTML = `
-  <section class="tm-sec tm-wrap" aria-labelledby="tm-y-h">
-    <p class="tm-kicker">${esc(t.year)}</p><h2 class="tm-h2" id="tm-y-h">${Y.year}</h2>
-    <div class="tm-year-head" style="margin-top:40px"><div>${bigNumber(Y)}${eraBlock(Y)}</div><div>${facts(Y)}</div></div>
-    ${chart(Y)}${catsGeo(Y)}
-  </section>
-  ${hasCal ? `<section class="tm-sec tm-wrap" aria-labelledby="tm-cal-h" id="tm-cal"><h2 class="tm-h2" id="tm-cal-h">${esc(t.cal)} ${Y.year}</h2><p class="tm-lead">${esc(t.calLead)}</p><div class="tm-cal" role="group" aria-label="${esc(t.cal)}">${calendar(Y)}</div><div class="tm-month" id="tm-month" aria-live="polite"></div></section>` : ""}
-  <section class="tm-sec tm-wrap" aria-labelledby="tm-docs-h">${docs(Y)}</section>`;
-  bindYear(Y);
-  renderMonth(Y);
-  renderHist();
-  renderChanged(Y);
-  renderChron(Y);
-}
-
-/* ---------- календар ---------- */
-function calendar(Y) {
-  const t = tx();
-  return Y.months.map((e) => {
-    const sv = e.total?.st === "stated" ? e.total.v : null, lv = sv == null ? e.later?.v : null;
-    const off = e.status === "before";
-    const num = sv != null ? `<span class="mv">${sv}</span>` : lv != null ? `<span class="mv" title="${esc(t.later)}">${lv}<sup>*</sup></span>` : `<span class="mv na">—</span>`;
-    const label = `${MN()[e.m - 1]} ${Y.year}: ${sv ?? lv ?? "—"}, ${t.st[e.status] || ""}`;
-    return `<button type="button" class="tm-m ${off ? "off" : ""}" data-m="${e.m}" aria-pressed="${H.month === e.m}" aria-label="${esc(label)}" ${off ? "disabled" : ""}><span class="mn">${esc(MN()[e.m - 1])}</span>${num}<span class="ms">${esc(lv != null ? t.later : sv == null && e.url && /^verified/.test(e.status) ? t.noTotalShort : t.st[e.status] || "")}</span>${e.infographics ? `<i class="mi" aria-hidden="true"></i>` : ""}</button>`;
+  const cal = Y.months.map((e) => {
+    const sv = e.total?.st === "stated" ? e.total.v : null, lv = sv == null ? e.later?.v ?? null : null, off = e.status === "before";
+    const st = lv != null ? t.later : sv == null && e.url && /^verified/.test(e.status) ? t.noTotalShort : t.st[e.status] || "";
+    const cls = sv != null ? "has" : lv != null ? "lt" : e.url ? "doc" : "no";
+    return `<button type="button" class="mo ${cls}" data-m="${e.m}" aria-pressed="${H.month === e.m}"${off ? " disabled" : ""} aria-label="${esc(MN()[e.m - 1])} ${Y.year}: ${sv ?? lv ?? "—"}, ${esc(st)}"><span class="mn">${esc(MN()[e.m - 1])}</span><span class="mv">${sv ?? lv ?? "—"}</span><span class="ms">${esc(st)}</span></button>`;
   }).join("");
+  return `<div class="mo-grid" role="group" aria-label="${esc(t.tabs.months)}">${cal}</div><div class="mo-detail" id="mo-detail" aria-live="polite">${monthDetail(Y)}</div>`;
 }
 function num(f, cls, label) {
-  if (!f) return "";
-  if (f.v == null) return "";
-  return `<div><b class="${cls}">${I.n(f.v)}</b><span>${esc(label)}${f.st === "calc" ? ` · ${uk() ? "обчислено з додатка звіту" : "computed from the report's appendix"}` : f.st === "later" ? ` · ${esc(tx().later)}` : ""}</span></div>`;
+  if (!f || f.v == null) return "";
+  const t = tx(), note = f.st === "calc" ? ` (${t.calcShort})` : f.st === "later" ? ` (${t.later})` : "";
+  return `<div class="${cls}"><b>${I.n(f.v)}</b><span>${esc(label + note)}</span></div>`;
 }
-function renderMonth(Y) {
-  const box = $("#tm-month"); if (!box) return;
-  $$(".tm-m").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.m === H.month)));
-  if (!H.month) { box.innerHTML = ""; box.style.minHeight = "0"; return; }
-  box.style.minHeight = "";
-  const t = tx(), e = Y.months[H.month - 1], mname = MN()[e.m - 1];
-  if (!e.url) {
-    const msg = e.status === "not_published_yet" ? t.monthNotYet : e.status === "before" ? t.monthBefore : t.monthMissing(MG()[e.m - 1], Y.year);
-    box.innerHTML = `<div><p class="tm-kicker">${esc(mname)} ${Y.year}</p><h3 style="margin-top:12px">${esc(msg)}</h3>${e.later ? `<p class="tm-lead">${esc(t.laterNum(e.later.v))} <a class="tm-link" href="${esc(e.later.src)}" target="_blank" rel="noopener">${esc(t.source)}</a></p>` : ""}</div><div></div>`;
-    return;
-  }
-  const nums = [];
-  if (e.total?.v != null) nums.push(num(e.total, "", vio(e.total.v)));
-  else nums.push(`<div><b class="na">—</b><span>${esc(t.noTotal)}</span></div>`);
-  if (e.ru?.v != null) nums.push(num(e.ru, "ru", t.ru));
-  if (e.ua?.v != null) nums.push(num(e.ua, "ua", t.ua));
-  const cats = (e.cats || []).filter((c) => c.n > 0);
-  const inf = e.infographics?.[0];
-  box.innerHTML = `<div>
-      <p class="tm-kicker">${esc(mname)} ${Y.year} · ${esc(t.st[e.status] || "")}</p>
-      <h3 style="margin-top:12px">${esc(e.title)}</h3>
-      <p class="meta">${esc(t.published)} ${esc(fmtDate(e.published))}${e.updated ? ` · ${esc(t.updated)} ${esc(fmtDate(e.updated))}` : ""}</p>
-      <div class="nums">${nums.join("")}</div>
-      ${e.total?.calc != null ? `<p class="tm-note" style="margin-top:14px">${esc(t.calc(e.total.calc))}</p>` : ""}
-      ${cats.length ? `<p class="tm-kicker" style="margin-top:32px">${esc(t.sections)}</p>${rowsHTML(cats.map((c) => ({ ...c, name: c.name })), Math.max(...cats.map((c) => c.n)))}` : ""}
-      ${e.separate?.length ? `<p class="tm-note" style="margin-top:16px">${esc(t.separate)}: ${e.separate.map((s) => `${esc(s.name)} — ${s.n}`).join("; ")}</p>` : ""}
-      ${e.correction ? `<p class="corr"><b>${esc(t.corrLabel)}${e.correction.label ? ` (${esc(e.correction.label)})` : ""}.</b> ${e.correction.notes.map(esc).join(" ")}</p>` : ""}
-      ${e.fileGone ? `<p class="corr">${esc(t.fileGone)}</p>` : ""}
-      ${e.copies ? `<p class="corr">${esc(t.copies)} ${e.copies.map((c) => `<a class="tm-link" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(fmtDate(c.published))}</a>`).join(", ")}</p>` : ""}
-      <div class="acts"><a class="tm-btn solid" href="${esc(e.url)}" target="_blank" rel="noopener">${ICON.ext}${esc(t.openReport)}</a>${e.en && !uk() ? `<a class="tm-btn" href="${esc(e.en)}" target="_blank" rel="noopener">${esc(t.en)}</a>` : ""}</div>
-    </div>
-    <div>${inf ? figure(inf, `${mname} ${Y.year}`) : ""}</div>`;
-  bindFigures(box);
-}
-
-/* ---------- документи епохи ---------- */
-function figure(f, fallback, cls = "") {
-  const cap = f.caption || fallback;
-  return `<figure class="tm-fig ${cls}"><button type="button" class="tm-img" data-full="${esc(img(f.img.l))}" data-cap="${esc(cap)}" data-page="${esc(f.page || "")}" aria-label="${esc(tx().fullscreen)}: ${esc(cap)}"><img src="${esc(img(f.img.s))}" width="${f.img.w}" height="${f.img.h}" loading="lazy" decoding="async" alt="${esc(cap)}"></button>
-    <figcaption><b>${esc(cap)}</b>${esc(tx().credit)}${f.page ? ` · <a class="tm-link" href="${esc(f.page)}" target="_blank" rel="noopener">imi.org.ua</a>` : ""}</figcaption></figure>`;
-}
-const DOCS_SHOWN = 6;
-function docs(Y) {
+function monthDetail(Y) {
   const t = tx();
-  const figs = [];
-  Y.months.forEach((e) => (e.infographics || []).forEach((f) => figs.push({ f, cap: `${MN()[e.m - 1]} ${Y.year}`, m: e.m })));
-  (Y.yearInfographics || []).forEach((f) => figs.push({ f, cap: (Y.documents || []).find((d) => d.url === f.page)?.title || `${Y.year}` }));
-  const order = figs.slice().reverse();
-  const cls = ["d1", "d2", "d3", "d4", "d5", "d6"];
-  const reps = Y.months.filter((e) => e.url).slice().reverse();
-  const other = (Y.documents || []).slice().reverse();
-  const docItems = [
-    ...other.map((d) => `<a class="tm-doc" href="${esc(d.url)}" target="_blank" rel="noopener"><span class="dt">${esc(fmtDate(d.published))}</span><span class="tt">${esc(d.title)}</span></a>`),
-    ...reps.map((e) => `<a class="tm-doc" href="${esc(e.url)}" target="_blank" rel="noopener"><span class="dt">${esc(fmtDate(e.published))}</span><span class="tt">${esc(e.title)}</span><span class="ds">${esc(t.st[e.status] || "")}</span></a>`),
-  ];
-  if (Y.year >= 2013) docItems.push(`<a class="tm-doc" href="${esc(H.index.sources.methodology)}" target="_blank" rel="noopener"><span class="dt">${esc(t.methodDate)}</span><span class="tt">${esc(t.method)}</span></a>`);
-  if (Y.kind === "none") docItems.push(`<a class="tm-doc" href="${esc(H.index.sources.about)}" target="_blank" rel="noopener"><span class="dt">imi.org.ua</span><span class="tt">${uk() ? "Хто ми: про Інститут масової інформації" : "About the Institute of Mass Information"}</span></a>`, `<a class="tm-doc" href="${esc(H.index.milestones.earliestAvailable.url)}" target="_blank" rel="noopener"><span class="dt">${esc(fmtDate(H.index.milestones.earliestAvailable.published))}</span><span class="tt">${esc(H.index.milestones.earliestAvailable.title)}</span></a>`);
-  return `<h2 class="tm-h2" id="tm-docs-h">${esc(t.docs)}</h2><p class="tm-lead">${esc(figs.length ? t.docsLead : Y.kind === "none" ? t.docsNone : t.docsNoImg)}</p>
-    <div class="tm-docs" id="tm-docs">${order.map((x, i) => `<div class="${cls[i % 6]}" ${i >= DOCS_SHOWN ? "hidden" : ""}>${figure(x.f, x.cap)}</div>`).join("")}
-      <div class="tm-doclist">${docItems.join("")}</div></div>
-    ${order.length > DOCS_SHOWN ? `<div class="tm-more"><button type="button" class="tm-btn" id="tm-docs-more">${esc(t.showMore(order.length - DOCS_SHOWN))}</button></div>` : ""}`;
+  if (!H.month) return `<p class="md-hint">${esc(t.pickMonth)}</p>`;
+  const e = Y.months[H.month - 1], mname = `${MN()[e.m - 1]} ${Y.year}`;
+  if (!e.url) {
+    const msg = e.status === "not_published_yet" ? t.monthNotYet : e.status === "before" ? t.monthBefore : t.noReport(MG()[e.m - 1], Y.year);
+    return `<div class="md-main"><p class="tm-kicker">${esc(mname)}</p><h3>${esc(msg)}</h3>${e.later ? `<p class="tm-lead">${esc(t.laterNum(e.later.v))}${e.later.src ? ` <a class="tm-link" href="${esc(e.later.src)}" target="_blank" rel="noopener">${esc(t.source)}</a>` : ""}</p>` : ""}</div>`;
+  }
+  const nums = [e.total?.v != null ? num(e.total, "n", vio(e.total.v)) : e.later ? num({ v: e.later.v, st: "later" }, "n", vio(e.later.v)) : `<div class="n none"><b>—</b><span>${esc(t.noTotal)}</span></div>`, e.ru?.v != null ? num(e.ru, "n r", t.ruLong) : "", e.ua?.v != null ? num(e.ua, "n u", t.uaLong) : ""].join("");
+  const cats = (e.cats || []).filter((c) => c.n > 0), inf = e.infographics?.[0];
+  return `<div class="md-main"><p class="tm-kicker">${esc(mname)}</p><h3>${esc(e.title)}</h3>
+      <p class="md-meta">${esc(t.published)} ${esc(fmtDate(e.published))}${e.updated ? `, ${esc(t.updated)} ${esc(fmtDate(e.updated))}` : ""}</p>
+      <div class="md-nums">${nums}</div>
+      ${e.total?.calc != null ? `<p class="tm-note">${esc(t.calc(e.total.calc))}</p>` : ""}
+      ${cats.length ? `<h4>${esc(t.sections)}</h4>${rowsHTML(cats, Math.max(...cats.map((c) => c.n)))}` : ""}
+      ${e.separate?.length ? `<p class="tm-note">${esc(t.separate)}: ${e.separate.map((s) => `${esc(s.name)} ${s.n}`).join(", ")}</p>` : ""}
+      ${e.correction && (e.correction.notes?.length || e.correction.label) ? `<p class="md-corr"><b>${esc(t.corr)}${e.correction.label ? ` (${esc(e.correction.label)})` : ""}.</b> ${(e.correction.notes || []).map(esc).join(" ")}</p>` : ""}
+      ${e.fileGone ? `<p class="md-corr">${esc(t.fileGone)}</p>` : ""}
+      ${e.copies ? `<p class="md-corr">${esc(t.copies)} ${e.copies.map((c) => `<a class="tm-link" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(fmtDate(c.published))}</a>`).join(", ")}</p>` : ""}
+      <p class="md-acts"><a class="pill-ink" href="${esc(e.url)}" target="_blank" rel="noopener">${ICON.ext}<span>${esc(t.openReport)}</span></a>${e.en ? `<a class="pill-line" href="${esc(e.en)}" target="_blank" rel="noopener">English</a>` : ""}</p></div>
+    ${inf ? `<div class="md-fig">${figure(inf, mname)}</div>` : ""}`;
 }
 
-/* ---------- перегляд на весь екран (без кнопки завантаження) ---------- */
+/* документи */
+function figure(f, fallback) {
+  const cap = f.caption || fallback;
+  return `<figure class="fig"><button type="button" class="tn-img big" data-full="${esc(img(f.img.l))}" data-cap="${esc(cap)}" data-page="${esc(f.page || "")}" aria-label="${esc(tx().full)}: ${esc(cap)}"><img src="${esc(img(f.img.s))}" width="${f.img.w}" height="${f.img.h}" loading="lazy" decoding="async" alt="${esc(cap)}"></button><figcaption><b>${esc(cap)}</b><span>${esc(tx().credit)}</span></figcaption></figure>`;
+}
+function docsHTML(Y) {
+  const t = tx(), figs = [];
+  Y.months.slice().reverse().forEach((e) => (e.infographics || []).forEach((f) => figs.push(figure(f, `${MN()[e.m - 1]} ${Y.year}`))));
+  (Y.yearInfographics || []).forEach((f) => figs.unshift(figure(f, (Y.documents || []).find((d) => d.url === f.page)?.title || String(Y.year))));
+  const docs = [...(Y.documents || []).slice().reverse().map((d) => ({ d: d.published, t: d.title, u: d.url, s: "" })), ...Y.months.filter((e) => e.url).reverse().map((e) => ({ d: e.published, t: e.title, u: e.url, s: t.st[e.status] }))];
+  if (!docs.length && !figs.length) return `<p class="tm-lead">${esc(t.docsNone)}</p>`;
+  if (Y.year >= 2013) docs.push({ d: "2013-09-02", t: t.method, u: H.index.sources.methodology, s: "" });
+  return `<p class="tm-lead">${esc(figs.length ? t.docsLead : t.docsNoImg)}</p>${figs.length ? `<div class="doc-grid">${figs.join("")}</div>` : ""}
+    <ul class="doc-list">${docs.map((x) => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener"><span class="dd">${esc(fmtDate(x.d))}</span><span class="dt">${esc(x.t)}</span>${x.s ? `<span class="ds">${esc(x.s)}</span>` : ""}${ICON.ext}</a></li>`).join("")}</ul>`;
+}
+
+/* хроніка */
+function chronHTML(Y) {
+  const t = tx();
+  if (Y.cases?.length) {
+    const sorted = Y.cases.slice().sort((a, b) => a.eventDate.localeCompare(b.eventDate) || a.id.localeCompare(b.id));
+    const groups = []; sorted.forEach((c) => { const m = +c.eventDate.slice(5, 7), g = groups[groups.length - 1]; if (g && g.m === m) g.items.push(c); else groups.push({ m, items: [c] }); });
+    const cat = (k) => (Y.catNames?.[k] ? (uk() ? Y.catNames[k].uk : Y.catNames[k].en) : k);
+    const side = (s) => (s === "ru" ? t.ru : s === "ua" ? t.ua : t.crimea);
+    const day = (iso) => new Intl.DateTimeFormat(uk() ? "uk-UA" : "en-GB", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+    return `<p class="tm-lead">${esc(t.chronCases)}</p><nav class="ch-nav" aria-label="${esc(t.tabs.chron)}">${groups.map((g) => `<a href="#ch-${g.m}">${esc(MN()[g.m - 1])}<b class="chip-n">${g.items.length}</b></a>`).join("")}</nav>
+      ${groups.map((g) => `<section class="ch-g" id="ch-${g.m}"><h3>${esc(MN()[g.m - 1])} ${Y.year}</h3><ol class="ch-l">${g.items.map((c) => {
+        const other = c.period !== c.eventDate.slice(0, 7);
+        return `<li class="ch-e ${c.side}"><p class="ch-d"><time datetime="${c.eventDate}">${esc(day(c.eventDate))}</time>${other ? `<small>${esc(t.inReport)} ${esc(MG()[+c.period.slice(5, 7) - 1])}</small>` : ""}</p>
+          <div class="ch-c"><h4>${esc(c.media || cat(c.cat))}</h4><p>${esc(c.text)}</p><p class="ch-x"><span class="side ${c.side}">${esc(side(c.side))}</span><span class="tag-l">${esc(cat(c.cat))}</span>${c.place || c.region ? `<span class="tag-l">${esc([c.place, c.region].filter(Boolean).join(", "))}</span>` : ""}<a href="${esc(c.source)}" target="_blank" rel="noopener">${ICON.ext}<span>${esc(t.openReport)}</span></a></p></div></li>`;
+      }).join("")}</ol></section>`).join("")}`;
+  }
+  const items = [];
+  Y.months.filter((e) => e.url).forEach((e) => items.push({ d: e.published, title: e.title, url: e.url, sub: t.st[e.status] }));
+  (Y.documents || []).forEach((d) => items.push({ d: d.published, title: d.title, url: d.url, sub: "" }));
+  if (!items.length) return `<p class="tm-lead">${esc(t.docsNone)}</p>`;
+  items.sort((a, b) => (a.d || "").localeCompare(b.d || ""));
+  return `<p class="tm-lead">${esc(t.chronReports)}</p><section class="ch-g"><ol class="ch-l">${items.map((x) => `<li class="ch-e"><p class="ch-d">${esc(fmtDate(x.d))}</p><div class="ch-c"><h4><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></h4>${x.sub ? `<p class="ch-x"><span class="tag-l">${esc(x.sub)}</span></p>` : ""}</div></li>`).join("")}</ol></section>`;
+}
+
+/* події панелі */
+function bindPanel(Y) {
+  const p = $("#yv-panel");
+  $$(".mo:not([disabled])", p).forEach((b) => b.addEventListener("click", () => {
+    const m = +b.dataset.m; H.month = H.month === m ? null : m;
+    $$(".mo", p).forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.m === H.month)));
+    $("#mo-detail").innerHTML = monthDetail(Y); bindFigures($("#mo-detail")); writeURL(false);
+    if (H.month && innerWidth < 900) $("#mo-detail").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  }));
+  bindFigures(p);
+}
+
+/* перегляд інфографіки на весь екран (без кнопки завантаження) */
 let dlg = null;
 function openViewer(src, cap, page) {
   const t = tx();
   if (!dlg) { dlg = document.createElement("dialog"); dlg.className = "tm-dlg"; document.body.append(dlg); dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); }
   dlg.setAttribute("aria-label", cap);
-  dlg.innerHTML = `<div class="din"><div class="dtop"><p>${esc(cap)}</p><button type="button" class="tm-x" aria-label="${esc(t.close)}">${ICON.close}</button></div>
-    <div class="dstage"><img src="${esc(src)}" alt="${esc(cap)}"></div><p class="dbot">${esc(t.credit)}${page ? ` · <a class="tm-link" href="${esc(page)}" target="_blank" rel="noopener">${esc(t.openReport)}</a>` : ""}</p></div>`;
-  dlg.querySelector(".tm-x").addEventListener("click", () => dlg.close());
+  dlg.innerHTML = `<div class="din"><div class="dtop"><p>${esc(cap)}</p><button type="button" class="round" aria-label="${esc(t.close)}">${ICON.close}</button></div><div class="dstage"><img src="${esc(src)}" alt="${esc(cap)}"></div><p class="dbot">${esc(t.credit)}${page ? ` <a href="${esc(page)}" target="_blank" rel="noopener">${esc(t.openReport)}</a>` : ""}</p></div>`;
+  $(".round", dlg).addEventListener("click", () => dlg.close());
   const opener = document.activeElement;
   dlg.addEventListener("close", () => opener?.focus?.(), { once: true });
   dlg.showModal();
 }
-function bindFigures(root) { $$(".tm-img", root).forEach((b) => b.addEventListener("click", () => openViewer(b.dataset.full, b.dataset.cap, b.dataset.page))); }
-
-function bindYear(Y) {
-  $$(".tm-m:not(.off)").forEach((b) => b.addEventListener("click", () => { const m = +b.dataset.m; H.month = H.month === m ? null : m; if (H.month) H.histMonth = H.month; writeURL(); renderMonth(Y); renderHist(); b.focus(); }));
-  bindFigures($("#tm-docs"));
-  $("#tm-docs-more")?.addEventListener("click", (e) => { $$("#tm-docs > [hidden]").forEach((x) => x.removeAttribute("hidden")); e.target.closest(".tm-more").remove(); });
-}
-
-/* ---------- у цей місяць в історії ---------- */
-function renderHist() {
-  const t = tx(), m = H.histMonth || H.month || +H.index.milestones.latestReport.period.slice(5, 7);
-  H.histMonth = m;
-  const rows = H.index.years.filter((x) => x.y >= 2003).map((x) => {
-    const e = x.months[m - 1];
-    if (e.s === "before") return "";
-    if (e.s === "not_published_yet") return "";
-    if (!e.u) return `<div class="tm-h none"><a class="hy" href="?year=${x.y}&month=${m}" data-go="${x.y}">${x.y}</a><p>${esc(t.histNo)}${e.v != null ? ` · ${esc(t.laterNum(e.v))}` : ""}</p></div>`;
-    const cav = x.y < 2017 || (x.y === 2017 && m < 5) ? t.histCaveat.early : x.y >= 2022 ? t.histCaveat.war : "";
-    const n = e.v != null ? `<b>${e.v}</b>${esc(vio(e.v))}${e.lt ? ` · ${esc(t.later)}` : ""}` : `<b style="color:#C5CDD8;font-weight:300">—</b>${esc(/^verified/.test(e.s) ? (e.ru != null ? `${t.noTotalShort}; ${t.ru.toLowerCase()}: ${e.ru}` : t.noTotalShort) : t.st[e.s] || "")}`;
-    const sides = e.ru != null && e.ua != null ? `<p class="hm">${esc(t.ru)}: ${e.ru} · ${esc(t.ua)}: ${e.ua}</p>` : "";
-    return `<div class="tm-h"><a class="hy" href="?year=${x.y}&month=${m}" data-go="${x.y}">${x.y}</a>
-      <div><p class="hn">${n}</p>${sides}${e.c ? `<p class="hc">${e.c.map(([c, v]) => `${esc(c)} — ${v}`).join(" · ")}</p>` : ""}${cav ? `<p class="hm">${esc(cav)}</p>` : ""}<p class="hlink"><a class="tm-link" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a></p></div>
-      <div>${e.i ? `<a href="?year=${x.y}&month=${m}" data-go="${x.y}" class="thumb" aria-label="${esc(`${MN()[m - 1]} ${x.y}`)}"><img src="${esc(img(e.i))}" alt="" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;background:#F7F9FC"></a>` : ""}</div></div>`;
-  }).join("");
-  $("#tm-hist").innerHTML = `<h2 class="tm-h2" id="tm-hist-h">${esc(t.hist)}: ${esc(MG()[m - 1])}</h2><p class="tm-lead">${esc(t.histLead)}</p>
-    <div class="tm-mpick" role="group" aria-label="${esc(t.hist)}">${MN().map((n, i) => `<button type="button" data-hm="${i + 1}" aria-pressed="${i + 1 === m}">${esc(n)}</button>`).join("")}</div>
-    <div class="tm-hist">${rows}</div>`;
-  $$("[data-hm]").forEach((b) => b.addEventListener("click", () => { H.histMonth = +b.dataset.hm; renderHist(); $(`[data-hm="${H.histMonth}"]`).focus(); }));
-  $$("#tm-hist [data-go]").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); go(+a.dataset.go, H.histMonth).then(() => $("#tm-cal")?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" })); }));
-}
-
-/* ---------- як змінювався Барометр ---------- */
-function renderChanged(Y) {
-  const t = tx();
-  $("#tm-changed").innerHTML = `<h2 class="tm-h2" id="tm-changed-h">${esc(t.changed)}</h2><p class="tm-lead">${esc(t.changedLead)}</p>
-    <div class="tm-eras">${H.index.eras.map((e, i) => `<div class="tm-e ${Y.eras.includes(i) ? "cur" : ""}"><p class="ey">${e.from === e.to ? e.from : `${e.from}–${e.to}`}</p><div><h3>${esc(uk() ? e.uk : e.en)}</h3><p>${esc(uk() ? e.text_uk : e.text_en)}</p>${e.src ? `<a class="tm-link" href="${esc(e.src)}" target="_blank" rel="noopener">${esc(t.source)}</a>` : ""}</div></div>`).join("")}</div>`;
-}
-
-/* ---------- хроніка року ---------- */
-let chronObs = null;
-function renderChron(Y) {
-  const t = tx(), sec = $("#tm-chron-sec");
-  chronObs?.disconnect();
-  let body = "", lead = "";
-  if (Y.cases?.length) {
-    lead = t.chronCases;
-    const sorted = Y.cases.slice().sort((a, b) => a.eventDate.localeCompare(b.eventDate) || a.id.localeCompare(b.id));
-    const groups = []; sorted.forEach((c) => { const m = +c.eventDate.slice(5, 7), g = groups[groups.length - 1]; if (g && g.m === m) g.items.push(c); else groups.push({ m, items: [c] }); });
-    const cat = (k) => Y.catNames?.[k] ? (uk() ? Y.catNames[k].uk : Y.catNames[k].en) : k;
-    const side = (s) => s === "ru" ? t.ru : s === "ua" ? t.ua : (uk() ? "Окупований Крим" : "Occupied Crimea");
-    body = groups.map((g) => `<section class="tm-cg" data-cm="${g.m}"><h3>${esc(MN()[g.m - 1])} ${Y.year}</h3><ol class="tm-cl">${g.items.map((c) => {
-      const other = c.period !== c.eventDate.slice(0, 7);
-      return `<li class="tm-ce ${c.side}"><p class="cd"><time datetime="${c.eventDate}">${esc(fmtDate(c.eventDate).replace(/\s?\d{4}(\s?р\.)?$/, ""))}</time>${other ? `<small>${esc(t.inReport)} ${esc(MG()[+c.period.slice(5, 7) - 1])}</small>` : ""}</p><span class="cm" aria-hidden="true"></span>
-        <div class="cc"><h4>${esc(c.media || cat(c.cat))}</h4><p>${esc(c.text)}</p><p class="cx">${esc(side(c.side))} · ${esc(cat(c.cat))}${c.place || c.region ? ` · ${esc([c.place, c.region].filter(Boolean).join(", "))}` : ""} · <a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(t.reportFor)} ${esc(MG()[+c.period.slice(5, 7) - 1])}</a></p></div></li>`;
-    }).join("")}</ol></section>`).join("");
-  } else {
-    const items = [];
-    Y.months.filter((e) => e.url).forEach((e) => items.push({ d: e.published, m: e.m, title: e.title, url: e.url, sub: `${t.reportFor} ${MG()[e.m - 1]} · ${t.st[e.status]}` }));
-    (Y.documents || []).forEach((d) => items.push({ d: d.published, title: d.title, url: d.url, sub: d.v != null ? `${I.n(d.v)}` : "" }));
-    if (!items.length) { sec.innerHTML = ""; return; }
-    lead = t.chronReports;
-    items.sort((a, b) => (a.d || "").localeCompare(b.d || ""));
-    body = `<section class="tm-cg"><ol class="tm-cl">${items.map((x) => `<li class="tm-ce"><p class="cd">${esc(fmtDate(x.d))}</p><span class="cm" aria-hidden="true"></span><div class="cc"><h4><a href="${esc(x.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(x.title)}</a></h4>${x.sub ? `<p class="cx">${esc(x.sub)}</p>` : ""}</div></li>`).join("")}</ol></section>`;
-  }
-  sec.innerHTML = `<h2 class="tm-h2" id="tm-chron-h">${esc(t.chron)} ${Y.year}</h2><p class="tm-lead">${esc(lead)}</p><div class="tm-chron">${Y.cases?.length ? `<p class="tm-chm" id="tm-chm" aria-hidden="true"></p>` : ""}${body}</div>`;
-  if (Y.cases?.length) {
-    const ind = $("#tm-chm");
-    chronObs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) ind.textContent = `${MN()[+en.target.dataset.cm - 1]} ${Y.year}`; }), { rootMargin: "-20% 0px -70% 0px" });
-    $$(".tm-cg[data-cm]", sec).forEach((g) => chronObs.observe(g));
-    ind.textContent = `${MN()[groupsFirst(sec) - 1]} ${Y.year}`;
-  }
-}
-const groupsFirst = (sec) => +($(".tm-cg[data-cm]", sec)?.dataset.cm || 1);
+function bindFigures(root) { $$(".tn-img", root).forEach((b) => b.addEventListener("click", () => openViewer(b.dataset.full, b.dataset.cap, b.dataset.page))); }
 
 /* ---------- запуск ---------- */
+function render() { if (H.year) renderYear(); else renderOverview(); }
+function archiveNav() {
+  const a = $('[data-nav="archive"]');
+  if (a) { a.href = pageURL("archive/", langQ()); a.setAttribute("aria-current", "page"); }
+}
 async function boot() {
-  const u = readURL();
+  readURL();
   try {
     const [idx] = await Promise.all([fetch(BASE + "data/history/index.json").then((r) => { if (!r.ok) throw new Error("index"); return r.json(); }), loadData()]);
     H.index = idx;
-  } catch { $("#tm-main").innerHTML = `<p class="tm-loading">${esc(tx().error)}</p>`; return; }
-  const ys = YEARS(), latest = H.index.milestones.latestReport.period;
-  const qy = +u.get("year"), qm = +u.get("month");
-  H.year = ys.includes(qy) ? qy : +latest.slice(0, 4);
-  H.month = qm >= 1 && qm <= 12 ? qm : null;
-  H.histMonth = H.month;
-  setURLExtras(() => ({ year: H.year, ...(H.month ? { month: H.month } : {}) }));
-  shell(); renderFooter();
-  $$("#tm-lang [data-lang]").forEach((b) => b.addEventListener("click", () => setState({ lang: b.dataset.lang })));
-  updateNav(); writeURL();
-  await renderYear();
-  if (H.month && u.get("month")) $("#tm-cal")?.scrollIntoView({ block: "start" });
+  } catch { $("#main").innerHTML = `<p class="tm-loading">${esc(tx().error)}</p>`; return; }
+  readParams();
+  setURLExtras(() => { const o = params(); delete o.lang; return o; });
+  applyShellI18n(); initShell({ subpage: true }); archiveNav(); renderFooter();
+  writeURL(false);
+  render();
 }
-onChange((ch) => { if (ch.includes("lang")) { const y = H.year; shell(); renderFooter(); H.year = y; layoutYears(true); updateNav(); $("#tm-year").dataset.y = ""; renderYear(); writeURL(); } });
+addEventListener("popstate", () => { if (!H.index) return; readParams(); render(); });
+onChange((ch) => { if (ch.includes("lang")) { applyShellI18n(); updateSubpageLinks(); archiveNav(); renderFooter(); render(); } });
 boot();

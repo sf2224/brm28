@@ -69,7 +69,7 @@ onChange((changed) => {
   if (has("m")) { renderHero(false); renderDynamics(); runPen(); }
   if (has("m", "scope", "smode", "cat")) renderStructure();
   if (has("m", "scope", "mmode", "mview", "reg")) renderMap();
-  if (has("m", "scope", "side", "cat", "reg", "q", "med", "view")) renderCases();
+  if (has("m", "scope", "side", "cat", "reg", "q", "med", "view", "tlo")) renderCases();
   if (has("bmode", "bf")) { renderDynamics(); runPen(); }
 });
 

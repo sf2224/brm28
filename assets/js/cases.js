@@ -94,14 +94,21 @@ function listHTML(list) {
   }).join("") + (sorted.length > shown ? `<div class="more-row"><button type="button" class="btn" id="c-more">${esc(t.more)} · ${I.n(sorted.length - shown)}</button></div>` : "");
 }
 function timelineHTML(list) {
-  const sorted = list.slice().sort((a, b) => b.eventDate.localeCompare(a.eventDate));
-  let lastM = "", html = "";
-  sorted.forEach((c) => {
-    const m = c.eventDate.slice(0, 7);
-    if (m !== lastM) { const [yy, mm] = m.split("-").map(Number); html += `<p class="tl-m">${esc(I.monthNom(mm))} ${yy}</p>`; lastM = m; }
-    html += `<div class="tl-d ${c.side}"><span class="d">${esc(I.dateShort(c.eventDate))}</span><div><a href="?case=${c.id}#case-${c.id}" data-case="${c.id}">${hl(c.media || catName(c.cat))}</a><p>${esc(catName(c.cat))} · ${esc(sideName(c.side))}${place(c) ? " · " + hl(place(c)) : ""}</p></div></div>`;
-  });
-  return `<div class="tl">${html}</div>`;
+  const t = I.t.casesT, uk = I.lang === "uk", asc = state.tlo === "asc";
+  const sorted = list.slice().sort((a, b) => (asc ? 1 : -1) * (a.eventDate.localeCompare(b.eventDate) || a.id.localeCompare(b.id)));
+  const groups = [];
+  sorted.forEach((c) => { const m = c.eventDate.slice(0, 7), g = groups[groups.length - 1]; if (g && g.m === m) g.items.push(c); else groups.push({ m, items: [c] }); });
+  const mLabel = (m) => { const [yy, mm] = m.split("-").map(Number); return `${I.monthNom(mm)} ${yy}`; };
+  const nav = `<nav class="tl-nav" aria-label="${esc(uk ? "Місяці хроніки" : "Chronicle months")}">${groups.map((g) => `<a href="#tl-${g.m}">${esc(mLabel(g.m))} <small>${g.items.length}</small></a>`).join("")}</nav>`;
+  const order = `<div class="toggle tl-order" role="group" aria-label="${esc(uk ? "Порядок подій" : "Order of events")}"><button type="button" data-tlo="desc" aria-pressed="${!asc}">${esc(uk ? "Спершу нові" : "Newest first")}</button><button type="button" data-tlo="asc" aria-pressed="${asc}">${esc(uk ? "Спершу давні" : "Oldest first")}</button></div>`;
+  const body = groups.map((g) => `<section class="tl-g" id="tl-${g.m}" aria-labelledby="tl-${g.m}-h"><h3 class="tl-mh" id="tl-${g.m}-h">${esc(mLabel(g.m))}<small>${g.items.length} ${esc(I.caseWord(g.items.length))}</small></h3><ol class="tl-list">${g.items.map((c) => {
+    const otherMonth = c.period !== c.eventDate.slice(0, 7);
+    return `<li class="tl-e ${c.side}"><p class="tl-date"><time datetime="${c.eventDate}">${esc(I.dateShort(c.eventDate))}</time>${otherMonth ? `<small>${esc(uk ? "у звіті за " : "in the report for ")}${esc(pLabel(c.period))}</small>` : ""}</p><span class="tl-mark" aria-hidden="true"></span>
+      <div class="tl-c"><h4><a href="?case=${c.id}#case-${c.id}" data-case="${c.id}">${hl(c.media || catName(c.cat))}</a></h4><p class="tl-t">${hl(c.text)}</p>
+      <p class="tl-meta"><span class="sidep ${c.side}">${esc(sideName(c.side))}</span><span>${esc(catName(c.cat))}</span>${place(c) ? `<span>${ICON.pin}${hl(place(c))}</span>` : ""}</p>
+      <p class="tl-src"><a href="${esc(c.source)}" target="_blank" rel="noopener">${ICON.ext}${esc(t.sourceReport(pLabel(c.period)))}</a></p></div></li>`;
+  }).join("")}</ol></section>`).join("");
+  return `<div class="tl2"><div class="tl-bar">${nav}${order}</div><p class="note tl-key">${esc(uk ? "Дата — це день події. Якщо подію внесено до звіту за інший місяць, це позначено під датою." : "The date is the day of the event. If the event appears in another month's report, this is noted under the date.")}</p>${body}</div>`;
 }
 function tableHTML(list) {
   const t = I.t.table;
@@ -130,6 +137,7 @@ function bind() {
   $$("[data-sort]", root).forEach((b) => b.addEventListener("click", () => { const k = b.dataset.sort; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; renderCases(); $(`[data-sort="${k}"]`)?.focus(); }));
   $$("[data-copy]", root).forEach((b) => b.addEventListener("click", async () => { if (await copyText(shareURL({ ...(state.lang !== "uk" ? { lang: state.lang } : {}), case: b.dataset.copy }) + "#case-" + b.dataset.copy)) toast(I.t.period.copied); }));
   $$("a[data-case]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openCase(a.dataset.case); }));
+  $$("[data-tlo]", root).forEach((b) => b.addEventListener("click", () => { setState({ tlo: b.dataset.tlo }); $(`[data-tlo="${b.dataset.tlo}"]`)?.focus(); }));
   $("#open-research").addEventListener("click", () => import("./research.js").then((m) => m.openResearch()));
 }
 export function openCase(id) {

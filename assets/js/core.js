@@ -17,7 +17,7 @@ export function pageURL(path = "", params = {}) {
 }
 export let I = makeI18n("uk");
 
-const DEFAULTS = { lang: "uk", m: "", scope: "month", side: "", cat: "", reg: "", med: "", q: "", view: "list", case: "", bmode: "cumulative", bf: "all", smode: "count", mmode: "all", mview: "iso" };
+const DEFAULTS = { lang: "uk", m: "", scope: "month", side: "", cat: "", reg: "", med: "", q: "", view: "list", case: "", bmode: "cumulative", bf: "all", smode: "count", mmode: "all", mview: "iso", tlo: "desc" };
 export const state = { ...DEFAULTS };
 const listeners = new Set();
 export function onChange(fn) { listeners.add(fn); }

@@ -162,7 +162,9 @@
   .ex-tbl tr.case-row td:nth-child(5) { grid-column: 1 / -1; order: -1; }
   .ex-tbl tr.detail td { padding: 4px 0 20px; }
   .ex-sum .acts { width: 100%; }
-  .ex-sum .acts .btn { flex: 1 1 auto; justify-content: center; }
+  .ex-sum .acts .btn { flex: 1 1 auto; justify-content: center; white-space: normal; min-width: 0; text-align: center; height: auto; min-height: 44px; padding-block: 8px; }
+  .page-head .tags { flex-wrap: wrap; }
+  .page-head .tag { white-space: normal; height: auto; min-height: 30px; padding-block: 6px; }
   .sb-bar i span { font-size: 12px; }
 }
 @media (max-width: 760px) {

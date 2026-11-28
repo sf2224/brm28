@@ -11,10 +11,6 @@
 @font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("../fonts/overpass/overpass-imi-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("../fonts/overpass/overpass-imi-latin-ext-600.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-/* Крапка-розділювач з системного шрифту: у підмножині Overpass вона без правого відступу */
-@font-face { font-family: "Overpass"; font-weight: 400; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"), local("DejaVu Sans"); unicode-range: U+00B7; }
-@font-face { font-family: "Overpass"; font-weight: 600; src: local("Arial Bold"), local("Helvetica Neue Bold"), local("Helvetica Bold"), local("Liberation Sans Bold"), local("DejaVu Sans Bold"), local("Arial"); unicode-range: U+00B7; }
-
 /* Резервні гарнітури з підібраними метриками: менше зсувів макета, поки завантажуються основні */
 @font-face { font-family: "Overpass Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"); size-adjust: 101.5%; ascent-override: 97%; descent-override: 28%; line-gap-override: 0%; }
 @font-face { font-family: "KyivType Sans Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"), local("Liberation Sans Bold"); size-adjust: 107.6%; ascent-override: 93%; descent-override: 18.6%; line-gap-override: 0%; }
@@ -62,14 +58,38 @@
   --ease-inout: cubic-bezier(.65, 0, .35, 1);
   --dur-1: 150ms; --dur-2: 280ms; --dur-3: 600ms;
 
-  --paper: #f2f4f9;
+  --paper: var(--imi-warm-2);
   --wine: #8f1d2c;
   --sky: #cfe1f7;
   --navy: #0b1f3f;
   --imi-blue: #405bff;
 
+  /* Палітра ІМІ (з фірмового файлу Group 632): дев'ять кольорів.
+     Червоний і жовтий зарезервовано для даних про сторони; решта — для блоків, епох і акцентів. */
+  --imi-blue: #405bff;
+  --imi-yellow: #f8c828;
+  --imi-peach: #ffe3d6;
+  --imi-red: #e74f38;
+  --imi-wine: #912f56;
+  --imi-rose: #d7968a;
+  --imi-ink: #222222;
+  --imi-green: #017e5e;
+  --imi-violet: #7051df;
+  --imi-red-strong: #c43a23;   /* червоний під білий текст (контраст ≥ 4.5) */
+  --imi-red-ink: #a8301c;      /* червоний текст на світлому */
+  --imi-yellow-ink: #7a5a00;   /* «жовтий» текст на світлому */
+  --imi-peach-ink: #7a3b2e;
+  --imi-warm: #f4f1ec;         /* тло сторінки */
+  --imi-warm-2: #efebe5;       /* поля й чипи на білому */
+
+  /* Заокруглення ІМІ: 12, 24, 40, 60, 90, 120, 160 */
+  --r-12: 12px; --r-24: 24px; --r-40: 40px; --r-60: 60px; --r-90: 90px; --r-120: 120px; --r-160: 160px;
+
+  /* Фірмовий градієнт першого екрана — той самий у підвалі й брифінгу */
+  --grad-brand: radial-gradient(70% 90% at 80% 100%, rgba(79, 143, 219, .55), transparent 70%), linear-gradient(150deg, #1a78d9 0%, #166cc9 30%, #02448b 70%, #0b3563 100%);
+
   /* ---------- 2. Semantic ---------- */
-  --color-bg: var(--paper);
+  --color-bg: var(--imi-warm);
   --color-surface: var(--gray-0);
   --color-surface-sunken: var(--gray-100);
   --color-ink: var(--gray-900);
@@ -88,11 +108,12 @@
   --color-on-brand-line: rgba(255, 255, 255, .18);
 
   /* Сторони: значення сталі в усьому продукті */
-  --color-ru: var(--red-500);
-  --color-ru-ink: var(--red-600);
+  --color-ru: var(--imi-red);
+  --color-ru-strong: var(--imi-red-strong);
+  --color-ru-ink: var(--imi-red-ink);
   --color-ru-soft: var(--red-50);
-  --color-ua: var(--yellow-400);
-  --color-ua-ink: var(--yellow-600);
+  --color-ua: var(--imi-yellow);
+  --color-ua-ink: var(--imi-yellow-ink);
   --color-ua-soft: var(--yellow-50);
   --color-on-ua: var(--gray-900);
   --color-cr: var(--gray-500);
@@ -167,7 +188,7 @@
   --chip-active-bg: var(--blue-700);
   --chip-active-ink: var(--gray-0);
 
-  --footer-bg: var(--blue-800);
+  --footer-bg: var(--grad-brand);
   --footer-ink: rgba(255, 255, 255, .86);
   --footer-muted: rgba(255, 255, 255, .6);
 

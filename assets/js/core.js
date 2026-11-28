@@ -1,4 +1,5 @@
 // Ядро: дані, стан у URL, запити до даних, дрібні помічники.
+import "./select.js";
 import { makeI18n } from "./i18n.js";
 
 export const $ = (s, r = document) => r.querySelector(s);

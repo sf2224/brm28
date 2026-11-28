@@ -139,3 +139,49 @@ git push origin main
 git worktree add ../brm28-research research
 cd ../brm28-research/research && python3 tools/build_history.py /шлях/до/клону/main
 ```
+
+## Дизайн-система ІМІ і нова машина часу (версія 2.3)
+
+| | Попередня (2.2) | 2.3 |
+|---|---|---|
+| Коміт | `ce1533f1b8232fcc737ecd2e2153db4fada58376` | останній коміт `main` з цим розділом |
+| Тег | `barometer-v2.2-time-machine` | `barometer-v2.3-design-system` |
+| Резервна гілка | `backup/before-design-system` (опублікована) | — |
+
+Теги створено локально; середовище публікації не дозволяє надсилати теги в GitHub. Створити їх з будь-якого клону з правом запису:
+
+```
+git fetch origin
+git tag -a barometer-v2.2-time-machine ce1533f1b8232fcc737ecd2e2153db4fada58376 -m "Барометр 2.2: машина часу"
+git tag -a barometer-v2.3-design-system origin/main -m "Барометр 2.3: дизайн-система ІМІ"
+git push origin barometer-v2.2-time-machine barometer-v2.3-design-system
+```
+
+Коміти версії 2.3:
+
+| Коміт | Що змінює |
+|---|---|
+| `01254e4` | feat(design): палітра ІМІ, шкала заокруглень, кольорові блоки, `DESIGN.md` |
+| `3941556` | feat: власні випадні списки (`select.js`) |
+| `fc688bc` | refactor: середня крапка замінена пігулками й розривами рядків |
+| `2a31cbe` | feat: нова машина часу (мозаїка, «Тоді й зараз», рік із вкладками) і превʼю на головній |
+| `526bdf6` | remove: IBM Plex Sans |
+| останній | docs: CHANGELOG, ROLLBACK |
+
+### Повний відкат до 2.2
+
+```
+git checkout main && git pull
+git revert --no-commit ce1533f..HEAD
+git commit -m "revert: return to Barometer 2.2"
+git push origin main
+```
+
+Перевірка: `git diff ce1533f HEAD` має бути порожнім.
+
+### Вибірковий відкат
+
+- Повернути попередню машину часу (карусель і шкалу, IBM Plex Sans), лишивши дизайн-систему: `git revert 526bdf6`, потім `git revert 2a31cbe`. Порядок важливий: стара сторінка потребує файлів шрифту.
+- Повернути системні випадні списки: `git revert 3941556`. Стилі нових списків лишаться в `app.css`, але без `select.js` вони не застосовуються.
+- Повернути середні крапки: `git revert fc688bc`.
+- Відкат `01254e4` (палітра) робіть останнім: на токени палітри спираються всі наступні коміти. Спершу відкотіть `2a31cbe` і `526bdf6`.

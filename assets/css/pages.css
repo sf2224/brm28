@@ -82,7 +82,9 @@
 .ex-filters legend, .ex-filters .lb { display: block; font-size: 13px; font-weight: 600; color: var(--color-ink-2); margin-bottom: 8px; padding: 0; }
 .ex-filters .select, .ex-filters .select select { width: 100%; }
 .ex-filters input[type="search"] { width: 100%; height: 48px; border: 0; border-radius: 999px; background: var(--paper); padding: 0 18px; font-size: 15px; }
-.ex-range { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ex-range { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.ex-range .field { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 8px; }
+.ex-range label { font-size: 13px; color: var(--color-ink-2); }
 .ex-checks { display: flex; flex-wrap: wrap; gap: 6px; }
 .ex-checks label { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px; border-radius: 999px; background: var(--paper); font-size: 13px; font-weight: 600; cursor: pointer; }
 .ex-checks label:has(input:checked) { background: var(--color-ink); color: #fff; }
@@ -116,13 +118,26 @@
 .ex-det .links a:hover, .ex-det .links button:hover { text-decoration: underline; }
 .ex-det svg { width: 15px; height: 15px; }
 .ex-more { display: flex; justify-content: center; margin-top: 24px; }
-.ex-note { margin-top: 20px; }
+.ex-note { margin-top: 20px; max-width: 80ch; }
+.ex-res { min-width: 0; }
+.ex-cg { font-size: 12px; font-weight: 600; color: var(--color-ink-3); margin: 10px 0 6px; }
+.ex-filters fieldset .ex-cg:first-of-type { margin-top: 0; }
+.ex-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: 13px; color: var(--color-ink-2); }
+.ex-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.ex-legend b { color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.ex-legend i { width: 10px; height: 10px; border-radius: 2px; }
+.ex-legend .r { background: var(--color-ru); } .ex-legend .u { background: var(--color-ua); } .ex-legend .c { background: var(--gray-400); }
+.ex-tbl .nw { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ex-tbl td .sidep { margin-top: 0; white-space: nowrap; }
+.ex-tbl th button { font: inherit; font-weight: 600; color: inherit; }
+.ex-tbl:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 4px; }
+.ex-det dd { margin: 0; }
 
 @media (max-width: 1120px) {
   .cmp-head { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .cmp-d { grid-column: 1 / -1; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--color-line); }
   .cmp-two { grid-template-columns: 1fr; }
-  .ex-layout { grid-template-columns: 1fr; }
+  .ex-layout { grid-template-columns: minmax(0, 1fr); }
   .ex-filters { position: static; max-height: none; overflow: visible; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ex-filters .wide { grid-column: 1 / -1; }
 }
@@ -138,6 +153,16 @@
   .db-axis { display: none; }
   .ex-filters { grid-template-columns: 1fr; }
   .ex-det { grid-template-columns: 1fr; }
+  /* таблиця випадків на телефоні — рядки-блоки без горизонтальної прокрутки */
+  .ex-tbl table.t, .ex-tbl tbody, .ex-tbl tr, .ex-tbl td { display: block; }
+  .ex-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ex-tbl tr.case-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
+  .ex-tbl tr.case-row td { padding: 0; border: 0; }
+  .ex-tbl tr.case-row td:nth-child(3), .ex-tbl tr.case-row td:nth-child(4) { grid-column: 1 / -1; font-size: 13px; color: var(--color-ink-2); }
+  .ex-tbl tr.case-row td:nth-child(5) { grid-column: 1 / -1; order: -1; }
+  .ex-tbl tr.detail td { padding: 4px 0 20px; }
+  .ex-sum .acts { width: 100%; }
+  .ex-sum .acts .btn { flex: 1 1 auto; justify-content: center; }
   .sb-bar i span { font-size: 12px; }
 }
 @media (max-width: 760px) {

@@ -1,5 +1,5 @@
 // Усі випадки: список, хронологія, таблиця; фільтри в URL; прямі посилання.
-import { $, $$, esc, I, D, state, setState, current, currentYear, fullYearPeriods, scopePeriods, casesFor, catName, regionName, sideName, period, ICON, copyText, toast, shareURL } from "./core.js";
+import { $, $$, esc, I, D, state, setState, current, currentYear, fullYearPeriods, scopePeriods, casesFor, catName, regionName, sideName, period, ICON, copyText, toast, shareURL, pageURL } from "./core.js";
 import { partialEmpty, bindScope } from "./structure.js";
 import { ICONS } from "./icons.js";
 import { iconFor } from "./summary.js";
@@ -56,7 +56,7 @@ export function renderCases() {
   const sideCount = (s) => all.filter((c) => c.side === s).length;
   $("#cases").innerHTML = `<div class="sec-head"><div><div class="tags"><span class="tag">${esc(t.tag)}</span><span class="tag out">${esc(state.scope === "year" ? t.allYear(y) : I.periodLabel(current()))}</span></div>
       <h2 class="h2" id="cases-title">${uk ? `Що саме <span class="hl">сталося</span>` : `What <span class="hl">happened</span>`}</h2>${uk ? "" : `<p class="lead">${esc(t.ukOnly)}</p>`}</div>
-      <div class="controls"><div class="toggle" role="group" aria-label="${esc(t.title)}">${Object.entries(t.views).map(([k, v]) => `<button type="button" data-view="${k}" aria-pressed="${state.view === k}">${esc(v)}</button>`).join("")}</div><button type="button" class="btn" id="open-research">${ICON.down}${esc(I.t.toolsList.research)}</button></div></div>
+      <div class="controls"><div class="toggle" role="group" aria-label="${esc(t.title)}">${Object.entries(t.views).map(([k, v]) => `<button type="button" data-view="${k}" aria-pressed="${state.view === k}">${esc(v)}</button>`).join("")}</div><a class="btn" id="open-research" href="${esc(exploreHref())}">${ICON.search}${esc(I.t.toolsList.research)}</a></div></div>
     <div class="c-ctrl" role="search">
       <span class="search">${ICON.search}<input id="f-q" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" aria-label="${esc(t.search)}" autocomplete="off"></span>
       ${sel("f-period", t.period, periodOpts)}
@@ -92,6 +92,17 @@ function listHTML(list) {
     const memo = noF && done && p.killed.length ? `<div class="mnote"><b>${esc(t.memorial)}.</b> ${esc(t.memorialNote)}<ul class="memo-list">${p.killed.map((k) => `<li><b>${esc(k.name)}</b>${I.lang === "uk" ? ", " + esc(k.about) : ""}</li>`).join("")}</ul></div>` : "";
     return `<section class="mgroup"><h3>${esc(I.periodLabel(p))}<small>${I.n(cnt)} ${esc(I.caseWord(cnt))} · <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(I.t.dyn.report)}</a></small></h3>${notes.map((x) => `<p class="mnote">${esc(x)}</p>`).join("")}${g.items.map((c) => row(c, n++)).join("")}${memo}</section>`;
   }).join("") + (sorted.length > shown ? `<div class="more-row"><button type="button" class="btn" id="c-more">${esc(t.more)} · ${I.n(sorted.length - shown)}</button></div>` : "");
+}
+/** Кабінет дослідника відкривається з тими самими фільтрами, що й список */
+function exploreHref() {
+  const ps = state.scope === "year" ? scopePeriods().map((p) => p.id) : [current().id];
+  const o = { ...(state.lang !== "uk" ? { lang: state.lang } : {}), from: ps[0], to: ps[ps.length - 1] };
+  if (state.side) o.side = state.side;
+  if (state.cat) o.cat = state.cat;
+  if (state.reg) o.reg = state.reg;
+  if (state.q) o.q = state.q;
+  if (state.med) o.med = state.med;
+  return pageURL("explore/", o);
 }
 function timelineHTML(list) {
   const t = I.t.casesT, uk = I.lang === "uk", asc = state.tlo === "asc";
@@ -138,7 +149,6 @@ function bind() {
   $$("[data-copy]", root).forEach((b) => b.addEventListener("click", async () => { if (await copyText(shareURL({ ...(state.lang !== "uk" ? { lang: state.lang } : {}), case: b.dataset.copy }) + "#case-" + b.dataset.copy)) toast(I.t.period.copied); }));
   $$("a[data-case]", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openCase(a.dataset.case); }));
   $$("[data-tlo]", root).forEach((b) => b.addEventListener("click", () => { setState({ tlo: b.dataset.tlo }); $(`[data-tlo="${b.dataset.tlo}"]`)?.focus(); }));
-  $("#open-research").addEventListener("click", () => import("./research.js").then((m) => m.openResearch()));
 }
 export function openCase(id) {
   const c = D.data.cases.find((x) => x.id === id); if (!c) return;

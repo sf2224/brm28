@@ -85,3 +85,57 @@ git push origin main
 ## Тимчасовий перегляд старої версії
 
 Без зміни опублікованого сайту: `git checkout backup/before-barometer-2.1`, потім `python3 -m http.server 8000` у корені репозиторію й відкрийте http://localhost:8000/. Повернення: `git checkout main`.
+
+## Машина часу (версія 2.2)
+
+| | Попередня стабільна | Машина часу |
+|---|---|---|
+| Коміт | `3eb3a1851a73239afd256eff5b28529306745854` (2.1.1) | останній коміт `main` з цим розділом |
+| Тег | `barometer-v2.1-stable` | `barometer-v2.2-time-machine` |
+| Резервна гілка | `backup/before-time-machine` (опублікована) | — |
+
+Теги створено локально; середовище публікації не дозволяє надсилати теги в GitHub. Створити їх з будь-якого клону з правом запису:
+
+```
+git fetch origin
+git tag -a barometer-v2.1-stable 3eb3a1851a73239afd256eff5b28529306745854 -m "Барометр 2.1.1"
+git tag -a barometer-v2.2-time-machine origin/main -m "Барометр 2.2: машина часу"
+git push origin barometer-v2.1-stable barometer-v2.2-time-machine
+```
+
+Коміти машини часу:
+
+| Коміт | Що змінює |
+|---|---|
+| `e42f120` | feat: add locally hosted IBM Plex Sans |
+| `df54b89` | feat: integrate verified historical data |
+| `76e6d6c` | feat: introduce historical archive page (і перейменування модуля архівного блоку головної на archive-preview.js) |
+| `f84c734` | feat: integrate archive preview into homepage |
+| останній | test/docs: CHANGELOG, ROLLBACK |
+
+### Повний відкат машини часу без втрати покращень 2.1
+
+Відкочуємо лише коміти машини часу, від новішого до старішого. Усі зміни 2.1 і 2.1.1 лишаються.
+
+```
+git checkout main && git pull
+git revert --no-commit 3eb3a18..HEAD
+git commit -m "revert: remove time machine (return to 2.1.1)"
+git push origin main
+```
+
+Перевірка: `git diff 3eb3a18 HEAD` має бути порожнім.
+
+### Вибірковий відкат
+
+- Повернути старий архівний блок на головній, залишивши сторінку машини часу: `git revert f84c734`. Сторінка `archive/` продовжить працювати за прямим посиланням.
+- Прибрати сторінку машини часу: спершу `git revert f84c734`, потім `git revert 76e6d6c`. Без першого кроку превʼю на головній посилатиметься на неіснуючу сторінку.
+- Прибрати дані й зображення машини часу (близько 25 МБ): після попереднього пункту `git revert df54b89`.
+- Шрифт IBM Plex Sans (`e42f120`) відкочується останнім: на нього спирається лише сторінка машини часу.
+
+Дані машини часу генерує `research/tools/build_history.py` у гілці `research`:
+
+```
+git worktree add ../brm28-research research
+cd ../brm28-research/research && python3 tools/build_history.py /шлях/до/клону/main
+```

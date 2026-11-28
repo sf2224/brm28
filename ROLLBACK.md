@@ -4,11 +4,22 @@
 
 | | Версія 2.0 (попередня стабільна) | Версія 2.1 |
 |---|---|---|
-| Коміт | `170bec24f8e4b4922d942ee2dbb42a55edcf3f5e` | див. тег `barometer-v2.1` |
+| Коміт | `170bec24f8e4b4922d942ee2dbb42a55edcf3f5e` | `fe23e02148963ad9b75f5945528ee453613770e9` (вміст сайту; далі лише документація) |
 | Тег | `barometer-v2.0-stable` | `barometer-v2.1` |
 | Резервна гілка | `backup/before-barometer-2.1` | — |
 
 GitHub Pages публікує сайт із гілки `main` (коренева тека, без збірки). Будь-який push у `main` запускає нове розгортання.
+
+Теги створено локально під час підготовки 2.1, але середовище, з якого публікувалися зміни, не дозволяє надсилати теги в GitHub. Резервна гілка `backup/before-barometer-2.1` опублікована й указує на 2.0. Щоб теги з'явилися в GitHub, виконайте з будь-якого клону з правом запису:
+
+```
+git fetch origin
+git tag -a barometer-v2.0-stable 170bec24f8e4b4922d942ee2dbb42a55edcf3f5e -m "Барометр 2.0: стабільна версія перед 2.1"
+git tag -a barometer-v2.1 origin/main -m "Барометр 2.1"
+git push origin barometer-v2.0-stable barometer-v2.1
+```
+
+У командах нижче замість тегів можна писати SHA: `170bec2` для 2.0 і `origin/main` (або SHA останнього коміту 2.1).
 
 Історію не переписуємо: без `git push --force` і `git reset --hard` на опублікованих гілках. Відкат робиться новими комітами через `git revert`.
 
@@ -27,25 +38,26 @@ GitHub Pages публікує сайт із гілки `main` (коренева 
 | `4b36633` | fix: browser history for period, scope and view |
 | `9108012` | refactor: improve research interface |
 | `0e651dc` | fix: explore page fits 320 px screens |
+| `fe23e02` | docs: changelog and rollback guide for 2.1 |
 
 ## Повний відкат до 2.0
 
 ```
 git checkout main
 git pull
-git revert --no-edit 170bec2..barometer-v2.1
+git revert --no-edit 170bec2..HEAD
 git push origin main
 ```
 
 `git revert` з діапазоном створить по одному зворотному коміту на кожну зміну, від найновішої до найстарішої. Щоб отримати один коміт:
 
 ```
-git revert --no-commit 170bec2..barometer-v2.1
+git revert --no-commit 170bec2..HEAD
 git commit -m "revert: return to Barometer 2.0"
 git push origin main
 ```
 
-Перевірка, що файли збігаються з 2.0: `git diff barometer-v2.0-stable HEAD -- . ':!CHANGELOG.md' ':!ROLLBACK.md'` має бути порожнім.
+Перевірка, що файли збігаються з 2.0: `git diff 170bec2 HEAD` має бути порожнім (CHANGELOG.md і ROLLBACK.md теж зникнуть, бо їх додано у 2.1; за потреби поверніть їх з історії).
 
 ## Відкат окремої зміни
 
@@ -70,4 +82,4 @@ git push origin main
 
 ## Тимчасовий перегляд старої версії
 
-Без зміни опублікованого сайту: `git checkout barometer-v2.0-stable`, потім `python3 -m http.server 8000` у корені репозиторію й відкрийте http://localhost:8000/. Повернення: `git checkout main`.
+Без зміни опублікованого сайту: `git checkout backup/before-barometer-2.1`, потім `python3 -m http.server 8000` у корені репозиторію й відкрийте http://localhost:8000/. Повернення: `git checkout main`.

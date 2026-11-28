@@ -2,7 +2,7 @@
 
 ## 2.1 — 29.11.2026
 
-Тег `barometer-v2.1`. Попередня стабільна версія: `barometer-v2.0-stable` (`170bec2`).
+Тег `barometer-v2.1` (див. ROLLBACK.md). Попередня стабільна версія: `barometer-v2.0-stable`, коміт `170bec2`, резервна гілка `backup/before-barometer-2.1`.
 
 ### Шрифти
 - KyivType Sans і Overpass лежать у репозиторії (`assets/fonts/kyivtype-sans/`, `assets/fonts/overpass/`) і підключаються лише через `@font-face` з відносними адресами. Зовнішніх шрифтових сервісів немає.

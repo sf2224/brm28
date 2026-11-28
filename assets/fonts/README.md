@@ -6,7 +6,6 @@
 |---|---|---|---|
 | KyivType Sans | `kyivtype-sans/KyivTypeSans-Bold.ttf` | 700 | TTF |
 | Overpass | `overpass/overpass-imi-{cyrillic,cyrillic-ext,latin,latin-ext}-{400,600}.woff2` | 400, 600 | WOFF2 |
-| IBM Plex Sans (лише сторінка «Машина часу») | `ibm-plex-sans/IBMPlexSans-{ExtraLight,Light,Regular,Medium,SemiBold}-{Latin1,Cyrillic,Pi}.woff2` | 200, 300, 400, 500, 600 | WOFF2 |
 
 ## KyivType Sans
 
@@ -26,9 +25,6 @@
 - Для запобігання зсувам макета під час заміни шрифту оголошено резервні гарнітури `Overpass Fallback` і `KyivType Sans Fallback` на основі системного Arial з `size-adjust`, `ascent-override`, `descent-override`, підібраними за метриками файлів.
 - Попередньо завантажуються лише KyivType Sans і кирилиця Overpass 400, потрібні на першому екрані.
 
-## IBM Plex Sans
+## Історія
 
-- © 2017 IBM Corp., Reserved Font Name «Plex». SIL Open Font License 1.1, текст ліцензії в `ibm-plex-sans/OFL.txt`.
-- Джерело: офіційний пакет `@ibm/plex-sans` 2.0.0 (репозиторій https://github.com/IBM/plex), теки `fonts/split/woff2`. Файли не змінено.
-- Підмножини Latin1, Cyrillic і Pi з офіційними `unicode-range`; накреслення ExtraLight 200, Light 300, Regular 400, Medium 500, SemiBold 600. Thin 100 не підключено.
-- `@font-face` оголошено лише в `assets/css/archive.css`, тож головна й інші сторінки IBM Plex Sans не завантажують. Попереднє завантаження (`preload`) є тільки в `archive/index.html`.
+- У версії 2.2 сторінка «Машина часу» використовувала IBM Plex Sans. У версії 2.3 її переведено на KyivType Sans і Overpass, як решту сайту, а файли IBM Plex Sans видалено з репозиторію (їх можна повернути з коміту `e42f120`).

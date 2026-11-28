@@ -8,11 +8,11 @@
 index.html               головна сторінка
 compare/index.html       порівняння періодів (окрема сторінка)
 explore/index.html       кабінет дослідника (окрема сторінка)
-archive/index.html       машина часу (окрема сторінка, IBM Plex Sans)
-assets/css/tokens.css    дизайн-токени: primitive → semantic → component
+archive/index.html       машина часу (окрема сторінка)
+assets/css/tokens.css    дизайн-токени: primitive → semantic → component (палітра ІМІ, див. DESIGN.md)
 assets/css/app.css       інтерфейс
 assets/css/pages.css     окремі сторінки: порівняння й кабінет дослідника
-assets/css/archive.css   машина часу: власні стилі в межах body.archive-page і @font-face IBM Plex Sans
+assets/css/archive.css   машина часу: мозаїка років, «Тоді й зараз», рік із вкладками
 assets/css/print.css     друк сторінки та слайдів брифінгу
 assets/js/app.js         точка входу, шапка, підвал
 assets/js/core.js        дані, стан у URL, запити
@@ -24,7 +24,9 @@ assets/js/structure.js   структура порушень
 assets/js/map.js         карта й рейтинг регіонів
 assets/js/cases.js       випадки: список, хронологія, таблиця
 assets/js/archive.js     сторінка «Машина часу»
-assets/js/archive-preview.js превʼю машини часу на головній
+assets/js/archive-preview.js превʼю машини часу на головній (мала мозаїка років)
+assets/js/eras.js        епохи моніторингу й їхні кольори (спільні для машини часу й превʼю)
+assets/js/select.js      власні випадні списки поверх <select> (клавіатура, ARIA)
 assets/js/shell.js       спільні шапка, перемикач мови й підвал для всіх сторінок
 assets/js/compare-page.js порівняння періодів
 assets/js/explore-page.js кабінет дослідника

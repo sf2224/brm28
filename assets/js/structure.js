@@ -27,7 +27,7 @@ export function renderStructure() {
     }).join("");
     return `<div class="st-plate ${side}"><header><h3>${esc(sideName(side, true))}</h3><span class="num">${I.n(sum)}</span></header><ul>${rows || `<li class="st-none">${esc(t.none)}</li>`}</ul></div>`;
   };
-  $("#structure").innerHTML = head + `<p class="scope-line">${esc(I.t.scope.label)}: <b>${esc(scopeLabel())}</b> · ${I.n(total)} ${esc(I.violShort(total))}</p><div class="st-grid">${plate("ru")}${plate("ua")}</div>
+  $("#structure").innerHTML = head + `<p class="scope-line">${esc(I.t.scope.label)}: <b class="sc-pill">${esc(scopeLabel())}</b><span class="sc-pill light">${I.n(total)} ${esc(I.violShort(total))}</span></p><div class="st-grid">${plate("ru")}${plate("ua")}</div>
     <div class="st-foot">${crimea ? `<p class="note">${esc(uk ? `Окупований Крим: ${crimea} ${I.caseWord(crimea)}. ІМІ подає їх окремо й не додає до підсумку.` : `Occupied Crimea: ${crimea} ${I.caseWord(crimea)}, listed separately by IMI.`)}</p>` : ""}<p class="note">${esc(uk ? "Назви категорій — як у звітах ІМІ." : "Category names follow IMI's reports.")}</p></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => $$("#structure .br i").forEach((i) => { i.style.clipPath = `inset(0 ${(100 - +i.dataset.w).toFixed(1)}% 0 0 round 5px)`; })));
   bind();

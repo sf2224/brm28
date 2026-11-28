@@ -27,8 +27,8 @@ export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТ
     <path id="${id("t")}" d="${arc(246, -60, 60)}"/>
   </defs>`);
   s.push(`<path d="${arc(338, A0, A1)}" fill="none" stroke="#e4e9f0" stroke-width="22"/>`);
-  s.push(`<path id="${id("ru")}" class="band" d="${arc(338, A0, A1)}" pathLength="${max}" fill="none" stroke="#d94343" stroke-width="22" stroke-dasharray="0 ${max * 2}"/>`);
-  s.push(`<path id="${id("ua")}" class="band" d="${arc(338, A0, A1)}" pathLength="${max}" fill="none" stroke="#ffbf0b" stroke-width="22" stroke-dasharray="0 0 0 ${max * 2}"/>`);
+  s.push(`<path id="${id("ru")}" class="band" d="${arc(338, A0, A1)}" pathLength="${max}" fill="none" stroke="#E74F38" stroke-width="22" stroke-dasharray="0 ${max * 2}"/>`);
+  s.push(`<path id="${id("ua")}" class="band" d="${arc(338, A0, A1)}" pathLength="${max}" fill="none" stroke="#F8C828" stroke-width="22" stroke-dasharray="0 0 0 ${max * 2}"/>`);
   for (let v = 0; v <= max; v++) {
     const a = ang(v), major = v % 5 === 0, p = P(366, a), q = P(major ? 406 : 389, a);
     s.push(`<line x1="${r1(p[0])}" y1="${r1(p[1])}" x2="${r1(q[0])}" y2="${r1(q[1])}" stroke="#22324a" stroke-width="${major ? 4.2 : 1.8}" stroke-linecap="round"/>`);

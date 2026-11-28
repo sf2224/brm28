@@ -67,7 +67,7 @@ export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, ma
     o.push(`<circle class="rg ${sel === "Київ" ? "sel" : ""}" data-r="Київ" cx="${K[0]}" cy="${K[1]}" r="24" style="fill:transparent;stroke:none" tabindex="0" role="button" aria-pressed="${sel === "Київ"}" aria-label="${esc(regionName("Київ"))}: ${kv}"/>`);
     const S = M.sev, cr = M.regions["Крим"].l;
     o.push(`<g pointer-events="none"><circle cx="${S[0]}" cy="${S[1]}" r="4" fill="#5b6577"/><text x="${S[0] - 9}" y="${S[1]}" text-anchor="end" dominant-baseline="central" font-family="Overpass, sans-serif" font-size="12.5" fill="#475467" stroke="#eef1f5" stroke-width="4" paint-order="stroke">${I.lang === "uk" ? "Севастополь" : "Sevastopol"}</text>`);
-    o.push(`<text x="${cr[0] + 4}" y="${cr[1] - 4}" text-anchor="middle" dominant-baseline="central" font-family="Overpass, sans-serif" font-weight="600" font-size="13" fill="#475467" stroke="#eef1f5" stroke-width="4" paint-order="stroke">${esc(regionName("Крим"))}${d.crimea ? ` · ${d.crimea}` : ""}</text></g>`);
+    o.push(`<text x="${cr[0] + 4}" y="${cr[1] - 4}" text-anchor="middle" dominant-baseline="central" font-family="Overpass, sans-serif" font-weight="600" font-size="13" fill="#475467" stroke="#eef1f5" stroke-width="4" paint-order="stroke">${esc(regionName("Крим"))}${d.crimea ? `: ${d.crimea}` : ""}</text></g>`);
   }
   o.push("</svg>");
   return o.join("");
@@ -114,7 +114,7 @@ function bind(d) {
     const n = el.dataset.r;
     el.addEventListener("pointermove", (e) => {
       const r = d.reg[n], b = box.getBoundingClientRect();
-      tip.innerHTML = n === "Крим" ? `${esc(regionName("Крим"))}<span>${esc(I.t.map.crimea(d.crimea))}</span>` : `${esc(regionName(n))}<span>${r ? `${r.t} ${esc(I.caseWord(r.t))} · ${esc(sideName("ru"))}: ${r.ru}, ${esc(sideName("ua"))}: ${r.ua}` : esc(I.t.map.zero)}</span>`;
+      tip.innerHTML = n === "Крим" ? `${esc(regionName("Крим"))}<span>${esc(I.t.map.crimea(d.crimea))}</span>` : `${esc(regionName(n))}<span>${r ? `${r.t} ${esc(I.caseWord(r.t))}<br>${esc(sideName("ru"))}: ${r.ru}<br>${esc(sideName("ua"))}: ${r.ua}` : esc(I.t.map.zero)}</span>`;
       tip.style.left = e.clientX - b.left + "px"; tip.style.top = e.clientY - b.top + "px"; tip.classList.add("on");
       if (hoverReg !== n) { if (hoverReg) hl(hoverReg, false); hoverReg = n; hl(n, true); }
     });

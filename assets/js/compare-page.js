@@ -91,7 +91,7 @@ function options(sel) {
   const t = tx(), ps = periods(), years = [...new Set(ps.map((p) => p.year))].sort((a, b) => b - a);
   const latest = ps[ps.length - 1], lm = latest.month;
   const o = (v, l) => `<option value="${v}" ${v === sel ? "selected" : ""}>${esc(l)}</option>`;
-  let html = years.map((y) => `<optgroup label="${esc(t.months)} · ${y}">${ps.filter((p) => p.year === y).reverse().map((p) => o(p.id, I.periodLabel(p))).join("")}</optgroup>`).join("");
+  let html = years.map((y) => `<optgroup label="${esc(t.months)} ${y}">${ps.filter((p) => p.year === y).reverse().map((p) => o(p.id, I.periodLabel(p))).join("")}</optgroup>`).join("");
   html += `<optgroup label="${esc(t.years)}">${years.map((y) => o(String(y), tx().yearLabel(y) + (y === latest.year && lm < 12 ? ` (${I.monthNom(1).toLowerCase()}–${I.monthNom(lm).toLowerCase()})` : ""))).join("")}</optgroup>`;
   if (lm < 12) html += `<optgroup label="${esc(t.ranges)}">${years.map((y) => o(`${y}-01..${y}-${pad(lm)}`, t.range(I.monthNom(1), I.monthNom(lm), y))).join("")}</optgroup>`;
   if (sel && !/^\d{4}(-\d{2})?$/.test(sel) && !html.includes(`value="${sel}"`)) { const r = resolve(sel); if (r) html += o(sel, r.label); }
@@ -106,7 +106,7 @@ function headline(a, b) {
     <div class="cmp-p"><p class="cmp-l">${esc(a.label)}</p><p class="cmp-n num">${I.n(a.total)}</p><p class="cmp-s">${esc(I.viol(a.total))}</p></div>
     <div class="cmp-arrow" aria-hidden="true">→</div>
     <div class="cmp-p"><p class="cmp-l">${esc(b.label)}</p><p class="cmp-n num">${I.n(b.total)}</p><p class="cmp-s">${esc(I.viol(b.total))}</p></div>
-    <div class="cmp-d"><p class="cmp-l">${esc(t.change)}</p><p class="cmp-dn num">${d === 0 ? "0" : sign(d) + I.n(Math.abs(d))}</p><p class="cmp-ds">${d === 0 ? esc(t.same) : esc(word)}${pc === null ? `<br><span class="note">${esc(t.noPct)}</span>` : ` · <b>${pc === 0 ? "0" : sign(pc) + fmt1(pc)}%</b>`}</p></div>
+    <div class="cmp-d"><p class="cmp-l">${esc(t.change)}</p><p class="cmp-dn num">${d === 0 ? "0" : sign(d) + I.n(Math.abs(d))}</p><p class="cmp-ds">${d === 0 ? esc(t.same) : esc(word)}${pc === null ? `<br><span class="note">${esc(t.noPct)}</span>` : ` <b class="cmp-pc">${pc === 0 ? "0" : sign(pc) + fmt1(pc)}%</b>`}</p></div>
   </section>`;
 }
 
@@ -114,7 +114,7 @@ function slope(a, b) {
   const W = 680, H = 380, x0 = 190, x1 = 470, yT = 56, yB = 330;
   const max = Math.max(1, a.ru, a.ua, b.ru, b.ua), nice = Math.ceil(max / 5) * 5 || 5;
   const y = (v) => yB - (v / nice) * (yB - yT);
-  const lines = [["ru", "#d94343", "#b93131"], ["ua", "#ffbf0b", "#8a6400"]];
+  const lines = [["ru", "#E74F38", "#b93131"], ["ua", "#F8C828", "#8a6400"]];
   // розводимо підписи, якщо значення близькі
   const spread = (vals) => { const s = vals.map((v, i) => ({ i, y: y(v) })).sort((p, q) => p.y - q.y); for (let k = 1; k < s.length; k++) if (s[k].y - s[k - 1].y < 24) s[k].y = s[k - 1].y + 24; const out = []; s.forEach((p) => { out[p.i] = p.y; }); return out; };
   const ly0 = spread([a.ru, a.ua]), ly1 = spread([b.ru, b.ua]);
@@ -135,7 +135,7 @@ function slope(a, b) {
 function structure(a, b) {
   const row = (r) => {
     const t = r.total || 1, pr = (r.ru / t) * 100, pu = (r.ua / t) * 100;
-    return `<div class="sb-row"><p class="sb-l"><b>${esc(r.label)}</b><span>${I.n(r.total)}</span></p><div class="sb-bar" role="img" aria-label="${esc(`${r.label}: ${sideName("ru")} ${r.ru} (${Math.round(pr)}%), ${sideName("ua")} ${r.ua} (${Math.round(pu)}%)`)}">${r.ru ? `<i class="r" style="width:${pr}%"><span>${I.n(r.ru)} · ${I.pct(Math.round(pr))}%</span></i>` : ""}${r.ua ? `<i class="u" style="width:${pu}%"><span>${I.n(r.ua)} · ${I.pct(Math.round(pu))}%</span></i>` : ""}</div></div>`;
+    return `<div class="sb-row"><p class="sb-l"><b>${esc(r.label)}</b><span>${I.n(r.total)}</span></p><div class="sb-bar" role="img" aria-label="${esc(`${r.label}: ${sideName("ru")} ${r.ru} (${Math.round(pr)}%), ${sideName("ua")} ${r.ua} (${Math.round(pu)}%)`)}">${r.ru ? `<i class="r" style="width:${pr}%"><span>${I.n(r.ru)} <small>${I.pct(Math.round(pr))}%</small></span></i>` : ""}${r.ua ? `<i class="u" style="width:${pu}%"><span>${I.n(r.ua)} <small>${I.pct(Math.round(pu))}%</small></span></i>` : ""}</div></div>`;
   };
   return `<div class="sb">${row(a)}${row(b)}<p class="rank-key"><span><i class="r"></i>${esc(sideName("ru"))}</span><span><i class="u"></i>${esc(sideName("ua"))}</span></p></div>`;
 }
@@ -233,7 +233,7 @@ function bind(a, b) {
     const n = el.dataset.r;
     const show = (x, y) => {
       const g = grid.getBoundingClientRect();
-      tip.innerHTML = n === "Крим" ? `${esc(regionName("Крим"))}<span>${esc(I.t.map.crimea(ra.crimea))} / ${rb.crimea}</span>` : `${esc(regionName(n))}<span>${esc(a.label)}: ${ra.reg[n]?.t || 0} · ${esc(b.label)}: ${rb.reg[n]?.t || 0}</span>`;
+      tip.innerHTML = n === "Крим" ? `${esc(regionName("Крим"))}<span>${esc(I.t.map.crimea(ra.crimea))} / ${rb.crimea}</span>` : `${esc(regionName(n))}<span>${esc(a.label)}: ${ra.reg[n]?.t || 0}</span><span>${esc(b.label)}: ${rb.reg[n]?.t || 0}</span>`;
       tip.style.left = x - g.left + "px"; tip.style.top = y - g.top + "px"; tip.classList.add("on");
       if (cur !== n) { if (cur) hl(cur, false); cur = n; hl(n, true); }
     };

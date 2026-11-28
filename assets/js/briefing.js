@@ -17,8 +17,8 @@ function drum(p) {
   for (let k = 0; k < 12; k++) { const lp = P.warp(k + 0.5, 30); o.push(`<text class="bg-month" x="${lp[0].toFixed(1)}" y="${BG.y0 - 30}" text-anchor="middle" ${k === p.month - 1 ? 'style="fill:#0b3563;font-weight:700"' : ""}>${esc(I.monthShort(k + 1).toUpperCase())}</text>`); }
   ps.forEach((x, k) => {
     if (!x) return; const tm = k + 0.5;
-    if (x.ru) o.push(`<path d="${P.arcLine(tm, 0, Math.min(30, x.ru))}" fill="none" stroke="#d94343" stroke-width="34"/>`);
-    if (x.ua) o.push(`<path d="${P.arcLine(tm, x.ru, Math.min(30, x.total))}" fill="none" stroke="#ffbf0b" stroke-width="34"/>`);
+    if (x.ru) o.push(`<path d="${P.arcLine(tm, 0, Math.min(30, x.ru))}" fill="none" stroke="#E74F38" stroke-width="34"/>`);
+    if (x.ua) o.push(`<path d="${P.arcLine(tm, x.ru, Math.min(30, x.total))}" fill="none" stroke="#F8C828" stroke-width="34"/>`);
     const tp = P.warp(tm, Math.min(30, x.total)); o.push(`<text class="bg-n" x="${tp[0].toFixed(1)}" y="${(tp[1] - 14).toFixed(1)}" text-anchor="middle" style="font-size:24px${x.id === p.id ? ";fill:#166cc9" : ""}">${x.total}</text>`);
   });
   o.push("</svg>"); return o.join("");
@@ -26,7 +26,7 @@ function drum(p) {
 
 function slides() {
   const p = current(), uk = I.lang === "uk", pv = prevPeriod(p), full = p.completeness === "full", lbl = I.periodLabel(p);
-  const head = (i, dark) => `<div class="sl-top ${dark ? "dark" : ""}"><span class="sl-logo">${LOGO}</span><span class="sl-k">${esc(I.t.project)} · ${esc(lbl)}</span><span class="sl-n">${String(i + 1).padStart(2, "0")} / 0${N}</span></div>`;
+  const head = (i, dark) => `<div class="sl-top ${dark ? "dark" : ""}"><span class="sl-logo">${LOGO}</span><span class="sl-k">${esc(I.t.project)}<b class="sl-p">${esc(lbl)}</b></span><span class="sl-n">${String(i + 1).padStart(2, "0")} / 0${N}</span></div>`;
   const pr = p.total ? Math.round((p.ru / p.total) * 100) : 0;
   const d = pv ? p.total - pv.total : 0, pc = pv ? pctChange(pv.total, p.total) : null;
   const diff = pv ? I.t.diff(Math.abs(d), I.caseWord(Math.abs(d)), d > 0, I.periodLoc(pv, p.year)) : "";
@@ -53,7 +53,7 @@ function slides() {
     { cls: "paper", notes: uk ? "Кілька задокументованих випадків місяця. Повні описи — у звіті ІМІ." : "Some documented cases of the month. Full descriptions are in IMI's report.",
       html: `${head(5)}<div class="s6"><h2 class="sl-h">${esc(I.t.brief.titles[5])}</h2><div class="s6-g">${picks.map((c) => `<article class="s6-c"><div class="s6-t"><span class="s6-d">${esc(I.dateShort(c.eventDate))}</span><span class="s6-s ${c.side}">${esc(catName(c.cat))}</span></div><h3>${esc(c.media || catName(c.cat))}</h3><p>${esc(c.text)}</p>${place(c) ? `<p class="s6-p">${esc(place(c))}</p>` : ""}</article>`).join("") || `<p class="sl-p">${esc(I.t.partial)}</p>`}</div></div>` },
     { cls: "blue", notes: pv ? `${diff}. ${I.t.diffNote}` : "",
-      html: `${head(6, true)}<div class="s7">${pv ? `<h2 class="sl-h">${esc(I.t.brief.titles[6])}</h2><div class="s7-g">${[pv, p].map((x, i) => `<div class="s7-c ${i ? "cur" : ""}"><span class="s7-m">${esc(I.periodLabel(x))}</span><b class="num">${x.total}</b><div class="s7-bar"><i class="r" style="flex-grow:${x.ru}"></i><i class="u" style="flex-grow:${x.ua}"></i></div><span class="s7-s">${esc(sideName("ru"))} ${x.ru} · ${esc(sideName("ua"))} ${x.ua}</span></div>`).join(`<span class="s7-arrow">→</span>`)}</div><p class="s7-d">${esc(diff)}${pc !== null && d ? ` (${d > 0 ? "+" : "−"}${Math.abs(pc)}%)` : ""}</p><p class="s7-n">${esc(I.t.diffNote)}</p>` : ""}</div>` },
+      html: `${head(6, true)}<div class="s7">${pv ? `<h2 class="sl-h">${esc(I.t.brief.titles[6])}</h2><div class="s7-g">${[pv, p].map((x, i) => `<div class="s7-c ${i ? "cur" : ""}"><span class="s7-m">${esc(I.periodLabel(x))}</span><b class="num">${x.total}</b><div class="s7-bar"><i class="r" style="flex-grow:${x.ru}"></i><i class="u" style="flex-grow:${x.ua}"></i></div><span class="s7-s">${esc(sideName("ru"))} ${x.ru}<br>${esc(sideName("ua"))} ${x.ua}</span></div>`).join(`<span class="s7-arrow">→</span>`)}</div><p class="s7-d">${esc(diff)}${pc !== null && d ? ` (${d > 0 ? "+" : "−"}${Math.abs(pc)}%)` : ""}</p><p class="s7-n">${esc(I.t.diffNote)}</p>` : ""}</div>` },
     { cls: "navy", notes: uk ? "Дані — щомісячні звіти Інституту масової інформації. Цитуючи, посилайтеся на ІМІ." : "Data from IMI's monthly reports. Please credit IMI when citing.",
       html: `${head(7, true)}<div class="s8"><h2 class="sl-h">${esc(I.t.brief.titles[7])}</h2><div class="s8-g"><ul><li>${esc(I.t.footer.about)}</li><li>${esc(D.data.discrepancies.find((x) => x.id === "crimea")[uk ? "uk" : "en"])}</li><li>${esc(D.data.discrepancies.find((x) => x.id === "memorial")[uk ? "uk" : "en"])}</li></ul><div class="s8-src"><p>${esc(uk ? "Звіт за місяць" : "Monthly report")}</p><b>${esc((p.url || D.data.meta.source).replace("https://", ""))}</b><p>${esc(I.t.footer.method)}</p><b>${esc(D.data.meta.methodology.replace("https://", ""))}</b><p>${esc(I.t.footer.updated)}: ${esc(I.date(D.data.meta.dataUpdated))}</p></div></div><p class="s8-big">imi.org.ua</p></div>` }
   ];

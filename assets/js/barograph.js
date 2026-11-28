@@ -80,7 +80,7 @@ function draw(y) {
   for (let k = 0; k < 12; k++) { const lp = P.warp(k + 0.5, top); o.push(`<text class="bg-month" x="${r1(lp[0])}" y="${BG.y0 - 30}" text-anchor="middle" ${k === selM ? 'style="fill:#0b3563"' : ""}>${esc(I.monthShort(k + 1).toUpperCase())}</text>`); }
   const legend = [];
   if (mode === "cumulative") {
-    if (ref) { const a = P.warp(0, ref), b = P.warp(12, ref); o.push(`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0] + 30)}" y2="${r1(b[1])}" stroke="#d94343" stroke-width="1.8" stroke-dasharray="2 5"/><text class="bg-note" x="${r1(a[0] + 10)}" y="${r1(a[1] - 12)}" style="fill:#b93131">${esc(t.annual(y - 1, I.n(ref)))}</text>`); }
+    if (ref) { const a = P.warp(0, ref), b = P.warp(12, ref); o.push(`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0] + 30)}" y2="${r1(b[1])}" stroke="#E74F38" stroke-width="1.8" stroke-dasharray="2 5"/><text class="bg-note" x="${r1(a[0] + 10)}" y="${r1(a[1] - 12)}" style="fill:#b93131">${esc(t.annual(y - 1, I.n(ref)))}</text>`); }
     const path = (arr) => { const xs = arr.map((v, i) => (v == null ? null : [i, v])).filter(Boolean); if (!xs.length) return ""; let d = `M${P.warp(0, 0).map(r1).join(" ")}`; let prevT = 0, prevV = 0; xs.forEach(([i, v]) => { for (let s = 1; s <= 12; s++) { const tt = prevT + ((i + 1 - prevT) * s) / 12, vv = prevV + ((v - prevV) * s) / 12; d += "L" + P.warp(tt, vv).map(r1).join(" "); } prevT = i + 1; prevV = v; }); return d; };
     if (hasPrev) { o.push(`<path d="${path(c0)}" fill="none" stroke="#9aa2b3" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>`); const lv = c0.filter((v) => v != null).pop(); const e = P.warp(c0.length, lv); o.push(`<text class="bg-note" x="${r1(e[0] - 6)}" y="${r1(e[1] + 24)}" text-anchor="end">${y - 1}: ${I.n(lv)}</text>`); }
     ov.push(`<path id="ink" d="${path(c1)}" fill="none" stroke="#2438c9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -90,29 +90,29 @@ function draw(y) {
       const ci = c1.findIndex((v) => v != null && v > ref);
       if (ci >= 0) {
         const cp = P.warp(ci + 1, c1[ci]);
-        st.push(`<g transform="translate(${r1(cp[0] - 290)} ${r1(cp[1] - 126)}) rotate(-6)"><g filter="url(#stampf)"><rect width="246" height="100" rx="16" fill="rgba(217,67,67,.06)" stroke="#d94343" stroke-width="3.5"/><text x="123" y="34" text-anchor="middle" font-family="Overpass" font-weight="600" font-size="14" letter-spacing="2" fill="#d94343">${esc(I.monthNom(ci + 1).toUpperCase())} ${y}</text><text x="123" y="76" text-anchor="middle" font-family="KyivType Sans" font-weight="700" font-size="34" fill="#d94343">${c1[ci]} &gt; ${ref}</text></g></g>`); ov.push(`<circle id="crossdot" cx="${r1(cp[0])}" cy="${r1(cp[1])}" r="9" fill="#fff" stroke="#d94343" stroke-width="3" style="opacity:0;transition:opacity 400ms"/>`);
+        st.push(`<g transform="translate(${r1(cp[0] - 290)} ${r1(cp[1] - 126)}) rotate(-6)"><g filter="url(#stampf)"><rect width="246" height="100" rx="16" fill="rgba(217,67,67,.06)" stroke="#E74F38" stroke-width="3.5"/><text x="123" y="34" text-anchor="middle" font-family="Overpass" font-weight="600" font-size="14" letter-spacing="2" fill="#E74F38">${esc(I.monthNom(ci + 1).toUpperCase())} ${y}</text><text x="123" y="76" text-anchor="middle" font-family="KyivType Sans" font-weight="700" font-size="34" fill="#E74F38">${c1[ci]} &gt; ${ref}</text></g></g>`); ov.push(`<circle id="crossdot" cx="${r1(cp[0])}" cy="${r1(cp[1])}" r="9" fill="#fff" stroke="#E74F38" stroke-width="3" style="opacity:0;transition:opacity 400ms"/>`);
       }
     }
     const lv = c1.filter((v) => v != null).pop(), li = c1.lastIndexOf(lv), e = P.warp(li + 1, lv);
-    ov.push(`<g id="endlab" style="opacity:0;transition:opacity 500ms"><rect x="${r1(e[0] - 170)}" y="${r1(e[1] - 64)}" width="158" height="40" rx="20" fill="#101828"/><text class="bg-lab" x="${r1(e[0] - 91)}" y="${r1(e[1] - 37)}" text-anchor="middle">${esc(I.monthShort(li + 1))} · ${lv}</text></g>`);
+    ov.push(`<g id="endlab" style="opacity:0;transition:opacity 500ms"><rect x="${r1(e[0] - 170)}" y="${r1(e[1] - 64)}" width="158" height="40" rx="20" fill="#101828"/><text class="bg-lab" x="${r1(e[0] - 91)}" y="${r1(e[1] - 37)}" text-anchor="middle">${esc(I.monthShort(li + 1))}  <tspan font-weight="700">${lv}</tspan></text></g>`);
     ov.push(`<g id="pen"><line id="armsh" stroke="rgba(13,19,34,.16)" stroke-width="10" stroke-linecap="round"/><line id="arm" stroke="#7c8799" stroke-width="8" stroke-linecap="round"/><line id="arm2" stroke="#e9edf3" stroke-width="2.5" stroke-linecap="round"/><path id="nibh" fill="#101828"/><circle id="nib" r="6" fill="#2438c9" stroke="#fff" stroke-width="2.5"/></g>`);
     legend.push(`<span><i style="border-color:#2438c9"></i>${y}, ${uk ? "наростаючий підсумок (чорнило)" : "cumulative (ink)"}</span>`);
     if (hasPrev) legend.push(`<span><i style="border-color:#9aa2b3;border-top-style:dashed"></i>${y - 1} (${uk ? "олівець" : "pencil"})</span>`);
-    if (ref) legend.push(`<span><i style="border-color:#d94343;border-top-style:dotted"></i>${esc(t.annual(y - 1, I.n(ref)))}</span>`);
+    if (ref) legend.push(`<span><i style="border-color:#E74F38;border-top-style:dotted"></i>${esc(t.annual(y - 1, I.n(ref)))}</span>`);
   } else if (mode === "monthly") {
     cur.forEach((x, k) => {
       const tm = k + 0.5;
       if (!x) { const b = P.warp(tm, 0); o.push(`<circle cx="${r1(b[0])}" cy="${r1(b[1])}" r="4" fill="#c3ccd8"/>`); return; }
-      if (x.ru) o.push(`<path d="${P.arcLine(tm, 0, x.ru)}" fill="none" stroke="#d94343" stroke-width="30"/>`);
-      if (x.ua) o.push(`<path d="${P.arcLine(tm, x.ru, x.ru + x.ua)}" fill="none" stroke="#ffbf0b" stroke-width="30"/>`);
+      if (x.ru) o.push(`<path d="${P.arcLine(tm, 0, x.ru)}" fill="none" stroke="#E74F38" stroke-width="30"/>`);
+      if (x.ua) o.push(`<path d="${P.arcLine(tm, x.ru, x.ru + x.ua)}" fill="none" stroke="#F8C828" stroke-width="30"/>`);
       const tp = P.warp(tm, x.v); o.push(`<text class="bg-n" x="${r1(tp[0])}" y="${r1(tp[1] - 12)}" text-anchor="middle">${x.v}</text>`);
       const pv = prev[k];
       if (hasPrev && pv) { const a = P.warp(tm - 0.3, pv.v), b = P.warp(tm + 0.3, pv.v); o.push(`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#101828" stroke-width="2.4" stroke-dasharray="4 3"/>`); }
     });
     const fe = cur.findIndex((x) => !x);
     if (fe >= 0) { const p = P.warp(fe + 0.1, 2); o.push(`<text class="bg-note" x="${r1(p[0])}" y="${r1(p[1] - 6)}">${esc(t.notPublished)}</text>`); }
-    if (f === "all" || f === "ru" || f === "ua") { if (f !== "ua") legend.push(`<span><i class="sq" style="background:#d94343"></i>${esc(sideName("ru"))}</span>`); if (f !== "ru") legend.push(`<span><i class="sq" style="background:#ffbf0b"></i>${esc(sideName("ua"))}</span>`); }
-    else legend.push(`<span><i class="sq" style="background:${D.data.categories[f].side === "ru" ? "#d94343" : "#ffbf0b"}"></i>${esc(catName(f))}</span>`);
+    if (f === "all" || f === "ru" || f === "ua") { if (f !== "ua") legend.push(`<span><i class="sq" style="background:#E74F38"></i>${esc(sideName("ru"))}</span>`); if (f !== "ru") legend.push(`<span><i class="sq" style="background:#F8C828"></i>${esc(sideName("ua"))}</span>`); }
+    else legend.push(`<span><i class="sq" style="background:${D.data.categories[f].side === "ru" ? "#E74F38" : "#F8C828"}"></i>${esc(catName(f))}</span>`);
     if (hasPrev) legend.push(`<span><i style="border-color:#101828;border-top-style:dashed"></i>${y - 1}, ${uk ? "той самий місяць" : "same month"}</span>`);
   } else {
     const line = (arr, col, w, dash) => { const pts = arr.map((x, k) => (x ? P.warp(k + 0.5, x.v) : null)).filter(Boolean); if (!pts.length) return ""; return `<polyline points="${pts.map((p) => p.map(r1).join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>` + pts.map((p) => `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${w + 2}" fill="#fff" stroke="${col}" stroke-width="2.4"/>`).join(""); };
@@ -178,8 +178,8 @@ function bind(cur, prev, y, P, top) {
     const x = cur[k]; if (!x) return hide();
     $$("#paper .col-hl").forEach((c, i) => c.classList.toggle("on", i === k || (current().year === y && current().month - 1 === i)));
     const rows = [];
-    if (x.ru) rows.push(`<div class="row"><span><i style="background:#d94343"></i>${esc(sideName("ru"))}</span><b>${x.ru}</b></div>`);
-    if (x.ua) rows.push(`<div class="row"><span><i style="background:#ffbf0b"></i>${esc(sideName("ua"))}</span><b>${x.ua}</b></div>`);
+    if (x.ru) rows.push(`<div class="row"><span><i style="background:#E74F38"></i>${esc(sideName("ru"))}</span><b>${x.ru}</b></div>`);
+    if (x.ua) rows.push(`<div class="row"><span><i style="background:#F8C828"></i>${esc(sideName("ua"))}</span><b>${x.ua}</b></div>`);
     if (prev[k]) rows.push(`<div class="row"><span>${y - 1}</span><span>${prev[k].v}</span></div>`);
     tip.innerHTML = `<b>${esc(I.monthNom(k + 1))} ${y}: ${x.v}</b>${rows.join("")}<p class="hint">${esc(I.t.dyn.open)}</p>`;
     const r = svg.getBoundingClientRect(), br = box.getBoundingClientRect(), p = P.warp(k + 0.5, top);

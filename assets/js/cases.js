@@ -60,11 +60,11 @@ export function renderCases() {
     <div class="c-ctrl" role="search">
       <span class="search">${ICON.search}<input id="f-q" type="search" value="${esc(state.q)}" placeholder="${esc(t.search)}" aria-label="${esc(t.search)}" autocomplete="off"></span>
       ${sel("f-period", t.period, periodOpts)}
-      ${sel("f-cat", t.cat, `<option value="">${esc(uk ? "Усі категорії" : "All categories")}</option>${cats.map(([k]) => `<option value="${k}" ${state.cat === k ? "selected" : ""}>${esc(catName(k))}${state.side ? "" : " · " + esc(sideName(D.data.categories[k].side))}</option>`).join("")}`)}
+      ${sel("f-cat", t.cat, `<option value="">${esc(uk ? "Усі категорії" : "All categories")}</option>${cats.map(([k]) => `<option value="${k}" ${state.cat === k ? "selected" : ""}>${esc(catName(k))}${state.side ? "" : ` (${esc(sideName(D.data.categories[k].side))})`}</option>`).join("")}`)}
       ${sel("f-reg", t.region, `<option value="">${esc(uk ? "Усі регіони" : "All regions")}</option>${regs.map((r) => `<option value="${esc(r)}" ${state.reg === r ? "selected" : ""}>${esc(regionName(r))}</option>`).join("")}`)}
       <span class="search" style="flex:0 1 260px"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="f-med" list="f-med-list" value="${esc(state.med)}" placeholder="${esc(uk ? "Медіа або журналіст" : "Outlet or journalist")}" aria-label="${esc(uk ? "Медіа або журналіст" : "Outlet or journalist")}" autocomplete="off"></span><datalist id="f-med-list">${medias.map((m) => `<option value="${esc(m)}"></option>`).join("")}</datalist>
     </div>
-    <div class="chips" role="group" aria-label="${esc(t.side)}">${[["", uk ? "Усі" : "All", all.length], ["ru", sideName("ru"), sideCount("ru")], ["ua", sideName("ua"), sideCount("ua")], ["cr", sideName("cr"), sideCount("cr")]].filter(([s, , n]) => !s || n).map(([s, l, n]) => `<button type="button" class="chip" data-side="${s}" aria-pressed="${state.side === s}">${s ? `<i style="background:var(--color-${s})" aria-hidden="true"></i>` : ""}${esc(l)} · ${n}</button>`).join("")}</div>
+    <div class="chips" role="group" aria-label="${esc(t.side)}">${[["", uk ? "Усі" : "All", all.length], ["ru", sideName("ru"), sideCount("ru")], ["ua", sideName("ua"), sideCount("ua")], ["cr", sideName("cr"), sideCount("cr")]].filter(([s, , n]) => !s || n).map(([s, l, n]) => `<button type="button" class="chip" data-side="${s}" aria-pressed="${state.side === s}">${s ? `<i style="background:var(--color-${s})" aria-hidden="true"></i>` : ""}${esc(l)}<b class="chip-n">${n}</b></button>`).join("")}</div>
     ${chips.length ? `<div class="active-f">${chips.map(([k, v]) => `<button type="button" class="fchip" data-clear="${k}" aria-label="${esc(uk ? "Прибрати фільтр" : "Remove filter")}: ${esc(v)}">${esc(v)}${ICON.close}</button>`).join("")}<button type="button" class="linkbtn" id="f-reset">${esc(t.reset)}</button></div>` : ""}
     <div class="c-bar"><p class="cnt">${ps.length ? `<b>${I.n(list.length)}</b> ${uk ? "з" : "of"} ${I.n(all.length)} ${esc(I.caseWord(all.length))}` : ""}</p></div>
     <div id="cases-out"></div>`;
@@ -90,8 +90,8 @@ function listHTML(list) {
     const notes = disc.length ? disc : I.lang === "uk" ? p.notes : [];
     const done = g.items.length === cnt;
     const memo = noF && done && p.killed.length ? `<div class="mnote"><b>${esc(t.memorial)}.</b> ${esc(t.memorialNote)}<ul class="memo-list">${p.killed.map((k) => `<li><b>${esc(k.name)}</b>${I.lang === "uk" ? ", " + esc(k.about) : ""}</li>`).join("")}</ul></div>` : "";
-    return `<section class="mgroup"><h3>${esc(I.periodLabel(p))}<small>${I.n(cnt)} ${esc(I.caseWord(cnt))} · <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(I.t.dyn.report)}</a></small></h3>${notes.map((x) => `<p class="mnote">${esc(x)}</p>`).join("")}${g.items.map((c) => row(c, n++)).join("")}${memo}</section>`;
-  }).join("") + (sorted.length > shown ? `<div class="more-row"><button type="button" class="btn" id="c-more">${esc(t.more)} · ${I.n(sorted.length - shown)}</button></div>` : "");
+    return `<section class="mgroup"><h3>${esc(I.periodLabel(p))}<span class="mg-meta"><span class="cnt-pill">${I.n(cnt)} ${esc(I.caseWord(cnt))}</span><a class="src-pill" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(I.t.dyn.report)}</a></span></h3>${notes.map((x) => `<p class="mnote">${esc(x)}</p>`).join("")}${g.items.map((c) => row(c, n++)).join("")}${memo}</section>`;
+  }).join("") + (sorted.length > shown ? `<div class="more-row"><button type="button" class="btn" id="c-more">${esc(t.more)} <b class="chip-n">${I.n(sorted.length - shown)}</b></button></div>` : "");
 }
 /** Кабінет дослідника відкривається з тими самими фільтрами, що й список */
 function exploreHref() {

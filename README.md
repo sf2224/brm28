@@ -8,9 +8,11 @@
 index.html               головна сторінка
 compare/index.html       порівняння періодів (окрема сторінка)
 explore/index.html       кабінет дослідника (окрема сторінка)
+archive/index.html       машина часу (окрема сторінка, IBM Plex Sans)
 assets/css/tokens.css    дизайн-токени: primitive → semantic → component
 assets/css/app.css       інтерфейс
 assets/css/pages.css     окремі сторінки: порівняння й кабінет дослідника
+assets/css/archive.css   машина часу: власні стилі в межах body.archive-page і @font-face IBM Plex Sans
 assets/css/print.css     друк сторінки та слайдів брифінгу
 assets/js/app.js         точка входу, шапка, підвал
 assets/js/core.js        дані, стан у URL, запити
@@ -21,14 +23,17 @@ assets/js/barograph.js   динаміка: за місяцями, нароста
 assets/js/structure.js   структура порушень
 assets/js/map.js         карта й рейтинг регіонів
 assets/js/cases.js       випадки: список, хронологія, таблиця
-assets/js/archive.js     машина часу
+assets/js/archive.js     сторінка «Машина часу»
+assets/js/archive-preview.js превʼю машини часу на головній
 assets/js/shell.js       спільні шапка, перемикач мови й підвал для всіх сторінок
 assets/js/compare-page.js порівняння періодів
 assets/js/explore-page.js кабінет дослідника
 assets/js/briefing.js    режим брифінгу (за потреби)
 data/barometer.json      єдине джерело даних
 data/map.json            контури областей (Альберс), точки підписів
-data/archive.json        стан архіву за роками
+data/history/index.json  покажчик років машини часу (завантажується першим)
+data/history/РРРР.json   дані одного року: місяці, звіти, інфографіка (завантажуються на вимогу)
+assets/img/history/      зменшені копії інфографіки ІМІ (WebP, без обрізання)
 ```
 
 ## Дані
@@ -50,6 +55,8 @@ data/archive.json        стан архіву за роками
 
 Кабінет дослідника: `explore/?from=2026-01&to=2026-10&side=ru,ua&cat=threats&reg=Київ&q=…&med=…&sort=date&dir=1&open=2026-10-03`.
 
+Машина часу: `archive/?year=2003`, `archive/?year=2026&month=10`, `&lang=en`.
+
 Старі посилання `?compare=A~B` і `?research=1&rf=…` переадресовуються на нові сторінки.
 
 ## Локальний запуск
@@ -61,3 +68,7 @@ python3 -m http.server 8000
 ## Шрифти
 
 KyivType Sans і Overpass зберігаються локально, умови й обмеження в `assets/fonts/README.md`.
+
+## Машина часу
+
+Дані в `data/history/` згенеровано скриптом `research/tools/build_history.py` з гілки `research` (результати перевірки архіву). У публічні файли потрапляють лише числа з текстів ІМІ з посиланням на звіт, статуси повноти, назви й дати звітів і зменшені копії оригінальної інфографіки (зберігається з дозволу ІМІ). Внутрішній реєстр питань до ІМІ й робочі примітки на сайт не публікуються. Дані статичного сайту технічно доступні будь-кому, хто відкриє сторінку.

@@ -7,7 +7,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-export const D = { data: null, map: null, archive: null };
+export const D = { data: null, map: null };
 /** Корінь сайту (на GitHub Pages це /brm28/): від нього будуються адреси даних і сторінок */
 export const BASE = new URL("../../", import.meta.url).href;
 export function pageURL(path = "", params = {}) {
@@ -66,10 +66,10 @@ if (typeof window !== "undefined") window.addEventListener("popstate", () => {
 });
 
 export async function loadData() {
-  const [data, map, archive] = await Promise.all(
-    ["data/barometer.json", "data/map.json", "data/archive.json"].map((u) => fetch(BASE + u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))
+  const [data, map] = await Promise.all(
+    ["data/barometer.json", "data/map.json"].map((u) => fetch(BASE + u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))
   );
-  D.data = data; D.map = map; D.archive = archive;
+  D.data = data; D.map = map;
   data.periods.sort((a, b) => a.id.localeCompare(b.id));
   data.byId = Object.fromEntries(data.periods.map((p) => [p.id, p]));
   data.cases.forEach((c, i) => { c._i = i; });

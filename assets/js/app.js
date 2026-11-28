@@ -26,7 +26,7 @@ function applyI18n() {
 }
 function openTool(k) {
   if (k === "briefing") import("./briefing.js").then((m) => m.openBriefing());
-  if (k === "timemachine") document.getElementById("archive").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+  if (k === "timemachine") location.href = pageURL("archive/", state.lang !== "uk" ? { lang: state.lang } : {});
   if (k === "cite") openCite(current());
 }
 function closeMenu(focus) { $("#tools-menu").hidden = true; $("#tools-btn").setAttribute("aria-expanded", "false"); if (focus) $("#tools-btn").focus(); }

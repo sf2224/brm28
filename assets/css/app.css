@@ -146,9 +146,14 @@ button.scard.static .gi { visibility: hidden; }
 .cal-note { margin-top: 12px; font-size: 13px; color: var(--color-ink-3); }
 
 /* ---------- секції-плашки ---------- */
-.sec { margin-top: 16px; background: #fff; border-radius: 44px; padding: clamp(28px, 4vw, 56px); }
+/* Розділи — один суцільний білий аркуш із відкритими редакційними блоками; між розділами тонка лінія й 80–112 px повітря */
+.sec { --sec-px: clamp(20px, 5vw, 72px); --sec-py: clamp(40px, 5vw, 56px); margin-top: 0; background: #fff; border-radius: 0; padding: var(--sec-py) var(--sec-px); }
+.sec + .sec { background: linear-gradient(var(--color-line), var(--color-line)) top center / calc(100% - 2 * var(--sec-px)) 1px no-repeat, #fff; }
+#summary { margin-top: 24px; border-radius: 44px 44px 0 0; padding-top: clamp(48px, 6vw, 72px); }
+#cases { border-radius: 0 0 44px 44px; padding-bottom: clamp(48px, 6vw, 72px); }
+#archive { margin-top: 24px; border-radius: 44px; background: var(--navy); }
 .sec.flat { background: transparent; padding-inline: 0; }
-.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 40px; margin-bottom: 36px; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 40px; margin-bottom: 40px; }
 .sec-head > div:first-child { flex: 1 1 520px; min-width: 0; }
 .sec-head .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
 .h2 { font-family: var(--font-display); font-size: clamp(34px, 4.2vw, 60px); line-height: 1.02; letter-spacing: -.01em; max-width: 18ch; }
@@ -417,9 +422,9 @@ button.mo:hover, a.mo:hover { background: var(--paper); }
 .ycard .side p { font-size: 14px; color: rgba(255,255,255,.8); }
 
 /* ---------- підвал ---------- */
-.site-footer { margin: 16px auto 16px; max-width: 1392px; border-radius: 44px; background: linear-gradient(150deg, var(--blue-700), #061a33); color: rgba(255,255,255,.86); padding: 56px 48px 32px; }
-@media (min-width: 1424px) { .site-footer { width: calc(100% - 32px); } }
-@media (max-width: 1423px) { .site-footer { margin-inline: 16px; } }
+.site-footer { margin: 24px auto 16px; max-width: 1472px; border-radius: 44px; background: linear-gradient(150deg, var(--blue-700), #061a33); color: rgba(255,255,255,.86); padding: 56px 48px 32px; }
+@media (min-width: 1504px) { .site-footer { width: calc(100% - 32px); } }
+@media (max-width: 1503px) { .site-footer { margin-inline: 16px; } }
 .site-footer a { color: #fff; }
 .ft-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 32px; }
 .ft-brand svg { height: 48px; width: auto; }
@@ -546,7 +551,8 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
   .scard { min-height: 0; }
   .period { flex-wrap: wrap; }
   .paux > * { height: 44px; }
-  .sec { border-radius: 32px; padding: 24px 18px; }
+  .sec { --sec-px: 18px; --sec-py: 40px; }
+  #summary, #cases { border-radius: 0; } #summary { border-radius: 32px 32px 0 0; } #cases { border-radius: 0 0 32px 32px; } #archive { border-radius: 32px; }
   .h2 { font-size: 34px; }
   .bento { grid-template-columns: 1fr; }
   .b.w3:first-child { grid-column: span 1; }

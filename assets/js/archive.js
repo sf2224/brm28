@@ -1,4 +1,4 @@
-// Машина часу: стрічка років 1996–2026 і картка обраного року з чесним станом повноти даних.
+// Машина часу: стрічка років 1998–2026 і картка обраного року з чесним станом повноти даних.
 import { $, $$, esc, I, D, setState, period, periods, currentYear, latestFull, ICON, REDUCED } from "./core.js";
 
 let sel = null;
@@ -23,7 +23,7 @@ export function renderArchive() {
     return `<button type="button" class="yr ${s} ${tt ? "has" : ""} ${y % 10 === 0 || y === A.from ? "dec" : ""}" data-y="${y}" ${y % 10 === 0 || y === A.from ? `data-dec="${Math.floor(y / 10) * 10}${uk ? "-ті" : "s"}"` : ""} aria-pressed="${y === sel}" aria-label="${y}: ${esc(t.status[s])}${tt ? `, ${tt.total}` : ""}"><span class="t">${tt ? tt.total : ""}</span><span class="bar" style="height:${hgt.toFixed(0)}px"></span><span class="y">${y}</span></button>`;
   }).join("");
   const decs = [...new Set(years.map((y) => Math.floor(y / 10) * 10))];
-  $("#archive").innerHTML = `<div class="sec-head"><div><div class="tags"><span class="tag">${esc(t.tag)}</span></div><h2 class="h2" id="archive-title">${uk ? `Тридцять років <span class="hl">моніторингу</span>` : `Thirty years of <span class="hl">monitoring</span>`}</h2><p class="lead">${esc(t.lead)}</p></div></div>
+  $("#archive").innerHTML = `<div class="sec-head"><div><div class="tags"><span class="tag">${esc(t.tag)}</span></div><h2 class="h2" id="archive-title">${uk ? `Моніторинг <span class="hl">з 1998 року</span>` : `Monitoring <span class="hl">since 1998</span>`}</h2><p class="lead">${esc(t.lead)}</p></div></div>
     <div class="tape" id="tape"><div class="tape-scroll" id="tape-scroll"><div class="tape-in" role="group" aria-label="${uk ? "Роки моніторингу" : "Monitoring years"}">${bars}</div></div>
       <div class="tape-ctl"><div class="decs">${decs.map((d) => `<button type="button" class="d" data-dec="${d}">${d}${uk ? "-ті" : "s"}</button>`).join("")}</div>
       <div class="arrows"><button type="button" data-step="-1" aria-label="${uk ? "Попередній рік" : "Previous year"}">${ICON.chevL}</button><button type="button" data-step="1" aria-label="${uk ? "Наступний рік" : "Next year"}">${ICON.chevR}</button></div></div></div>

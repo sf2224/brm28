@@ -31,7 +31,7 @@ function applyI18n() {
     + item("compare", ICON.compare, tl.compare, uk ? "Два місяці поруч" : "Two months side by side")
     + item("studio", ICON.image, tl.studio, uk ? "Картинки для соцмереж" : "Images for social media")
     + item("research", ICON.down, tl.research, uk ? "Таблиця, CSV, JSON" : "Table, CSV, JSON")
-    + item("timemachine", ICON.clock, uk ? "Машина часу" : "Time machine", uk ? "Архів з 1996 року" : "Archive since 1996")
+    + item("timemachine", ICON.clock, uk ? "Машина часу" : "Time machine", uk ? "Архів з 1998 року" : "Archive since 1998")
     + `<hr>` + item("cite", ICON.copy, tl.cite, uk ? "Готовий текст із джерелом" : "Ready-made text with source")
     + `<a role="menuitem" href="data/barometer.json" download="imi-barometer.json"><span class="ic">${ICON.down}</span><span>${esc(tl.data)}<small>${uk ? "Усі дані сайту" : "All site data"}</small></span></a>`;
   $$("#tools-menu [data-tool]").forEach((b) => b.addEventListener("click", () => { closeMenu(); openTool(b.dataset.tool); }));

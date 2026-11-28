@@ -29,8 +29,12 @@ export function readURL() {
   I = makeI18n(state.lang);
   return u;
 }
+let urlExtras = null;
+/** Окремі сторінки додають до адреси власні параметри (наприклад, a і b на сторінці порівняння) */
+export function setURLExtras(fn) { urlExtras = fn; }
 export function writeURL(extra = {}) {
   const u = new URLSearchParams();
+  if (urlExtras) for (const [k, v] of Object.entries(urlExtras())) if (v !== null && v !== undefined && v !== "") u.set(k, v);
   for (const [k, v] of Object.entries(state)) {
     if (!(k in DEFAULTS)) continue;
     if (k === "m" && v === latestFull().id) continue;

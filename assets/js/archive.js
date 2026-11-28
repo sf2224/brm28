@@ -1,5 +1,5 @@
 // Машина часу: стрічка років 1998–2026 і картка обраного року з чесним станом повноти даних.
-import { $, $$, esc, I, D, setState, period, periods, currentYear, latestFull, ICON, REDUCED } from "./core.js";
+import { $, $$, esc, I, D, state, setState, period, periods, currentYear, latestFull, ICON, REDUCED, pageURL } from "./core.js";
 
 let sel = null;
 const st = (y) => D.archive.years[y]?.status || "missing";
@@ -66,5 +66,5 @@ function card() {
     <aside class="side"><h4>${esc(t.infographic)}</h4>${thumbs ? `<div class="${infos.length > 1 ? "thumbs" : ""}">${thumbs}</div>` : `<p>${uk ? "Оригінальну інфографіку за цей рік ще не додано." : "No original infographic added for this year yet."}</p>`}
       <h4>${esc(t.original)}</h4>${info.reports.length ? info.reports.slice().reverse().slice(0, 6).map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${ICON.ext}${esc(r.type === "annual" ? (uk ? `Річний підсумок ${y}` : `Annual summary ${y}`) : period(r.period) ? I.periodLabel(period(r.period)) : r.period.replace("-", " · "))}</a>`).join("") : `<p>${esc(t.missingText)}</p>`}</aside>`;
   $$("#ycard [data-open]").forEach((b) => b.addEventListener("click", () => { setState({ m: b.dataset.open }); document.getElementById("barometer").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); }));
-  $$("#ycard [data-cmp]").forEach((b) => b.addEventListener("click", () => { const p = period(b.dataset.cmp); const same = period(`${currentYear()}-${String(p.month).padStart(2, "0")}`) || latestFull(); import("./compare.js").then((m) => m.openCompare(`${p.id}~${same.id}`)); }));
+  $$("#ycard [data-cmp]").forEach((b) => b.addEventListener("click", () => { const p = period(b.dataset.cmp); const same = period(`${currentYear()}-${String(p.month).padStart(2, "0")}`) || latestFull(); location.href = pageURL("compare/", { a: p.id, b: same.id, ...(state.lang !== "uk" ? { lang: state.lang } : {}) }); }));
 }

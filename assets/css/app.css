@@ -207,7 +207,7 @@ button.b:hover { transform: translateY(-3px); }
 .paper::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(13,19,34,.09), transparent 5%, transparent 95%, rgba(13,19,34,.09)); }
 .paper svg { width: 100%; height: auto; display: block; }
 .bg-month { font: 600 13px var(--font-body); letter-spacing: .1em; fill: #5d6b92; }
-.bg-val { font: 500 13px var(--font-body); fill: #5d6b92; }
+.bg-val { font: 400 13px var(--font-body); fill: #5d6b92; }
 .bg-note { font: 600 14px var(--font-body); fill: var(--color-ink-2); }
 .bg-lab { font: 700 20px var(--font-display); fill: #fff; }
 .bg-n { font: 700 18px var(--font-display); fill: var(--color-ink); }

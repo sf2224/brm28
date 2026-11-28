@@ -51,4 +51,4 @@ python3 -m http.server 8000
 
 ## Шрифти
 
-KyivType Sans і Overpass, умови в `assets/fonts/LICENSES.md`.
+KyivType Sans і Overpass зберігаються локально, умови й обмеження в `assets/fonts/README.md`.

@@ -99,7 +99,7 @@ function compose() {
 async function b64(url) { const a = new Uint8Array(await (await fetch(url)).arrayBuffer()); let s = ""; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
 async function fonts() {
   if (fontCSS) return fontCSS;
-  const f = "assets/fonts/", [kt, c4, l4, c6, l6] = await Promise.all(["KyivTypeSans-Bold.ttf", "overpass-imi-cyrillic-400.woff2", "overpass-imi-latin-400.woff2", "overpass-imi-cyrillic-600.woff2", "overpass-imi-latin-600.woff2"].map((x) => b64(f + x)));
+  const f = "assets/fonts/", [kt, c4, l4, c6, l6] = await Promise.all(["kyivtype-sans/KyivTypeSans-Bold.ttf", "overpass/overpass-imi-cyrillic-400.woff2", "overpass/overpass-imi-latin-400.woff2", "overpass/overpass-imi-cyrillic-600.woff2", "overpass/overpass-imi-latin-600.woff2"].map((x) => b64(f + x)));
   fontCSS = `@font-face{font-family:'KyivType Sans';font-weight:700;src:url(data:font/ttf;base64,${kt})}@font-face{font-family:'Overpass';font-weight:400;src:url(data:font/woff2;base64,${c4});unicode-range:U+0400-045F,U+0490-0491,U+2116}@font-face{font-family:'Overpass';font-weight:400;src:url(data:font/woff2;base64,${l4});unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:'Overpass';font-weight:600;src:url(data:font/woff2;base64,${c6});unicode-range:U+0400-045F,U+0490-0491,U+2116}@font-face{font-family:'Overpass';font-weight:600;src:url(data:font/woff2;base64,${l6});unicode-range:U+0000-00FF,U+2000-206F}`;
   return fontCSS;
 }

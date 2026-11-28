@@ -39,6 +39,8 @@ git push origin barometer-v2.0-stable barometer-v2.1
 | `9108012` | refactor: improve research interface |
 | `0e651dc` | fix: explore page fits 320 px screens |
 | `fe23e02` | docs: changelog and rollback guide for 2.1 |
+| `fe8907e` | docs: rollback guide with SHAs and tag commands |
+| `83cfdaf` | perf: smooth scrolling (2.1.1) |
 
 ## Повний відкат до 2.0
 

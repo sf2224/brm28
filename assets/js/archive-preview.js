@@ -1,4 +1,4 @@
-// Превʼю «Машини часу» на головній: мала мозаїка 29 років у кольорах епох ІМІ і посилання на окрему сторінку.
+// Превʼю «Барометра крізь роки» на головній: мала мозаїка 29 років у кольорах епох ІМІ і посилання на окрему сторінку.
 // Покажчик архіву (data/history/index.json) завантажується лише тоді, коли розділ наближається до екрана.
 import { $, $$, esc, I, state, pageURL, BASE } from "./core.js";
 import { ERAS, eraOf } from "./eras.js";
@@ -21,10 +21,10 @@ export function renderArchive() {
   };
   $("#archive").innerHTML = `<div class="am">
     <div class="am-text"><div class="tags"><span class="tag">${esc(I.t.archive.tag)}</span></div>
-      <h2 class="h2" id="archive-title">${uk ? `Машина часу: <span class="hl">${years.length} ${I.pl(years.length, ["рік", "роки", "років"])}</span> моніторингу` : `Time machine: <span class="hl">${years.length} years</span> of monitoring`}</h2>
-      <p class="lead">${esc(uk ? "Усі роки «Барометра» на одному екрані. Оберіть рік, щоб побачити головне число, місяці й оригінальні звіти ІМІ, або порівняйте місяць тоді й зараз." : "Every year of the Barometer on one screen. Pick a year to see its key figure, months and IMI's original reports, or compare a month then and now.")}</p>
+      <h2 class="h2" id="archive-title">${uk ? `<span class="hl">${years.length} ${I.pl(years.length, ["рік", "роки", "років"])}</span> моніторингу на одному екрані` : `<span class="hl">${years.length} years</span> of monitoring on one screen`}</h2>
+      <p class="lead">${esc(uk ? "Оберіть рік, щоб побачити головне число, місяці й оригінальні звіти ІМІ, або порівняйте той самий місяць тоді й зараз." : "Pick a year to see its key figure, months and IMI's original reports, or compare the same month then and now.")}</p>
       <ul class="am-key">${ERAS.map((e) => `<li style="--bg:${e.bg}">${e.from}–${Math.min(e.to, last)}</li>`).join("")}</ul>
-      <p class="am-go"><a class="btn-ink" href="${esc(pageURL("archive/", lang))}">${esc(uk ? "Відкрити машину часу" : "Open the time machine")}</a></p></div>
+      <p class="am-go"><a class="btn-ink" href="${esc(pageURL("archive/", lang))}">${esc(uk ? "Переглянути всі роки" : "See all years")}</a></p></div>
     <nav class="am-grid" aria-label="${esc(uk ? "Роки моніторингу" : "Years of monitoring")}">${years.map(tile).join("")}</nav></div>`;
   if (!index) lazyLoad();
 }

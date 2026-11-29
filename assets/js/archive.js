@@ -1,4 +1,4 @@
-// «Машина часу»: 29 років моніторингу на одному екрані.
+// «Барометр крізь роки»: 29 років моніторингу на одному екрані.
 // Огляд: мозаїка років, панель обраного року, «Тоді й зараз», епохи.
 // Рік: archive/?year=2019 (вкладки: огляд, місяці, документи, хроніка), archive/?year=2019&tab=months&month=6, також &lang=en.
 // Спершу завантажується лише покажчик (data/history/index.json); дані року — коли рік відкрито, з кешем.
@@ -8,7 +8,7 @@ import { ERAS, eraOf } from "./eras.js";
 
 const S = {
   uk: {
-    title: "Машина часу", lead: (n) => `${n} ${pl(n, ["рік", "роки", "років"])} моніторингу свободи слова на одному екрані. Оберіть рік, щоб побачити головне число, місяці й оригінальні звіти ІМІ.`,
+    title: "Барометр крізь роки", lead: (n) => `${n} ${pl(n, ["рік", "роки", "років"])} моніторингу свободи слова на одному екрані. Оберіть рік, щоб побачити головне число, місяці й оригінальні звіти ІМІ.`,
     pickHint: "Роки моніторингу", loading: "Завантаження архіву…", error: "Не вдалося завантажити архів. Оновіть сторінку.",
     annualOfficial: "річний підсумок ІМІ", annualLater: "річне число ІМІ з пізнішого звіту", monthlySum: (n) => `сума ${n} ${pl(n, ["місячного звіту", "місячних звітів", "місячних звітів"])}`,
     partialYear: (n) => `за ${n} ${pl(n, ["місяць", "місяці", "місяців"])}, рік триває`, noReports: "звітів в онлайн-архіві немає", noAnnual: "річного підсумку немає",
@@ -34,7 +34,7 @@ const S = {
     none1998: "Звітів за 1998 — липень 2003 року в онлайн-архіві ІМІ немає. Моніторинг тривав, але матеріали не оцифровано; відсутність звітів не означає відсутності порушень."
   },
   en: {
-    title: "Time machine", lead: (n) => `${n} years of press freedom monitoring on one screen. Pick a year to see the key figure, the months and IMI's original reports.`,
+    title: "The Barometer through the years", lead: (n) => `${n} years of press freedom monitoring on one screen. Pick a year to see the key figure, the months and IMI's original reports.`,
     pickHint: "Years of monitoring", loading: "Loading the archive…", error: "Could not load the archive. Please reload the page.",
     annualOfficial: "IMI annual total", annualLater: "IMI annual figure from a later report", monthlySum: (n) => `sum of ${n} monthly ${n === 1 ? "report" : "reports"}`,
     partialYear: (n) => `for ${n} ${n === 1 ? "month" : "months"}, year in progress`, noReports: "no reports in the online archive", noAnnual: "no annual total",
@@ -152,7 +152,7 @@ function renderSheet() {
     return `<span class="mb${has ? "" : " na"}${m.lt ? " lt" : ""}${m.s === "before" || m.s === "not_published_yet" ? " off" : ""}"><i style="--h:${has ? Math.max(0.06, m.v / max).toFixed(3) : 0}"></i><small>${MS()[i]}</small></span>`;
   }).join("");
   const alt = x.months.map((m, i) => `${MN()[i]}: ${m.v != null ? m.v : t.st[m.s] || "—"}`).join("; ");
-  el.innerHTML = `<div class="sh-cap"><p class="sh-era">${esc(eraLabel(e))}</p><p class="sh-y">${x.y}</p></div>
+  el.innerHTML = `<div class="sh-cap"><p class="sh-y">${x.y}</p><p class="sh-era">${esc(eraLabel(e))}</p></div>
     <div class="sh-key">${h.v != null ? `<p class="sh-n">${I.n(h.v)}</p><p class="sh-cap-t">${esc(vio(h.v))}, ${esc(h.cap)}</p>` : `<p class="sh-none">${esc(x.kind === "none" ? t.none1998 : t.noAnnual)}</p>`}
       ${sd ? `<p class="sh-sides"><span class="r">${esc(t.ru)} <b>${I.n(sd.ru)}</b></span><span class="u">${esc(t.ua)} <b>${I.n(sd.ua)}</b></span></p>${sd.monthly ? `<p class="sh-fine">${esc(t.byMonths)}</p>` : ""}` : ""}</div>
     ${x.kind !== "none" ? `<div class="sh-chart"><div class="sh-months" role="img" aria-label="${esc(alt)}">${bars}</div><p class="sh-rep">${esc(t.reportsN(x.reports))}</p></div>` : `<div class="sh-chart empty"></div>`}
@@ -243,15 +243,17 @@ async function renderYear() {
   const t = tx(), x = yInfo(H.year), e = eraOf(H.year), ys = YEARS().filter((z) => yInfo(z).kind !== "none");
   const i = ys.indexOf(H.year), prev = ys[i - 1], next = ys[i + 1], h = headline(x), sd = sides(x);
   document.title = `${H.year} — ${t.title} — ${I.t.project}`;
+  const capTxt = h.cap.charAt(0).toUpperCase() + h.cap.slice(1);
   $("#main").innerHTML = `<section class="yv-head ${e.id}" style="--bg:${e.bg};--ink:${e.ink}" aria-labelledby="yv-h">
-      <div class="yv-nav"><button type="button" class="yv-all" id="yv-all" aria-label="${esc(t.all)}">${ICON.chevL}<span aria-hidden="true">${esc(t.all)}</span></button>
-        <div class="yv-step">${prev ? `<button type="button" class="yv-p" data-go="${prev}" aria-label="${esc(t.prev)}: ${prev}">${ICON.chevL}<span>${prev}</span></button>` : ""}
+      <button type="button" class="yv-all" id="yv-all" aria-label="${esc(t.all)}">${ICON.chevL}<span aria-hidden="true">${esc(t.all)}</span></button>
+      <div class="yv-step">${prev ? `<button type="button" class="yv-p" data-go="${prev}" aria-label="${esc(t.prev)}: ${prev}">${ICON.chevL}<span>${prev}</span></button>` : ""}
         <span class="select dark"><select id="yv-pick" aria-label="${esc(t.year)}">${ys.map((z) => `<option value="${z}"${z === H.year ? " selected" : ""}>${z}</option>`).join("")}</select>${ICON.chevD}</span>
-        ${next ? `<button type="button" class="yv-p" data-go="${next}" aria-label="${esc(t.next)}: ${next}"><span>${next}</span>${ICON.chevR}</button>` : ""}</div></div>
-      <div class="yv-main"><h1 class="yv-y" id="yv-h">${H.year}</h1>
-        <div class="yv-k"><p class="yv-era">${esc(eraLabel(e))}</p>${h.v != null ? `<p class="yv-n">${I.n(h.v)}</p><p class="yv-cap">${esc(vio(h.v))}, ${esc(h.cap)}</p>` : `<p class="yv-cap big">${esc(h.cap)}</p>`}
-          ${sd ? `<p class="yv-sides"><span class="r">${esc(t.ru)} <b>${I.n(sd.ru)}</b></span><span class="u">${esc(t.ua)} <b>${I.n(sd.ua)}</b></span></p>` : ""}</div>
-        </div>
+        ${next ? `<button type="button" class="yv-p" data-go="${next}" aria-label="${esc(t.next)}: ${next}"><span>${next}</span>${ICON.chevR}</button>` : ""}</div>
+      <div class="yv-title"><h1 class="yv-y" id="yv-h">${H.year}</h1><p class="yv-era">${esc(eraLabel(e))}</p></div>
+      <div class="yv-k">${h.v != null
+        ? `<p class="yv-kk">${esc(capTxt)}</p><p class="yv-n">${I.n(h.v)}<span>${esc(vio(h.v))}</span></p>`
+        : `<p class="yv-kk">${esc(capTxt)}</p><p class="yv-n">${x.reports}<span>${esc(uk() ? pl(x.reports, ["звіт в архіві", "звіти в архіві", "звітів в архіві"]) : x.reports === 1 ? "report in the archive" : "reports in the archive")}</span></p><p class="yv-kn">${esc(x.y < 2017 ? t.caveat.early : t.noAnnual)}</p>`}
+        ${sd ? `<p class="yv-sides"><span class="r">${esc(t.ru)} <b>${I.n(sd.ru)}</b></span><span class="u">${esc(t.ua)} <b>${I.n(sd.ua)}</b></span></p>` : ""}</div>
       <div class="yv-tabs" role="tablist" aria-label="${H.year}">${Object.entries(t.tabs).map(([k, v]) => `<button type="button" role="tab" id="tab-${k}" aria-controls="yv-panel" aria-selected="${H.tab === k}" tabindex="${H.tab === k ? 0 : -1}" data-tab="${k}">${esc(v)}</button>`).join("")}</div>
     </section>
     <section class="yv-panel" id="yv-panel" role="tabpanel" aria-labelledby="tab-${H.tab}" tabindex="0"><p class="tm-loading">${esc(t.loading)}</p></section>`;
@@ -271,8 +273,8 @@ async function renderYear() {
   if (want !== H.year) return;
   renderPanel(Y);
 }
-function setTab(k) {
-  H.tab = k; if (k !== "months") H.month = null;
+function setTab(k, keepMonth) {
+  H.tab = k; if (k !== "months" || !keepMonth) H.month = null;
   $$("[data-tab]").forEach((b) => { const on = b.dataset.tab === k; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
   $("#yv-panel").setAttribute("aria-labelledby", `tab-${k}`);
   writeURL(true);
@@ -299,7 +301,13 @@ function overviewHTML(Y) {
       <dl class="ov-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
       ${era ? `<div class="ov-era"><p class="tm-kicker">${esc(t.eras)}</p><h3>${esc(uk() ? era.uk : era.en)}</h3><p>${esc(uk() ? era.text_uk : era.text_en)}</p>${era.src ? `<a href="${esc(era.src)}" target="_blank" rel="noopener">${esc(t.source)}${ICON.ext}</a>` : ""}</div>` : ""}</div>
     ${notes.length ? `<p class="tm-note">${notes.map(esc).join(" ")}</p>` : ""}
-    ${chartHTML(Y)}${catsGeoHTML(Y)}`;
+    ${chartHTML(Y) || monthsTeaser(Y)}${catsGeoHTML(Y)}`;
+}
+/** Для років без загальної кількості: стан звіту за кожен місяць замість порожнього графіка */
+function monthsTeaser(Y) {
+  const t = tx();
+  return `<div class="ov-blk"><h3>${esc(t.dyn)}</h3><p class="tm-note">${esc(uk() ? "Загальної кількості за місяць у звітах цього року немає. Оберіть місяць, щоб відкрити звіт і числа за розділами." : "Reports of this year give no monthly total. Pick a month to open its report and section counts.")}</p>
+    <div class="mo-grid ov-mo">${Y.months.map((e) => `<button type="button" class="mo ${e.url ? "doc" : "no"}" data-goto-m="${e.m}"${e.url ? "" : " disabled"}><span class="mn">${esc(MN()[e.m - 1])}</span><span class="ms">${esc(t.st[e.status] || "")}</span></button>`).join("")}</div></div>`;
 }
 function chartHTML(Y) {
   const t = tx(), W = 1200, Hh = 280, top = 34, bot = 44, ch = Hh - top - bot;
@@ -319,7 +327,7 @@ function chartHTML(Y) {
     const h = sy(x.v);
     if (Y.year >= 2022 && x.ru != null && x.ua != null && x.ru + x.ua === x.v) {
       const hr = sy(x.ru), hu = sy(x.ua);
-      g += hu > 0 ? `<path d="${topRound(x0, base - h, bw, hu, 12)}" fill="#F8C828"/><rect x="${x0}" y="${base - hr}" width="${bw}" height="${hr}" fill="#E74F38"/>` : `<path d="${topRound(x0, base - hr, bw, hr, 12)}" fill="#E74F38"/>`;
+      g += hu > 0 ? `<path d="${topRound(x0, base - h, bw, hu, 12)}" fill="#F8C828"/><rect x="${x0}" y="${base - hr}" width="${bw}" height="${hr}" fill="#A81D30"/>` : `<path d="${topRound(x0, base - hr, bw, hr, 12)}" fill="#A81D30"/>`;
     } else g += `<path d="${topRound(x0, base - h, bw, h, 12)}" fill="${x.later ? "#C3CCFF" : "#405BFF"}"/>`;
     return g + `<text class="vl" x="${cx}" y="${base - h - 10}" text-anchor="middle">${x.v}</text>`;
   }).join("");
@@ -430,6 +438,7 @@ function bindPanel(Y) {
     $("#mo-detail").innerHTML = monthDetail(Y); bindFigures($("#mo-detail")); writeURL(false);
     if (H.month && innerWidth < 900) $("#mo-detail").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
   }));
+  $$("[data-goto-m]", p).forEach((b) => b.addEventListener("click", () => { H.month = +b.dataset.gotoM; setTab("months", true); }));
   bindFigures(p);
 }
 

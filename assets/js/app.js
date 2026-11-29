@@ -1,6 +1,6 @@
 // Точка входу: шапка з офіційним логотипом ІМІ, підвал, оркестрація секцій, прямі посилання.
 import { $, $$, h, esc, I, D, state, readURL, setState, onChange, loadData, current, latestFull, period, ICON, tween, REDUCED, pageURL } from "./core.js";
-import { renderHero, initHeroKeys } from "./hero.js";
+import { renderHero, initHeroKeys, alignHero, placeBg } from "./hero.js";
 import { renderSummary } from "./summary.js";
 import { renderDynamics, runPen } from "./barograph.js";
 import { renderStructure } from "./structure.js";
@@ -90,6 +90,9 @@ async function boot() {
   initShell(); initHeader();
   renderAll();
   initHeroKeys();
+  // вирівнювання числа залежить від метрик шрифту: повторюємо, коли шрифти завантажились і коли змінилась ширина
+  document.fonts?.ready.then(alignHero);
+  let rz = 0; addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { alignHero(); placeBg(); }); }, { passive: true });
   if (u.has("briefing")) import("./briefing.js").then((m) => m.openBriefing(+u.get("briefing") || 1));
   if (location.hash && !u.get("case")) document.querySelector(location.hash)?.scrollIntoView();
 }

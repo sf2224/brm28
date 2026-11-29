@@ -7,7 +7,8 @@ import { mapSVG, regionData, mapLegend } from "./map.js";
 
 const S = {
   uk: {
-    title: "Порівняння періодів", lead: "Два періоди моніторингу поруч: підсумки, відповідальні сторони, категорії й регіони. Числа взято зі звітів ІМІ без змін.",
+    title: "Порівняння періодів", lead: "Два періоди моніторингу поруч: підсумки, відповідальні сторони, категорії й регіони. Місячні й річні числа — зі звітів ІМІ. Суми за кілька місяців ми обчислюємо з опублікованих чисел; місяці, де загальну кількість теж обчислено, позначено під порівнянням.",
+    tableShow: "Показати таблицю з усіма числами",
     a: "Період A", b: "Період B", swap: "Поміняти періоди місцями", copy: "Скопіювати посилання", copied: "Посилання скопійовано",
     presets: "Швидкий вибір", prevMonth: "Попередній місяць", lastYear: "Той самий місяць торік", ytd: "З початку року проти торішнього", yoy: "Рік до року",
     months: "Місяці", years: "Роки", ranges: "Однакові діапазони місяців",
@@ -28,7 +29,8 @@ const S = {
     annual: (y, ann, sum) => `Річний підсумок ІМІ за ${y} рік — ${ann}, а сума щомісячних звітів — ${sum}. Тут показано суму місячних звітів, бо лише її можна розкласти за сторонами.`
   },
   en: {
-    title: "Compare periods", lead: "Two monitoring periods side by side: totals, responsible sides, categories and regions. Figures are taken from IMI reports as published.",
+    title: "Compare periods", lead: "Two monitoring periods side by side: totals, responsible sides, categories and regions. Monthly and annual figures come from IMI reports. Totals over several months are our sums of published figures; months where the total itself is calculated are flagged below the comparison.",
+    tableShow: "Show the table with all figures",
     a: "Period A", b: "Period B", swap: "Swap periods", copy: "Copy link", copied: "Link copied",
     presets: "Quick pick", prevMonth: "Previous month", lastYear: "Same month a year earlier", ytd: "Year to date vs last year", yoy: "Year on year",
     months: "Months", years: "Years", ranges: "Matching month ranges",
@@ -102,11 +104,11 @@ function options(sel) {
 function headline(a, b) {
   const t = tx(), d = b.total - a.total, pc = pct1(a.total, b.total);
   const word = I.pl(Math.abs(d), t.cases);
-  return `<section class="cmp-head" aria-label="${esc(t.change)}">
+  // зміна стоїть між двома числами, нейтральним кольором: менше зафіксованих випадків не означає «краще»
+  return `<section class="cmp-head open" aria-label="${esc(t.change)}">
     <div class="cmp-p"><p class="cmp-l">${esc(a.label)}</p><p class="cmp-n num">${I.n(a.total)}</p><p class="cmp-s">${esc(I.viol(a.total))}</p></div>
-    <div class="cmp-arrow" aria-hidden="true">→</div>
+    <div class="cmp-d"><p class="cmp-l">${esc(t.change)}</p><p class="cmp-dn num">${d === 0 ? "0" : sign(d) + I.n(Math.abs(d))}</p><p class="cmp-ds">${d === 0 ? esc(t.same) : esc(word)}${pc === null ? `<br><span class="note">${esc(t.noPct)}</span>` : `<b class="cmp-pc">${pc === 0 ? "0" : sign(pc) + fmt1(pc)}%</b>`}</p><span class="cmp-ln" aria-hidden="true"></span></div>
     <div class="cmp-p"><p class="cmp-l">${esc(b.label)}</p><p class="cmp-n num">${I.n(b.total)}</p><p class="cmp-s">${esc(I.viol(b.total))}</p></div>
-    <div class="cmp-d"><p class="cmp-l">${esc(t.change)}</p><p class="cmp-dn num">${d === 0 ? "0" : sign(d) + I.n(Math.abs(d))}</p><p class="cmp-ds">${d === 0 ? esc(t.same) : esc(word)}${pc === null ? `<br><span class="note">${esc(t.noPct)}</span>` : ` <b class="cmp-pc">${pc === 0 ? "0" : sign(pc) + fmt1(pc)}%</b>`}</p></div>
   </section>`;
 }
 
@@ -195,13 +197,13 @@ function render() {
     ${headline(a, b)}
     ${warns.length ? `<div class="cmp-warns">${warns.map((w) => `<p>${esc(w)}</p>`).join("")}</div>` : ""}
     <p class="cmp-interp">${esc(t.interpret)}</p>
-    <div class="cmp-two">
-      <section class="blk" aria-labelledby="h-slope"><h2 class="h3" id="h-slope">${esc(t.slope)}</h2><p class="note">${esc(t.slopeLead)}</p>${a.preSplit || b.preSplit ? "" : slope(a, b)}</section>
-      <section class="blk" aria-labelledby="h-str"><h2 class="h3" id="h-str">${esc(t.structure)}</h2><p class="note">${esc(t.structureLead)}</p>${a.preSplit || b.preSplit ? "" : structure(a, b)}</section>
-    </div>
+    ${a.preSplit || b.preSplit ? "" : `<div class="cmp-two">
+      <section class="blk" aria-labelledby="h-slope"><h2 class="h3" id="h-slope">${esc(t.slope)}</h2><p class="note">${esc(t.slopeLead)}</p>${slope(a, b)}</section>
+      <section class="blk" aria-labelledby="h-str"><h2 class="h3" id="h-str">${esc(t.structure)}</h2><p class="note">${esc(t.structureLead)}</p>${structure(a, b)}</section>
+    </div>`}
     ${detail ? `<section class="blk" aria-labelledby="h-cats"><h2 class="h3" id="h-cats">${esc(t.cats)}</h2><p class="note">${esc(t.catsLead)}</p><p class="db-key"><span><i class="db-a"></i>${esc(a.label)}</span><span><i class="db-b"></i>${esc(b.label)}</span></p>${dumbbells(a, b)}</section>
     <section class="blk" aria-labelledby="h-maps"><h2 class="h3" id="h-maps">${esc(t.maps)}</h2><p class="note">${esc(t.mapsLead)}</p>${maps(a, b)}</section>` : ""}
-    <section class="blk" aria-labelledby="h-tab"><h2 class="h3" id="h-tab">${esc(t.table)}</h2>${table(a, b, detail)}<p class="note" style="margin-top:16px">${esc(t.method)}</p></section>`;
+    <section class="blk" aria-labelledby="h-tab"><h2 class="h3" id="h-tab">${esc(t.table)}</h2><details class="cmp-tbl"><summary>${esc(t.tableShow)}${ICON.chevD}</summary>${table(a, b, detail)}</details><p class="note" style="margin-top:16px">${esc(t.method)}</p></section>`;
   bind(a, b);
 }
 
@@ -213,8 +215,17 @@ function table(a, b) {
     ${keys.map((k) => row(`${catName(k)} (${sideName(D.data.categories[k].side)})`, a.counts[k] || 0, b.counts[k] || 0)).join("")}</tbody></table></div>`;
 }
 
-function setAB(a, b) { A = a; B = b; writeNow(); render(); }
-function writeNow() { const u = new URLSearchParams(); u.set("a", A); u.set("b", B); if (state.lang !== "uk") u.set("lang", state.lang); history.replaceState(null, "", location.pathname + "?" + u.toString()); }
+function setAB(a, b) { A = a; B = b; writeNow(true); render(); }
+// вибір нової пари періодів — окремий крок історії: «Назад» повертає попереднє порівняння
+function writeNow(push) {
+  const u = new URLSearchParams(); u.set("a", A); u.set("b", B); if (state.lang !== "uk") u.set("lang", state.lang);
+  const url = location.pathname + "?" + u.toString();
+  if (push && url !== location.pathname + location.search) history.pushState(null, "", url); else history.replaceState(null, "", url);
+}
+addEventListener("popstate", () => {
+  const u = new URLSearchParams(location.search);
+  if (resolve(u.get("a")) && resolve(u.get("b")) && (u.get("a") !== A || u.get("b") !== B)) { A = u.get("a"); B = u.get("b"); render(); }
+});
 
 function bind(a, b) {
   const t = tx();

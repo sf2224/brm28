@@ -220,3 +220,28 @@
 .ex-chip i { width: 8px; height: 8px; border-radius: 2px; }
 .ex-chip i.ru { background: var(--color-ru); } .ex-chip i.ua { background: var(--color-ua); }
 @media (min-width: 961px) { .ex-cr { order: 3; } }
+
+/* ---------- 3.0: порівняння ---------- */
+/* відкрита композиція: A — зміна — B; зміна без кольорової оцінки */
+.cmp-head.open { grid-template-columns: auto minmax(180px, 320px) auto; justify-content: start; align-items: end; gap: 24px clamp(24px, 4vw, 56px); }
+.cmp-head.open .cmp-d { position: relative; align-self: end; padding: 0 0 18px; border-radius: 0; background: none; text-align: center; color: var(--color-ink); }
+.cmp-head.open .cmp-d .cmp-l { color: var(--color-ink-2); }
+.cmp-head.open .cmp-dn { font-size: clamp(48px, 5vw, 72px); margin-top: 8px; }
+.cmp-head.open .cmp-ds { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 8px; font-size: 15px; color: var(--color-ink-2); }
+.cmp-head.open .cmp-pc { font-family: var(--font-display); font-size: 24px; color: var(--color-ink); }
+.cmp-head.open .cmp-ln { display: block; height: 2px; margin: 16px auto 0; width: 100%; background: linear-gradient(90deg, var(--gray-300), var(--color-ink)); border-radius: 2px; position: relative; }
+.cmp-head.open .cmp-ln::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 8px solid var(--color-ink); border-right: 0; }
+@media (max-width: 760px) {
+  .cmp-head.open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cmp-head.open .cmp-d { grid-column: 1 / -1; grid-row: 2; text-align: left; padding: 16px 0 0; border-top: 1px solid var(--color-line); }
+  .cmp-head.open .cmp-ds { flex-direction: row; align-items: baseline; gap: 12px; }
+  .cmp-head.open .cmp-ln { display: none; }
+  .cmp-head.open .cmp-n { font-size: clamp(64px, 20vw, 96px); }
+}
+/* таблиця з усіма числами згорнута, але доступна з клавіатури й для читачів екрана */
+.cmp-tbl > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--paper); font-weight: 600; cursor: pointer; }
+.cmp-tbl > summary::-webkit-details-marker { display: none; }
+.cmp-tbl > summary svg { width: 16px; height: 16px; transition: transform var(--dur-1); }
+.cmp-tbl[open] > summary svg { transform: rotate(180deg); }
+.cmp-tbl[open] > summary { margin-bottom: 16px; }
+.cmp-tbl > summary:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }

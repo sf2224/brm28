@@ -54,17 +54,17 @@ img { display: block; max-width: 100%; }
 /* Плаваюча біла панель: sticky без обробників прокрутки, суцільний білий фон без розмиття й прозорості */
 .top { position: sticky; top: 0; z-index: 50; padding-top: 12px; pointer-events: none; }
 .top > .wrap { position: relative; pointer-events: auto; }
-/* коли вміст їде під шапкою, сама панель стає матовим склом: напівпрозоре біле тло + розмиття того, що під нею.
+/* коли вміст їде під шапкою, панель стає матовим білим склом: 80 % білого + сильне розмиття того, що під нею.
    Розмиття малює .hdr::before, а не .hdr: backdrop-filter на .hdr зробив би її контейнером для position:fixed меню на мобільних.
    ::before має той самий border-radius, тож краї скла круглі. Без підтримки, на слабких пристроях (html.lowfx)
-   і при «зменшити прозорість» лишається майже непрозоре біле тло. */
+   і при «зменшити прозорість» панель майже непрозора біла. */
 .hdr { transition: box-shadow var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out); }
-.top.stuck .hdr { background: rgba(255, 255, 255, .94); box-shadow: 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
+.top.stuck .hdr { background: rgba(255, 255, 255, .95); box-shadow: 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  html:not(.lowfx) .top.stuck .hdr { background: rgba(255, 255, 255, .66); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 0 0 1px rgba(34, 34, 34, .07), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .32); }
-  html:not(.lowfx) .top.stuck .hdr::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
-  html:not(.lowfx) .top.stuck .lang { background: rgba(239, 235, 229, .72); }
-  @media (min-width: 1121px) { html:not(.lowfx) .top.stuck .nav { background: rgba(239, 235, 229, .72); } }
+  html:not(.lowfx) .top.stuck .hdr { background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
+  html:not(.lowfx) .top.stuck .hdr::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+  html:not(.lowfx) .top.stuck .lang { background: rgba(239, 235, 229, .8); }
+  @media (min-width: 1121px) { html:not(.lowfx) .top.stuck .nav { background: rgba(239, 235, 229, .8); } }
 }
 @media (prefers-reduced-transparency: reduce) {
   html .top.stuck .hdr { background: rgba(255, 255, 255, .97); }
@@ -99,13 +99,7 @@ img { display: block; max-width: 100%; }
 .nav.js-ind a:hover { background: transparent; }
 .nav.js-ind a { transition: color .3s; }
 .nav-ind.off { opacity: 0; }
-/* смужка прогресу читання по нижньому краю шапки (прокрутка керує анімацією без JavaScript) */
 .hdr { position: relative; }
-.hdr::after { content: ""; position: absolute; left: 26px; right: 26px; bottom: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--imi-blue), var(--imi-violet)); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; pointer-events: none; }
-@supports (animation-timeline: scroll()) {
-  .hdr::after { animation: hdr-progress linear both; animation-timeline: scroll(root block); }
-  @keyframes hdr-progress { 0% { transform: scaleX(0); opacity: 0; } 1% { opacity: 1; } 100% { transform: scaleX(1); opacity: 1; } }
-}
 /* крапки логотипа: хвиля під час завантаження й при наведенні */
 .brand svg .lg-1 { transform-box: fill-box; transform-origin: 50% 50%; }
 .brand.wave svg .lg-1, .brand:hover svg .lg-1 { animation: dot-hop .7s cubic-bezier(.3, 1.4, .5, 1); }
@@ -617,12 +611,14 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
 @media (max-width: 1280px) {
   .nav a { padding: 10px 12px; font-size: 14px; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
-  .hero .dial { --D: min(780px, 66vw, 104svh); right: calc(var(--D) * -0.24); }
+  .hero { --D: min(780px, 66vw, 104svh); --dr: .24; }
 }
 @media (max-width: 1200px) and (min-width: 961px) {
   .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-  .hero .dial { --D: min(640px, 58vw, 100svh); right: calc(var(--D) * -0.3); }
-  .hero-l { padding-left: 40px; }
+  .hero { --D: min(640px, 58vw, 100svh); --dr: .3; --padl: 40px; }
+  /* «Порівняти» лише іконкою, щоб перемикач і кнопка вмістилися в один ряд; назву дає aria-label */
+  .paux .pbtn { width: 52px; padding: 0; justify-content: center; }
+  .paux .pbtn span { display: none; }
   .hero-num { font-size: clamp(120px, 15vw, 200px); }
 }
 @media (max-width: 1120px) {
@@ -644,7 +640,8 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
 }
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; height: auto; min-height: 0; }
-  .hero-l { padding: 28px 24px 0; grid-template-rows: auto 28px auto auto auto; }
+  .hero { --colw: min(100%, 580px); }
+  .hero-l { padding: 28px 24px 0; grid-template-rows: auto 40px auto 36px auto auto; }
   .hero-r { height: calc(min(620px, 92vw) * .6); }
   .hero .dial { --D: min(620px, 92vw); left: 50%; right: auto; transform: translateX(-50%); bottom: calc(var(--D) * -0.36); }
   .hero-shade { height: 18%; }
@@ -667,12 +664,11 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
   .hero { border-radius: 32px; }
   .hero-head { grid-template-columns: 1fr; gap: 12px; }
   .hero-num { font-size: 136px; }
-  .sides { grid-template-columns: 1fr; margin-top: 24px; }
+  .sides { grid-template-columns: 1fr; }
   .hero-note { min-height: 80px; }
   .hero-cap { min-height: 0; }
   .scard { min-height: 0; }
   .period { flex-wrap: wrap; }
-  .paux > * { height: 44px; }
   .sec { --sec-px: 18px; --sec-py: 40px; }
   #summary, #cases { border-radius: 0; } #summary { border-radius: 32px 32px 0 0; } #cases { border-radius: 0 0 32px 32px; } #archive.sec { border-radius: 32px; margin-top: 24px; }
   .h2 { font-size: 34px; }

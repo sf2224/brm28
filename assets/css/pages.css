@@ -109,10 +109,10 @@
 .ex-tbl table.t td { padding: 14px; }
 .ex-tbl tr.case-row { cursor: pointer; }
 .ex-tbl tr.case-row:hover td { background: var(--gray-25); }
-.ex-tbl tr.case-row[aria-expanded="true"] td { background: var(--blue-50); border-bottom-color: transparent; }
+.ex-tbl tr.case-row.open td { background: var(--blue-50); border-bottom-color: transparent; }
 .ex-tbl .exp-btn { display: inline-flex; align-items: center; gap: 6px; text-align: left; font-weight: 600; color: var(--color-ink); }
 .ex-tbl .exp-btn svg { width: 16px; height: 16px; flex: none; transition: transform var(--dur-1); }
-.ex-tbl [aria-expanded="true"] .exp-btn svg { transform: rotate(180deg); }
+.ex-tbl .exp-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .ex-tbl tr.detail td { background: var(--blue-50); padding: 4px 14px 22px; }
 .ex-det { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 24px; }
 .ex-det p { font-size: 16px; max-width: 72ch; }

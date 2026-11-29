@@ -1085,3 +1085,20 @@ button.b.mini:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .16); }
 /* число першого екрана невидиме, доки скрипт не порахує його розмір (hero.js, клас .ready); потім коротка поява */
 .hero-head:not(.ready) { opacity: 0; }
 .hero-head.ready { transition: opacity .18s var(--ease-out); }
+/* 3.1: кнопка «Порівняти» на найсвітлішій ділянці градієнта мала рівно 4,5 : 1 — легке затемнення тла дає запас */
+.paux > * { background: rgba(5, 24, 52, .14); }
+.paux > *:hover { background: rgba(5, 24, 52, .26); }
+
+/* ======================================================================
+   3.1 — текст на фірмовому градієнті (перший екран, підвал).
+   Контраст виміряно в найсвітлішій точці під кожним текстом: білий там ≈ 5 : 1,
+   тож вторинний текст — непрозорий майже білий (--on-brand-2), а не білий із прозорістю.
+   Рівні розрізняємо розміром і накресленням.
+   ====================================================================== */
+:root { --on-brand: #fff; --on-brand-2: #f0f4ff; }
+.hero-cap #hero-when, .hero-note, .sides.na .scard .nx, .sides.na .scard .p { color: var(--on-brand-2); }
+.site-footer { color: var(--on-brand); }
+.ft-col h3 { color: var(--on-brand-2); font-size: 13px; letter-spacing: .01em; }
+.ft-about, .ft-sn, .ft-bot, .ft-year a, .ft-year small, .ft-year .upd { color: var(--on-brand-2); opacity: 1; }
+.ft-bot { border-top-color: rgba(255, 255, 255, .24); }
+.ft-about { color: var(--on-brand); }

@@ -385,7 +385,7 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
   .er-acc summary::-webkit-details-marker { display: none; }
   .er-a-y { grid-area: y; font-size: 13px; font-weight: 600; }
   .er-a-l { grid-area: l; font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.15; }
-  .er-a-n { grid-area: n; font-size: 13px; opacity: .85; }
+  .er-a-n { grid-area: n; font-size: 13px; }
   .er-acc summary svg { grid-area: ic; width: 20px; height: 20px; transition: transform var(--dur-1); }
   .er-acc details[open] summary svg { transform: rotate(180deg); }
   .er-acc summary:focus-visible { outline: 3px solid var(--imi-ink); outline-offset: -3px; }

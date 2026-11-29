@@ -483,3 +483,8 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .tm-tile[aria-selected="true"] { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--imi-ink); }
 .tm-tile[aria-selected="true"]:hover { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--imi-ink), inset 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent); }
 .tm-tile:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 6px; }
+/* графік «Місяць за місяцем»: компактна геометрія на телефоні, широка — на більших екранах */
+.ov-chart svg.c { display: none; }
+.ov-chart svg.c .ax { font-size: 12px; font-weight: 600; fill: var(--color-ink-2); }
+.ov-chart svg.c .vl { font-size: 12px; font-weight: 700; }
+@media (max-width: 640px) { .ov-chart svg.w { display: none; } .ov-chart svg.c { display: block; } }

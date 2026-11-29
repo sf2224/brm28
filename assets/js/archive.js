@@ -326,31 +326,39 @@ function monthsTeaser(Y) {
     <div class="mo-grid ov-mo">${Y.months.map((e) => `<button type="button" class="mo ${e.url ? "doc" : "no"}" data-goto-m="${e.m}"${e.url ? "" : " disabled"}><span class="mn">${esc(MN()[e.m - 1])}</span><span class="ms">${esc(t.st[e.status] || "")}</span></button>`).join("")}</div></div>`;
 }
 function chartHTML(Y) {
-  const t = tx(), W = 1200, Hh = 280, top = 34, bot = 44, ch = Hh - top - bot;
+  const t = tx();
   const vals = Y.months.map((e) => {
     const st = e.total && e.total.st === "stated" ? e.total.v : null;
     return { e, v: st ?? e.later?.v ?? null, later: st == null && e.later?.v != null, ru: ["stated", "calc"].includes(e.ru?.st) ? e.ru.v : null, ua: ["stated", "calc"].includes(e.ua?.st) ? e.ua.v : null };
   });
   if (!vals.some((x) => x.v != null)) return "";
-  const max = Math.max(...vals.map((x) => x.v || 0), 1), cw = W / 12, bw = Math.min(56, cw * 0.56), sy = (v) => (v / max) * ch;
-  const bars = vals.map((x, i) => {
-    const cx = i * cw + cw / 2, base = top + ch, x0 = cx - bw / 2;
-    let g = `<text class="ax" x="${cx}" y="${Hh - 14}" text-anchor="middle">${esc(MN()[i].slice(0, 3))}</text>`;
-    if (x.v == null) {
-      const lbl = x.e.status === "not_published_yet" ? t.notYet : x.e.status === "before" ? "" : x.e.url ? t.noTotalShort : t.noRep;
-      return g + `<rect x="${x0}" y="${base - 8}" width="${bw}" height="8" rx="4" fill="none" stroke="#B9B0A5" stroke-dasharray="3 3"/>${lbl ? `<text class="gap" x="${cx}" y="${base - 18}" text-anchor="middle">${esc(lbl)}</text>` : ""}`;
-    }
-    const h = sy(x.v);
-    if (Y.year >= 2022 && x.ru != null && x.ua != null && x.ru + x.ua === x.v) {
-      const hr = sy(x.ru), hu = sy(x.ua);
-      g += hu > 0 ? `<path d="${topRound(x0, base - h, bw, hu, 12)}" fill="#F8C828"/><rect x="${x0}" y="${base - hr}" width="${bw}" height="${hr}" fill="#A81D30"/>` : `<path d="${topRound(x0, base - hr, bw, hr, 12)}" fill="#A81D30"/>`;
-    } else g += `<path d="${topRound(x0, base - h, bw, h, 12)}" fill="${x.later ? "#C3CCFF" : "#405BFF"}"/>`;
-    return g + `<text class="vl" x="${cx}" y="${base - h - 10}" text-anchor="middle">${x.v}</text>`;
-  }).join("");
+  const max = Math.max(...vals.map((x) => x.v || 0), 1);
+  // дві геометрії: широка (1200 одиниць) і компактна під ширину телефона (320 одиниць ≈ 1 : 1 на 390 px),
+  // щоб підписи на телефоні були справжніх 12–13 px, а не зменшеним у чотири рази десктопним SVG
+  const svg = (G) => {
+    const { W, Hh, top, bot, r, ml } = G, ch = Hh - top - bot, cw = W / 12, bw = Math.min(G.bmax, cw * G.bk), sy = (v) => (v / max) * ch;
+    const bars = vals.map((x, i) => {
+      const cx = i * cw + cw / 2, base = top + ch, x0 = cx - bw / 2;
+      let g = `<text class="ax" x="${cx}" y="${Hh - G.axy}" text-anchor="middle">${esc(ml(i))}</text>`;
+      if (x.v == null) {
+        const lbl = G.gaps ? (x.e.status === "not_published_yet" ? t.notYet : x.e.status === "before" ? "" : x.e.url ? t.noTotalShort : t.noRep) : "";
+        return g + `<rect x="${x0}" y="${base - 6}" width="${bw}" height="6" rx="3" fill="none" stroke="#9A8F84" stroke-dasharray="3 3"/>${lbl ? `<text class="gap" x="${cx}" y="${base - 16}" text-anchor="middle">${esc(lbl)}</text>` : ""}`;
+      }
+      const h = sy(x.v);
+      if (Y.year >= 2022 && x.ru != null && x.ua != null && x.ru + x.ua === x.v) {
+        const hr = sy(x.ru), hu = sy(x.ua);
+        g += hu > 0 ? `<path d="${topRound(x0, base - h, bw, hu, r)}" fill="#F8C828"/><rect x="${x0}" y="${base - hr}" width="${bw}" height="${hr}" fill="#A81D30"/>` : `<path d="${topRound(x0, base - hr, bw, hr, r)}" fill="#A81D30"/>`;
+      } else g += `<path d="${topRound(x0, base - h, bw, h, r)}" fill="${x.later ? "#C3CCFF" : "#405BFF"}"/>`;
+      return g + `<text class="vl" x="${cx}" y="${base - h - G.vly}" text-anchor="middle">${x.v}</text>`;
+    }).join("");
+    return `<svg class="${G.cls}" viewBox="0 0 ${W} ${Hh}" aria-hidden="true">${bars}<line x1="0" x2="${W}" y1="${top + ch}" y2="${top + ch}" stroke="#222" stroke-width="1"/></svg>`;
+  };
+  const wide = svg({ cls: "w", W: 1200, Hh: 280, top: 34, bot: 44, r: 12, bmax: 56, bk: 0.56, axy: 14, vly: 10, gaps: true, ml: (i) => MN()[i].slice(0, 3) });
+  const compact = svg({ cls: "c", W: 320, Hh: 200, top: 22, bot: 26, r: 5, bmax: 18, bk: 0.66, axy: 8, vly: 6, gaps: false, ml: (i) => MS()[i] });
   const alt = vals.map((x, i) => `${MN()[i]}: ${x.v == null ? "—" : x.v}`).join("; ");
   const stacked = Y.year >= 2022 && vals.some((x) => x.ru != null && x.ua != null);
   return `<div class="ov-blk"><h3>${esc(t.dyn)}</h3><p class="tm-note">${esc(t.dynNote)}${vals.some((x) => x.later) ? ` ${esc(t.dynLater)}` : ""}</p>
-    <figure class="ov-chart"><svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(t.dyn)}. ${esc(alt)}">${bars}<line x1="0" x2="${W}" y1="${top + ch}" y2="${top + ch}" stroke="#222" stroke-width="1"/></svg></figure>
+    <figure class="ov-chart" role="img" aria-label="${esc(t.dyn)}. ${esc(alt)}">${wide}${compact}</figure>
     ${stacked ? `<p class="ov-key"><span class="r">${esc(t.ru)}</span><span class="u">${esc(t.ua)}</span></p>` : ""}</div>`;
 }
 function topRound(x, y, w, h, r) { r = Math.min(r, w / 2, h); return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`; }

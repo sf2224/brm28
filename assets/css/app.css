@@ -1185,18 +1185,19 @@ button.scard, button.b, .amt { transition: filter var(--dur-1); }
   .sides.na .scard { grid-template-areas: "v l" "v nx"; }
 }
 
-/* 3.2: рух синоптичної карти (map.js, animate). Ізобари лишаються суцільними; уздовж них повільно біжать
-   короткі світлі імпульси, як вітер. Лише поки карта на екрані (.run); у полегшеному режимі й при «зменшити рух» — статична карта */
+/* 3.2: рух синоптичної карти (map.js, animate). Від найтемніших центрів до світлих країв розходяться хвилі:
+   кільця між сусідніми ізобарами по черзі ледь світлішають. Окремий легкий SVG-шар поверх карти, 12 кроків на секунду,
+   лише поки карта на екрані (.run). У полегшеному режимі й при «зменшити рух» — статична карта */
 .map-box.enter path.band-f { opacity: 0; }
 .map-box.enter.in path.band-f { animation: band-in .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
 @keyframes band-in { from { opacity: 0; } to { opacity: 1; } }
-.iso-f { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 26 520; opacity: .85; pointer-events: none; display: none; }
 .map-flow { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; display: none; }
 .map-box.run .map-flow { display: block; }
-/* 12 кроків на секунду замість 60: рух повільний, на око різниці майже немає, а роботи для браузера вп'ятеро менше.
-   На слабких пристроях і при програмному малюванні сайт вмикає полегшений режим (lowfx), і рух вимкнено зовсім */
-.map-box.run .iso-f { display: inline; animation: iso-flow 14s steps(168) infinite; animation-delay: calc(var(--i, 0) * -1.7s); }
-@keyframes iso-flow { to { stroke-dashoffset: -546; } }
-html.lowfx .iso-f { display: none !important; }
+.wave { fill: #fff; opacity: 0; }
+.map-box.run .wave { animation: map-wave 4.8s steps(58) infinite; animation-delay: calc(var(--k, 0) * .32s); }
+@keyframes map-wave { 0% { opacity: 0; } 12% { opacity: .34; } 34% { opacity: 0; } 100% { opacity: 0; } }
+html.lowfx .map-flow { display: none !important; }
 html.lowfx .map-box.enter path.band-f { opacity: 1; animation: none; }
-@media (prefers-reduced-motion: reduce) { .iso-f { display: none !important; } .map-box.enter path.band-f { opacity: 1; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .map-flow { display: none !important; } .map-box.enter path.band-f { opacity: 1; animation: none; } }
+.map-labs { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; }
+.map-labs .rg { pointer-events: auto; }

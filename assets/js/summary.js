@@ -48,6 +48,7 @@ export function renderSummary() {
       <a class="mx-a" href="${esc(m.source)}" target="_blank" rel="noopener">${ICON.ext}<span>${esc(uk ? "Перелік ІМІ" : "IMI list")}</span></a>
     </aside>`;
   const sc = (id) => document.getElementById(id).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+  countUp();
   $$("#summary [data-go]").forEach((b) => b.addEventListener("click", () => sc(b.dataset.go)));
   $$("#summary [data-side]").forEach((b) => b.addEventListener("click", () => { setState({ scope: "year", side: b.dataset.side, cat: "", reg: "", q: "", med: "" }); sc("cases"); }));
   $$("#summary [data-cat]").forEach((b) => b.addEventListener("click", () => { setState({ scope: "year", cat: b.dataset.cat, side: "", reg: "", q: "", med: "" }); sc("cases"); }));
@@ -64,3 +65,32 @@ function firstOver(ps, ref) {
   for (const p of ps) { s += p.total; if (ref && s > ref) return I.lang === "uk" ? I.monthLoc(p.month) : I.monthNom(p.month); }
   return "—";
 }
+
+/** Лічильники «Року в цифрах»: кожне число блоку (і «+58%», і окремий моніторинг) спершу намальоване як нуль
+ *  з тими самими знаком і суфіксом, а коли потрапляє на екран — набігає до значення. Без руху — одразу значення. */
+function countUp() {
+  const els = $$("#summary .b .n, #summary .mx-n").filter((n) => {
+    const m = n.textContent.trim().match(/^([+\-−]?)([\d\s\u00a0\u202f]+)(\D*)$/);
+    if (!m) return false;
+    n.dataset.to = m[2].replace(/\D/g, ""); n.dataset.pre = m[1]; n.dataset.suf = m[3];
+    return true;
+  });
+  if (REDUCED || !("IntersectionObserver" in window)) return;
+  els.forEach((n) => { n.textContent = n.dataset.pre + "0" + n.dataset.suf; });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target); run(e.target);
+  }), { threshold: 0.4 });
+  els.forEach((n) => io.observe(n));
+}
+function run(n) {
+  const to = +n.dataset.to, pre = n.dataset.pre, suf = n.dataset.suf, t0 = performance.now(), ms = 1200;
+  const node = n.firstChild;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / ms), v = pre + I.n(Math.round(to * (1 - Math.pow(1 - k, 3)))) + suf;
+    if (node.nodeValue !== v) node.nodeValue = v;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+

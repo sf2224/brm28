@@ -44,7 +44,10 @@ export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, ma
     const levels = Array.from({ length: 9 }, (_, i) => fm * Math.pow((i + 1) / 9, 1.3) * 0.97);
     const cs = window.d3.contours().size([gw, gh]).thresholds(levels)(field);
     const ring = (mp) => mp.coordinates.map((poly) => poly.map((r) => "M" + r.map((p) => `${(p[0] * cell).toFixed(1)} ${(p[1] * cell).toFixed(1)}`).join("L") + "Z").join("")).join("");
-    cs.forEach((c, i) => { const dd = ring(c); if (dd) o.push(`<path class="band-f" style="--i:${i}" d="${dd}" fill="${ramp((i + 1) / 9)}"/><path class="iso" d="${dd}"/>`); if (flow) flows.push(`<path class="iso-f" style="--i:${i}" d="${dd}"/>`); });
+    const dds = cs.map(ring);
+    dds.forEach((dd, i) => { if (dd) o.push(`<path class="band-f" style="--i:${i}" d="${dd}" fill="${ramp((i + 1) / 9)}"/><path class="iso" d="${dd}"/>`); });
+    // хвилі: кільце між сусідніми ізобарами (evenodd) спалахує по черзі від найтемнішого центру до світлого краю
+    if (flow) dds.forEach((dd, i) => { if (dd) flows.push(`<path class="wave" fill-rule="evenodd" style="--k:${dds.length - 1 - i}" d="${dd}${dds[i + 1] || ""}"/>`); });
   } else if (view === "fill") {
     names.forEach((n) => { const v = d.reg[n]?.t || 0; if (n !== "Крим" && v) o.push(`<path d="${M.regions[n].d}" fill="${ramp(0.15 + 0.85 * (v / top))}"/>`); });
   }
@@ -53,6 +56,7 @@ export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, ma
     const v = d.reg[n]?.t || 0;
     o.push(`<path class="rg ${sel === n ? "sel" : ""}" data-r="${esc(n)}" d="${M.regions[n].d}" ${n === "Крим" ? `style="fill:url(#${ids}-hatch)"` : ""} tabindex="0" role="button" aria-pressed="${sel === n}" aria-label="${esc(n === "Крим" ? I.t.map.crimea(d.crimea) : `${regionName(n)}: ${v}`)}"/>`);
   });
+  const li = o.length;
   if (labels) {
     const L = Object.keys(d.reg).filter((n) => n !== "Київ").map((n) => ({ n, v: d.reg[n].t, p: pt(n).slice() })).sort((a, b) => b.v - a.v);
     const top3 = L.slice(0, 3).map((x) => x.n);
@@ -73,8 +77,13 @@ export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, ma
     o.push(`<text x="${cr[0] + 4}" y="${cr[1] - 4}" text-anchor="middle" dominant-baseline="central" font-family="Overpass, sans-serif" font-weight="600" font-size="13" fill="#475467" stroke="#eef1f5" stroke-width="4" paint-order="stroke">${esc(regionName("Крим"))}${d.crimea ? `: ${d.crimea}` : ""}</text></g>`);
   }
   o.push("</svg>");
-  // імпульси вздовж ізобар — окремий легкий шар поверх карти: його перемальовування не зачіпає саму карту
-  if (flows.length) o.push(`<svg class="map-flow" viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true" focusable="false"><defs><clipPath id="${ids}-fclip">${names.map((n) => `<path d="${M.regions[n].d}"/>`).join("")}</clipPath></defs><g clip-path="url(#${ids}-fclip)">${flows.join("")}</g></svg>`);
+  // хвилі — окремий легкий шар поверх карти: його перемальовування не зачіпає саму карту.
+  // Підписи й кнопка Києва переїжджають у верхній шар над хвилями, щоб хвилі їх не висвітлювали
+  if (flows.length) {
+    const labs = o.splice(li, o.length - li - 1);
+    o.push(`<svg class="map-flow" viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true" focusable="false"><defs><clipPath id="${ids}-fclip">${names.map((n) => `<path d="${M.regions[n].d}"/>`).join("")}</clipPath></defs><g clip-path="url(#${ids}-fclip)">${flows.join("")}</g></svg>`);
+    o.push(`<svg class="map-labs" viewBox="0 0 ${M.w} ${M.h}">${labs.join("")}</svg>`);
+  }
   return o.join("");
 }
 
@@ -137,7 +146,7 @@ function bind(d) {
 }
 
 /** Легкий рух синоптичної карти: зони тиску проявляються від слабшої до найсильнішої, коли карта вперше
- *  з'являється на екрані, а вздовж ізобар повільно біжать світлі імпульси, лише поки карта видна. Без JS-анімації на кадр:
+ *  з'являється на екрані, а від найтемніших центрів до світлих країв повільно розходяться світлі хвилі, лише поки карта видна. Без JS-анімації на кадр:
  *  лише CSS, клас .run вмикається й вимикається спостерігачем. */
 let mapIO = null, entered = false;
 function animate(box) {

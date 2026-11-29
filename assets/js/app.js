@@ -62,12 +62,6 @@ function reveal() {
     if (!en.isIntersecting) return;
     const el = en.target; io.unobserve(el); el.classList.add("in");
     if (el.id === "drum") runPen();
-    // лічильник у картці «Рік у цифрах»: ширину числа фіксуємо на час анімації, тож зміна цифр не перераховує сторінку
-    const n = el.querySelector?.(".n[data-to]");
-    if (n && !REDUCED && !n.dataset.ran) {
-      n.dataset.ran = 1; n.style.minWidth = n.getBoundingClientRect().width + "px"; n.dataset.v = 0;
-      tween(n, +n.dataset.to, 1100); setTimeout(() => { n.style.minWidth = ""; }, 1200);
-    }
   }), { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
   $$(".reveal, #drum").forEach((el) => io.observe(el));
 }

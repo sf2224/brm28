@@ -24,16 +24,14 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .tm-key b { font-weight: 600; color: var(--color-ink); }
 
 .tm-mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-content: start; }
-.tm-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 76px; padding: 12px 14px; border-radius: var(--r-24); background: var(--bg); color: var(--ink); text-align: left; cursor: pointer; transition: box-shadow var(--dur-1); }
+.tm-tile { flex-direction: column; gap: 8px; border-radius: var(--r-24); background: var(--bg); color: var(--ink); text-align: left; cursor: pointer; transition: box-shadow var(--dur-1); }
 .tm-tile b { font-family: var(--font-display); font-size: clamp(17px, 1.35vw, 20px); line-height: 1; font-weight: 700; }
 .tm-tile span { font-size: clamp(15px, 1.15vw, 18px); font-weight: 600; line-height: 1.1; }
 .tm-tile.muted { background: color-mix(in srgb, var(--bg) 14%, #fff); color: color-mix(in srgb, var(--bg) 78%, #000); }
 .tm-tile.muted span { font-size: 13px; font-weight: 400; }
 .tm-tile.none.muted { background: color-mix(in srgb, var(--bg) 55%, #fff); color: var(--imi-peach-ink); }
-.tm-tile:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+
 .tm-tile.muted:hover { box-shadow: inset 0 0 0 2px currentColor; }
-.tm-tile[aria-selected="true"] { box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--imi-ink); }
-.tm-tile:focus-visible { outline: 3px solid var(--imi-ink); outline-offset: 3px; }
 
 /* панель року: кольорова «шапка» епохи ліворуч, дані на білому */
 .tm-sheet { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "cap key chart" "cap acts chart"; gap: 8px clamp(24px, 3vw, 48px); margin-top: 32px; padding: 10px; border-radius: var(--r-40); background: #fff; color: var(--color-ink); scroll-margin: 24px; }
@@ -51,13 +49,13 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .sh-sides .u, .yv-sides .u, .tn-sides .u { background: var(--imi-yellow); color: var(--imi-ink); }
 .sh-fine { font-size: 12px; margin-top: 6px; color: var(--color-ink-3); }
 .sh-chart { grid-area: chart; align-self: end; padding: 22px 16px 14px 0; }
-.sh-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; height: 132px; color: var(--bg); }
+.sh-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; color: var(--bg); }
 .sh-months .mb { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 6px; }
-.sh-months .mb i { display: block; height: calc(var(--h) * (100% - 20px)); border-radius: 8px 8px 3px 3px; background: currentColor; }
+.sh-months .mb i { display: block; border-radius: 8px 8px 3px 3px; background: currentColor; }
 .sh-months .mb.lt i { opacity: .4; }
 .sh-months .mb.na i { height: 6px; background: none; border: 1.5px dashed var(--color-line-strong); border-radius: 4px; }
 .sh-months .mb.off i { border-style: dotted; }
-.sh-months small { font-size: 11px; text-align: center; line-height: 14px; color: var(--color-ink-3); }
+.sh-months small { text-align: center; line-height: 14px; color: var(--color-ink-3); }
 .sh-rep { font-size: 13px; margin-top: 10px; color: var(--color-ink-3); }
 .sh-acts { grid-area: acts; align-self: end; display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; }
 .sh-go, .sh-alt { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background var(--dur-1), box-shadow var(--dur-1); }
@@ -79,7 +77,7 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .tn-cap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 22px 28px; border-radius: 50px; background: var(--bg); color: var(--ink); }
 .tn-role { font-size: 14px; font-weight: 600; }
 .tn-y { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.05; }
-.tn-body { flex: 1; display: flex; flex-direction: column; padding: 8px clamp(18px, 2.4vw, 32px) clamp(18px, 2.4vw, 28px); }
+.tn-body { display: flex; flex-direction: column; padding: 8px clamp(18px, 2.4vw, 32px) clamp(18px, 2.4vw, 28px); }
 .tn-n { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 5.4vw, 88px); line-height: .95; margin-top: 22px; }
 .tn-cap-t, .tn-body > .tn-cap { font-size: 15px; margin-top: 4px; color: var(--color-ink-2); }
 .tn-msg { font-size: 18px; line-height: 1.45; margin-top: 22px; max-width: 34ch; color: var(--color-ink-2); }
@@ -89,7 +87,7 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .tn-cats li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 16px; border-radius: 16px; background: var(--imi-warm); font-size: 15px; line-height: 1.3; }
 .tn-cats b { font-weight: 600; }
 .tn-note { font-size: 14px; line-height: 1.45; margin-top: 16px; color: var(--color-ink-3); max-width: 56ch; }
-.tn-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 24px; }
+.tn-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .tn-link { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--imi-ink); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
 .tn-link svg { width: 16px; height: 16px; }
 .tn-link:hover { background: #000; }
@@ -115,7 +113,7 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .yv-step { grid-area: step; justify-self: end; display: flex; align-items: center; gap: 6px; }
 .yv-all, .yv-p { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; background: rgba(255,255,255,.14); color: inherit; font-size: 15px; font-weight: 600; transition: background var(--dur-1); }
 .yv-p:last-child { padding: 0 12px 0 16px; }
-.yv-all:hover, .yv-p:hover { background: rgba(255,255,255,.24); }
+
 .yv-all svg, .yv-p svg { width: 18px; height: 18px; }
 .yv-step .select { width: 112px; }
 .yv-step .dd-btn { padding: 0 34px 0 16px; }
@@ -123,17 +121,17 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .yv-title { grid-area: title; align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 8px 0; }
 .yv-y { font-size: clamp(80px, 9.4vw, 150px); line-height: .82; letter-spacing: -0.03em; }
 .yv-era { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 14px; font-weight: 600; line-height: 1.3; }
-.yv-k { grid-area: card; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 24px 26px; border-radius: 36px; background: #fff; color: var(--imi-ink); }
+.yv-k { grid-area: card; display: flex; flex-direction: column; padding: 24px 26px; border-radius: 36px; background: #fff; color: var(--imi-ink); }
 .yv-kk { font-size: 14px; font-weight: 600; color: var(--color-ink-2); }
 .yv-n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 5.2vw, 80px); line-height: .9; }
 .yv-kn { font-size: 14px; line-height: 1.45; color: var(--color-ink-2); max-width: 40ch; }
 .yv-n span { font-family: var(--font-body); font-size: 16px; font-weight: 400; color: var(--color-ink-2); }
 .yv-sides { display: flex; flex-wrap: wrap; gap: 6px; }
-.yv-tabs { grid-area: tabs; align-self: end; display: flex; gap: 4px; padding: 4px; width: max-content; max-width: 100%; overflow-x: auto; border-radius: 999px; background: rgba(0,0,0,.16); scrollbar-width: none; }
+.yv-tabs { grid-area: tabs; align-self: end; display: flex; gap: 4px; padding: 4px; width: max-content; max-width: 100%; overflow-x: auto; border-radius: 999px; scrollbar-width: none; }
 .yv-tabs::-webkit-scrollbar { display: none; }
 .yv-tabs button { flex: none; height: 40px; padding: 0 20px; border-radius: 999px; color: inherit; font-size: 15px; font-weight: 600; transition: background var(--dur-1), color var(--dur-1); }
 .yv-tabs button:hover { background: rgba(255,255,255,.14); }
-.yv-tabs button[aria-selected="true"] { background: #fff; color: var(--imi-ink); }
+
 .yv-head :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .yv-k :focus-visible { outline-color: var(--imi-ink); }
 .yv-panel { padding-top: clamp(28px, 3vw, 44px); }
@@ -168,7 +166,7 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .ov-key span { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
 .ov-key .r { background: var(--color-ru-strong); color: #fff; }
 .ov-key .u { background: var(--imi-yellow); color: var(--imi-ink); }
-.ov-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.ov-two { display: grid; gap: 16px; }
 .ov-two .ov-blk { margin-top: 16px; }
 .rows { display: grid; gap: 12px; margin-top: 18px; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; font-size: 15px; line-height: 1.3; }
@@ -316,11 +314,11 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 @media (max-width: 640px) {
   .tm-key { grid-template-columns: 1fr; }
   .tm-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .tm-tile { min-height: 64px; padding: 10px; border-radius: 18px; }
+  .tm-tile { min-height: 64px; }
   .tm-tile b { font-size: 16px; }
   .tm-tile span { font-size: 15px; }
   .tm-tile.muted span { font-size: 11px; }
-  .sh-months { height: 104px; gap: 4px; }
+  
   .tn-ctl, .tn-ctl .field, .tn-ctl .field:last-child { width: 100%; }
   .tn-ctl .field { flex: 1 1 0; }
   .tn-b { padding: 8px; border-radius: 32px; }
@@ -328,8 +326,8 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
   .tn-body { padding: 4px 12px 14px; }
   .tn-foot { flex-wrap: wrap; }
   .yv-head { padding: 18px 16px 14px; border-radius: 32px; }
-  .yv-all span { display: none; }
-  .yv-all { padding: 0 12px; }
+  
+  
   .yv-k { padding: 18px; border-radius: 24px; }
   .yv-tabs { width: 100%; }
   .yv-tabs button { padding: 0 14px; font-size: 14px; flex: 1 0 auto; }
@@ -343,12 +341,6 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
   .yv-tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; }
   .yv-tabs button { border-radius: 20px; }
 }
-@media (max-width: 360px) {
-  .tm-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .yv-step .select { width: 92px; }
-  .yv-p span { display: none; }
-  .yv-p, .yv-p:last-child { padding: 0 10px; }
-}
 @media (prefers-reduced-motion: reduce) {
   .tm-tile, .sh-go, .sh-alt, .mo, .yv-tabs button { transition: none; }
 }
@@ -360,7 +352,7 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .img-na { display: grid; place-items: center; width: 100%; min-height: 120px; padding: 12px; border-radius: inherit; background: var(--paper); color: var(--color-ink-3); font-size: 13px; text-align: center; }
 
 /* 3.0: під числом у плитці — охоплення, якщо це не річний підсумок ІМІ (неповний рік, сума звітів, пізніше число) */
-.tm-tile span small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.2; opacity: .82; }
+.tm-tile span small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.2; }
 @media (max-width: 640px) { .tm-tile span small { font-size: 11px; } }
 /* 3.0: «Тоді й зараз» — висота за вмістом, кнопка звіту одразу під текстом */
 .tn-two { align-items: start; }
@@ -460,7 +452,7 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 
 /* 3.1: плитка року — одна сітка для всіх: рік, значення, статус. Статус має зарезервовані два рядки,
    тож висота плиток однакова й не залежить від наявності підпису */
-.tm-tile { display: grid; grid-template-rows: auto auto calc(2 * 1.25em); align-content: start; justify-content: stretch; row-gap: 6px; min-height: 0; padding: 12px 14px 10px; }
+.tm-tile { display: grid; align-content: start; justify-content: stretch; row-gap: 6px; min-height: 0; padding: 12px 14px 10px; }
 .tm-tile b.ty { font-size: clamp(18px, 1.45vw, 22px); line-height: 1; }
 .tm-tile span.tv { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 1.65vw, 24px); line-height: 1; font-variant-numeric: tabular-nums; }
 .tm-tile span.ts { font-size: 12.5px; font-weight: 500; line-height: 1.25; }
@@ -479,9 +471,9 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 @media (max-width: 640px) { .tm-tile { grid-template-rows: auto 20px 30px; } }
 /* стани плитки: наведення — внутрішній контур кольором тексту епохи; вибрана — тонке темне кільце із зазором;
    фокус із клавіатури — синє кільце ззовні, видиме і на вибраній плитці */
-.tm-tile:hover { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent); }
+
 .tm-tile[aria-selected="true"] { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--imi-ink); }
-.tm-tile[aria-selected="true"]:hover { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--imi-ink), inset 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent); }
+
 .tm-tile:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 6px; }
 /* графік «Місяць за місяцем»: компактна геометрія на телефоні, широка — на більших екранах */
 .ov-chart svg.c { display: none; }

@@ -246,3 +246,21 @@ git push origin main
 
 Змінити типовий фон першого екрана: у `assets/js/hero.js`, функція `initBg`, рядок `bgV = BG.includes(q) ? q : "rings";` — замінити `"rings"` на `"radar"`, `"pulse"`, `"flow"`, `"orbs"`, `"lines"` або `"none"`.
 
+## Хвилі, перемикач місяця, матова шапка (версія 2.6.1)
+
+| | Попередня (2.6) | 2.6.1 |
+|---|---|---|
+| Коміт | `e7af292` | останній коміт `main` з цим розділом |
+| Резервна гілка | `backup/before-2.6.1` (опублікована) | — |
+
+Повний відкат до 2.6:
+
+```
+git checkout main && git pull
+git revert --no-commit e7af292..HEAD
+git commit -m "revert: return to Barometer 2.6"
+git push origin main
+```
+
+Варіанти фону `radar`, `pulse`, `flow` можна повернути з коміту `0c3ac04` (файли `assets/js/hero.js` і `assets/css/app.css`).
+

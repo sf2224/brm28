@@ -294,3 +294,35 @@ git push origin main
 
 Лише повернути старе скло (псевдоелемент): відкотити коміт «fix(header): glass as a separate layer». Лише вимкнути автоматичний легкий режим без відеокарти: у `assets/js/shell.js` прибрати рядок з `onSoftwareRender`.
 
+## Якість деталей (версія 3.0)
+
+| | Попередня (2.7) | 3.0 |
+|---|---|---|
+| Коміт | `eda593a` | останній коміт `main` з цим розділом |
+| Резервна гілка | `backup/before-3.0` (опублікована) | — |
+| Тег | `barometer-v2.7` (лише локально) | `barometer-v3.0` (лише локально) |
+
+Теги з цієї сесії знову не вдалося опублікувати (проксі середовища блокує запис тегів). Власник може зробити це зі свого комп'ютера:
+
+```
+git fetch origin
+git tag -a barometer-v2.7 eda593ab1ce402d211357dad9cfbb3dc0c9fa3cc -m "Barometer 2.7"
+git tag -a barometer-v3.0 <SHA останнього коміту 3.0> -m "Barometer 3.0"
+git push origin barometer-v2.7 barometer-v3.0
+```
+
+Повний відкат до 2.7:
+
+```
+git checkout main && git pull
+git revert --no-commit eda593a..HEAD
+git commit -m "revert: return to Barometer 2.7"
+git push origin main
+```
+
+Вибірковий відкат: кожен коміт 3.0 стосується одного розділу (`git log --oneline eda593a..HEAD`), їх можна відкочувати окремо через `git revert <SHA>`. Документацію відкочувати останньою.
+
+- Повернути насичені плашки структури порушень без відкату: у `assets/js/structure.js` прибрати клас `light` з `st-grid`.
+- Повернути загиблих медійників у сітку карток: відкотити коміт «feat(summary): four-level hierarchy».
+- Повернути старий мобільний перший екран: відкотити коміт «feat(hero): compact mobile first screen» і коміт із виправленням CLS.
+

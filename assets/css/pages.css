@@ -274,3 +274,9 @@
   .cmp-head.open .cmp-dn { margin-top: 6px; font-size: 56px; }
   .cmp-head.open .cmp-ds { margin-top: 0; }
 }
+/* 3.1: кнопки копіювання на телефоні — по одній на рядок, текст в один рядок, іконка поруч із текстом по центру */
+@media (max-width: 640px) {
+  .ex-sum .acts .btn { flex: 1 1 100%; white-space: nowrap; font-size: 14px; gap: 8px; }
+  .ex-sum .acts .btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 359px) { .ex-sum .acts .btn { white-space: normal; } .ex-sum .acts .btn span { text-wrap: balance; text-align: left; } }

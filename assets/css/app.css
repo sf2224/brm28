@@ -1123,3 +1123,24 @@ button.b.mini:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .16); }
   .map-box .mpill { display: none; }
   .map-box svg text.rv { font-size: 44px; }
 }
+/* 3.1: мобільні картки сторін — один рядок «число — група — частка», усі три колонки по центру висоти.
+   Другий рядок (пояснення «без поділу») з'являється лише тоді, коли поділу немає */
+@media (max-width: 640px) {
+  .scard { align-content: center; align-items: center; grid-template-areas: "v l p"; grid-template-rows: auto; }
+  .sides.na .scard { grid-template-areas: "v l p" "v nx nx"; grid-template-rows: auto auto; }
+  .scard .v, .scard .p { line-height: 1; }
+}
+/* 3.1: «Рік у цифрах» на телефоні — без порожнечі між заголовком і числом: висота за вмістом */
+@media (max-width: 640px) {
+  .b, .b.pair, .b.w3 { min-height: 0; }
+  .b .n { margin-top: 0; padding-top: 18px; }
+}
+/* 3.1: заголовки груп у структурі — позначка біля першого рядка, число внизу праворуч в одній позиції для обох груп */
+.st-grid.light .st-plate header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; }
+@media (max-width: 640px) {
+  .st-grid.light .st-plate header .num { font-size: 48px; }
+  .st-grid.light .st-plate header h3 { font-size: 16px; }
+}
+/* 3.1: підказки в полях — 4,95 : 1 на тлі поля (типовий сірий браузера давав 3,9); введене значення лишається темнішим і жирнішим */
+input::placeholder, textarea::placeholder { color: var(--color-ink-3); opacity: 1; }
+input[type="search"]:not(:placeholder-shown) { color: var(--color-ink); font-weight: 600; }

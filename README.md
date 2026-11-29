@@ -8,11 +8,11 @@
 index.html               головна сторінка
 compare/index.html       порівняння періодів (окрема сторінка)
 explore/index.html       кабінет дослідника (окрема сторінка)
-archive/index.html       машина часу (окрема сторінка)
+archive/index.html       «Барометр крізь роки» (окрема сторінка, колишня «Машина часу»)
 assets/css/tokens.css    дизайн-токени: primitive → semantic → component (палітра ІМІ, див. DESIGN.md)
 assets/css/app.css       інтерфейс
 assets/css/pages.css     окремі сторінки: порівняння й кабінет дослідника
-assets/css/archive.css   машина часу: мозаїка років, «Тоді й зараз», рік із вкладками
+assets/css/archive.css   «Барометр крізь роки»: мозаїка років, «Тоді й зараз», рік із вкладками
 assets/css/print.css     друк сторінки та слайдів брифінгу
 assets/js/app.js         точка входу, шапка, підвал
 assets/js/core.js        дані, стан у URL, запити
@@ -23,9 +23,11 @@ assets/js/barograph.js   динаміка: за місяцями, нароста
 assets/js/structure.js   структура порушень
 assets/js/map.js         карта й рейтинг регіонів
 assets/js/cases.js       випадки: список, хронологія, таблиця
-assets/js/archive.js     сторінка «Машина часу»
-assets/js/archive-preview.js превʼю машини часу на головній (мала мозаїка років)
-assets/js/eras.js        епохи моніторингу й їхні кольори (спільні для машини часу й превʼю)
+assets/js/archive.js     сторінка «Барометр крізь роки»
+assets/js/archive-preview.js превʼю «Барометра крізь роки» на головній (мала мозаїка років)
+assets/js/logo.js        логотип ІМІ (SVG)
+assets/js/icons.js       іконки категорій (лише для брифінгу)
+assets/js/eras.js        епохи моніторингу й їхні кольори (спільні для сторінки років і превʼю)
 assets/js/select.js      власні випадні списки поверх <select> (клавіатура, ARIA)
 assets/js/shell.js       спільні шапка, перемикач мови й підвал для всіх сторінок
 assets/js/compare-page.js порівняння періодів
@@ -33,7 +35,7 @@ assets/js/explore-page.js кабінет дослідника
 assets/js/briefing.js    режим брифінгу (за потреби)
 data/barometer.json      єдине джерело даних
 data/map.json            контури областей (Альберс), точки підписів
-data/history/index.json  покажчик років машини часу (завантажується першим)
+data/history/index.json  покажчик років для сторінки «Барометр крізь роки» (завантажується першим)
 data/history/РРРР.json   дані одного року: місяці, звіти, інфографіка (завантажуються на вимогу)
 assets/img/history/      зменшені копії інфографіки ІМІ (WebP, без обрізання)
 ```
@@ -57,7 +59,7 @@ assets/img/history/      зменшені копії інфографіки ІМ
 
 Кабінет дослідника: `explore/?from=2026-01&to=2026-10&side=ru,ua&cat=threats&reg=Київ&q=…&med=…&sort=date&dir=1&open=2026-10-03`.
 
-Машина часу: `archive/?year=2003`, `archive/?year=2026&month=10`, `&lang=en`.
+«Барометр крізь роки»: `archive/?year=2003`, `archive/?year=2019&tab=months&month=6`, `archive/?year=2026&month=10`, `&lang=en`.
 
 Старі посилання `?compare=A~B` і `?research=1&rf=…` переадресовуються на нові сторінки.
 
@@ -71,6 +73,6 @@ python3 -m http.server 8000
 
 KyivType Sans і Overpass зберігаються локально, умови й обмеження в `assets/fonts/README.md`.
 
-## Машина часу
+## «Барометр крізь роки» (колишня «Машина часу»)
 
 Дані в `data/history/` згенеровано скриптом `research/tools/build_history.py` з гілки `research` (результати перевірки архіву). У публічні файли потрапляють лише числа з текстів ІМІ з посиланням на звіт, статуси повноти, назви й дати звітів і зменшені копії оригінальної інфографіки (зберігається з дозволу ІМІ). Внутрішній реєстр питань до ІМІ й робочі примітки на сайт не публікуються. Дані статичного сайту технічно доступні будь-кому, хто відкриє сторінку.

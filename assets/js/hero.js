@@ -261,6 +261,18 @@ export function renderHero(full) {
   $("#hero-note").innerHTML = note ? esc(note) + (p.url && p.completeness !== "full" ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${uk ? "Звіт ІМІ" : "IMI report"}</a>` : "") : "";
   $("#dial").setAttribute("aria-label", `${I.periodLabel(p)}: ${p.total} ${I.viol(p.total)}.${hasSplit(p) ? ` ${sideName("ru")}: ${p.ru}, ${sideName("ua")}: ${p.ua}.` : ""}${p.total > max ? " " + I.t.overScale(max) + "." : ""}`);
   alignHero();
+  // число з підписом показуємо лише після вимірювання з уже завантаженим шрифтом:
+  // інакше перші частки секунди видно «сирий» розмір із CSS, а потім число зменшується
+  const head = $(".hero-head");
+  if (!head.classList.contains("ready")) {
+    const show = () => { alignHero(); head.classList.add("ready"); };
+    // чекаємо лише шрифти самого числа й підпису, а не всі шрифти сторінки
+    const fontOf = (el) => { const c = getComputedStyle(el); return `${c.fontWeight} 32px ${c.fontFamily}`; };
+    const els = [$("#hero-total"), $("#hero-word"), $("#hero-when")];
+    // шрифти вже є (звичайний випадок: їх завантажено наперед) — показуємо одразу, не чекаючи, доки домалюється решта сторінки
+    if (!document.fonts?.load || els.every((el) => document.fonts.check(fontOf(el), el.textContent))) show();
+    else Promise.all(els.map((el) => document.fonts.load(fontOf(el), el.textContent))).then(show, show);
+  }
   dial.set(p, true);
 }
 

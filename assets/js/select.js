@@ -49,16 +49,20 @@ function enhance(sel) {
 function show(sel, btn) {
   close(false);
   const pop = document.createElement("div");
-  pop.className = "dd-pop" + (btn.closest(".select.dark") ? " dark" : "");
-  pop.setAttribute("role", "listbox"); pop.id = `${btn.id}-list`;
   const items = optionsOf(sel);
-  pop.innerHTML = items.map((it, i) => it.group != null
+  // короткі числові списки (роки) показуємо сіткою: усе видно одразу, без прокрутки
+  const opts = items.filter((it) => it.o);
+  const grid = opts.length > 6 && items.every((it) => it.o && /^\d{4}$/.test(it.o.textContent.trim()));
+  pop.className = "dd-pop" + (btn.closest(".select.dark") ? " dark" : "") + (grid ? " grid" : "");
+  const listId = `${btn.id}-list`;
+  pop.innerHTML = `<div class="dd-list" role="listbox" id="${listId}">${items.map((it, i) => it.group != null
     ? `<div class="dd-g" role="presentation">${esc(it.group)}</div>`
-    : `<div class="dd-o${it.o.disabled ? " off" : ""}" role="option" id="${pop.id}-${i}" data-i="${i}" aria-selected="${it.o.selected}"${it.o.disabled ? ' aria-disabled="true"' : ""}>${esc(it.o.textContent)}</div>`).join("");
+    : `<div class="dd-o${it.o.disabled ? " off" : ""}" role="option" id="${listId}-${i}" data-i="${i}" aria-selected="${it.o.selected}"${it.o.disabled ? ' aria-disabled="true"' : ""}>${esc(it.o.textContent)}</div>`).join("")}</div>`;
   document.body.append(pop);
-  btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-controls", pop.id);
+  btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-controls", listId);
   btn.closest(".select").classList.add("open");
-  open = { sel, btn, pop, items, act: null };
+  open = { sel, btn, pop, list: pop.firstElementChild, items, act: null, grid, cols: grid ? Math.min(4, Math.ceil(opts.length / 3)) : 1 };
+  if (grid) pop.style.setProperty("--cols", open.cols);
   place();
   const cur = pop.querySelector('[aria-selected="true"]') || pop.querySelector(".dd-o:not(.off)");
   activate(cur, true);
@@ -68,15 +72,17 @@ function show(sel, btn) {
 }
 function place() {
   if (!open) return;
-  const { btn, pop } = open, r = btn.getBoundingClientRect(), vh = innerHeight, vw = innerWidth;
-  const below = vh - r.bottom - 12, above = r.top - 12, up = below < 220 && above > below;
-  const maxH = Math.max(160, Math.min(380, up ? above : below));
-  pop.style.maxHeight = maxH + "px";
-  const w = Math.max(r.width, 220);
-  pop.style.minWidth = w + "px";
-  const left = Math.min(Math.max(8, r.left), vw - Math.min(vw - 16, pop.offsetWidth || w) - 8);
+  const { btn, pop, list, grid } = open, r = btn.getBoundingClientRect(), vh = innerHeight, vw = innerWidth;
+  const below = vh - r.bottom - 16, above = r.top - 16, up = below < 240 && above > below;
+  const maxH = Math.max(160, Math.min(400, up ? above : below));
+  list.style.maxHeight = maxH - 12 + "px";
+  pop.style.minWidth = Math.max(r.width, grid ? 0 : 200) + "px";
+  const pw = Math.min(vw - 16, pop.offsetWidth);
+  // вирівнюємо за краєм кнопки, ближчим до середини екрана: список не вилазить за край і не «висить» убік
+  let left = r.left + pw > vw - 8 ? r.right - pw : r.left;
+  left = Math.max(8, Math.min(left, vw - pw - 8));
   pop.style.left = left + "px";
-  pop.style.top = (up ? r.top - 8 - Math.min(maxH, pop.scrollHeight) : r.bottom + 8) + "px";
+  pop.style.top = (up ? r.top - 8 - pop.offsetHeight : r.bottom + 8) + "px";
 }
 function activate(o, scroll) {
   if (!open || !o) return;
@@ -94,8 +100,11 @@ function move(d) {
 let typed = "", typedT;
 function keys(e) {
   const k = e.key;
-  if (k === "ArrowDown") { e.preventDefault(); move(1); }
-  else if (k === "ArrowUp") { e.preventDefault(); move(-1); }
+  const row = open.grid ? open.cols : 1;
+  if (k === "ArrowDown") { e.preventDefault(); move(row); }
+  else if (k === "ArrowUp") { e.preventDefault(); move(-row); }
+  else if (open.grid && k === "ArrowRight") { e.preventDefault(); move(1); }
+  else if (open.grid && k === "ArrowLeft") { e.preventDefault(); move(-1); }
   else if (k === "Home") { e.preventDefault(); move(-Infinity); }
   else if (k === "End") { e.preventDefault(); move(Infinity); }
   else if (k === "PageDown") { e.preventDefault(); move(8); }

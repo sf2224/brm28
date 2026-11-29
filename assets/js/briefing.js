@@ -17,7 +17,7 @@ function drum(p) {
   for (let k = 0; k < 12; k++) { const lp = P.warp(k + 0.5, 30); o.push(`<text class="bg-month" x="${lp[0].toFixed(1)}" y="${BG.y0 - 30}" text-anchor="middle" ${k === p.month - 1 ? 'style="fill:#0b3563;font-weight:700"' : ""}>${esc(I.monthShort(k + 1).toUpperCase())}</text>`); }
   ps.forEach((x, k) => {
     if (!x) return; const tm = k + 0.5;
-    if (x.ru) o.push(`<path d="${P.arcLine(tm, 0, Math.min(30, x.ru))}" fill="none" stroke="#E74F38" stroke-width="34"/>`);
+    if (x.ru) o.push(`<path d="${P.arcLine(tm, 0, Math.min(30, x.ru))}" fill="none" stroke="#A81D30" stroke-width="34"/>`);
     if (x.ua) o.push(`<path d="${P.arcLine(tm, x.ru, Math.min(30, x.total))}" fill="none" stroke="#F8C828" stroke-width="34"/>`);
     const tp = P.warp(tm, Math.min(30, x.total)); o.push(`<text class="bg-n" x="${tp[0].toFixed(1)}" y="${(tp[1] - 14).toFixed(1)}" text-anchor="middle" style="font-size:24px${x.id === p.id ? ";fill:#166cc9" : ""}">${x.total}</text>`);
   });

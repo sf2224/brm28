@@ -25,9 +25,9 @@
   --blue-800: #082747;
   --blue-50: #eaf2fc;
   --blue-100: #d3e4f8;
-  --red-500: #d94343;
-  --red-600: #b93131;
-  --red-50: #fbeaea;
+  --red-500: #a81d30;
+  --red-600: #8a1727;
+  --red-50: #f8e7ea;
   --yellow-400: #ffbf0b;
   --yellow-600: #8a6400;
   --yellow-50: #fff6dc;
@@ -69,14 +69,14 @@
   --imi-blue: #405bff;
   --imi-yellow: #f8c828;
   --imi-peach: #ffe3d6;
-  --imi-red: #e74f38;
+  --imi-red: #A81D30;
   --imi-wine: #912f56;
   --imi-rose: #d7968a;
   --imi-ink: #222222;
   --imi-green: #017e5e;
   --imi-violet: #7051df;
-  --imi-red-strong: #c43a23;   /* червоний під білий текст (контраст ≥ 4.5) */
-  --imi-red-ink: #a8301c;      /* червоний текст на світлому */
+  --imi-red-strong: #a81d30;   /* той самий червоний під білий текст (контраст 7,9 : 1) */
+  --imi-red-ink: #a81d30;      /* червоний текст на світлому */
   --imi-yellow-ink: #7a5a00;   /* «жовтий» текст на світлому */
   --imi-peach-ink: #7a3b2e;
   --imi-warm: #f4f1ec;         /* тло сторінки */

@@ -82,7 +82,7 @@ function openCases(side) {
 }
 
 function buildSides() {
-  const side = (s) => `<button type="button" class="scard ${s}" data-side="${s}"><span class="v num" data-v="0">0</span><span class="l">${esc(sideName(s, true))}</span><span class="p"></span><span class="gi" aria-hidden="true">${ICON.arrow}</span></button>`;
+  const side = (s) => `<button type="button" class="scard ${s}" data-side="${s}"><span class="v num" data-v="0">0</span><span class="l">${esc(sideName(s, true))}</span><span class="p"></span></button>`;
   $("#sides").innerHTML = side("ru") + side("ua");
   $$("#sides [data-side]").forEach((b) => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") openCases(b.dataset.side); }));
 }

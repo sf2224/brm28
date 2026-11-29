@@ -1,5 +1,5 @@
 // Хромований барометр: шкала 0–max, кольорова смуга (Росія / українська сторона), стрілка з пружиною, логотип ІМІ.
-import { LOGO_BODY } from "./icons.js";
+import { LOGO_BODY } from "./logo.js";
 
 const A0 = -84, A1 = 84, C = 500;
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -27,7 +27,7 @@ export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТ
     <path id="${id("t")}" d="${arc(246, -60, 60)}"/>
   </defs>`);
   s.push(`<path d="${arc(338, A0, A1)}" fill="none" stroke="#e4e9f0" stroke-width="22"/>`);
-  s.push(`<path id="${id("ru")}" class="band" d="${arc(338, A0, A1)}" pathLength="${max}" fill="none" stroke="#E74F38" stroke-width="22" stroke-dasharray="0 ${max * 2}"/>`);
+  s.push(`<path id="${id("ru")}" class="band" d="${arc(338, A0, A1)}" pathLength="${max}" fill="none" stroke="#A81D30" stroke-width="22" stroke-dasharray="0 ${max * 2}"/>`);
   s.push(`<path id="${id("ua")}" class="band" d="${arc(338, A0, A1)}" pathLength="${max}" fill="none" stroke="#F8C828" stroke-width="22" stroke-dasharray="0 0 0 ${max * 2}"/>`);
   for (let v = 0; v <= max; v++) {
     const a = ang(v), major = v % 5 === 0, p = P(366, a), q = P(major ? 406 : 389, a);
@@ -39,7 +39,7 @@ export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТ
   s.push(`<text font-family="Overpass, sans-serif" font-size="17" font-weight="600" letter-spacing="4.5" fill="#7d8a9c"><textPath href="#${id("t")}" startOffset="50%" text-anchor="middle">${title}</textPath></text>`);
   if (sub) s.push(`<text x="500" y="430" text-anchor="middle" font-family="Overpass, sans-serif" font-size="18" fill="#7d8a9c">${sub}</text>`);
   // Значення понад максимум шкали: стрілка впирається в кінець шкали, а біля нього з'являється позначка «понад N».
-  { const e = P(300, A1 - 4); s.push(`<g id="${id("over")}" visibility="hidden"><text x="${r1(e[0])}" y="${r1(e[1])}" text-anchor="end" dominant-baseline="central" font-family="Overpass, sans-serif" font-weight="600" font-size="26" fill="#b93131">${overLabel ? overLabel(max) : "> " + max}</text></g>`); }
+  { const e = P(300, A1 - 4); s.push(`<g id="${id("over")}" visibility="hidden"><text x="${r1(e[0])}" y="${r1(e[1])}" text-anchor="end" dominant-baseline="central" font-family="Overpass, sans-serif" font-weight="600" font-size="26" fill="#8A1727">${overLabel ? overLabel(max) : "> " + max}</text></g>`); }
   s.push(logoTile(461, 548, 78));
   s.push(`<g id="${id("nsh")}" opacity=".28" filter="url(#${id("blur")})"><path d="M492 530L497 118h6L508 530z" fill="#000"/></g>`);
   s.push(`<g id="${id("n")}"><path d="M500 530a13 13 0 0 1-13-13L496 112h8l9 405a13 13 0 0 1-13 13z" fill="url(#${id("ng")})"/><path d="M500 500V124" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/></g>`);

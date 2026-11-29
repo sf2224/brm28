@@ -114,7 +114,7 @@ function slope(a, b) {
   const W = 680, H = 380, x0 = 190, x1 = 470, yT = 56, yB = 330;
   const max = Math.max(1, a.ru, a.ua, b.ru, b.ua), nice = Math.ceil(max / 5) * 5 || 5;
   const y = (v) => yB - (v / nice) * (yB - yT);
-  const lines = [["ru", "#E74F38", "#b93131"], ["ua", "#F8C828", "#8a6400"]];
+  const lines = [["ru", "#A81D30", "#8A1727"], ["ua", "#F8C828", "#8a6400"]];
   // розводимо підписи, якщо значення близькі
   const spread = (vals) => { const s = vals.map((v, i) => ({ i, y: y(v) })).sort((p, q) => p.y - q.y); for (let k = 1; k < s.length; k++) if (s[k].y - s[k - 1].y < 24) s[k].y = s[k - 1].y + 24; const out = []; s.forEach((p) => { out[p.i] = p.y; }); return out; };
   const ly0 = spread([a.ru, a.ua]), ly1 = spread([b.ru, b.ua]);

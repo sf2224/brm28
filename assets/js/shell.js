@@ -2,7 +2,7 @@
 // Головна сторінка й окремі сторінки (порівняння, кабінет дослідника) використовують ті самі функції.
 import { $, $$, esc, I, D, state, setState, ICON, pageURL, dataUpdatedText, toast, copyText } from "./core.js";
 import { openDialog } from "./ui.js";
-import { LOGO_BODY, LOGO_VB } from "./icons.js";
+import { LOGO_BODY, LOGO_VB } from "./logo.js";
 
 export const LOGO = (label) => `<svg viewBox="${LOGO_VB}" role="img" aria-label="${esc(label)}">${LOGO_BODY}</svg>`;
 
@@ -20,7 +20,21 @@ export function applyShellI18n() {
 }
 
 /** Мова й мобільне меню; для окремих сторінок посилання навігації ведуть на розділи головної */
+/** Тінь і «завіса» під плаваючою шапкою, коли під нею прокручується вміст.
+    Один IntersectionObserver на позначці вгорі сторінки: без обробників прокрутки й без розмиття (дешево для старих комп'ютерів). */
+function stickyHeader() {
+  const top = $("#top");
+  if (!top || top.dataset.stuck != null || !("IntersectionObserver" in window)) return;
+  top.dataset.stuck = "";
+  const mark = document.createElement("div");
+  mark.setAttribute("aria-hidden", "true");
+  mark.style.cssText = "position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none";
+  document.body.prepend(mark);
+  new IntersectionObserver(([e]) => top.classList.toggle("stuck", !e.isIntersecting)).observe(mark);
+}
+
 export function initShell({ subpage = false } = {}) {
+  stickyHeader();
   $$("#lang-switch [data-lang]").forEach((b) => b.addEventListener("click", () => setState({ lang: b.dataset.lang })));
   $("#nav-toggle")?.addEventListener("click", () => { const n = $("#nav"), o = !n.classList.contains("open"); n.classList.toggle("open", o); $("#nav-toggle").setAttribute("aria-expanded", String(o)); });
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#nav, #nav-toggle")) { $("#nav")?.classList.remove("open"); $("#nav-toggle")?.setAttribute("aria-expanded", "false"); } });

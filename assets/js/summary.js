@@ -1,6 +1,5 @@
 // «Рік у цифрах»: кольорові картки з великими числами.
 import { $, $$, esc, I, D, setState, currentYear, fullYearPeriods, yearPeriods, countsFor, sumBy, catName, regionName, casesFor, pctChange, REDUCED, ICON } from "./core.js";
-import { ICONS } from "./icons.js";
 
 function tops(obj) { const max = Math.max(0, ...Object.values(obj)); return { max, keys: Object.keys(obj).filter((k) => obj[k] === max && max > 0) }; }
 function spark(vals) {
@@ -17,7 +16,7 @@ export function renderSummary() {
   const tot = sumBy(ps, "total"), ru = sumBy(ps, "ru"), ua = sumBy(ps, "ua");
   const pTot = sumBy(prevSame, "total"), pRu = sumBy(prevSame, "ru"), pUa = sumBy(prevSame, "ua");
   const yr = D.data.years.find((x) => x.year === y - 1);
-  const per = I.lang === "uk" ? `січень–${I.monthNom(last.month).toLowerCase()} ${y}` : `January–${I.monthNom(last.month)} ${y}`;
+  const per = I.lang === "uk" ? `Січень–${I.monthNom(last.month).toLowerCase()} ${y}` : `January–${I.monthNom(last.month)} ${y}`;
   const pc = (a, b) => { const c = pctChange(b, a); return c === null ? "—" : `${c >= 0 ? "+" : "−"}${I.pct(Math.abs(c))}%`; };
   const counts = countsFor(ps), ruC = {}, uaC = {};
   Object.entries(counts).forEach(([k, v]) => { (D.data.categories[k].side === "ru" ? ruC : uaC)[k] = v; });
@@ -28,7 +27,6 @@ export function renderSummary() {
   const join = (arr) => arr.join(I.lang === "uk" ? " і " : " and ");
   const m = D.data.memorial, mp = D.data.byId[m.asOf];
   const uk = I.lang === "uk";
-  const ic = (name) => (ICONS[name] ? `<span class="ic" aria-hidden="true">${ICONS[name]}</span>` : "");
   const cards = [
     { cls: "w3 blue", go: "dynamics", k: t.total, n: I.n(tot), to: tot, pl: per, cap: uk ? `<b>${pc(tot, pTot)}</b> порівняно з тими самими місяцями ${y - 1} року (${I.n(pTot)})` : `<b>${pc(tot, pTot)}</b> on the same months of ${y - 1} (${I.n(pTot)})`, extra: spark(ps.map((p) => p.total)) },
     { cls: "w3 black pct", go: "dynamics", k: uk ? "Зміна до минулого року" : "Change on last year", n: pc(tot, pTot), pl: uk ? `${I.n(tot)} проти ${I.n(pTot)}` : `${I.n(tot)} vs ${I.n(pTot)}`, cap: uk ? `За весь ${y - 1} рік ІМІ зафіксував ${I.n(yr?.total ?? 0)} порушень. У ${y}-му цю позначку перейдено вже в ${firstOver(ps, yr?.total)}.` : `IMI recorded ${I.n(yr?.total ?? 0)} violations in all of ${y - 1}. In ${y} that mark was passed in ${firstOver(ps, yr?.total)}.` },
@@ -40,7 +38,7 @@ export function renderSummary() {
     { cls: "w2 white", reg: tg.keys[0], k: uk ? "Регіон з найбільшою кількістю" : "Region with the most cases", n: I.n(tg.max), to: tg.max, pl: join(tg.keys.map((r) => regionName(r))), cap: uk ? `Із ${I.n(Object.values(reg).reduce((a, b) => a + b, 0))} випадків із відомим місцем` : `Of ${I.n(Object.values(reg).reduce((a, b) => a + b, 0))} cases with a known location`, icon: "pin" }
   ];
   const card = (c) => {
-    const body = `${c.extra || ""}${c.icon ? ic(c.icon) : ""}<span class="k">${esc(c.k)}</span><span class="n" ${c.to != null ? `data-to="${c.to}"` : ""}>${c.n}</span><span class="pl">${esc(c.pl)}</span><p class="cap">${c.cap}</p>`;
+    const body = `${c.extra || ""}<span class="k">${esc(c.k)}</span><span class="n" ${c.to != null ? `data-to="${c.to}"` : ""}>${c.n}</span><span class="pl">${esc(c.pl)}</span><p class="cap">${c.cap}</p>`;
     const attrs = c.go ? `data-go="${c.go}"` : c.side ? `data-side="${c.side}"` : c.cat ? `data-cat="${c.cat}"` : c.reg ? `data-reg="${esc(c.reg)}"` : "";
     if (c.href) return `<a class="b ${c.cls} reveal" href="${esc(c.href)}" target="_blank" rel="noopener" style="text-decoration:none">${body}</a>`;
     return attrs ? `<button type="button" class="b ${c.cls} reveal" ${attrs}>${body}</button>` : `<div class="b ${c.cls} reveal">${body}</div>`;

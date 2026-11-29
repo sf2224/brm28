@@ -1,7 +1,5 @@
 // Структура порушень: дві кольорові плашки (Росія / українська сторона) з горизонтальними смугами.
 import { $, $$, esc, I, D, state, setState, current, currentYear, scopePeriods, scopeLabel, countsFor, sumBy, catName, sideName, casesFor, REDUCED } from "./core.js";
-import { ICONS } from "./icons.js";
-import { iconFor } from "./summary.js";
 
 export function scopeControl() {
   return `<div class="toggle" role="group" aria-label="${esc(I.t.scope.label)}"><button type="button" data-scope="month" aria-pressed="${state.scope === "month"}">${esc(I.periodLabel(current()))}</button><button type="button" data-scope="year" aria-pressed="${state.scope === "year"}">${esc(I.t.scope.year(currentYear()))}</button></div>`;
@@ -22,7 +20,7 @@ export function renderStructure() {
     const rows = keys.map((k) => {
       const v = counts[k], share = total ? (v / total) * 100 : 0, w = state.smode === "share" ? share : (v / max) * 100;
       return `<li><button type="button" class="st-row" data-cat="${k}" aria-pressed="${state.cat === k}" aria-label="${esc(catName(k))}: ${v} (${I.pct(share)}%). ${esc(I.t.openCases)}">
-        <span class="ico" aria-hidden="true">${ICONS[iconFor(k)] || ""}</span><span class="nm">${esc(catName(k))}</span><span class="vl num">${state.smode === "share" ? I.pct(share) + "%" : I.n(v)}</span>
+        <span class="nm">${esc(catName(k))}</span><span class="vl num">${state.smode === "share" ? I.pct(share) + "%" : I.n(v)}</span>
         <span class="br" aria-hidden="true"><i data-w="${w.toFixed(1)}"></i></span><span class="sb">${state.smode === "share" ? `${I.n(v)} ${esc(I.caseWord(v))}` : `${I.pct(share)}% ${uk ? "від усіх порушень" : "of all violations"}`}</span></button></li>`;
     }).join("");
     return `<div class="st-plate ${side}"><header><h3>${esc(sideName(side, true))}</h3><span class="num">${I.n(sum)}</span></header><ul>${rows || `<li class="st-none">${esc(t.none)}</li>`}</ul></div>`;

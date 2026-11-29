@@ -1,8 +1,6 @@
 // Усі випадки: список, хронологія, таблиця; фільтри в URL; прямі посилання.
 import { $, $$, esc, I, D, state, setState, current, currentYear, fullYearPeriods, scopePeriods, casesFor, catName, regionName, sideName, period, ICON, copyText, toast, shareURL, pageURL } from "./core.js";
 import { partialEmpty, bindScope } from "./structure.js";
-import { ICONS } from "./icons.js";
-import { iconFor } from "./summary.js";
 
 const PAGE = 20;
 let shown = PAGE, sortKey = "date", sortDir = -1, focusId = null;
@@ -35,7 +33,7 @@ function row(c, i) {
     <span><span class="cd">${esc(I.dateShort(c.eventDate))}</span></span>
     <div><h3 class="cw" id="case-${c.id}-t">${c.media ? hl(c.media) : esc(catName(c.cat))}</h3><p class="ct">${hl(c.text)}</p>${place(c) ? `<p class="cp">${ICON.pin}${hl(place(c))}</p>` : ""}
       <p class="cl"><a href="${esc(c.source)}" target="_blank" rel="noopener">${ICON.ext}${esc(t.sourceReport(pLabel(c.period)))}</a><button type="button" data-copy="${c.id}">${ICON.link}${esc(t.copyLink)}</button></p></div>
-    <div class="cc"><span class="ico" aria-hidden="true">${ICONS[iconFor(c.cat)] || ""}</span><span><b>${esc(catName(c.cat))}</b><span class="sidep ${c.side}">${esc(sideName(c.side))}</span></span></div>
+    <div class="cc"><span><b>${esc(catName(c.cat))}</b><span class="sidep ${c.side}">${esc(sideName(c.side))}</span></span></div>
     <a class="go" href="${esc(c.source)}" target="_blank" rel="noopener" aria-label="${esc(t.sourceReport(pLabel(c.period)))}">${ICON.arrow}</a>
   </article>`;
 }

@@ -358,3 +358,52 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 }
 /* інфографіка, що не завантажилася */
 .img-na { display: grid; place-items: center; width: 100%; min-height: 120px; padding: 12px; border-radius: inherit; background: var(--paper); color: var(--color-ink-3); font-size: 13px; text-align: center; }
+
+/* 3.0: під числом у плитці — охоплення, якщо це не річний підсумок ІМІ (неповний рік, сума звітів, пізніше число) */
+.tm-tile span small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.2; opacity: .82; }
+@media (max-width: 640px) { .tm-tile span small { font-size: 11px; } }
+/* 3.0: «Тоді й зараз» — висота за вмістом, кнопка звіту одразу під текстом */
+.tn-two { align-items: start; }
+.tn-body { flex: none; }
+.tn-foot { margin-top: 0; padding-top: 24px; }
+/* мініграфік місяців у превʼю року: числа над стовпчиками, місяць зі звітом відкриває звіт */
+.sh-months { height: 150px; }
+.sh-months .mb { text-decoration: none; color: inherit; border-radius: 8px; }
+.sh-months .mb em { font-style: normal; font-size: 11px; font-weight: 600; line-height: 14px; text-align: center; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.sh-months .mb i { height: calc(var(--h) * (100% - 40px)); }
+.sh-months small { font-size: 12px; }
+.sh-months a.mb:hover i { filter: brightness(.85); }
+.sh-months a.mb:hover small { color: var(--color-ink); }
+.sh-months a.mb:focus-visible { outline: 2px solid var(--imi-ink); outline-offset: 2px; }
+/* епохи на телефоні: пʼять розкривних блоків замість смуги й довгого списку */
+.er-acc { display: none; }
+@media (max-width: 640px) {
+  .er-strip, .er-list { display: none; }
+  .er-acc { display: grid; gap: 8px; margin-top: 24px; }
+  .er-acc details { border-radius: var(--r-24); background: #fff; overflow: hidden; }
+  .er-acc summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "y ic" "l ic" "n ic"; gap: 4px 12px; align-items: center; padding: 16px 18px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .er-acc summary::-webkit-details-marker { display: none; }
+  .er-a-y { grid-area: y; font-size: 13px; font-weight: 600; }
+  .er-a-l { grid-area: l; font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.15; }
+  .er-a-n { grid-area: n; font-size: 13px; opacity: .85; }
+  .er-acc summary svg { grid-area: ic; width: 20px; height: 20px; transition: transform var(--dur-1); }
+  .er-acc details[open] summary svg { transform: rotate(180deg); }
+  .er-acc summary:focus-visible { outline: 3px solid var(--imi-ink); outline-offset: -3px; }
+  .er-acc ol { list-style: none; margin: 0; padding: 6px 18px 12px; }
+  .er-acc li { padding: 12px 0; font-size: 15px; line-height: 1.5; color: var(--color-ink-2); }
+  .er-acc li + li { border-top: 1px solid var(--color-line); }
+  .er-acc a { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .er-acc a svg { width: 14px; height: 14px; }
+  .sh-months { height: 130px; gap: 3px; }
+  .sh-months .mb em { font-size: 10px; }
+}
+/* 3.0: картка річного підсумку — висота за вмістом, поруч із роком */
+.yv-k { align-self: center; justify-content: flex-start; gap: 10px; }
+.ov-facts.line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; padding: 10px 6px; border-radius: var(--r-24); background: #fff; grid-template-columns: none; }
+.ov-facts.line > div { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 8px; padding: 6px 18px; border-radius: 0; background: none; }
+.ov-facts.line > div + div { border-left: 1px solid var(--color-line); }
+.ov-facts.line dd { font-size: 28px; }
+.ov-facts.line dd small { font-size: 14px; }
+.ov-facts.line dt { font-size: 14px; }
+.ov-facts.line dt::first-letter { text-transform: none; }
+@media (max-width: 640px) { .ov-facts.line > div { padding: 6px 12px; } .ov-facts.line > div + div { border-left: 0; } }

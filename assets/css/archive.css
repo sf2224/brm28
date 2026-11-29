@@ -457,3 +457,29 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
   .yv-p, .yv-p:last-child { width: 44px; height: 44px; padding: 0; justify-content: center; }
   .yv-step .select { width: 108px; }
 }
+
+/* 3.1: плитка року — одна сітка для всіх: рік, значення, статус. Статус має зарезервовані два рядки,
+   тож висота плиток однакова й не залежить від наявності підпису */
+.tm-tile { display: grid; grid-template-rows: auto auto calc(2 * 1.25em); align-content: start; justify-content: stretch; row-gap: 6px; min-height: 0; padding: 12px 14px 10px; }
+.tm-tile b.ty { font-size: clamp(18px, 1.45vw, 22px); line-height: 1; }
+.tm-tile span.tv { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 1.65vw, 24px); line-height: 1; font-variant-numeric: tabular-nums; }
+.tm-tile span.ts { font-size: 12.5px; font-weight: 500; line-height: 1.25; }
+.tm-tile.muted span.tv { font-family: var(--font-body); font-weight: 600; font-size: 18px; }
+.tm-tile.muted span.ts { font-size: 12.5px; font-weight: 500; }
+@media (max-width: 640px) {
+  .tm-tile { padding: 10px 10px 8px; row-gap: 4px; border-radius: 18px; }
+  .tm-tile b.ty { font-size: 16px; }
+  .tm-tile span.tv { font-size: 18px; }
+  .tm-tile span.ts, .tm-tile.muted span.ts { font-size: 12px; }
+}
+/* на найвужчих екранах три колонки замість дрібного тексту */
+@media (max-width: 360px) { .tm-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tm-tile { grid-template-rows: auto 26px 32px; }
+.tm-tile span.tv { display: flex; align-items: flex-end; }
+@media (max-width: 640px) { .tm-tile { grid-template-rows: auto 20px 30px; } }
+/* стани плитки: наведення — внутрішній контур кольором тексту епохи; вибрана — тонке темне кільце із зазором;
+   фокус із клавіатури — синє кільце ззовні, видиме і на вибраній плитці */
+.tm-tile:hover { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent); }
+.tm-tile[aria-selected="true"] { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--imi-ink); }
+.tm-tile[aria-selected="true"]:hover { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--imi-ink), inset 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent); }
+.tm-tile:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 6px; }

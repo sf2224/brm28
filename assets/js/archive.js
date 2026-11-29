@@ -137,8 +137,9 @@ function renderOverview() {
     </div>
     <div class="tm-mosaic" role="listbox" aria-label="${esc(t.pickHint)}" id="tm-mosaic">${H.index.years.map((x) => {
       const e = eraOf(x.y), h = headline(x), sel = x.y === H.sel;
-      const val = h.v != null ? I.n(h.v) : x.kind === "none" ? t.tileNone : t.tileText;
-      return `<button type="button" class="tm-tile ${e.id}${h.v == null ? " muted" : ""}" role="option" id="tile-${x.y}" data-y="${x.y}" aria-selected="${sel}" tabindex="${sel ? 0 : -1}" style="--bg:${e.bg};--ink:${e.ink}" aria-label="${x.y}: ${esc(h.v != null ? `${h.v} ${vio(h.v)}, ${h.cap}` : h.cap)}"><b>${x.y}</b><span>${esc(val)}${h.tile ? `<small>${esc(h.tile)}</small>` : ""}</span></button>`;
+      // три сталі рядки: рік, значення (або тире, якщо числа немає), статус даних у зарезервованому місці
+      const val = h.v != null ? I.n(h.v) : "—", st = h.v != null ? h.tile || "" : x.kind === "none" ? t.tileNone : t.tileText;
+      return `<button type="button" class="tm-tile ${e.id}${h.v == null ? " muted" : ""}" role="option" id="tile-${x.y}" data-y="${x.y}" aria-selected="${sel}" tabindex="${sel ? 0 : -1}" style="--bg:${e.bg};--ink:${e.ink}" aria-label="${x.y}: ${esc(h.v != null ? `${h.v} ${vio(h.v)}, ${h.cap}` : h.cap)}"><b class="ty">${x.y}</b><span class="tv">${esc(val)}</span><span class="ts">${esc(st)}</span></button>`;
     }).join("")}</div>
   </section>
   <section class="tm-sheet" id="tm-sheet" aria-live="polite" aria-label="${esc(t.pickHint)}"></section>

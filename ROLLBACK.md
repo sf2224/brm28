@@ -326,3 +326,31 @@ git push origin main
 - Повернути загиблих медійників у сітку карток: відкотити коміт «feat(summary): four-level hierarchy».
 - Повернути старий мобільний перший екран: відкотити коміт «feat(hero): compact mobile first screen» і коміт із виправленням CLS.
 
+## Точність деталей (версія 3.1)
+
+| | Попередня (3.0.1) | 3.1 |
+|---|---|---|
+| Коміт | `7a33341` | останній коміт `main` з цим розділом |
+| Резервна гілка | `backup/before-visual-precision-3.1` (опублікована) | — |
+| Тег | `barometer-v3.0.1` (лише локально) | `barometer-v3.1` (лише локально) |
+
+Повний відкат до 3.0.1:
+
+```
+git checkout main && git pull
+git revert --no-commit 7a33341..HEAD
+git commit -m "revert: return to Barometer 3.0.1"
+git push origin main
+```
+
+Кожен коміт 3.1 стосується однієї теми (`git log --oneline 7a33341..HEAD`), їх можна відкочувати окремо. Виправлення стрілки барометра (`fix(dial)`) і навігації року (`fix(archive): year navigation overlap`) краще не відкочувати: це виправлення вад.
+
+Опублікувати теги зі свого комп'ютера:
+
+```
+git fetch origin
+git tag -a barometer-v3.0.1 7a3334179cd62b2a6982e32d45fd987254df87aa -m "Barometer 3.0.1"
+git tag -a barometer-v3.1 <SHA останнього коміту 3.1> -m "Barometer 3.1"
+git push origin barometer-v3.0.1 barometer-v3.1
+```
+

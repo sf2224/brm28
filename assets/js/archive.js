@@ -297,9 +297,10 @@ function overviewHTML(Y) {
   if (a && ms && a.v !== ms.v) { facts.push([t.monthlySum(ms.months), I.n(ms.v)]); notes.push(t.sumDiffers); }
   if (Y.year < 2022) notes.push(t.sidesNa);
   const era = (Y.eras || []).map((i) => H.index.eras[i]).pop();
-  return `<div class="ov-top">
-      <dl class="ov-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
-      ${era ? `<div class="ov-era"><p class="tm-kicker">${esc(t.eras)}</p><h3>${esc(uk() ? era.uk : era.en)}</h3><p>${esc(uk() ? era.text_uk : era.text_en)}</p>${era.src ? `<a href="${esc(era.src)}" target="_blank" rel="noopener">${esc(t.source)}${ICON.ext}</a>` : ""}</div>` : ""}</div>
+  const factsHTML = `<dl class="ov-facts${facts.length > 3 ? " many" : ""}">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  return `<div class="ov-top${era ? "" : " solo"}">
+      ${era ? `<div class="ov-era"><p class="tm-kicker">${esc(t.eras)}</p><h3>${esc(uk() ? era.uk : era.en)}</h3><p>${esc(uk() ? era.text_uk : era.text_en)}</p>${era.src ? `<a href="${esc(era.src)}" target="_blank" rel="noopener">${esc(t.source)}${ICON.ext}</a>` : ""}</div>` : ""}
+      ${factsHTML}</div>
     ${notes.length ? `<p class="tm-note">${notes.map(esc).join(" ")}</p>` : ""}
     ${chartHTML(Y) || monthsTeaser(Y)}${catsGeoHTML(Y)}`;
 }

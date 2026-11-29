@@ -141,10 +141,11 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .yv-panel > .tm-lead:first-child { margin-top: 0; margin-bottom: 24px; }
 
 /* огляд року */
-.ov-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: stretch; }
-.ov-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; }
-.ov-facts > div:only-child { grid-column: 1 / -1; }
-.ov-facts > div { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 22px; border-radius: var(--r-24); background: #fff; }
+.ov-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.ov-top.solo { grid-template-columns: 1fr; }
+.ov-facts { display: grid; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 8px; }
+.ov-facts.many, .ov-top.solo .ov-facts { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.ov-facts > div { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px 22px; border-radius: var(--r-24); background: #fff; }
 .ov-facts dt::first-letter { text-transform: uppercase; }
 .ov-facts dt { font-size: 13px; line-height: 1.3; color: var(--color-ink-2); }
 .ov-facts dd { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 3.4vw, 48px); line-height: 1; }

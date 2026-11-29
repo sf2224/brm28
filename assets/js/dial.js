@@ -65,11 +65,14 @@ export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТ
       ua.setAttribute("stroke-dasharray", `0 ${r} ${u} ${max * 2}`);
       cancelAnimationFrame(G.raf);
       if (REDUCED || !animate) { G.val = tot; draw(); return; }
-      let last = performance.now();
+      // пружина рахується в реальному часі дрібними кроками по 16 мс: на повільному пристрої з кількома кадрами
+      // на секунду стрілка доходить до числа так само швидко, а не за десятки секунд; через 2,5 с — гарантовано на місці
+      let last = performance.now(); const t0 = last;
       const step = (t) => {
-        const dt = Math.min(0.032, (t - last) / 1000); last = t;
-        G.vel += (52 * (tot - G.val) - 10 * G.vel) * dt; G.val += G.vel * dt; draw();
-        if (Math.abs(G.vel) > 0.01 || Math.abs(tot - G.val) > 0.01) G.raf = requestAnimationFrame(step); else { G.val = tot; draw(); }
+        let left = Math.min(0.25, Math.max(0, (t - last) / 1000)); last = t;
+        while (left > 0) { const dt = Math.min(0.016, left); left -= dt; G.vel += (52 * (tot - G.val) - 10 * G.vel) * dt; G.val += G.vel * dt; }
+        draw();
+        if (t - t0 < 2500 && (Math.abs(G.vel) > 0.01 || Math.abs(tot - G.val) > 0.01)) G.raf = requestAnimationFrame(step); else { G.val = tot; G.vel = 0; draw(); }
       };
       G.raf = requestAnimationFrame(step);
     }

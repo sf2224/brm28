@@ -28,11 +28,11 @@ export function makePaper(top) {
   const o = [];
   for (let v = 0; v <= top; v += minor) {
     const a = warp(0, v), b = warp(12, v), major = v % step === 0;
-    o.push(`<line x1="${r1(BG.x0 - 24)}" x2="${r1(b[0] + 30)}" y1="${r1(a[1])}" y2="${r1(b[1])}" stroke="${major ? "#b9c8ee" : "#e6ebf7"}" stroke-width="${major ? 1.3 : 1}"/>`);
+    o.push(`<line x1="${r1(BG.x0 - 24)}" x2="${r1(b[0] + 30)}" y1="${r1(a[1])}" y2="${r1(b[1])}" stroke="${major ? "#ccd7f3" : "#edf1f9"}" stroke-width="${major ? 1.3 : 1}"/>`);
     if (major) o.push(`<text class="bg-val" x="${BG.x0 - 36}" y="${r1(a[1])}" text-anchor="end" dominant-baseline="central">${v}</text>`);
   }
-  for (let w = 0; w <= 48; w++) o.push(`<path d="${arcLine((w * 12) / 48)}" fill="none" stroke="#e6ebf7" stroke-width="1"/>`);
-  for (let k = 0; k <= 12; k++) o.push(`<path d="${arcLine(k)}" fill="none" stroke="#b9c8ee" stroke-width="1.3"/>`);
+  for (let w = 0; w <= 48; w++) o.push(`<path d="${arcLine((w * 12) / 48)}" fill="none" stroke="#edf1f9" stroke-width="1"/>`);
+  for (let k = 0; k <= 12; k++) o.push(`<path d="${arcLine(k)}" fill="none" stroke="#ccd7f3" stroke-width="1.3"/>`);
   return { bx, by, warp, arcLine, grid: o.join("") };
 }
 

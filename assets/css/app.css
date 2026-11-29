@@ -368,8 +368,8 @@ button.b:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .22); }
 /* окремі шари графіка: власні композитні шари, щоб анімація пера не перемальовувала папір */
 .paper .pg-layer { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
 .paper .pg-stamp { opacity: 0; transition: opacity 400ms; }
-.bg-month { font: 600 15px var(--font-body); fill: #4c5a80; }
-.bg-val { font: 400 13px var(--font-body); fill: #5d6b92; }
+.bg-month { font: 600 15px var(--font-body); fill: #344054; }
+.bg-val { font: 500 13px var(--font-body); fill: #475467; }
 .bg-note { font: 600 14px var(--font-body); fill: var(--color-ink-2); }
 .bg-lab { font: 700 20px var(--font-display); fill: #fff; }
 .bg-n { font: 700 18px var(--font-display); fill: var(--color-ink); }

@@ -61,9 +61,9 @@ function reveal() {
   io = new IntersectionObserver((es) => es.forEach((en) => {
     if (!en.isIntersecting) return;
     const el = en.target; io.unobserve(el); el.classList.add("in");
-    if (el.id === "drum") runPen();
+    if (el.id === "drum" || el.id === "bchart") runPen();
   }), { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
-  $$(".reveal, #drum").forEach((el) => io.observe(el));
+  $$(".reveal, #drum, #bchart").forEach((el) => io.observe(el));
 }
 
 function renderAll() {
@@ -78,7 +78,7 @@ onChange((changed) => {
   if (has("m", "scope", "smode", "cat")) renderStructure();
   if (has("m", "scope", "mmode", "mview", "reg")) renderMap();
   if (has("m", "scope", "side", "cat", "reg", "q", "med", "view", "tlo")) renderCases();
-  if (has("bmode", "bf")) { renderDynamics(); runPen(); }
+  if (has("bmode", "bf", "by")) { renderDynamics(); runPen(); }
 });
 
 /** Старі посилання (?compare=A~B, ?research=1, ?studio=1) ведуть на нові сторінки або тихо прибираються */

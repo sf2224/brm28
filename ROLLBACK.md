@@ -354,3 +354,7 @@ git tag -a barometer-v3.1 <SHA останнього коміту 3.1> -m "Barome
 git push origin barometer-v3.0.1 barometer-v3.1
 ```
 
+## 3.2–3.3 (правки власника)
+
+Точка перед ними — коміт `b857ef5` (3.1). Окремо відкочуються коміти «polish: owner feedback…» (відсотки, обводки, червоний, підкладка заголовків), «fix: year-in-numbers counters…» (лічильники й хвилі карти) і «feat(dynamics): barograph…» (новий барограф). Старий барограф повертається відкотом лише останнього.
+

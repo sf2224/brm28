@@ -1201,3 +1201,89 @@ html.lowfx .map-box.enter path.band-f { opacity: 1; animation: none; }
 @media (prefers-reduced-motion: reduce) { .map-flow { display: none !important; } .map-box.enter path.band-f { opacity: 1; animation: none; } }
 .map-labs { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; }
 .map-labs .rg { pointer-events: auto; }
+
+/* ======================================================================
+   3.3 — барограф: синій «прилад» окремою карткою. Білий розділ над ним закінчується,
+   синя картка стоїть із відступом від країв аркуша, далі знову білий розділ
+   ====================================================================== */
+.sec.dyn-b { --sec-py: clamp(32px, 4.5vw, 56px); margin: 8px clamp(8px, 1.6vw, 20px); border-radius: clamp(28px, 3vw, 40px); background: var(--grad-brand); color: var(--on-brand); }
+.sec.dyn-b + .sec { background: #fff; }
+.sec.dyn-b .tags .tag { background: #fff; color: var(--imi-ink); }
+.sec.dyn-b .tags .tag.out { background: none; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8); }
+.sec.dyn-b .lead { color: var(--on-brand-2); max-width: 60ch; }
+.bctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 24px; }
+.byears { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(5, 24, 52, .22); overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.byears::-webkit-scrollbar { display: none; }
+.byears button { flex: none; height: 36px; padding: 0 14px; border-radius: 999px; color: #fff; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.byears button:hover { background: rgba(255, 255, 255, .14); }
+.byears button[aria-pressed="true"] { background: #fff; color: var(--imi-ink); }
+.byears button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.sec.dyn-b .select.dark select { background: rgba(5, 24, 52, .22); color: #fff; }
+.bstat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 56px; align-items: end; margin-top: 32px; }
+.bn { font-family: var(--font-display); font-weight: 700; font-size: clamp(84px, 9vw, 128px); line-height: .85; font-variant-numeric: tabular-nums; }
+.bc { margin-top: 12px; font-size: 15px; color: var(--on-brand-2); }
+.bgauge { max-width: 720px; padding-bottom: 4px; }
+.bgauge .gl { position: relative; height: 18px; margin-bottom: 8px; font-size: 13px; color: var(--on-brand-2); }
+.bgauge .gm { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; font-weight: 600; color: #fff; }
+.bgauge .gt { position: relative; height: 14px; border-radius: 7px; background: rgba(5, 24, 52, .28); }
+.bgauge .gt em { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: #fff; }
+.bgauge .gt b { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--imi-yellow); }
+.bgauge .gc { margin-top: 10px; font-size: 15px; font-weight: 600; }
+.bchart { position: relative; margin-top: 24px; }
+.bsvg { display: block; width: 100%; height: auto; overflow: visible; }
+.bsvg.c { display: none; }
+.bsvg .gr { stroke: rgba(255, 255, 255, .13); }
+.bsvg .tk { stroke: rgba(255, 255, 255, .4); stroke-width: 1; }
+.bsvg .tk.M { stroke: rgba(255, 255, 255, .9); stroke-width: 2; }
+.bsvg .sv { font-family: var(--font-display); font-weight: 700; font-size: 15px; fill: #fff; }
+.bsvg .mv { font-size: 13px; fill: var(--on-brand-2); }
+.bsvg .ol { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.6; }
+.bsvg .ol.far { stroke: rgba(255, 255, 255, .28); stroke-dasharray: 3 4; }
+.bsvg .yl { font-size: 13px; fill: var(--on-brand-2); }
+.bsvg .yl.far { fill: rgba(240, 244, 255, .75); }
+.bsvg .glow { fill: none; stroke: #fff; stroke-opacity: .14; stroke-width: 10; stroke-linejoin: round; }
+.bsvg .ln { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 0; }
+.bsvg .pl { stroke: #fff; stroke-opacity: .7; stroke-dasharray: 2 4; }
+.bsvg .ptr { fill: var(--imi-yellow); }
+.bsvg .pr { fill: none; stroke: #fff; stroke-opacity: .5; stroke-width: 2; }
+.bsvg .pd { fill: #fff; }
+.bsvg .dot { fill: #fff; opacity: 0; pointer-events: none; transition: opacity var(--dur-1); }
+.bsvg .dot.on { opacity: 1; }
+.bsvg .hit { fill: transparent; cursor: pointer; outline: none; }
+.bsvg .hit:focus-visible { fill: rgba(255, 255, 255, .1); }
+/* поява: лінія малюється, перо й підсумок проявляються наприкінці */
+#dynamics.pre .bsvg .ln, #dynamics.pre .bsvg .glow { stroke-dashoffset: 1000; }
+#dynamics.pre .bsvg .glow { stroke-dasharray: 1000; }
+#dynamics.pre .bsvg .pen { opacity: 0; }
+#dynamics.draw .bsvg .ln, #dynamics.draw .bsvg .glow { stroke-dasharray: 1000; animation: bline 1.4s var(--ease-out) both; }
+#dynamics.draw .bsvg .pen { animation: bpen .4s 1.2s both; }
+@keyframes bline { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+@keyframes bpen { from { opacity: 0; } to { opacity: 1; } }
+.btip { position: absolute; z-index: 3; min-width: 200px; padding: 12px 14px; border-radius: 16px; background: #fff; color: var(--color-ink); box-shadow: 0 12px 28px -12px rgba(5, 24, 52, .5); transform: translate(-50%, calc(-100% - 16px)); font-size: 14px; pointer-events: none; opacity: 0; transition: opacity var(--dur-1); }
+.btip.on { opacity: 1; }
+.btip b { display: block; margin-bottom: 6px; }
+.btip .row { display: flex; justify-content: space-between; gap: 16px; margin-top: 2px; }
+.btip .row span { display: inline-flex; align-items: center; gap: 6px; color: var(--color-ink-2); }
+.btip .row b { display: inline; margin: 0; }
+.btip i { width: 8px; height: 8px; border-radius: 2px; } .btip i.r { background: var(--color-ru); } .btip i.u { background: var(--color-ua); }
+.btip .hint { margin-top: 8px; font-size: 12px; color: var(--color-ink-3); }
+.bnotes p { margin-top: 14px; max-width: 80ch; font-size: 14px; line-height: 1.5; color: var(--on-brand-2); }
+.bnone { margin-top: 28px; font-size: 16px; color: var(--on-brand-2); }
+.sec.dyn-b .data-table { margin-top: 20px; }
+.sec.dyn-b .data-table summary { color: #fff; }
+.sec.dyn-b .data-table .tbl-wrap { margin-top: 12px; padding: 8px 16px; border-radius: 20px; background: #fff; color: var(--color-ink); }
+@media (max-width: 640px) {
+  .bsvg.w { display: none; } .bsvg.c { display: block; }
+  .bsvg.c .sv { font-size: 12px; } .bsvg.c .mv, .bsvg.c .yl { font-size: 11px; }
+  .bstat { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
+  .bctl { flex-direction: column; align-items: stretch; }
+  .bctl .select { width: 100%; }
+  .btip { min-width: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { #dynamics.pre .bsvg .ln, #dynamics.pre .bsvg .glow { stroke-dashoffset: 0; } #dynamics.pre .bsvg .pen { opacity: 1; } }
+#dynamics.dyn-b .tags .tag:first-child { background: #fff; color: var(--imi-ink); }
+@media (max-width: 960px) { .bctl { flex-direction: column; align-items: stretch; } .bctl .select { align-self: flex-start; } }
+@media (max-width: 640px) { .bctl .select { align-self: stretch; } }
+/* роки барографа на вузьких екранах — сітка, усі видно без прокрутки */
+@media (max-width: 960px) { .byears { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); overflow: visible; } .byears button { padding: 0; } }
+@media (max-width: 560px) { .byears { grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 22px; } }

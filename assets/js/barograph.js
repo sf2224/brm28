@@ -53,7 +53,7 @@ export function renderDynamics() {
       <label class="select"><span class="sr">${esc(t.filter)}</span><select id="bfilter"><option value="all" ${state.bf === "all" ? "selected" : ""}>${esc(t.all)}</option><option value="ru" ${state.bf === "ru" ? "selected" : ""}>${esc(sideName("ru"))}</option><option value="ua" ${state.bf === "ua" ? "selected" : ""}>${esc(sideName("ua"))}</option>
         <optgroup label="${esc(sideName("ru"))}">${cats.filter(([, c]) => c.side === "ru").map(([k]) => `<option value="${k}" ${state.bf === k ? "selected" : ""}>${esc(catName(k))}</option>`).join("")}</optgroup>
         <optgroup label="${esc(sideName("ua"))}">${cats.filter(([, c]) => c.side === "ua").map(([k]) => `<option value="${k}" ${state.bf === k ? "selected" : ""}>${esc(catName(k))}</option>`).join("")}</optgroup></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label></div></div>
-    <div class="drum" id="drum"><div class="paper" id="paper"></div><div class="tip" id="dyn-tip" aria-hidden="true"></div></div>
+    <div class="drum" id="drum"><div class="paper" id="paper"></div><div class="tip" id="dyn-tip" aria-hidden="true"></div></div><p class="drum-hint" id="drum-hint">${I.lang === "uk" ? "Стрічку можна гортати вбік: ранні місяці ліворуч" : "Scroll the tape sideways: earlier months are on the left"}</p>
     <div class="drum-legend" id="dyn-legend"></div><div class="dyn-notes" id="dyn-notes"></div>
     <details class="data-table"><summary>${esc(t.table)}</summary><div class="tbl-wrap" id="dyn-table"></div></details>`;
   $$("#dynamics [data-bmode]").forEach((b) => b.addEventListener("click", () => setState({ bmode: b.dataset.bmode })));
@@ -133,6 +133,7 @@ function draw(y) {
   if (st.length) o.push(`<svg class="pg-layer pg-stamp" id="stampg" ${vb}><defs><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>${st.join("")}</svg>`);
   if (ov.length) o.push(`<svg class="pg-layer pg-pen" ${vb}>${ov.join("")}</svg>`);
   $("#paper").innerHTML = o.join("");
+  requestAnimationFrame(edges);
   $("#dyn-legend").innerHTML = legend.join("");
   const notes = [];
   if (hasPrev && f === "all") notes.push(D.data.discrepancies.find((d) => d.id === "2025-sum"));
@@ -153,9 +154,25 @@ function placePen(len) {
   $("#nibh").setAttribute("d", `M${r1(p.x + ux * 4)} ${r1(p.y + uy * 4)}L${r1(p.x + ux * 30 + nx * 9)} ${r1(p.y + uy * 30 + ny * 9)}L${r1(p.x + ux * 30 - nx * 9)} ${r1(p.y + uy * 30 - ny * 9)}Z`);
   $("#nib").setAttribute("cx", r1(p.x)); $("#nib").setAttribute("cy", r1(p.y));
   ink.style.strokeDashoffset = pen.len - len;
-  const pp = $("#paper"); if (pen.scroll) pp.scrollLeft = Math.max(0, (p.x * pp.scrollWidth) / BG.W - pp.clientWidth * 0.62);
+  const pp = $("#paper"); if (pen.scroll) pp.scrollLeft = Math.max(0, (p.x * pp.scrollWidth) / BG.W - pp.clientWidth * 0.84);
 }
-function finishPen() { const pp = $("#paper"); if (pp) pen.scroll = pp.scrollWidth > pp.clientWidth + 4; placePen(pen.len); ["stampg", "crossdot", "endlab"].forEach((id) => { const e = $("#" + id); if (e) e.style.opacity = 1; }); $$(".ink-dot").forEach((d) => (d.style.opacity = 1)); }
+/** Тіні по краях стрічки показують, що вона гортається і в який бік ще є місяці */
+function edges() {
+  const pp = $("#paper"), d = $("#drum"); if (!pp || !d) return;
+  const can = pp.scrollWidth > pp.clientWidth + 4;
+  d.classList.toggle("sx", can);
+  d.classList.toggle("sx-l", can && pp.scrollLeft > 4);
+  d.classList.toggle("sx-r", can && pp.scrollLeft < pp.scrollWidth - pp.clientWidth - 4);
+  if (!pp.dataset.edges) { pp.dataset.edges = 1; pp.addEventListener("scroll", () => requestAnimationFrame(edges), { passive: true }); }
+}
+/** Після запису стрічка стає так, щоб були видні і перо, і штамп (якщо обидва вміщаються) */
+function frame() {
+  const pp = $("#paper"), st = $("#stampg"), nib = $("#nib"); if (!pp || pp.scrollWidth <= pp.clientWidth + 4 || !st || !nib) return;
+  const pr = pp.getBoundingClientRect(), sr = st.getBoundingClientRect(), nr = nib.getBoundingClientRect();
+  const need = pr.left + 12 - sr.left, room = pr.right - 24 - nr.right;
+  if (need > 0) pp.scrollLeft -= Math.min(need, Math.max(0, room));
+}
+function finishPen() { const pp = $("#paper"); requestAnimationFrame(() => { frame(); edges(); }); if (pp) pen.scroll = pp.scrollWidth > pp.clientWidth + 4; placePen(pen.len); ["stampg", "crossdot", "endlab"].forEach((id) => { const e = $("#" + id); if (e) e.style.opacity = 1; }); $$(".ink-dot").forEach((d) => (d.style.opacity = 1)); }
 export function runPen() {
   if (pen.done || !$("#ink")) { pen.done = true; return; }
   pen.done = true;

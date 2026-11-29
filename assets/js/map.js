@@ -24,7 +24,7 @@ export function regionData(ps, mode = state.mmode) {
   out.reg = reg; return out;
 }
 const pt = (n) => (n === "Київ" ? D.map.kyiv : LABEL_FIX[n] || D.map.regions[n].l || D.map.regions[n].c);
-const pill = (x, y, text) => { const w = text.length * 7.6 + 22; return `<g transform="translate(${(x - w / 2).toFixed(1)} ${y})" pointer-events="none"><rect width="${w.toFixed(0)}" height="24" rx="12" fill="#101828"/><text x="${(w / 2).toFixed(1)}" y="16.5" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="600" font-size="12.5" fill="#fff">${esc(text)}</text></g>`; };
+const pill = (x, y, text) => { const w = text.length * 7.6 + 22; return `<g class="mpill" transform="translate(${(x - w / 2).toFixed(1)} ${y})" pointer-events="none"><rect width="${w.toFixed(0)}" height="24" rx="12" fill="#101828"/><text x="${(w / 2).toFixed(1)}" y="16.5" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="600" font-size="12.5" fill="#fff">${esc(text)}</text></g>`; };
 
 /**
  * SVG карти (сайт, порівняння, брифінг).

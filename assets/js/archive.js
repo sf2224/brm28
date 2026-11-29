@@ -134,8 +134,8 @@ function renderOverview() {
       const val = h.v != null ? I.n(h.v) : x.kind === "none" ? t.tileNone : t.tileText;
       return `<button type="button" class="tm-tile ${e.id}${h.v == null ? " muted" : ""}" role="option" id="tile-${x.y}" data-y="${x.y}" aria-selected="${sel}" tabindex="${sel ? 0 : -1}" style="--bg:${e.bg};--ink:${e.ink}" aria-label="${x.y}: ${esc(h.v != null ? `${h.v} ${vio(h.v)}` : h.cap)}"><b>${x.y}</b><span>${esc(val)}</span></button>`;
     }).join("")}</div>
-    <aside class="tm-sheet" id="tm-sheet" aria-live="polite"></aside>
   </section>
+  <section class="tm-sheet" id="tm-sheet" aria-live="polite" aria-label="${esc(t.pickHint)}"></section>
   <section class="tm-sec" id="tm-tn" aria-labelledby="tm-tn-h"></section>
   <section class="tm-sec" id="tm-eras" aria-labelledby="tm-eras-h"></section>`;
   renderSheet();
@@ -152,11 +152,10 @@ function renderSheet() {
     return `<span class="mb${has ? "" : " na"}${m.lt ? " lt" : ""}${m.s === "before" || m.s === "not_published_yet" ? " off" : ""}"><i style="--h:${has ? Math.max(0.06, m.v / max).toFixed(3) : 0}"></i><small>${MS()[i]}</small></span>`;
   }).join("");
   const alt = x.months.map((m, i) => `${MN()[i]}: ${m.v != null ? m.v : t.st[m.s] || "—"}`).join("; ");
-  el.innerHTML = `<p class="sh-era">${esc(eraLabel(e))}</p>
-    <p class="sh-y">${x.y}</p>
-    ${h.v != null ? `<p class="sh-n">${I.n(h.v)}</p><p class="sh-cap">${esc(vio(h.v))}, ${esc(h.cap)}</p>` : `<p class="sh-none">${esc(x.kind === "none" ? t.none1998 : t.noAnnual)}</p>`}
-    ${sd ? `<div class="sh-sides"><div class="r" style="flex:${sd.ru}"><b>${I.n(sd.ru)}</b><span>${esc(t.ru)}</span></div><div class="u" style="flex:${sd.ua}"><b>${I.n(sd.ua)}</b><span>${esc(t.ua)}</span></div></div>${sd.monthly ? `<p class="sh-fine">${esc(t.byMonths)}</p>` : ""}` : ""}
-    ${x.kind !== "none" ? `<div class="sh-months" role="img" aria-label="${esc(alt)}">${bars}</div><p class="sh-rep">${esc(t.reportsN(x.reports))}</p>` : ""}
+  el.innerHTML = `<div class="sh-cap"><p class="sh-era">${esc(eraLabel(e))}</p><p class="sh-y">${x.y}</p></div>
+    <div class="sh-key">${h.v != null ? `<p class="sh-n">${I.n(h.v)}</p><p class="sh-cap-t">${esc(vio(h.v))}, ${esc(h.cap)}</p>` : `<p class="sh-none">${esc(x.kind === "none" ? t.none1998 : t.noAnnual)}</p>`}
+      ${sd ? `<p class="sh-sides"><span class="r">${esc(t.ru)} <b>${I.n(sd.ru)}</b></span><span class="u">${esc(t.ua)} <b>${I.n(sd.ua)}</b></span></p>${sd.monthly ? `<p class="sh-fine">${esc(t.byMonths)}</p>` : ""}` : ""}</div>
+    ${x.kind !== "none" ? `<div class="sh-chart"><div class="sh-months" role="img" aria-label="${esc(alt)}">${bars}</div><p class="sh-rep">${esc(t.reportsN(x.reports))}</p></div>` : `<div class="sh-chart empty"></div>`}
     <div class="sh-acts">${x.kind !== "none"
       ? `<a class="sh-go" href="?${new URLSearchParams({ ...langQ(), year: x.y })}" data-open="${x.y}"><span>${esc(t.openYear)}</span>${ICON.chevR}</a>`
       : `<a class="sh-go" href="${esc(H.index.milestones.earliestAvailable.url)}" target="_blank" rel="noopener"><span>${esc(t.firstOnline)}</span>${ICON.ext}</a>`}
@@ -174,7 +173,7 @@ function bindMosaic() {
     tiles.forEach((b) => { const on = +b.dataset.y === y; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
     renderSheet();
     if (focus) $(`#tile-${y}`).focus();
-    if (!focus && innerWidth < 900) $("#tm-sheet").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
+    if (!focus) $("#tm-sheet").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
   };
   tiles.forEach((b) => {
     b.addEventListener("click", () => pick(+b.dataset.y, false));
@@ -197,14 +196,14 @@ function tnBlock(y, m, role) {
   let body;
   if (!e.u) body = `<p class="tn-msg">${esc(t.noReport(MG()[m - 1], y))}</p>${e.v != null ? `<p class="tn-note">${esc(t.laterNum(e.v))}</p>` : ""}`;
   else {
-    const num = e.v != null ? `<p class="tn-n">${I.n(e.v)}</p><p class="tn-cap">${esc(vio(e.v))}${e.lt ? `, ${esc(t.later)}` : ""}</p>` : `<p class="tn-msg">${esc(t.noTotal)}</p>`;
+    const num = e.v != null ? `<p class="tn-n">${I.n(e.v)}</p><p class="tn-cap-t">${esc(vio(e.v))}${e.lt ? `, ${esc(t.later)}` : ""}</p>` : `<p class="tn-msg">${esc(t.noTotal)}</p>`;
     const sd = e.ru != null && e.ua != null ? `<div class="tn-sides"><span class="r">${esc(t.ru)} <b>${e.ru}</b></span><span class="u">${esc(t.ua)} <b>${e.ua}</b></span></div>` : "";
     const cats = e.c?.length ? `<p class="tn-k">${esc(e.v != null && !e.lt ? t.topCats : t.sections)}</p><ul class="tn-cats">${e.c.map(([c, v]) => `<li><span>${esc(c)}</span><b>${v}</b></li>`).join("")}</ul>` : "";
     const cav = y < 2017 || (y === 2017 && m < 5) ? t.caveat.early : y >= 2022 ? t.caveat.war : "";
     body = `${num}${sd}${cats}${cav ? `<p class="tn-note">${esc(cav)}</p>` : ""}
       <div class="tn-foot"><a class="tn-link" href="${esc(e.u)}" target="_blank" rel="noopener">${ICON.ext}<span>${esc(t.openReport)}</span></a>${e.i ? `<button type="button" class="tn-img" data-full="${esc(img(e.i.replace(/-s\.webp$/, "-l.webp")))}" data-cap="${esc(mname)}" data-page="${esc(e.u)}" aria-label="${esc(t.full)}: ${esc(mname)}"><img src="${esc(img(e.i))}" alt="" loading="lazy" decoding="async"></button>` : ""}</div>`;
   }
-  return `<article class="tn-b" style="--bg:${bg};--ink:${ink}"><p class="tn-role">${esc(role === "now" ? t.now : t.then)}</p><p class="tn-y">${esc(mname)}</p>${body}</article>`;
+  return `<article class="tn-b"><header class="tn-cap" style="--bg:${bg};--ink:${ink}"><p class="tn-role">${esc(role === "now" ? t.now : t.then)}</p><p class="tn-y">${esc(mname)}</p></header><div class="tn-body">${body}</div></article>`;
 }
 function renderThenNow() {
   const t = tx(), m = H.tnMonth || +latestP().slice(5, 7), ny = nowYearFor(m);
@@ -217,7 +216,7 @@ function renderThenNow() {
   $("#tm-tn").innerHTML = `<div class="tn-head"><div class="tn-ttl"><p class="tm-kicker">${esc(t.tn)}</p><h2 class="tm-h2" id="tm-tn-h">${esc(t.tnQ(MG()[m - 1], y))}</h2><p class="tm-lead">${esc(t.tnLead)}</p></div>
       <div class="tn-ctl"><div class="field"><label for="tn-m">${esc(t.month)}</label><span class="select"><select id="tn-m">${MN().map((n, i) => `<option value="${i + 1}"${i + 1 === m ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>${ICON.chevD}</span></div>
         <div class="field"><label for="tn-y">${esc(t.then)}</label><span class="select"><select id="tn-y">${ys.map((z) => `<option value="${z}"${z === y ? " selected" : ""}>${z}</option>`).join("")}</select>${ICON.chevD}</span></div></div></div>
-    <div class="tn-two">${tnBlock(y, m, "then")}<span class="tn-vs" aria-hidden="true">${ICON.chevR}</span>${tnBlock(ny, m, "now")}</div>`;
+    <div class="tn-two">${tnBlock(y, m, "then")}${tnBlock(ny, m, "now")}</div>`;
   $("#tn-y").addEventListener("change", (e) => { H.tnYear = +e.target.value; renderThenNow(); });
   $("#tn-m").addEventListener("change", (e) => { H.tnMonth = +e.target.value; renderThenNow(); });
   if (focusId) requestAnimationFrame(() => { const s = $("#" + focusId); (s?.parentElement.querySelector(".dd-btn") || s)?.focus(); });
@@ -250,9 +249,9 @@ async function renderYear() {
         <span class="select dark"><select id="yv-pick" aria-label="${esc(t.year)}">${ys.map((z) => `<option value="${z}"${z === H.year ? " selected" : ""}>${z}</option>`).join("")}</select>${ICON.chevD}</span>
         ${next ? `<button type="button" class="yv-p" data-go="${next}" aria-label="${esc(t.next)}: ${next}"><span>${next}</span>${ICON.chevR}</button>` : ""}</div></div>
       <div class="yv-main"><h1 class="yv-y" id="yv-h">${H.year}</h1>
-        <div class="yv-k">${h.v != null ? `<p class="yv-n">${I.n(h.v)}</p><p class="yv-cap">${esc(vio(h.v))}, ${esc(h.cap)}</p>` : `<p class="yv-cap big">${esc(h.cap)}</p>`}
+        <div class="yv-k"><p class="yv-era">${esc(eraLabel(e))}</p>${h.v != null ? `<p class="yv-n">${I.n(h.v)}</p><p class="yv-cap">${esc(vio(h.v))}, ${esc(h.cap)}</p>` : `<p class="yv-cap big">${esc(h.cap)}</p>`}
           ${sd ? `<p class="yv-sides"><span class="r">${esc(t.ru)} <b>${I.n(sd.ru)}</b></span><span class="u">${esc(t.ua)} <b>${I.n(sd.ua)}</b></span></p>` : ""}</div>
-        <p class="yv-era">${esc(eraLabel(e))}</p></div>
+        </div>
       <div class="yv-tabs" role="tablist" aria-label="${H.year}">${Object.entries(t.tabs).map(([k, v]) => `<button type="button" role="tab" id="tab-${k}" aria-controls="yv-panel" aria-selected="${H.tab === k}" tabindex="${H.tab === k ? 0 : -1}" data-tab="${k}">${esc(v)}</button>`).join("")}</div>
     </section>
     <section class="yv-panel" id="yv-panel" role="tabpanel" aria-labelledby="tab-${H.tab}" tabindex="0"><p class="tm-loading">${esc(t.loading)}</p></section>`;

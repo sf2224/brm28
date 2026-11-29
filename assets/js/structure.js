@@ -26,14 +26,18 @@ export function renderStructure() {
     const keys = Object.keys(counts).filter((k) => D.data.categories[k].side === side && counts[k] > 0).sort((a, b) => counts[b] - counts[a] || catName(a).localeCompare(catName(b), I.loc));
     const sum = sumBy(ps, side);
     const rows = keys.map((k) => {
-      const v = counts[k], share = total ? (v / total) * 100 : 0, w = state.smode === "share" ? share : (v / max) * 100;
+      // довжина смуги в обох режимах — кількість випадків в одній шкалі для обох сторін; режим змінює лише підпис
+      const v = counts[k], share = total ? (v / total) * 100 : 0, w = (v / max) * 100;
       return `<li><button type="button" class="st-row" data-cat="${k}" aria-pressed="${state.cat === k}" aria-label="${esc(catName(k))}: ${v} (${I.pct(share)}%). ${esc(I.t.openCases)}">
         <span class="nm">${esc(catName(k))}</span><span class="vl num">${state.smode === "share" ? I.pct(share) + "%" : I.n(v)}</span>
-        <span class="br" aria-hidden="true"><i data-w="${w.toFixed(1)}"></i></span><span class="sb">${state.smode === "share" ? `${I.n(v)} ${esc(I.caseWord(v))}` : `${I.pct(share)}% ${uk ? "від усіх порушень" : "of all violations"}`}</span></button></li>`;
+        <span class="br" aria-hidden="true"><i data-w="${w.toFixed(1)}"></i></span><span class="sb">${state.smode === "share" ? `${I.n(v)} ${esc(I.caseWord(v))}` : `${I.pct(share)}% ${uk ? `від усіх ${I.n(total)}` : `of all ${I.n(total)}`}`}</span></button></li>`;
     }).join("");
     return `<div class="st-plate ${side}"><header><h3>${esc(sideName(side, true))}</h3><span class="num">${I.n(sum)}</span></header><ul>${rows || `<li class="st-none">${esc(t.none)}</li>`}</ul></div>`;
   };
-  $("#structure").innerHTML = head + `<p class="scope-line">${esc(I.t.scope.label)}: <b class="sc-pill">${esc(scopeLabel())}</b><span class="sc-pill light">${I.n(total)} ${esc(I.violShort(total))}</span></p><div class="st-grid">${plate("ru")}${plate("ua")}</div>
+  $("#structure").innerHTML = head + `<p class="scope-line">${esc(I.t.scope.label)}: <b class="sc-pill">${esc(scopeLabel())}</b><span class="sc-pill light">${I.n(total)} ${esc(I.violShort(total))}</span></p><div class="st-grid light">${plate("ru")}${plate("ua")}</div>
+    <p class="st-scale">${esc(uk
+      ? `Відсотки — частка від усіх ${I.n(total)} ${I.violShort(total)} за ${scopeLabel().toLowerCase()}. Довжина смуги — кількість випадків, шкала спільна для обох сторін.`
+      : `Percentages are shares of all ${I.n(total)} violations in ${scopeLabel()}. Bar length is the number of cases, on one scale for both sides.`)}</p>
     <div class="st-foot">${crimea ? `<p class="note">${esc(uk ? `Окупований Крим: ${crimea} ${I.caseWord(crimea)}. ІМІ подає їх окремо й не додає до підсумку.` : `Occupied Crimea: ${crimea} ${I.caseWord(crimea)}, listed separately by IMI.`)}</p>` : ""}<p class="note">${esc(uk ? "Назви категорій — як у звітах ІМІ." : "Category names follow IMI's reports.")}</p></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => $$("#structure .br i").forEach((i) => { i.style.clipPath = `inset(0 ${(100 - +i.dataset.w).toFixed(1)}% 0 0 round 5px)`; })));
   bind();

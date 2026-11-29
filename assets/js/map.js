@@ -47,7 +47,7 @@ export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, ma
     const dds = cs.map(ring);
     dds.forEach((dd, i) => { if (dd) o.push(`<path class="band-f" style="--i:${i}" d="${dd}" fill="${ramp((i + 1) / 9)}"/><path class="iso" d="${dd}"/>`); });
     // хвилі: кільце між сусідніми ізобарами (evenodd) спалахує по черзі від найтемнішого центру до світлого краю
-    if (flow) dds.forEach((dd, i) => { if (dd) flows.push(`<path class="wave" fill-rule="evenodd" style="--k:${dds.length - 1 - i}" d="${dd}${dds[i + 1] || ""}"/>`); });
+    if (flow) dds.forEach((dd, i) => { if (dd) flows.push(`<path class="mwave" fill-rule="evenodd" style="--k:${dds.length - 1 - i}" d="${dd}${dds[i + 1] || ""}"/>`); });
   } else if (view === "fill") {
     names.forEach((n) => { const v = d.reg[n]?.t || 0; if (n !== "Крим" && v) o.push(`<path d="${M.regions[n].d}" fill="${ramp(0.15 + 0.85 * (v / top))}"/>`); });
   }

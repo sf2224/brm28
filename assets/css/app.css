@@ -1193,8 +1193,8 @@ button.scard, button.b, .amt { transition: filter var(--dur-1); }
 @keyframes band-in { from { opacity: 0; } to { opacity: 1; } }
 .map-flow { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; display: none; }
 .map-box.run .map-flow { display: block; }
-.wave { fill: #fff; opacity: 0; }
-.map-box.run .wave { animation: map-wave 4.8s steps(58) infinite; animation-delay: calc(var(--k, 0) * .32s); }
+.mwave { fill: #fff; opacity: 0; }
+.map-box.run .mwave { animation: map-wave 4.8s steps(58) infinite; animation-delay: calc(var(--k, 0) * .32s); }
 @keyframes map-wave { 0% { opacity: 0; } 12% { opacity: .34; } 34% { opacity: 0; } 100% { opacity: 0; } }
 html.lowfx .map-flow { display: none !important; }
 html.lowfx .map-box.enter path.band-f { opacity: 1; animation: none; }

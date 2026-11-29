@@ -30,7 +30,6 @@ export function onSoftwareRender(cb) {
   };
   "requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 3000 }) : setTimeout(run, 800);
 }
-export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export const D = { data: null, map: null };
 /** Корінь сайту (на GitHub Pages це /brm28/): від нього будуються адреси даних і сторінок */
@@ -42,7 +41,7 @@ export function pageURL(path = "", params = {}) {
 }
 export let I = makeI18n("uk");
 
-const DEFAULTS = { lang: "uk", m: "", scope: "month", side: "", cat: "", reg: "", med: "", q: "", view: "list", case: "", bmode: "cumulative", bf: "all", by: "", smode: "count", mmode: "all", mview: "iso", tlo: "desc" };
+const DEFAULTS = { lang: "uk", m: "", scope: "month", side: "", cat: "", reg: "", med: "", q: "", view: "list", case: "", bf: "all", by: "", smode: "count", mmode: "all", mview: "iso", tlo: "desc" };
 export const state = { ...DEFAULTS };
 const listeners = new Set();
 export function onChange(fn) { listeners.add(fn); }
@@ -113,7 +112,6 @@ export const yearPeriods = (y) => D.data.periods.filter((p) => p.year === y);
 export const fullYearPeriods = () => yearPeriods(currentYear()).filter((p) => p.completeness === "full");
 export function prevPeriod(p) { const i = D.data.periods.indexOf(p); return i > 0 ? D.data.periods[i - 1] : null; }
 export function nextPeriod(p) { const i = D.data.periods.indexOf(p); return i >= 0 && i < D.data.periods.length - 1 ? D.data.periods[i + 1] : null; }
-export function samePeriodLastYear(p) { return period(`${p.year - 1}-${String(p.month).padStart(2, "0")}`); }
 export const cat = (k) => D.data.categories[k];
 export const catName = (k) => (I.lang === "en" ? cat(k).en : cat(k).uk);
 export const sideName = (s, long) => { const x = D.data.sides[s]; return I.lang === "en" ? (long ? x.en : x.enShort) : (long ? x.ukLong : x.uk); };

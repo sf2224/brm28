@@ -1,5 +1,5 @@
 // Точка входу: шапка з офіційним логотипом ІМІ, підвал, оркестрація секцій, прямі посилання.
-import { $, $$, h, esc, I, D, state, readURL, setState, onChange, loadData, current, latestFull, period, ICON, tween, REDUCED, pageURL } from "./core.js";
+import { $, $$, esc, I, D, state, readURL, onChange, loadData, current, latestFull, period, ICON, pageURL } from "./core.js";
 import { renderHero, initHeroKeys, alignHero, placeBg } from "./hero.js";
 import { renderSummary } from "./summary.js";
 import { renderDynamics, runPen } from "./barograph.js";
@@ -7,7 +7,7 @@ import { renderStructure } from "./structure.js";
 import { renderMap } from "./map.js";
 import { renderCases, setFocusCase } from "./cases.js";
 import { renderArchive } from "./archive-preview.js";
-import { LOGO, applyShellI18n, initShell, renderFooter, openCite, shellOnError } from "./shell.js";
+import { applyShellI18n, initShell, renderFooter, openCite, shellOnError } from "./shell.js";
 
 function applyI18n() {
   applyShellI18n();
@@ -61,9 +61,9 @@ function reveal() {
   io = new IntersectionObserver((es) => es.forEach((en) => {
     if (!en.isIntersecting) return;
     const el = en.target; io.unobserve(el); el.classList.add("in");
-    if (el.id === "drum" || el.id === "bchart") runPen();
+    if (el.id === "bchart") runPen();
   }), { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
-  $$(".reveal, #drum, #bchart").forEach((el) => io.observe(el));
+  $$(".reveal, #bchart").forEach((el) => io.observe(el));
 }
 
 function renderAll() {
@@ -78,7 +78,7 @@ onChange((changed) => {
   if (has("m", "scope", "smode", "cat")) renderStructure();
   if (has("m", "scope", "mmode", "mview", "reg")) renderMap();
   if (has("m", "scope", "side", "cat", "reg", "q", "med", "view", "tlo")) renderCases();
-  if (has("bmode", "bf", "by")) { renderDynamics(); runPen(); }
+  if (has("bf", "by")) { renderDynamics(); runPen(); }
 });
 
 /** Старі посилання (?compare=A~B, ?research=1, ?studio=1) ведуть на нові сторінки або тихо прибираються */

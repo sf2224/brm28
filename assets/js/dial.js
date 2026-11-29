@@ -7,14 +7,6 @@ function P(r, a) { const t = (a * Math.PI) / 180; return [C + r * Math.sin(t), C
 function arc(r, a0, a1) { const p = P(r, a0), q = P(r, a1); return `M${r1(p[0])} ${r1(p[1])}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${r1(q[0])} ${r1(q[1])}`; }
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Плитка логотипа ІМІ (офіційна темна версія) */
-export function logoTile(x, y, s) {
-  const k = s / 502.3;
-  const tile = LOGO_BODY.match(/<rect[^>]*class="lg-3"[^>]*\/>/)?.[0] || "";
-  const rest = (LOGO_BODY.match(/<path class="lg-2"[^>]*\/>|<circle class="lg-1"[^>]*\/>/g) || []).join("");
-  return `<g transform="translate(${x} ${y}) scale(${k.toFixed(5)})">${tile.replace('class="lg-3"', 'fill="#222"')}${rest.replaceAll('class="lg-2"', 'fill="#fff"').replaceAll('class="lg-1"', 'fill="#405bff"')}</g>`;
-}
-
 /** Знак ІМІ (літера М і три крапки) без плитки, вписаний у коло радіуса r з центром (cx, cy) */
 export function logoMark(cx, cy, r) {
   const k = r / 214, rest = (LOGO_BODY.match(/<path class="lg-2"[^>]*\/>|<circle class="lg-1"[^>]*\/>/g) || []).join("");

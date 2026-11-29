@@ -1,10 +1,9 @@
 // Барограф: паперова стрічка з дуговими лініями часу. Три режими: наростаючий підсумок (перо), за місяцями, порівняння років.
-import { $, $$, h, esc, I, D, state, setState, current, currentYear, yearPeriods, period, catName, sideName, REDUCED } from "./core.js";
+import { $, $$, esc, I, D, state, setState, currentYear, period, catName, sideName, REDUCED } from "./core.js";
 
 export const BG = { W: 1200, H: 560, L: 900, x0: 84, x1: 1120, y0: 78, y1: 500 };
 const YMID = (BG.y0 + BG.y1) / 2;
 const r1 = (n) => Math.round(n * 10) / 10;
-let pen = { len: 0, done: false };
 
 function series(year, f) {
   return Array.from({ length: 12 }, (_, i) => {

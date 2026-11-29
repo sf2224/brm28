@@ -159,16 +159,8 @@ img { display: block; max-width: 100%; }
 .hb-dash svg { display: block; }
 .hb-dash.d2 { animation-duration: 170s; animation-direction: reverse; animation-delay: -40s; }
 @keyframes hb-orbit { 0% { transform: rotate(0deg) scale(.985); opacity: .08; } 10% { transform: rotate(36deg) scale(1.015); opacity: .26; } 20% { transform: rotate(72deg) scale(.985); opacity: .08; } 30% { transform: rotate(108deg) scale(1.015); opacity: .26; } 40% { transform: rotate(144deg) scale(.985); opacity: .08; } 50% { transform: rotate(180deg) scale(1.015); opacity: .26; } 60% { transform: rotate(216deg) scale(.985); opacity: .08; } 70% { transform: rotate(252deg) scale(1.015); opacity: .26; } 80% { transform: rotate(288deg) scale(.985); opacity: .08; } 90% { transform: rotate(324deg) scale(1.015); opacity: .26; } 100% { transform: rotate(360deg) scale(.985); opacity: .08; } }
-.hb-orb { border-radius: 50%; animation: hb-drift 26s ease-in-out infinite alternate; }
-.hb-orb.a { width: 760px; height: 760px; left: -12%; top: -30%; background: radial-gradient(closest-side, rgba(130, 185, 255, .62), rgba(130, 185, 255, 0)); }
-.hb-orb.b { width: 620px; height: 620px; left: 30%; top: 40%; background: radial-gradient(closest-side, rgba(124, 92, 235, .55), rgba(124, 92, 235, 0)); animation-duration: 32s; animation-delay: -9s; }
-.hb-orb.c { width: 520px; height: 520px; left: 8%; top: 52%; background: radial-gradient(closest-side, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0)); animation-duration: 38s; animation-delay: -17s; }
-@keyframes hb-drift { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(14%, 8%, 0); } 100% { transform: translate3d(-8%, 14%, 0); } }
-.hb-lines { position: absolute; left: 0; top: 0; width: 200%; height: 100%; animation: hb-slide 90s linear infinite; }
-.hb-lines.back { top: 4%; animation-duration: 170s; animation-direction: reverse; }
-@keyframes hb-slide { to { transform: translate3d(-50%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .hb-ring, .hb-orb, .hb-lines, .hb-dash { animation: none; }
+  .hb-ring, .hb-dash { animation: none; }
   .hb-ring { opacity: .45; } .hb-ring:nth-of-type(1) { transform: scale(.45); } .hb-ring:nth-of-type(2) { transform: scale(.7); } .hb-ring:nth-of-type(3) { transform: scale(.95); } .hb-ring:nth-of-type(4) { transform: scale(1.2); }
 }
 @media (max-width: 900px) { .hb-ring { width: 1000px; height: 1000px; margin: -500px 0 0 -500px; } .hb-ring:nth-of-type(4) { display: none; } .hb-orb.a { width: 520px; height: 520px; } .hb-orb.b { width: 420px; height: 420px; } .hb-orb.c { display: none; } }

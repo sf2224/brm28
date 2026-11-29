@@ -65,7 +65,6 @@ function headerMotion() {
   }
 }
 /** Після зміни мови ширина пунктів інша: пересунути пігулку */
-export function syncNav() { $("#nav")?.dispatchEvent(new Event("sync")); }
 
 /** Якщо дані не завантажилися: шапка все одно працює (логотип, меню, мова), а порожній підвал ховаємо */
 export function shellOnError({ subpage = false } = {}) {

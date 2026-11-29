@@ -1,7 +1,7 @@
 // Сторінка порівняння двох періодів: місяці, роки, однакові діапазони місяців.
 // Адреса: compare/?a=2026-09&b=2026-10 (також a=2025, a=2025-01..2025-10).
 // Числа беруться з даних; відсотки не обчислюються, якщо база дорівнює нулю.
-import { $, $$, esc, I, D, state, readURL, setState, onChange, loadData, period, periods, latestFull, prevPeriod, catName, sideName, regionName, ICON, copyText, toast, setURLExtras, pageURL } from "./core.js";
+import { $, $$, esc, I, D, state, readURL, onChange, loadData, period, periods, latestFull, prevPeriod, catName, sideName, regionName, ICON, copyText, toast, setURLExtras } from "./core.js";
 import { applyShellI18n, initShell, renderFooter, updateSubpageLinks, shellOnError } from "./shell.js";
 import { mapSVG, regionData, mapLegend } from "./map.js";
 

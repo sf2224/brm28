@@ -1,5 +1,5 @@
 // Режим брифінгу: 8 слайдів 16:9 з тих самих даних. Огляд, нотатки доповідача, таймер, вибір місяця, мова, друк.
-import { $, $$, h, esc, I, D, state, setState, onChange, current, prevPeriod, fullYearPeriods, periods, period, catName, sideName, regionName, casesFor, pctChange, ICON, writeURL, REDUCED } from "./core.js";
+import { $, $$, h, esc, I, D, setState, onChange, current, prevPeriod, fullYearPeriods, periods, period, catName, sideName, regionName, casesFor, pctChange, ICON, writeURL } from "./core.js";
 import { createDial } from "./dial.js";
 import { makePaper, BG } from "./barograph.js";
 import { mapSVG, regionData } from "./map.js";

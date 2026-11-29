@@ -195,32 +195,18 @@ export function alignHero() {
   word.style.marginTop = Math.max(0, k.top - w.top) + "px";
 }
 
-/* ---------- фон першого екрана: легка анімація замість сітки ----------
-   Варіанти: rings (хвилі тиску й пунктирні кола довкола осі стрілки барометра, типово), orbs (світлові плями),
-   lines (ізобари синоптичної карти). Перемикач для перегляду: ?bg=rings | orbs | lines | none.
+/* ---------- фон першого екрана: хвилі тиску й пунктирні кола довкола осі стрілки барометра ----------
    Фон живе сам по собі й не реагує на вибір місяця. Анімуються лише transform і opacity (компонується відеокартою),
    фон зупиняється, коли перший екран поза видимістю, і стоїть нерухомо при «зменшенні руху». */
-const BG = ["rings", "orbs", "lines", "none"];
-let bgV = "rings";
+const bgV = "rings";
 function initBg() {
   const hero = $("#barometer"); if (!hero || $(".hero-bg", hero)) return;
-  const q = new URLSearchParams(location.search).get("bg");
-  bgV = BG.includes(q) ? q : "rings";
   hero.dataset.bg = bgV;
-  if (bgV === "none") return;
-  let inner = "";
-  if (bgV === "rings") {
-    // пунктирні кола з круглими кінцями: різні радіуси, ритм штрихів і напрям обертання; кожне ще й повільно «дихає».
-    // Це span, а хвилі — i: так :nth-of-type у CSS рахує лише хвилі
-    const dash = (R, w, d, cls) => `<span class="hb-dash ${cls}" style="width:${2 * R}px;height:${2 * R}px;margin:${-R}px 0 0 ${-R}px"><svg width="${2 * R}" height="${2 * R}" viewBox="0 0 ${2 * R} ${2 * R}"><circle cx="${R}" cy="${R}" r="${R - 3}" fill="none" stroke="#fff" stroke-width="${w}" stroke-dasharray="${d}" stroke-linecap="round"/></svg></span>`;
-    const dashes = WEAK ? dash(560, 2.5, "3 18", "d1") : dash(560, 2.5, "3 18", "d1") + dash(700, 2, "26 22 4 22", "d2");
-    inner = dashes + (WEAK ? [0, 2] : [0, 1, 2, 3]).map((i) => `<i class="hb-ring" style="animation-delay:${-i * 4 - 1.5}s"></i>`).join("");
-  }
-  if (bgV === "orbs") inner = `<i class="hb-orb a"></i><i class="hb-orb b"></i><i class="hb-orb c"></i>`;
-  if (bgV === "lines") {
-    const W = 1200, layer = (n, off, amp) => { const paths = []; for (let k = 0; k < n; k++) { const base = 60 + k * (820 / n) + off, a1 = amp + (k % 3) * 9, a2 = 10 + ((k * 7) % 5) * 4, f1 = 1 + (k % 2), f2 = 2 + (k % 3), ph1 = k * 0.9 + off, ph2 = k * 1.7; let d = ""; for (let x = 0; x <= 2 * W; x += 24) { const y = base + a1 * Math.sin((2 * Math.PI * f1 * x) / W + ph1) + a2 * Math.sin((2 * Math.PI * f2 * x) / W + ph2); d += (x ? "L" : "M") + x + " " + y.toFixed(1); } paths.push(`<path d="${d}"/>`); } return paths.join(""); };
-    inner = `<svg class="hb-lines" viewBox="0 0 ${2 * W} 900" preserveAspectRatio="none"><g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.6" vector-effect="non-scaling-stroke">${layer(9, 0, 18)}</g></svg><svg class="hb-lines back" viewBox="0 0 ${2 * W} 900" preserveAspectRatio="none"><g fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.2" vector-effect="non-scaling-stroke">${layer(7, 46, 28)}</g></svg>`;
-  }
+  // пунктирні кола з круглими кінцями: різні радіуси, ритм штрихів і напрям обертання; кожне ще й повільно «дихає».
+  // Це span, а хвилі — i: так :nth-of-type у CSS рахує лише хвилі
+  const dash = (R, w, d, cls) => `<span class="hb-dash ${cls}" style="width:${2 * R}px;height:${2 * R}px;margin:${-R}px 0 0 ${-R}px"><svg width="${2 * R}" height="${2 * R}" viewBox="0 0 ${2 * R} ${2 * R}"><circle cx="${R}" cy="${R}" r="${R - 3}" fill="none" stroke="#fff" stroke-width="${w}" stroke-dasharray="${d}" stroke-linecap="round"/></svg></span>`;
+  const dashes = WEAK ? dash(560, 2.5, "3 18", "d1") : dash(560, 2.5, "3 18", "d1") + dash(700, 2, "26 22 4 22", "d2");
+  const inner = dashes + (WEAK ? [0, 2] : [0, 1, 2, 3]).map((i) => `<i class="hb-ring" style="animation-delay:${-i * 4 - 1.5}s"></i>`).join("");
   hero.insertAdjacentHTML("afterbegin", `<div class="hero-bg ${bgV}" aria-hidden="true">${inner}</div>`);
   placeBg();
   // анімація йде лише тоді, коли перший екран видно і вкладка не прихована

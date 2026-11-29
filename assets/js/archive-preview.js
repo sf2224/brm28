@@ -1,6 +1,6 @@
 // Превʼю «Архіву Барометра» на головній: мала мозаїка 29 років у кольорах епох ІМІ і посилання на окрему сторінку.
 // Покажчик архіву (data/history/index.json) завантажується лише тоді, коли розділ наближається до екрана.
-import { $, $$, esc, I, state, pageURL, BASE } from "./core.js";
+import { $, esc, I, state, pageURL, BASE } from "./core.js";
 import { ERAS, eraOf } from "./eras.js";
 
 let index = null, loading = null;

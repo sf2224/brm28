@@ -245,3 +245,8 @@
 .cmp-tbl[open] > summary svg { transform: rotate(180deg); }
 .cmp-tbl[open] > summary { margin-bottom: 16px; }
 .cmp-tbl > summary:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+/* 3.1: у панелі з власною прокруткою кнопка скидання завжди видима внизу, а обрізаний край списку прикриває біла завіса */
+@media (min-width: 961px) {
+  .ex-panel .ex-filters { padding-bottom: 0; scrollbar-gutter: stable; }
+  .ex-panel .ex-reset { position: sticky; bottom: 0; z-index: 1; justify-self: stretch; justify-content: center; margin-top: 4px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--color-line-strong), 0 -20px 16px -6px #fff, 0 12px 0 0 #fff; }
+}

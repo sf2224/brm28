@@ -169,7 +169,7 @@ function maps(a, b) {
   const fig = (r, d, ids) => `<figure class="cm-fig"><figcaption class="cl-h">${esc(r.label)}</figcaption><div class="map-box cm-box" data-side="${ids}">${mapSVG(d, { view: "fill", ids, max, names: false })}</div></figure>`;
   return `<div class="cm-grid">${fig(a, ra, "ca")}${fig(b, rb, "cb")}<div class="map-tip" id="cm-tip" aria-hidden="true"></div></div>${mapLegend(max, "fill")}
     <p class="note" style="margin-top:8px">${esc(t.unplaced(ra.unplaced, rb.unplaced))}. ${esc(t.crimea(ra.crimea, rb.crimea))}.</p>
-    <details class="data-table"><summary>${esc(t.table)}: ${esc(t.maps.toLowerCase())}</summary><div class="tbl-wrap"><table class="t"><thead><tr><th>${esc(t.region)}</th><th class="n">${esc(a.label)}</th><th class="n">${esc(b.label)}</th><th class="n">${esc(t.diff)}</th></tr></thead><tbody>${names.map((n) => { const va = ra.reg[n]?.t || 0, vb = rb.reg[n]?.t || 0; return `<tr><td>${esc(regionName(n))}</td><td class="n">${va}</td><td class="n">${vb}</td><td class="n">${vb - va === 0 ? "0" : sign(vb - va) + Math.abs(vb - va)}</td></tr>`; }).join("")}</tbody></table></div></details>`;
+    <details class="data-table"><summary>${esc(t.table)}: ${esc(t.maps.toLowerCase())}</summary>${ariaTable(`<div class="tbl-wrap stack" style="--cols:3"><table class="t"><thead><tr><th>${esc(t.region)}</th><th class="n">${esc(a.label)}</th><th class="n">${esc(b.label)}</th><th class="n">${esc(t.diff)}</th></tr></thead><tbody>${names.map((n) => { const va = ra.reg[n]?.t || 0, vb = rb.reg[n]?.t || 0; return `<tr><td>${esc(regionName(n))}</td><td class="n">${va}</td><td class="n">${vb}</td><td class="n">${vb - va === 0 ? "0" : sign(vb - va) + Math.abs(vb - va)}</td></tr>`; }).join("")}</tbody></table></div>`)}</details>`;
 }
 
 /* ---------- Сторінка ---------- */
@@ -211,12 +211,15 @@ function render() {
   bind(a, b);
 }
 
+// 3.5: явні ролі таблиці — на телефоні рядки перебудовано сіткою (CSS), а читачі екрана й далі чують таблицю
+const ariaTable = (h) => h.replace('<table class="t">', '<table class="t" role="table">').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replace(/<tr>/g, '<tr role="row">')
+  .replace(/<th( class="n")?>/g, (m, c) => `<th${c || ""} role="columnheader">`).replace(/<tr role="row"><td>/g, '<tr role="row"><td role="rowheader">').replace(/<td class="n">/g, '<td class="n" role="cell">');
 function table(a, b) {
   const t = tx(), row = (l, va, vb) => { const d = vb - va, pc = pct1(va, vb); return `<tr><td>${esc(l)}</td><td class="n">${va}</td><td class="n">${vb}</td><td class="n">${d === 0 ? "0" : sign(d) + Math.abs(d)}</td><td class="n">${pc === null ? "—" : (pc === 0 ? "0" : sign(pc) + fmt1(pc)) + "%"}</td></tr>`; };
   const keys = a.full && b.full ? Object.keys(D.data.categories).filter((k) => D.data.categories[k].side !== "cr" && ((a.counts[k] || 0) + (b.counts[k] || 0)) > 0) : [];
-  return `<div class="tbl-wrap"><table class="t"><caption class="sr">${esc(t.title)}</caption><thead><tr><th></th><th class="n">${esc(a.label)}</th><th class="n">${esc(b.label)}</th><th class="n">${esc(t.diff)}</th><th class="n">%</th></tr></thead><tbody>
+  return ariaTable(`<div class="tbl-wrap stack"><table class="t"><caption class="sr">${esc(t.title)}</caption><thead><tr><th></th><th class="n">${esc(a.label)}</th><th class="n">${esc(b.label)}</th><th class="n">${esc(t.diff)}</th><th class="n">%</th></tr></thead><tbody>
     ${row(I.t.compareT.total, a.total, b.total)}${a.preSplit || b.preSplit ? `<tr><td>${esc(sideName("ru"))}</td><td class="n">${a.preSplit ? "—" : a.ru}</td><td class="n">${b.preSplit ? "—" : b.ru}</td><td class="n">—</td><td class="n">—</td></tr><tr><td>${esc(sideName("ua"))}</td><td class="n">${a.preSplit ? "—" : a.ua}</td><td class="n">${b.preSplit ? "—" : b.ua}</td><td class="n">—</td><td class="n">—</td></tr>` : row(sideName("ru"), a.ru, b.ru) + row(sideName("ua"), a.ua, b.ua)}
-    ${keys.map((k) => row(`${catName(k)} (${sideName(D.data.categories[k].side)})`, a.counts[k] || 0, b.counts[k] || 0)).join("")}</tbody></table></div>`;
+    ${keys.map((k) => row(`${catName(k)} (${sideName(D.data.categories[k].side)})`, a.counts[k] || 0, b.counts[k] || 0)).join("")}</tbody></table></div>`);
 }
 
 function setAB(a, b) { A = a; B = b; writeNow(true); render(); }

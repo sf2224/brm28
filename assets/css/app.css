@@ -255,6 +255,17 @@ button.scard.static .gi { visibility: hidden; }
 .cal-g button[aria-current="true"] small { color: rgba(255,255,255,.75); }
 .cal-g button:disabled { color: var(--gray-400); background: #fff; box-shadow: inset 0 0 0 1px var(--color-line); cursor: not-allowed; }
 .cal-note { margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--color-ink-3); }
+.cal-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cal-g button { padding: 0 4px; text-align: center; }
+/* 3.5: на телефоні календар — на всю ширину перемикача, а не від його лівого краю (на 360 px він виходив за екран); місяці в три колонки */
+@media (max-width: 560px) {
+  .cal { left: 0; right: 0; width: auto; max-width: none; padding: 14px; border-radius: 24px; }
+}
+@media (max-width: 480px) {
+  .cal-g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cal-g button { height: 54px; padding: 0 2px; }
+}
+@media (max-width: 340px) { .cal-g button small { font-size: 11px; } }
 .cal-note a { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- секції-плашки ---------- */
@@ -311,8 +322,10 @@ button.scard.static .gi { visibility: hidden; }
 .note { font-size: 14px; color: var(--color-ink-3); }
 .empty { padding: 40px; border-radius: 28px; background: var(--paper); text-align: center; font-size: 16px; color: var(--color-ink-2); }
 .empty .btn { margin-top: 16px; }
-details.data-table { margin-top: 20px; }
-details.data-table summary { cursor: pointer; font-size: 15px; font-weight: 600; width: max-content; }
+details.data-table { margin-top: 10px; }
+/* 3.5: зона дотику 44 px (була 23), текст на тому самому місці */
+details.data-table summary { cursor: pointer; font-size: 15px; font-weight: 600; width: max-content; padding: 10px 0; }
+details.data-table > .tbl-wrap { margin-top: 2px; }
 .tbl-wrap { overflow-x: auto; margin-top: 12px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--color-line); }
 table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.t th, table.t td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--color-line); vertical-align: top; }
@@ -477,7 +490,7 @@ button.b:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .22); }
 .crow .go { width: 44px; height: 44px; background: var(--imi-warm); color: var(--imi-ink); }
 .crow .go:hover { background: var(--imi-ink); color: #fff; transform: none; }
 .crow .cc b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
-.sidep { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; margin-top: 6px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.sidep { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; margin-top: 6px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .sidep.ru { background: var(--color-ru-strong); color: #fff; }
 .sidep.ua { background: var(--color-ua); color: var(--color-ink); }
 .sidep.cr { background: var(--gray-500); color: #fff; }
@@ -802,7 +815,10 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
 .s8-src { border-radius: 3cqh; background: rgba(255,255,255,.07); padding: 3cqh 2.4cqw; font-size: 2cqh; color: rgba(255,255,255,.7); display: grid; gap: .8cqh; }
 .s8-src b { font-size: 2.2cqh; color: #fff; word-break: break-all; margin-bottom: 1.4cqh; }
 .s8-big { margin-top: auto; font-family: var(--font-display); font-size: 9cqh; }
-@media (max-width: 760px) { .brief-bar .bb span, .bb-t, .brief-time { display: none; } .brief-bar { flex-wrap: wrap; } .brief-stage { border-radius: 14px; } }
+@media (max-width: 760px) { .bb-t, .brief-time { display: none; } .brief-bar { flex-wrap: wrap; } .brief-stage { border-radius: 14px; } }
+/* 3.5: телефон горизонтально (780–900 px) — кнопки панелі брифінгу без підписів, щоб «Закрити» не виходила за екран */
+@media (max-width: 1100px) { .brief-bar .bb span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .brief-bar .bb { width: 40px; padding: 0; justify-content: center; } }
+@media (max-width: 900px) { .bb-t { display: none; } .brief-bar { flex-wrap: wrap; } }
 .c-ctrl .select { flex: 1 1 200px; min-width: 0; }
 .c-ctrl .select select { width: 100%; text-overflow: ellipsis; }
 .hero-l, .hero-r { min-width: 0; }
@@ -1085,6 +1101,11 @@ button.b.mini:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .16); }
 @media (max-width: 640px) {
   .map-box .mpill { display: none; }
   .map-box svg text.rv { font-size: 44px; }
+  /* 3.5: нулі в точному режимі ~11 px замість 4; підписи Криму й Севастополя (на телефоні 4 px) прибрано — це саме сказано в легенді під картою з числами */
+  svg text.rz { font-size: 38px; }
+  svg .mcr { display: none; }
+  /* Київ: зона дотику ~26 px замість 14 */
+  svg circle.rg[data-r="Київ"] { r: 44px; }
 }
 /* 3.1: мобільні картки сторін — один рядок «число — група — частка», усі три колонки по центру висоти.
    Другий рядок (пояснення «без поділу») з'являється лише тоді, коли поділу немає */
@@ -1232,12 +1253,13 @@ html.lowfx .map-box.enter path.band-f { opacity: 1; animation: none; }
 .btip .hint { margin-top: 8px; font-size: 12px; color: var(--color-ink-3); }
 .bnotes p { margin-top: 14px; max-width: 80ch; font-size: 14px; line-height: 1.5; color: var(--on-brand-2); }
 .bnone { margin-top: 28px; font-size: 16px; color: var(--on-brand-2); }
-.sec.dyn-b .data-table { margin-top: 20px; }
+.sec.dyn-b .data-table { margin-top: 10px; }
 .sec.dyn-b .data-table summary { color: #fff; }
-.sec.dyn-b .data-table .tbl-wrap { margin-top: 12px; padding: 8px 16px; border-radius: 20px; background: #fff; color: var(--color-ink); }
+.sec.dyn-b .data-table .tbl-wrap { margin-top: 2px; padding: 8px 16px; border-radius: 20px; background: #fff; color: var(--color-ink); }
+@media (max-width: 420px) { .sec.dyn-b .data-table .tbl-wrap { padding: 8px 6px; } }
 @media (max-width: 640px) {
   .bsvg.w { display: none; } .bsvg.c { display: block; }
-  .bsvg.c .sv { font-size: 12px; } .bsvg.c .mv, .bsvg.c .yl { font-size: 11px; }
+  .bsvg.c .sv { font-size: 15px; } .bsvg.c .mv, .bsvg.c .yl { font-size: 14.5px; }
   .bstat { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
   .bctl { flex-direction: column; align-items: stretch; }
   .bctl .select { width: 100%; }
@@ -1250,3 +1272,15 @@ html.lowfx .map-box.enter path.band-f { opacity: 1; animation: none; }
 /* роки барографа на вузьких екранах — сітка, усі видно без прокрутки */
 @media (max-width: 960px) { .byears { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); overflow: visible; } .byears button { padding: 0; } }
 @media (max-width: 560px) { .byears { grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 22px; } }
+
+/* 3.5: телефон горизонтально (S25: 780×360) — шапка 60 px замість 88, щоб під нею лишалося місце для змісту */
+@media (orientation: landscape) and (max-height: 500px) {
+  .top { padding-top: 6px; }
+  .hdr { min-height: 60px; padding: 6px 8px 6px 20px; gap: 12px; }
+  .brand svg { height: 36px; }
+  .round { width: 44px; height: 44px; }
+  .lang button { height: 36px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1100px) {
+  .nav { top: 74px; max-height: calc(100dvh - 86px); overflow-y: auto; }
+}

@@ -377,3 +377,16 @@ git push origin main
 
 Усю чистку одразу: `git revert --no-edit abe2b5a 7abb8c7 f4d390f` (від новішого до старішого).
 
+## 3.5 (телефони)
+
+Точка перед версією — коміт `efe3f71`, резервна гілка `backup/before-mobile-3.5` (опублікована).
+
+| Коміт | Що змінює |
+|---|---|
+| `669db76` | chore(css): remove 90 design tokens nothing refers to |
+| `175dba1` | chore(i18n): remove interface strings nothing shows |
+| `43977a4` | fix(barograph): touch shows the month first; labels readable on phones |
+| `75a3277` | fix(mobile): Samsung S25 (360 px) and phones in landscape |
+
+`43977a4` і `75a3277` відкочуються разом: перший змінює геометрію підписів барографа, другий — їхній розмір. Усю версію: `git revert --no-edit 75a3277 43977a4 175dba1 669db76`, потім `git push origin main`.
+

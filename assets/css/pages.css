@@ -175,3 +175,48 @@
 @media (max-width: 760px) {
   .slope .ax { font-size: 22px; } .slope .cl { font-size: 24px; } .slope .sv { font-size: 42px; } .slope .sl { font-size: 25px; }
 }
+
+/* ---------- 3.0: кабінет дослідника ---------- */
+/* панель фільтрів: на широкому екрані завжди відкрита й липка, на вузькому — згорнута кнопка «Фільтри» */
+.ex-panel > summary { list-style: none; }
+.ex-panel > summary::-webkit-details-marker { display: none; }
+.ex-ps { display: none; }
+@media (min-width: 961px) {
+  .ex-panel { position: sticky; top: 112px; align-self: start; }
+  .ex-panel .ex-filters { position: static; max-height: calc(100vh - 128px); overflow: auto; overscroll-behavior: contain; padding: 0 6px 16px 0; }
+  /* заголовок таблиці прилипає під шапкою сайту */
+  .ex-tbl { overflow: visible; }
+  .ex-tbl table.t th { top: 100px; z-index: 2; box-shadow: 0 -12px 0 #fff; }
+}
+@media (max-width: 960px) {
+  .ex-ps { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px; border-radius: 999px; background: var(--paper); font-weight: 600; cursor: pointer; }
+  .ex-ps svg { width: 18px; height: 18px; margin-left: auto; transition: transform var(--dur-1); }
+  .ex-panel[open] .ex-ps svg { transform: rotate(180deg); }
+  .ex-panel[open] .ex-filters { margin-top: 16px; }
+  .ex-pn:not(:empty) { min-width: 24px; height: 24px; padding: 0 7px; display: inline-grid; place-items: center; border-radius: 999px; background: var(--color-ink); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .ex-ps:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+}
+/* групи категорій розкриваються; поруч видно, скільки обрано */
+.ex-cgd { border-top: 1px solid var(--color-line); }
+.ex-cgd:last-child { border-bottom: 1px solid var(--color-line); }
+.ex-cgd > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ex-cgd > summary::-webkit-details-marker { display: none; }
+.ex-cgd > summary i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.ex-cgd > summary svg { width: 16px; height: 16px; margin-left: auto; flex: none; color: var(--color-ink-3); transition: transform var(--dur-1); }
+.ex-cgd[open] > summary svg { transform: rotate(180deg); }
+.ex-cgd .ex-cn { font-size: 13px; font-weight: 400; color: var(--color-ink-2); }
+.ex-cgd .ex-checks { padding: 2px 0 14px; }
+.ex-cgd > summary:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+/* застосовані фільтри над результатами */
+.ex-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 16px; font-size: 13px; }
+.ex-al { color: var(--color-ink-2); margin-right: 2px; }
+.ex-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 8px 0 12px; border-radius: 999px; background: var(--color-ink); color: #fff; font-weight: 600; font-size: 13px; }
+.ex-chip svg { width: 14px; height: 14px; opacity: .8; }
+.ex-chip:hover svg { opacity: 1; }
+.ex-clear { min-height: 32px; padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--color-brand-deep); text-decoration: underline; text-underline-offset: 3px; }
+/* окупований Крим поруч із лічильником, а не під таблицею */
+.ex-cr { flex-basis: 100%; margin: 0; font-size: 14px; line-height: 1.5; color: var(--color-ink-2); max-width: 80ch; }
+.ex-sum .cnt:focus { outline: none; }
+.ex-chip i { width: 8px; height: 8px; border-radius: 2px; }
+.ex-chip i.ru { background: var(--color-ru); } .ex-chip i.ua { background: var(--color-ua); }
+@media (min-width: 961px) { .ex-cr { order: 3; } }

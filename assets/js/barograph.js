@@ -88,7 +88,7 @@ export function renderDynamics() {
 
 /** Графік у двох геометріях: широка (w) для комп'ютера, компактна (c) для телефона; CSS показує одну */
 function chart(y, f, c1, last, g) {
-  const W = g === "w" ? 1200 : 354, H = g === "w" ? 420 : 300, L = g === "w" ? 16 : 6, R = g === "w" ? 92 : 50, T = 26, B = g === "w" ? 40 : 30;
+  const W = g === "w" ? 1200 : 354, H = g === "w" ? 420 : 300, L = g === "w" ? 16 : 6, R = g === "w" ? 92 : 60, T = 26, B = g === "w" ? 40 : 30;
   const pw = W - L - R, ph = H - T - B, ms = MS3();
   const others = [y - 1, y - 2, y - 3].map((v) => ({ v, c: cumOf(series(v, f)) })).filter((o) => o.c.some((x) => x != null));
   const prevRef = yearRef(y - 1, f);
@@ -99,7 +99,7 @@ function chart(y, f, c1, last, g) {
   for (let v = 0; v <= top + 0.01; v += minor) {
     const major = Math.abs(v / step - Math.round(v / step)) < 1e-6;
     o.push(`<line x1="${W - R + 10}" x2="${W - R + (major ? 26 : 18)}" y1="${r(yy(v))}" y2="${r(yy(v))}" class="${major ? "tk M" : "tk"}"/>`);
-    if (major) o.push(`<text x="${W - R + 32}" y="${r(yy(v))}" dominant-baseline="central" class="sv">${v}</text><line x1="${L}" x2="${W - R}" y1="${r(yy(v))}" y2="${r(yy(v))}" class="gr"/>`);
+    if (major) o.push(`<text x="${W - R + (g === "w" ? 32 : 30)}" y="${r(yy(v))}" dominant-baseline="central" class="sv">${v}</text><line x1="${L}" x2="${W - R}" y1="${r(yy(v))}" y2="${r(yy(v))}" class="gr"/>`);
   }
   ms.forEach((m, i) => { if (g === "c" && i % 3) return; o.push(`<text x="${r(x(i))}" y="${H - 10}" text-anchor="middle" class="mv">${m}</text>`); });
   others.forEach((ot, k) => {
@@ -130,13 +130,15 @@ function table(y, f, cur, c1) {
   return `<table class="t"><caption class="sr">${esc(I.t.dyn.table)}</caption><thead><tr><th>${uk ? "Місяць" : "Month"}</th><th class="n">${uk ? "За місяць" : "Month"}</th><th class="n">${uk ? "З початку року" : "Year to date"}</th></tr></thead><tbody>${cur.map((x, i) => `<tr><td>${esc(I.monthNom(i + 1))} ${y}</td><td class="n">${x && x.v != null ? x.v : "—"}</td><td class="n">${c1[i] ?? "—"}</td></tr>`).join("")}</tbody></table>`;
 }
 
+let outside = null;
+document.addEventListener("pointerdown", (e) => { if (outside && !e.target.closest?.("#bchart")) outside(); }, { passive: true });
 function bind(y, cur, c1) {
   const box = $("#bchart"), tip = $("#dyn-tip");
   const show = (k, el) => {
     if (c1[k] == null) return;
     const x = cur[k], uk = I.lang === "uk", rows = [];
     if (x.ru != null && x.ua != null && (x.ru || x.ua)) rows.push(`<div class="row"><span><i class="r"></i>${esc(sideName("ru"))}</span><b>${x.ru}</b></div><div class="row"><span><i class="u"></i>${esc(sideName("ua"))}</span><b>${x.ua}</b></div>`);
-    tip.innerHTML = `<b>${esc(I.monthNom(k + 1))} ${y}: ${x.v}</b><div class="row"><span>${uk ? "З початку року" : "Year to date"}</span><b>${c1[k]}</b></div>${rows.join("")}<p class="hint">${esc(I.t.dyn.open)}</p>`;
+    tip.innerHTML = `<b>${esc(I.monthNom(k + 1))} ${y}: ${x.v}</b><div class="row"><span>${uk ? "З початку року" : "Year to date"}</span><b>${c1[k]}</b></div>${rows.join("")}<p class="hint">${esc(touch ? I.t.dyn.tapOpen : I.t.dyn.open)}</p>`;
     const svg = el.ownerSVGElement, vb = svg.viewBox.baseVal, sr = svg.getBoundingClientRect(), br = box.getBoundingClientRect();
     const dot = svg.querySelector(`.dot[data-k="${k}"]`);
     const px = sr.left - br.left + (dot.cx.baseVal.value / vb.width) * sr.width, py = sr.top - br.top + (dot.cy.baseVal.value / vb.height) * sr.height;
@@ -144,15 +146,20 @@ function bind(y, cur, c1) {
     $$("#bchart .dot").forEach((d) => d.classList.toggle("on", +d.dataset.k === k));
     tip.classList.add("on");
   };
-  const hide = () => { tip.classList.remove("on"); $$("#bchart .dot").forEach((d) => d.classList.remove("on")); };
+  const hide = () => { armed = -1; tip.classList.remove("on"); $$("#bchart .dot").forEach((d) => d.classList.remove("on")); };
+  // 3.5: на сенсорному екрані перший дотик показує числа місяця, другий — відкриває місяць (раніше дотик одразу перекидав угору)
+  let armed = -1, touch = false;
+  outside = hide;
   $$("#bchart .hit").forEach((el) => {
     const k = +el.dataset.k;
-    el.addEventListener("pointerenter", () => show(k, el)); el.addEventListener("focus", () => show(k, el)); el.addEventListener("blur", hide);
+    el.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch"; });
+    el.addEventListener("pointerenter", (e) => { touch = e.pointerType === "touch"; show(k, el); }); el.addEventListener("focus", () => show(k, el)); el.addEventListener("blur", hide);
     const open = () => { setState({ m: cur[k].p.id }); document.getElementById("barometer").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); };
-    el.addEventListener("click", open);
+    el.addEventListener("click", () => { if (touch && armed !== k) { show(k, el); armed = k; return; } open(); });
     el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   });
-  box.addEventListener("pointerleave", hide);
+  // дотик завершується подією pointerleave ще до click — підказку після дотику ховає лише дотик поза графіком
+  box.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") hide(); });
 }
 
 /** Поява: лінія малюється зліва направо, перо з'являється в кінці, число набігає. Один раз на рендер */

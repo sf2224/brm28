@@ -358,3 +358,22 @@ git push origin barometer-v3.0.1 barometer-v3.1
 
 Точка перед ними — коміт `b857ef5` (3.1). Окремо відкочуються коміти «polish: owner feedback…» (відсотки, обводки, червоний, підкладка заголовків), «fix: year-in-numbers counters…» (лічильники й хвилі карти) і «feat(dynamics): barograph…» (новий барограф). Старий барограф повертається відкотом лише останнього.
 
+## 3.4 (логотип і чистка коду)
+
+Точка перед версією — коміт `e2ccf6e`, резервна гілка `backup/before-cleanup-3.4` (опублікована). Сам виправлений логотип є вже в `e2ccf6e`; відкочувати його не треба.
+
+| Коміт | Що змінює |
+|---|---|
+| `f4d390f` | chore: remove dead JS, unused hero backgrounds and unused images |
+| `7abb8c7` | chore(css): remove rules no page uses and duplicate token declarations |
+| `abe2b5a` | chore(js): paper grid lives in the briefing module |
+
+Коміти незалежні, кожен відкочується окремо, наприклад:
+
+```
+git revert abe2b5a
+git push origin main
+```
+
+Усю чистку одразу: `git revert --no-edit abe2b5a 7abb8c7 f4d390f` (від новішого до старішого).
+

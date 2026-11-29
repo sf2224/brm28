@@ -182,6 +182,8 @@ export function runPen(again = false) {
   sec.classList.remove("pre");
   if (REDUCED) return;
   sec.classList.remove("draw"); void sec.offsetWidth; sec.classList.add("draw");
+  // після появи клас знімаємо: подальші перемальовування (поворот екрана, зміна розміру) показують готову лінію
+  clearTimeout(runPen.t); runPen.t = setTimeout(() => sec.classList.remove("draw"), 1800);
   const n = $("#dyn-n");
   if (n) { const to = +n.dataset.to, node = n.firstChild, t0 = performance.now(); const st = (t) => { const k = Math.min(1, (t - t0) / 1300), v = I.n(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (node.nodeValue !== v) node.nodeValue = v; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }
 }

@@ -484,7 +484,7 @@ async function boot() {
   } catch { $("#main").innerHTML = `<p class="tm-loading" role="alert">${esc(tx().error)}</p>`; shellOnError({ subpage: true }); archiveNav(); return; }
   readParams();
   setURLExtras(() => { const o = params(); delete o.lang; return o; });
-  applyShellI18n(); initShell({ subpage: true }); archiveNav(); renderFooter();
+  applyShellI18n(); initShell({ subpage: true }); archiveNav(); renderFooter({ archive: true });
   writeURL(false);
   render();
 }
@@ -499,5 +499,5 @@ document.addEventListener("error", (e) => {
   im.replaceWith(s);
 }, true);
 addEventListener("popstate", () => { if (!H.index) return; readParams(); render(); });
-onChange((ch) => { if (ch.includes("lang")) { applyShellI18n(); updateSubpageLinks(); archiveNav(); renderFooter(); render(); } });
+onChange((ch) => { if (ch.includes("lang")) { applyShellI18n(); updateSubpageLinks(); archiveNav(); renderFooter({ archive: true }); render(); } });
 boot();

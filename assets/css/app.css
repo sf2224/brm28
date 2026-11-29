@@ -54,25 +54,32 @@ img { display: block; max-width: 100%; }
 /* Плаваюча біла панель: sticky без обробників прокрутки, суцільний білий фон без розмиття й прозорості */
 .top { position: sticky; top: 0; z-index: 50; padding-top: 12px; pointer-events: none; }
 .top > .wrap { position: relative; pointer-events: auto; }
-/* коли вміст їде під шапкою, панель стає матовим білим склом: 80 % білого + сильне розмиття того, що під нею.
-   Розмиття малює .hdr::before, а не .hdr: backdrop-filter на .hdr зробив би її контейнером для position:fixed меню на мобільних.
-   ::before має той самий border-radius, тож краї скла круглі. Без підтримки, на слабких пристроях (html.lowfx)
-   і при «зменшити прозорість» панель майже непрозора біла. */
-.hdr { transition: box-shadow var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out); }
-.top.stuck .hdr { background: rgba(255, 255, 255, .95); box-shadow: 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
+/* Матове скло шапки. Скло — окремий декоративний шар .hdr-glass (додає shell.js) перед .hdr у тому самому .wrap:
+   та сама форма й заокруглення, напівпрозоре біле тло і backdrop-filter на одному елементі. Сама .hdr лежить вище (z-index 1)
+   і стає прозорою, тож логотип, текст і кнопки не розмиваються. Ні .hdr, ні її предки не мають filter, opacity, mask
+   чи backdrop-filter, тому меню position:fixed на мобільних і випадні списки позиціонуються як раніше.
+   Раніше розмиття малював .hdr::before із z-index:-1 у чужому контексті накладання; у WebKitGTK (і, за спостереженням
+   власника, у Chrome) такий шар не розмивав тло — було видно лише 80 % білого поверх чіткого вмісту.
+   Без підтримки, на слабких пристроях (html.lowfx) і при «зменшити прозорість» скла немає: панель майже непрозора біла. */
+.top > .wrap { --hdr-r: 22px; }
+.hdr { position: relative; z-index: 1; transition: box-shadow var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out); }
+.hdr-glass { display: none; }
+.top.stuck .hdr { background: rgba(255, 255, 255, .96); box-shadow: 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  html:not(.lowfx) .top.stuck .hdr { background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
-  html:not(.lowfx) .top.stuck .hdr::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+  html:not(.lowfx) .top.stuck .hdr-glass { display: block; position: absolute; top: 0; bottom: 0; left: 16px; right: 16px; z-index: 0; border-radius: var(--hdr-r); pointer-events: none;
+    background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
+  html:not(.lowfx) .top.stuck .hdr { background: transparent; box-shadow: none; }
   html:not(.lowfx) .top.stuck .lang { background: rgba(239, 235, 229, .8); }
   @media (min-width: 1121px) { html:not(.lowfx) .top.stuck .nav { background: rgba(239, 235, 229, .8); } }
 }
 @media (prefers-reduced-transparency: reduce) {
-  html .top.stuck .hdr { background: rgba(255, 255, 255, .97); }
-  html .top.stuck .hdr::before { display: none; }
+  html .top.stuck .hdr-glass { display: none; }
+  html .top.stuck .hdr { background: rgba(255, 255, 255, .97); box-shadow: 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
   html .top.stuck .lang { background: var(--paper); }
   @media (min-width: 1121px) { html .top.stuck .nav { background: var(--paper); } }
 }
-.hdr { display: flex; align-items: center; gap: 24px; min-height: 88px; padding: 20px 20px 20px 32px; background: #fff; border-radius: 22px; box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 20px -12px rgba(16, 24, 40, .18); }
+.hdr { display: flex; align-items: center; gap: 24px; min-height: 88px; padding: 20px 20px 20px 32px; background: #fff; border-radius: var(--hdr-r); box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 20px -12px rgba(16, 24, 40, .18); }
 .brand { display: block; flex: none; }
 .brand svg { display: block; height: 48px; width: auto; }
 .lg-1 { fill: #405bff; } .lg-2 { fill: #fff; } .lg-3 { fill: #222; }
@@ -637,7 +644,8 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
   .top { padding-top: 8px; }
   .tl-bar { position: static; }
   .tl-g { scroll-margin-top: 88px; }
-  .hdr { gap: 12px; min-height: 64px; padding: 8px 8px 8px 16px; border-radius: 18px; }
+  .top > .wrap { --hdr-r: 18px; }
+  .hdr { gap: 12px; min-height: 64px; padding: 8px 8px 8px 16px; }
   .hero { margin-top: 12px; }
   .brand svg { height: 40px; }
   #open-briefing { display: none; }

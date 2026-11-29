@@ -26,6 +26,9 @@ function stickyHeader() {
   const top = $("#top");
   if (!top || top.dataset.stuck != null || !("IntersectionObserver" in window)) return;
   top.dataset.stuck = "";
+  // окремий шар матового скла за шапкою (див. app.css, «Матове скло шапки»)
+  const hdr = $(".hdr", top);
+  if (hdr && !$(".hdr-glass", top)) { const g = document.createElement("div"); g.className = "hdr-glass"; g.setAttribute("aria-hidden", "true"); hdr.before(g); }
   const mark = document.createElement("div");
   mark.setAttribute("aria-hidden", "true");
   mark.style.cssText = "position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none";

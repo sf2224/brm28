@@ -225,3 +225,24 @@ git push origin main
 Окремо прибрати лише місяці 2017–2024 років із першого екрана: повернути `data/barometer.json` з коміту `2f7d76b` (`git checkout 2f7d76b -- data/barometer.json`), закомітити й опублікувати. Код першого екрана працює і з короткими даними.
 
 Змінити фон першого екрана без відкату: у `assets/js/hero.js` у функції `initBg` замінити типовий варіант `"rings"` на `"orbs"`, `"lines"` або `"none"`.
+
+## Шапка-скло і варіанти фону (версія 2.6)
+
+| | Попередня (2.5.2) | 2.6 |
+|---|---|---|
+| Коміт | `c2fdd14` | останній коміт `main` з цим розділом |
+| Резервна гілка | `backup/before-2.6` (опублікована) | — |
+
+Повний відкат до 2.5.2:
+
+```
+git checkout main && git pull
+git revert --no-commit c2fdd14..HEAD
+git commit -m "revert: return to Barometer 2.5.2"
+git push origin main
+```
+
+Лише прибрати скло в шапці: в `assets/css/app.css` видалити блок `@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))` у розділі «шапка». Лишиться майже непрозора панель із 2.5.2.
+
+Змінити типовий фон першого екрана: у `assets/js/hero.js`, функція `initBg`, рядок `bgV = BG.includes(q) ? q : "rings";` — замінити `"rings"` на `"radar"`, `"pulse"`, `"flow"`, `"orbs"`, `"lines"` або `"none"`.
+

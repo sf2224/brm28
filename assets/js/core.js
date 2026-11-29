@@ -6,6 +6,8 @@ export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Слабкий пристрій (2 ядра або ≤2 ГБ пам'яті): без розмиття шапки, менше шарів у фоні першого екрана */
+export const WEAK = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export const D = { data: null, map: null };

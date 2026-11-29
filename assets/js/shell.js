@@ -1,6 +1,6 @@
 // Спільна оболонка сторінок: логотип, шапка, перемикач мови, підвал.
 // Головна сторінка й окремі сторінки (порівняння, кабінет дослідника) використовують ті самі функції.
-import { $, $$, esc, I, D, state, setState, ICON, pageURL, dataUpdatedText, toast, copyText } from "./core.js";
+import { $, $$, esc, I, D, state, setState, ICON, pageURL, dataUpdatedText, toast, copyText, WEAK } from "./core.js";
 import { openDialog } from "./ui.js";
 import { LOGO_BODY, LOGO_VB } from "./logo.js";
 
@@ -65,6 +65,7 @@ function headerMotion() {
 export function syncNav() { $("#nav")?.dispatchEvent(new Event("sync")); }
 
 export function initShell({ subpage = false } = {}) {
+  if (WEAK) document.documentElement.classList.add("lowfx");
   stickyHeader();
   headerMotion();
   $$("#lang-switch [data-lang]").forEach((b) => b.addEventListener("click", () => setState({ lang: b.dataset.lang })));

@@ -17,7 +17,7 @@ export function renderArchive() {
     const e = eraOf(y), x = info(y), v = x ? headline(x) : null, none = x ? x.kind === "none" : y < 2003;
     const href = none ? pageURL("archive/", lang) : pageURL("archive/", { ...lang, year: y });
     const label = `${y}${v != null ? `: ${v} ${uk ? I.pl(v, ["порушення", "порушення", "порушень"]) : v === 1 ? "violation" : "violations"}` : none ? (uk ? ": звітів онлайн немає" : ": no reports online") : ""}`;
-    return `<a class="amt${x && v == null ? " muted" : ""}${none ? " none" : ""}" style="--bg:${e.bg};--ink:${e.ink}" href="${esc(href)}" aria-label="${esc(label)}"><b>${y}</b>${v != null ? `<span>${I.n(v)}</span>` : ""}</a>`;
+    return `<a class="amt${!x || v == null ? " muted" : ""}${none ? " none" : ""}" style="--bg:${e.bg};--ink:${e.ink}" href="${esc(href)}" aria-label="${esc(label)}"><b>${y}</b>${v != null ? `<span>${I.n(v)}</span>` : ""}</a>`;
   };
   $("#archive").innerHTML = `<div class="am">
     <div class="am-text"><div class="tags"><span class="tag">${esc(I.t.archive.tag)}</span></div>

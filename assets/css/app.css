@@ -440,7 +440,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 2px; 
 @media (max-width: 520px) { .am-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .amt { min-height: 56px; padding: 8px 10px; border-radius: 14px; } }
 
 /* ---------- підвал ---------- */
-.site-footer { margin: 24px auto 16px; max-width: 1472px; border-radius: var(--r-60); background: var(--grad-brand); color: rgba(255,255,255,.9); padding: 64px 56px 36px; }
+.site-footer { margin: 32px auto 16px; max-width: 1472px; border-radius: var(--r-60); background: var(--grad-brand); color: rgba(255,255,255,.9); padding: 64px 56px 36px; }
 @media (min-width: 1504px) { .site-footer { width: calc(100% - 32px); } }
 @media (max-width: 1503px) { .site-footer { margin-inline: 16px; } }
 .site-footer a { color: #fff; }
@@ -540,7 +540,7 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
   .period { flex-wrap: wrap; }
   .paux > * { height: 44px; }
   .sec { --sec-px: 18px; --sec-py: 40px; }
-  #summary, #cases { border-radius: 0; } #summary { border-radius: 32px 32px 0 0; } #cases { border-radius: 0 0 32px 32px; } #archive { border-radius: 32px; }
+  #summary, #cases { border-radius: 0; } #summary { border-radius: 32px 32px 0 0; } #cases { border-radius: 0 0 32px 32px; } #archive.sec { border-radius: 32px; margin-top: 24px; }
   .h2 { font-size: 34px; }
   .bento { grid-template-columns: 1fr; }
   .b.w3:first-child { grid-column: span 1; }
@@ -715,3 +715,5 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
 .b.pct .n { font-size: min(170px, 30cqi); }
 .toggle { border-radius: 24px; }
 #archive .hl { white-space: nowrap; }
+#archive.sec { margin-top: 32px; border-radius: 44px; background: #fff; padding-block: clamp(48px, 6vw, 72px); }
+@media (max-width: 640px) { #archive.sec { border-radius: 32px; margin-top: 24px; } }

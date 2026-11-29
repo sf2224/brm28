@@ -133,22 +133,23 @@ img { display: block; max-width: 100%; }
 .tools-menu hr { border: 0; border-top: 1px solid var(--color-line); margin: 6px 10px; }
 
 /* ---------- перший екран: розділений ---------- */
-.hero { position: relative; overflow: hidden; isolation: isolate; margin-top: 20px; border-radius: 44px; color: #fff; height: clamp(660px, calc(100svh - 140px), 880px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+/* --D і --dr: розмір барометра і яка частка його ширини виходить за правий край; з них рахуємо, скільки місця лишається
+   ліворуч, щоб число й картки не підходили до барометра ближче ніж на 48 px (--colw) */
+.hero { --D: min(840px, 58.5vw, 104svh); --dr: .13; --padl: 56px; --colw: min(100%, 560px, calc(100cqw - var(--D) * (1 - var(--dr)) - var(--padl) - 48px));
+  container-type: inline-size; position: relative; overflow: hidden; isolation: isolate; margin-top: 20px; border-radius: 44px; color: #fff; height: clamp(660px, calc(100svh - 140px), 880px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   background: radial-gradient(70% 90% at 80% 100%, rgba(79, 143, 219, .55), transparent 70%), linear-gradient(150deg, #1a78d9 0%, var(--blue-500) 30%, var(--blue-600) 70%, var(--blue-700) 100%); }
 /* фон першого екрана: легка анімація (варіанти в hero.js); лише transform і opacity */
 .hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .hero-bg i { position: absolute; display: block; }
 .hero:not(.bg-run) .hero-bg *, .hero:not(.bg-run) .hero-bg { animation-play-state: paused !important; }
-.hb-ring, .hb-burst, .hb-tick { position: absolute; left: var(--px, 75%); top: var(--py, 90%); }
+.hb-ring, .hb-dash { position: absolute; left: var(--px, 75%); top: var(--py, 90%); }
 .hb-ring { width: 1800px; height: 1800px; margin: -900px 0 0 -900px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px rgba(255, 255, 255, .3), inset 0 0 0 16px rgba(255, 255, 255, .035); opacity: 0; transform: scale(.3); animation: hb-ring 16s cubic-bezier(.22, .61, .36, 1) infinite; will-change: transform, opacity; }
 @keyframes hb-ring { 0% { opacity: 0; transform: scale(.3); } 8% { opacity: 1; } 55% { opacity: .55; } 100% { opacity: 0; transform: scale(1.15); } }
-.hb-burst { width: 1800px; height: 1800px; margin: -900px 0 0 -900px; border-radius: 50%; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .75), inset 0 0 0 44px rgba(255, 255, 255, .08); opacity: 0; transform: scale(.4); animation: hb-burst 3.2s cubic-bezier(.16, .8, .3, 1) forwards; will-change: transform, opacity; }
-@keyframes hb-burst { 0% { opacity: 1; transform: scale(.4); } 70% { opacity: .5; } 100% { opacity: 0; transform: scale(1.05); } }
-.hb-tick { display: block; opacity: .2; will-change: transform; }
-.hb-tick.t1 { animation: hb-spin 150s linear infinite, hb-breathe 11s ease-in-out infinite alternate; }
-.hb-tick.t2 { opacity: .1; animation: hb-spin 220s linear infinite reverse, hb-breathe 14s ease-in-out -5s infinite alternate; }
-@keyframes hb-spin { to { transform: rotate(360deg); } }
-@keyframes hb-breathe { from { opacity: .08; } to { opacity: .28; } }
+/* пунктирні кола: один шар на коло; обертання рівномірне, а розмір і прозорість за оберт п'ять разів «дихають» */
+.hb-dash { display: block; opacity: .16; will-change: transform, opacity; animation: hb-orbit 130s linear infinite; }
+.hb-dash svg { display: block; }
+.hb-dash.d2 { animation-duration: 170s; animation-direction: reverse; animation-delay: -40s; }
+@keyframes hb-orbit { 0% { transform: rotate(0deg) scale(.985); opacity: .08; } 10% { transform: rotate(36deg) scale(1.015); opacity: .26; } 20% { transform: rotate(72deg) scale(.985); opacity: .08; } 30% { transform: rotate(108deg) scale(1.015); opacity: .26; } 40% { transform: rotate(144deg) scale(.985); opacity: .08; } 50% { transform: rotate(180deg) scale(1.015); opacity: .26; } 60% { transform: rotate(216deg) scale(.985); opacity: .08; } 70% { transform: rotate(252deg) scale(1.015); opacity: .26; } 80% { transform: rotate(288deg) scale(.985); opacity: .08; } 90% { transform: rotate(324deg) scale(1.015); opacity: .26; } 100% { transform: rotate(360deg) scale(.985); opacity: .08; } }
 .hb-orb { border-radius: 50%; will-change: transform; animation: hb-drift 26s ease-in-out infinite alternate; }
 .hb-orb.a { width: 760px; height: 760px; left: -12%; top: -30%; background: radial-gradient(closest-side, rgba(130, 185, 255, .62), rgba(130, 185, 255, 0)); }
 .hb-orb.b { width: 620px; height: 620px; left: 30%; top: 40%; background: radial-gradient(closest-side, rgba(124, 92, 235, .55), rgba(124, 92, 235, 0)); animation-duration: 32s; animation-delay: -9s; }
@@ -157,70 +158,52 @@ img { display: block; max-width: 100%; }
 .hb-lines { position: absolute; left: 0; top: 0; width: 200%; height: 100%; animation: hb-slide 90s linear infinite; will-change: transform; }
 .hb-lines.back { top: 4%; animation-duration: 170s; animation-direction: reverse; }
 @keyframes hb-slide { to { transform: translate3d(-50%, 0, 0); } }
-/* радар: статична сітка, промінь (conic-gradient, обертається цілим шаром) і точки; кожна точка — одне порушення місяця */
-.hb-grid, .hb-sweep, .hb-blips { position: absolute; left: var(--px, 75%); top: var(--py, 80%); }
-.hb-grid { display: block; opacity: .2; }
-.hb-sweep { width: 2200px; height: 2200px; margin: -1100px 0 0 -1100px; border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(255, 255, 255, 0) 0deg 262deg, rgba(255, 255, 255, .035) 285deg, rgba(255, 255, 255, .1) 325deg, rgba(255, 255, 255, .24) 352deg, rgba(255, 255, 255, .42) 359deg, rgba(255, 255, 255, .85) 359.75deg, rgba(255, 255, 255, 0) 360deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 0 38%, #000 44% 88%, transparent 100%); mask: radial-gradient(closest-side, transparent 0 38%, #000 44% 88%, transparent 100%);
-  animation: hb-spin 6s linear -4.4s infinite; will-change: transform; }
-.hero-bg.mid .hb-sweep { -webkit-mask: radial-gradient(closest-side, transparent 0 3%, #000 10% 88%, transparent 100%); mask: radial-gradient(closest-side, transparent 0 3%, #000 10% 88%, transparent 100%); }
-.hero-bg.mid .hb-grid { transform: scale(.62); }
-.hb-blips { width: 0; height: 0; }
-.hb-blip { left: 0; top: 0; }
-.hb-blip b { display: block; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 3px rgba(255, 255, 255, .5); opacity: .38; animation: hb-blip 6s linear infinite; will-change: transform, opacity; }
-.hb-blip.r b { background: var(--imi-red); box-shadow: 0 0 0 2px #fff, 0 0 16px 4px rgba(255, 255, 255, .45); }
-.hb-blip.u b { background: var(--yellow-400); box-shadow: 0 0 16px 4px rgba(255, 191, 11, .6); }
-@keyframes hb-blip { 0% { opacity: 1; transform: scale(2.3); } 10% { transform: scale(1.15); } 30% { transform: scale(1); } 65% { opacity: .45; } 100% { opacity: .38; transform: scale(1); } }
-.hero-bg.weak .hb-blip b { animation: none; opacity: .55; }
-/* барограма: стрічка між перемикачем місяця і числом; перо (крапка праворуч) пульсує, зміна місяця зсуває стрічку */
-.hb-seis { position: absolute; left: 4%; right: 4%; top: var(--st, 104px); height: var(--sh, 130px); }
-.hb-trace { position: absolute; inset: 0; will-change: transform, opacity; }
-.hb-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hb-head { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .2), 0 0 18px 4px rgba(255, 255, 255, .35); }
-.hb-head::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .8); animation: hb-ping 2.4s cubic-bezier(.2, .7, .3, 1) infinite; will-change: transform, opacity; }
-@keyframes hb-ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(5.5); } }
-/* потік: частинки трьох глибин здіймаються знизу вгору; колонка висотою з перший екран, рухається лише transform */
-.hb-p { top: 100%; width: var(--s); height: 100%; animation: hb-rise 20s linear infinite; will-change: transform, opacity; }
-.hb-p b { display: block; width: var(--s); height: var(--s); border-radius: 50%; animation: hb-sway 7s ease-in-out infinite alternate; }
-.hb-p.z0 b { background: rgba(255, 255, 255, .5); }
-.hb-p.z1 b { background: radial-gradient(circle, rgba(255, 255, 255, .85) 0 40%, rgba(255, 255, 255, 0) 72%); width: calc(var(--s) * 1.6); height: calc(var(--s) * 1.6); }
-.hb-p.z2 b { background: radial-gradient(circle, rgba(255, 255, 255, .5) 0 30%, rgba(255, 255, 255, 0) 70%); width: calc(var(--s) * 3); height: calc(var(--s) * 3); }
-@keyframes hb-rise { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 12% { opacity: 1; } 80% { opacity: .85; } 100% { opacity: 0; transform: translate3d(0, calc(-100% - 40px), 0); } }
-@keyframes hb-sway { from { transform: translate3d(calc(var(--sw) * -1), 0, 0); } to { transform: translate3d(var(--sw), 0, 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .hb-ring, .hb-orb, .hb-lines, .hb-tick, .hb-sweep, .hb-blip b, .hb-head::after, .hb-p, .hb-p b { animation: none; }
-  .hero-bg .hb-burst, .hero-bg .hb-sweep { display: none; }
-  .hb-blip b { opacity: .6; }
-  .hb-p { transform: translate3d(0, calc(var(--y) * -1%), 0); }
+  .hb-ring, .hb-orb, .hb-lines, .hb-dash { animation: none; }
   .hb-ring { opacity: .45; } .hb-ring:nth-of-type(1) { transform: scale(.45); } .hb-ring:nth-of-type(2) { transform: scale(.7); } .hb-ring:nth-of-type(3) { transform: scale(.95); } .hb-ring:nth-of-type(4) { transform: scale(1.2); }
 }
-@media (max-width: 900px) { .hb-sweep { width: 1400px; height: 1400px; margin: -700px 0 0 -700px; } .hb-blip b { width: 6px; height: 6px; margin: -3px 0 0 -3px; } .hb-ring, .hb-burst { width: 1000px; height: 1000px; margin: -500px 0 0 -500px; } .hb-tick.t2 { display: none; } .hb-ring:nth-of-type(4) { display: none; } .hb-orb.a { width: 520px; height: 520px; } .hb-orb.b { width: 420px; height: 420px; } .hb-orb.c { display: none; } }
-.hero-l { position: relative; z-index: 3; padding: 40px 0 44px 56px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(24px, 1fr) auto auto auto; align-content: stretch; }
-.hero-l > .hero-top { grid-row: 1; } .hero-l > .hero-head { grid-row: 3; } .hero-l > .sides { grid-row: 4; } .hero-l > .hero-note { grid-row: 5; }
+@media (max-width: 900px) { .hb-ring { width: 1000px; height: 1000px; margin: -500px 0 0 -500px; } .hb-ring:nth-of-type(4) { display: none; } .hb-orb.a { width: 520px; height: 520px; } .hb-orb.b { width: 420px; height: 420px; } .hb-orb.c { display: none; } }
+/* число з підписом стоїть посередині між перемикачем місяця і картками */
+.hero-l { position: relative; z-index: 3; padding: 40px 0 44px var(--padl); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(24px, 1fr) auto minmax(24px, 1fr) auto auto; align-content: stretch; }
+.hero-l > .hero-top { grid-row: 1; } .hero-l > .hero-head { grid-row: 3; } .hero-l > .sides { grid-row: 5; } .hero-l > .hero-note { grid-row: 6; }
 .hero-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .period { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
-.mswitch { display: inline-flex; align-items: center; gap: 2px; height: 48px; padding: 4px; border-radius: 999px; background: #fff; flex: none; }
-.mswitch .arr { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--color-ink); transition: background var(--dur-1); }
+/* перемикач місяця: біла капсула; стрілки, назва місяця з роком, смужка 12 стовпчиків року, перехід до останнього звіту */
+.mswitch { --bw: 12px; display: inline-flex; align-items: center; height: 52px; padding: 4px; border-radius: 999px; background: #fff; color: var(--color-ink); flex: none; box-shadow: 0 1px 2px rgba(16, 24, 40, .08), 0 10px 24px -14px rgba(11, 53, 99, .55); }
+.mswitch .arr { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; flex: none; color: var(--color-ink); background: var(--paper); transition: background var(--dur-1), color var(--dur-1), transform var(--dur-1); }
+.mswitch .arr + .arr { margin-left: 4px; }
 .mswitch .arr svg { width: 18px; height: 18px; }
-.mswitch .arr:hover:not(:disabled) { background: var(--paper); }
-.mswitch .arr:disabled { color: var(--gray-300); cursor: default; }
-.mswitch .pm { height: 40px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 999px; background: #fff; color: var(--color-ink); font-family: var(--font-display); font-size: 18px; width: 196px; justify-content: center; white-space: nowrap; transition: background var(--dur-1); }
-.mswitch .pm:hover { background: var(--paper); }
+.mswitch .arr:hover:not(:disabled) { background: var(--color-ink); color: #fff; }
+.mswitch .arr:active:not(:disabled) { transform: scale(.94); }
+.mswitch .arr:disabled { background: transparent; color: var(--gray-300); cursor: default; }
+.mswitch .pm { height: 44px; width: 190px; padding: 0 10px 0 14px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; border-radius: 999px; white-space: nowrap; transition: background var(--dur-1); }
+html[lang="en"] .mswitch .pm { width: 206px; }
+.mswitch .pm:hover, .mswitch .pm[aria-expanded="true"] { background: var(--paper); }
+.mswitch .pm-l { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+.mswitch .pm-l b { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+.mswitch .pm-l span { font-size: 15px; font-weight: 600; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+.mswitch .pm > svg { width: 16px; height: 16px; flex: none; color: var(--color-ink-3); transition: transform var(--dur-2) var(--ease-out); }
+.mswitch .pm[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.mbars { position: relative; display: flex; align-items: stretch; width: calc(var(--bw) * 12); height: 44px; margin: 0 6px 0 4px; flex: none; }
+.mbars button { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 9px; }
+.mbars b { display: block; width: 5px; height: 26px; border-radius: 3px; background: #b7c2d0; transform-origin: 50% 100%; transition: transform .45s var(--ease-out), background var(--dur-1); }
+.mbars button:hover:not(:disabled):not(.on) b { background: var(--color-ink-3); }
+.mbars button.on b { background: var(--color-brand); }
+.mbars button.nil b { background: var(--gray-200); }
+.mbars button:disabled { cursor: default; }
+.mb-ind { position: absolute; left: 0; top: 4px; bottom: 4px; width: calc(100% / 12); border-radius: 7px; background: var(--blue-50); transform: translate3d(calc(var(--mi, 0) * 100%), 0, 0); transition: transform .4s cubic-bezier(.3, 1.2, .45, 1); }
 .paux { display: flex; gap: 8px; }
-.paux > * { height: 48px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); transition: background var(--dur-1); }
-.paux .icon { width: 48px; padding: 0; justify-content: center; }
-.paux > *:hover { background: rgba(255, 255, 255, .12); }
-.paux .latest { order: 3; }
-.paux .latest.off { visibility: hidden; }
+.paux > * { height: 52px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .32); transition: background var(--dur-1), box-shadow var(--dur-1); }
+.paux > *:hover { background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
 .paux svg { width: 18px; height: 18px; }
-.hero-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; column-gap: 28px; width: min(100%, 580px); }
+@media (prefers-reduced-motion: reduce) { .mb-ind, .mbars b, .mswitch .pm > svg { transition: none; } }
+.hero-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; column-gap: 28px; width: var(--colw); }
 .hero-num { font-size: clamp(150px, min(22vw, 36svh), 320px); line-height: .8; letter-spacing: -.04em; white-space: nowrap; text-align: left; font-variant-numeric: normal; font-feature-settings: normal; }
 .hero-cap { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; }
-.hero-cap #hero-word { font-family: var(--font-display); font-size: clamp(26px, 2.4vw, 38px); line-height: 1.02; }
+.hero-cap #hero-word { font-family: var(--font-display); font-size: clamp(24px, 1.95vw, 32px); line-height: 1.02; }
 .hero-cap #hero-when { font-size: 18px; line-height: 1.35; color: rgba(255, 255, 255, .88); }
-.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 36px; width: min(100%, 580px); }
-.scard { position: relative; min-width: 0; min-height: 176px; border-radius: 28px; padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; text-align: left; color: #fff; transition: box-shadow var(--dur-2) var(--ease-out); }
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: var(--colw); }
+.scard { position: relative; min-width: 0; min-height: 150px; border-radius: 26px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; text-align: left; color: #fff; transition: box-shadow var(--dur-2) var(--ease-out); }
 .scard.ru { background: var(--color-ru-strong); }
 .scard.ua { background: var(--color-ua); color: var(--color-ink); }
 /* наведення без зсуву картки: під час прокрутки картки під курсором не підстрибують */
@@ -228,7 +211,7 @@ button.scard:hover:not(.static) { box-shadow: inset 0 0 0 2px rgba(255, 255, 255
 button.scard.ua:hover:not(.static) { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .28); }
 button.scard.static { cursor: default; }
 button.scard.static .gi { visibility: hidden; }
-.scard .v { font-size: 72px; line-height: .9; }
+.scard .v { font-size: 60px; line-height: .9; }
 .scard .l { font-size: 15px; font-weight: 600; line-height: 1.3; max-width: 18em; }
 .scard .p { font-size: 13px; opacity: .85; }
 .scard .gi { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .22); }
@@ -240,7 +223,7 @@ button.scard.static .gi { visibility: hidden; }
 .hero-note a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .hero-note { margin-top: 14px; min-height: 40px; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .85); max-width: 580px; }
 .hero-r { position: relative; z-index: 1; }
-.hero .dial { --D: min(880px, 61vw, 108svh); position: absolute; width: var(--D); height: var(--D); right: calc(var(--D) * -0.13); bottom: calc(var(--D) * -0.33); }
+.hero .dial { position: absolute; width: var(--D); height: var(--D); right: calc(var(--D) * var(--dr) * -1); bottom: calc(var(--D) * -0.33); }
 .dial > * { position: absolute; inset: 0; border-radius: 50%; }
 .d-shadow { inset: 3% !important; box-shadow: -30px -24px 90px rgba(3, 18, 40, .5), 0 0 0 1px rgba(255,255,255,.08); }
 .d-case { background: conic-gradient(from 200deg, #dfe6ef, #9aa8ba 12%, #eef2f7 24%, #7d8ca1 38%, #e4eaf1 52%, #a3b0c1 66%, #f5f8fb 78%, #8494a9 90%, #dfe6ef); }
@@ -831,13 +814,27 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
 .c-ctrl .select select { width: 100%; text-overflow: ellipsis; }
 .hero-l, .hero-r { min-width: 0; }
 @media (max-width: 640px) {
-  .hero-l { padding: 24px 18px 0; }
+  .hero-l { padding: 24px 18px 0; grid-template-rows: auto 32px auto 32px auto auto; }
+}
+/* на вузьких екранах перемикач стає двоповерховим: угорі стрілки й місяць, під ними стовпчики року на всю ширину */
+@media (max-width: 560px) {
+  .period { width: 100%; }
+  .mswitch { width: 100%; height: auto; flex-wrap: wrap; border-radius: 26px; }
+  .mswitch .pm { flex: 1 1 0; min-width: 0; width: auto; padding: 0 8px; justify-content: center; gap: 8px; }
+  .mswitch .pm-l { overflow: hidden; }
+  /* другий поверх: стовпчики року і перехід до останнього звіту */
+  .mbars { order: 9; flex: 1 1 calc(100% - 56px); height: 44px; margin: 4px 4px 0 0; }
+  .mswitch .tolast { order: 10; margin-top: 4px; }
+  .paux > * { height: 46px; }
 }
 @media (max-width: 360px) {
   .lang { display: none; }
   .brand svg { height: 36px; }
   .hero-num { font-size: 112px; }
-  .mswitch .pm { width: 168px; font-size: 16px; }
+  .mswitch .pm-l b { font-size: 17px; }
+  .mswitch .pm-l { gap: 4px; }
+  .mswitch .pm-l span { font-size: 14px; }
+  .mswitch .pm > svg { display: none; }
 }
 .b { container-type: inline-size; }
 .b .n { font-size: min(140px, 36cqi); }

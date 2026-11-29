@@ -409,3 +409,51 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 @media (max-width: 640px) { .ov-facts.line > div { padding: 6px 12px; } .ov-facts.line > div + div { border-left: 0; } }
 /* на 320 px колонки огляду року не ширші за екран (раніше блок категорій виходив за край на 20 px) */
 .ov-two { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+
+/* ======================================================================
+   3.1 — токени епох. Похідні кольори рахуються з --bg / --ink кожної епохи
+   й непрозорі: жодного напівпрозорого білого під білим текстом.
+   Білий на темнішій поверхні епохи: вино 9,97, зелений 7,08, синій 7,08, фіолетовий 7,41 (AA ≥ 4,5).
+   ====================================================================== */
+.tm-tile, .yv-head, .tn-cap, .sh-cap, .er-acc details, .er-strip li, .tm-key li {
+  --era-bg: var(--bg);
+  --era-text: var(--ink);
+  --era-surface: color-mix(in srgb, var(--bg) 80%, #000);
+  --era-hover: color-mix(in srgb, var(--bg) 66%, #000);
+  --era-border: color-mix(in srgb, var(--bg) 55%, #000);
+  --era-active: #fff;
+  --era-active-text: var(--imi-ink);
+  --era-focus: var(--ink);
+}
+.yv-all, .yv-p, .yv-era { background: var(--era-surface); }
+.yv-all:hover, .yv-p:hover { background: var(--era-hover); }
+.yv-all:active, .yv-p:active { background: var(--era-border); }
+.yv-head .select.dark .dd-btn { background: var(--era-surface); }
+.yv-head .select.dark .dd-btn:hover { background: var(--era-hover); }
+.yv-head .select.dark.open .dd-btn { background: var(--era-active); color: var(--era-active-text); }
+.yv-tabs { background: var(--era-surface); }
+.yv-tabs button:hover:not([aria-selected="true"]) { background: var(--era-hover); }
+.yv-tabs button[aria-selected="true"] { background: var(--era-active); color: var(--era-active-text); }
+.yv-head :focus-visible { outline-color: var(--era-focus); }
+/* підписи в плитках — суцільним кольором тексту епохи, без прозорості */
+.tm-tile span small { opacity: 1; }
+
+/* навігація сторінки року на телефоні: «Усі роки» окремим рядком, під ним попередній — поточний — наступний */
+.yv-ph { display: block; }
+@media (max-width: 640px) {
+  .yv-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "all" "step" "title" "card" "tabs"; }
+  .yv-all { padding: 0 16px 0 12px; }
+  .yv-all span { display: inline; }
+  .yv-step { justify-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+  .yv-step > :first-child { justify-self: start; }
+  .yv-step > :last-child { justify-self: end; }
+  .yv-p span { display: inline; }
+  .yv-p { padding: 0 14px 0 10px; } .yv-p:last-child { padding: 0 10px 0 14px; }
+  .yv-step .select { width: 104px; }
+  .yv-tabs button { height: 44px; display: grid; place-items: center; line-height: 1.15; text-align: center; }
+}
+@media (max-width: 360px) {
+  .yv-p span { display: none; }
+  .yv-p, .yv-p:last-child { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .yv-step .select { width: 108px; }
+}

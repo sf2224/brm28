@@ -202,7 +202,8 @@ function bindMosaic() {
 function nowYearFor(m) { const lp = latestP(), ly = +lp.slice(0, 4), lm = +lp.slice(5, 7); return m <= lm ? ly : ly - 1; }
 function tnBlock(y, m, role) {
   const t = tx(), x = yInfo(y), e = x.months[m - 1], era = eraOf(y);
-  const bg = role === "now" ? "var(--imi-blue)" : era.bg, ink = role === "now" ? "#fff" : era.ink, mname = `${MN()[m - 1]} ${y}`;
+  // колір картки — колір епохи цього року і для «тоді», і для «зараз»: епохи мають одне значення в усьому архіві
+  const bg = era.bg, ink = era.ink, mname = `${MN()[m - 1]} ${y}`;
   let body;
   if (!e.u) body = `<p class="tn-msg">${esc(t.noReport(MG()[m - 1], y))}</p>${e.v != null ? `<p class="tn-note">${esc(t.laterNum(e.v))}</p>` : ""}`;
   else {
@@ -258,9 +259,9 @@ async function renderYear() {
   const capTxt = h.cap.charAt(0).toUpperCase() + h.cap.slice(1);
   $("#main").innerHTML = `<section class="yv-head ${e.id}" style="--bg:${e.bg};--ink:${e.ink}" aria-labelledby="yv-h">
       <button type="button" class="yv-all" id="yv-all" aria-label="${esc(t.all)}">${ICON.chevL}<span aria-hidden="true">${esc(t.all)}</span></button>
-      <div class="yv-step">${prev ? `<button type="button" class="yv-p" data-go="${prev}" aria-label="${esc(t.prev)}: ${prev}">${ICON.chevL}<span>${prev}</span></button>` : ""}
+      <div class="yv-step">${prev ? `<button type="button" class="yv-p" data-go="${prev}" aria-label="${esc(t.prev)}: ${prev}">${ICON.chevL}<span>${prev}</span></button>` : `<span class="yv-ph" aria-hidden="true"></span>`}
         <span class="select dark"><select id="yv-pick" aria-label="${esc(t.year)}">${ys.map((z) => `<option value="${z}"${z === H.year ? " selected" : ""}>${z}</option>`).join("")}</select>${ICON.chevD}</span>
-        ${next ? `<button type="button" class="yv-p" data-go="${next}" aria-label="${esc(t.next)}: ${next}"><span>${next}</span>${ICON.chevR}</button>` : ""}</div>
+        ${next ? `<button type="button" class="yv-p" data-go="${next}" aria-label="${esc(t.next)}: ${next}"><span>${next}</span>${ICON.chevR}</button>` : `<span class="yv-ph" aria-hidden="true"></span>`}</div>
       <div class="yv-title"><h1 class="yv-y" id="yv-h">${H.year}</h1><p class="yv-era">${esc(eraLabel(e))}</p></div>
       <div class="yv-k">${h.v != null
         ? `<p class="yv-kk">${esc(capTxt)}</p><p class="yv-n">${I.n(h.v)}<span>${esc(vio(h.v))}</span></p>`

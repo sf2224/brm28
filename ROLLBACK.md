@@ -264,3 +264,33 @@ git push origin main
 
 Варіанти фону `radar`, `pulse`, `flow` можна повернути з коміту `0c3ac04` (файли `assets/js/hero.js` і `assets/css/app.css`).
 
+## Шліфування й кросбраузерність (версія 2.7)
+
+| | Попередня (2.6.1) | 2.7 |
+|---|---|---|
+| Коміт | `ebd5912` | останній коміт `main` з цим розділом |
+| Резервна гілка | `backup/before-2.7` (опублікована) | — |
+| Тег | `barometer-v2.6.1` (лише локально) | `barometer-v2.7` (лише локально) |
+
+Теги з цієї сесії опублікувати не вдалося: проксі середовища блокує запис тегів у GitHub. Опублікувати їх може власник зі свого комп'ютера:
+
+```
+git fetch origin
+git tag -a barometer-v2.6.1 ebd5912e6f7d7ef1f0769737aaf674e4ae01742a -m "Barometer 2.6.1"
+git tag -a barometer-v2.7 <SHA останнього коміту 2.7> -m "Barometer 2.7"
+git push origin barometer-v2.6.1 barometer-v2.7
+```
+
+Повний відкат до 2.6.1:
+
+```
+git checkout main && git pull
+git revert --no-commit ebd5912..HEAD
+git commit -m "revert: return to Barometer 2.6.1"
+git push origin main
+```
+
+Вибірковий відкат: коміти 2.7 логічні, кожен можна відкотити окремо (`git log --oneline ebd5912..HEAD`, потім `git revert <SHA>`). Перейменування архіву, скло шапки, легкий режим і стабільність першого екрана не залежать одне від одного; документацію відкочувати останньою.
+
+Лише повернути старе скло (псевдоелемент): відкотити коміт «fix(header): glass as a separate layer». Лише вимкнути автоматичний легкий режим без відеокарти: у `assets/js/shell.js` прибрати рядок з `onSoftwareRender`.
+

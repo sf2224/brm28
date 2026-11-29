@@ -26,7 +26,7 @@ function drum(p) {
 
 function slides() {
   const p = current(), uk = I.lang === "uk", pv = prevPeriod(p), full = p.completeness === "full", lbl = I.periodLabel(p);
-  const head = (i, dark) => `<div class="sl-top ${dark ? "dark" : ""}"><span class="sl-logo">${LOGO}</span><span class="sl-k">${esc(I.t.project)}<b class="sl-p">${esc(lbl)}</b></span><span class="sl-n">${String(i + 1).padStart(2, "0")} / 0${N}</span></div>`;
+  const head = (i, dark) => `<div class="sl-top ${dark ? "dark" : ""}"><span class="sl-logo">${LOGO}</span><span class="sl-k">${esc(I.t.project)}<b class="sl-pill">${esc(lbl)}</b></span><span class="sl-n">${String(i + 1).padStart(2, "0")} / 0${N}</span></div>`;
   const pr = p.total ? Math.round((p.ru / p.total) * 100) : 0;
   const d = pv ? p.total - pv.total : 0, pc = pv ? pctChange(pv.total, p.total) : null;
   const diff = pv ? I.t.diff(Math.abs(d), I.caseWord(Math.abs(d)), d > 0, I.periodLoc(pv, p.year)) : "";

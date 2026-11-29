@@ -2,7 +2,7 @@
 // Адреса: explore/?from=2026-01&to=2026-10&side=ru,ua&cat=threats&reg=Київ&q=…&med=…&sort=date&dir=-1&open=ID
 // Дані ті самі, що на головній; вивантаження файлів немає.
 import { $, $$, esc, I, D, state, readURL, onChange, loadData, period, catName, sideName, regionName, ICON, copyText, toast, dataUpdatedText, pageURL } from "./core.js";
-import { applyShellI18n, initShell, renderFooter, updateSubpageLinks } from "./shell.js";
+import { applyShellI18n, initShell, renderFooter, updateSubpageLinks, shellOnError } from "./shell.js";
 
 const S = {
   uk: {
@@ -166,7 +166,7 @@ function bindTable(list) {
 
 async function boot() {
   const u = readURL();
-  try { await loadData(); } catch { $("#page").innerHTML = `<p class="empty">${esc(I.t.error)}</p>`; return; }
+  try { await loadData(); } catch { $("#page").innerHTML = `<p class="empty" role="alert">${esc(I.t.error)}</p>`; shellOnError({ subpage: true }); return; }
   readParams(u);
   applyShellI18n(); initShell({ subpage: true }); renderFooter();
   render(); writeNow();

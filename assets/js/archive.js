@@ -3,7 +3,7 @@
 // Рік: archive/?year=2019 (вкладки: огляд, місяці, документи, хроніка), archive/?year=2019&tab=months&month=6, також &lang=en.
 // Спершу завантажується лише покажчик (data/history/index.json); дані року — коли рік відкрито, з кешем.
 import { $, $$, esc, I, D, state, readURL, onChange, loadData, ICON, pageURL, BASE, setURLExtras, REDUCED } from "./core.js";
-import { applyShellI18n, initShell, renderFooter, updateSubpageLinks } from "./shell.js";
+import { applyShellI18n, initShell, renderFooter, updateSubpageLinks, shellOnError } from "./shell.js";
 import { ERAS, eraOf } from "./eras.js";
 
 const S = {
@@ -471,13 +471,23 @@ async function boot() {
   try {
     const [idx] = await Promise.all([fetch(BASE + "data/history/index.json").then((r) => { if (!r.ok) throw new Error("index"); return r.json(); }), loadData()]);
     H.index = idx;
-  } catch { $("#main").innerHTML = `<p class="tm-loading">${esc(tx().error)}</p>`; return; }
+  } catch { $("#main").innerHTML = `<p class="tm-loading" role="alert">${esc(tx().error)}</p>`; shellOnError({ subpage: true }); archiveNav(); return; }
   readParams();
   setURLExtras(() => { const o = params(); delete o.lang; return o; });
   applyShellI18n(); initShell({ subpage: true }); archiveNav(); renderFooter();
   writeURL(false);
   render();
 }
+// зображення (інфографіка ІМІ), що не завантажилося: замість значка «битої» картинки — сіра плашка з поясненням того самого розміру
+document.addEventListener("error", (e) => {
+  const im = e.target;
+  if (im?.tagName !== "IMG" || !im.closest(".tn-img, .dstage") || im.dataset.failed) return;
+  im.dataset.failed = "1";
+  const s = document.createElement("span");
+  s.className = "img-na"; s.textContent = I.lang === "en" ? "Image failed to load" : "Зображення не завантажилося";
+  if (im.width && im.height) s.style.aspectRatio = `${im.getAttribute("width") || im.width} / ${im.getAttribute("height") || im.height}`;
+  im.replaceWith(s);
+}, true);
 addEventListener("popstate", () => { if (!H.index) return; readParams(); render(); });
 onChange((ch) => { if (ch.includes("lang")) { applyShellI18n(); updateSubpageLinks(); archiveNav(); renderFooter(); render(); } });
 boot();

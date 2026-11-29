@@ -173,5 +173,5 @@
   .sb-bar i span { font-size: 12px; }
 }
 @media (max-width: 760px) {
-  .slope .ax { font-size: 20px; } .slope .cl { font-size: 22px; } .slope .sv { font-size: 40px; } .slope .sl { font-size: 18px; }
+  .slope .ax { font-size: 22px; } .slope .cl { font-size: 24px; } .slope .sv { font-size: 42px; } .slope .sl { font-size: 25px; }
 }

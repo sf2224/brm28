@@ -2,7 +2,7 @@
 // Адреса: compare/?a=2026-09&b=2026-10 (також a=2025, a=2025-01..2025-10).
 // Числа беруться з даних; відсотки не обчислюються, якщо база дорівнює нулю.
 import { $, $$, esc, I, D, state, readURL, setState, onChange, loadData, period, periods, latestFull, prevPeriod, catName, sideName, regionName, ICON, copyText, toast, setURLExtras, pageURL } from "./core.js";
-import { applyShellI18n, initShell, renderFooter, updateSubpageLinks } from "./shell.js";
+import { applyShellI18n, initShell, renderFooter, updateSubpageLinks, shellOnError } from "./shell.js";
 import { mapSVG, regionData, mapLegend } from "./map.js";
 
 const S = {
@@ -111,13 +111,15 @@ function headline(a, b) {
 }
 
 function slope(a, b) {
-  const W = 680, H = 380, x0 = 190, x1 = 470, yT = 56, yB = 330;
+  // на вузькому екрані SVG зменшується вдвічі, тож назви сторін ідуть другим рядком під числом і правий стовпчик зсунуто ліворуч,
+  // щоб підписи лишалися читабельними й не виходили за картку
+  const narrow = innerWidth <= 760, W = 680, H = 380, x0 = narrow ? 160 : 190, x1 = narrow ? 400 : 470, yT = 56, yB = 330;
   const max = Math.max(1, a.ru, a.ua, b.ru, b.ua), nice = Math.ceil(max / 5) * 5 || 5;
   const y = (v) => yB - (v / nice) * (yB - yT);
   const lines = [["ru", "#A81D30", "#8A1727"], ["ua", "#F8C828", "#8a6400"]];
   // розводимо підписи, якщо значення близькі
-  const spread = (vals) => { const s = vals.map((v, i) => ({ i, y: y(v) })).sort((p, q) => p.y - q.y); for (let k = 1; k < s.length; k++) if (s[k].y - s[k - 1].y < 24) s[k].y = s[k - 1].y + 24; const out = []; s.forEach((p) => { out[p.i] = p.y; }); return out; };
-  const ly0 = spread([a.ru, a.ua]), ly1 = spread([b.ru, b.ua]);
+  const spread = (vals, gap) => { const s = vals.map((v, i) => ({ i, y: y(v) })).sort((p, q) => p.y - q.y); for (let k = 1; k < s.length; k++) if (s[k].y - s[k - 1].y < gap) s[k].y = s[k - 1].y + gap; const out = []; s.forEach((p) => { out[p.i] = p.y; }); return out; };
+  const ly0 = spread([a.ru, a.ua], narrow ? 44 : 24), ly1 = spread([b.ru, b.ua], narrow ? 70 : 24);
   const o = [`<svg viewBox="0 0 ${W} ${H}" class="slope" role="img" aria-label="${esc(`${sideName("ru")}: ${a.ru} → ${b.ru}. ${sideName("ua")}: ${a.ua} → ${b.ua}.`)}">`];
   for (let v = 0; v <= nice; v += nice / 5) o.push(`<line x1="56" x2="${x1 + 20}" y1="${y(v)}" y2="${y(v)}" stroke="#e4e9f0" ${v ? 'stroke-dasharray="2 4"' : ""}/><text x="44" y="${y(v)}" text-anchor="end" dominant-baseline="central" class="ax">${I.n(v)}</text>`);
   o.push(`<text x="${x0}" y="24" text-anchor="middle" class="cl">${esc(a.label)}</text><text x="${x1}" y="24" text-anchor="middle" class="cl">${esc(b.label)}</text>`);
@@ -126,7 +128,9 @@ function slope(a, b) {
     o.push(`<line x1="${x0}" y1="${y(a[k])}" x2="${x1}" y2="${y(b[k])}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`);
     o.push(`<circle cx="${x0}" cy="${y(a[k])}" r="8" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="${x1}" cy="${y(b[k])}" r="8" fill="${c}" stroke="#fff" stroke-width="3"/>`);
     o.push(`<text x="${x0 - 16}" y="${ly0[i]}" text-anchor="end" dominant-baseline="central" class="sv" fill="${ink}">${I.n(a[k])}</text>`);
-    o.push(`<text x="${x1 + 16}" y="${ly1[i]}" dominant-baseline="central" class="sv" fill="${ink}">${I.n(b[k])}<tspan class="sl" dx="8">${esc(sideName(k))}</tspan></text>`);
+    o.push(narrow
+      ? `<text x="${x1 + 16}" y="${ly1[i]}" dominant-baseline="central" class="sv" fill="${ink}">${I.n(b[k])}</text><text x="${x1 + 16}" y="${ly1[i] + 34}" dominant-baseline="central" class="sl" fill="${ink}">${esc(sideName(k))}</text>`
+      : `<text x="${x1 + 16}" y="${ly1[i]}" dominant-baseline="central" class="sv" fill="${ink}">${I.n(b[k])}<tspan class="sl" dx="8">${esc(sideName(k))}</tspan></text>`);
   });
   o.push("</svg>");
   return o.join("");
@@ -248,7 +252,7 @@ function bind(a, b) {
 
 async function boot() {
   const u = readURL();
-  try { await loadData(); } catch { $("#page").innerHTML = `<p class="empty">${esc(I.t.error)}</p>`; return; }
+  try { await loadData(); } catch { $("#page").innerHTML = `<p class="empty" role="alert">${esc(I.t.error)}</p>`; shellOnError({ subpage: true }); return; }
   const last = latestFull();
   A = resolve(u.get("a")) ? u.get("a") : (prevPeriod(last) || last).id;
   B = resolve(u.get("b")) ? u.get("b") : last.id;

@@ -7,7 +7,7 @@ import { renderStructure } from "./structure.js";
 import { renderMap } from "./map.js";
 import { renderCases, setFocusCase } from "./cases.js";
 import { renderArchive } from "./archive-preview.js";
-import { LOGO, applyShellI18n, initShell, renderFooter, openCite } from "./shell.js";
+import { LOGO, applyShellI18n, initShell, renderFooter, openCite, shellOnError } from "./shell.js";
 
 function applyI18n() {
   applyShellI18n();
@@ -94,7 +94,8 @@ function legacyRedirect(u) {
 async function boot() {
   const u = readURL();
   if (legacyRedirect(u)) return;
-  try { await loadData(); } catch (e) { $("#main").insertAdjacentHTML("afterbegin", `<p class="empty" style="margin:24px">${esc(I.t.error)}</p>`); return; }
+  // без даних не показуємо число з розмітки сторінки: воно могло застаріти
+  try { await loadData(); } catch (e) { $$("#barometer, #summary, #dynamics, #structure, #map, #cases, #archive, #open-briefing, #tools-btn").forEach((el) => el.setAttribute("hidden", "")); $("#main").insertAdjacentHTML("afterbegin", `<p class="empty" role="alert" style="margin:24px">${esc(I.t.error)}</p>`); shellOnError(); return; }
   if (!period(state.m)) state.m = latestFull().id;
   if (u.get("case")) { const c = D.data.cases.find((x) => x.id === u.get("case")); if (c) { state.m = c.period; state.scope = "month"; setFocusCase(c.id); } }
   initShell(); initHeader();

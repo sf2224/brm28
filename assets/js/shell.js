@@ -33,8 +33,40 @@ function stickyHeader() {
   new IntersectionObserver(([e]) => top.classList.toggle("stuck", !e.isIntersecting)).observe(mark);
 }
 
+/** Мікроанімації шапки: «пігулка» активного розділу переїжджає між пунктами, світла підсвітка йде за курсором,
+    крапки логотипа роблять хвилю після завантаження. Позиції читаються лише при зміні розділу, наведенні чи зміні ширини. */
+function headerMotion() {
+  const nav = $("#nav");
+  if (nav && !nav.querySelector(".nav-ind")) {
+    const ind = document.createElement("span"), hov = document.createElement("span");
+    ind.className = "nav-ind"; hov.className = "nav-hov"; ind.setAttribute("aria-hidden", "true"); hov.setAttribute("aria-hidden", "true");
+    nav.prepend(hov, ind); nav.classList.add("js-ind");
+    const put = (el, a) => { el.style.setProperty("--x", a.offsetLeft + "px"); el.style.setProperty("--w", a.offsetWidth + "px"); };
+    const sync = () => {
+      const a = nav.querySelector('a[aria-current="true"], a[aria-current="page"]');
+      ind.classList.toggle("off", !a);
+      if (a) put(ind, a);
+    };
+    // перший раз ставимо без анімації, далі пігулка їде
+    ind.style.transition = "none"; sync(); requestAnimationFrame(() => requestAnimationFrame(() => (ind.style.transition = "")));
+    new MutationObserver(sync).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"], childList: true, characterData: true });
+    nav.addEventListener("pointerover", (e) => { const a = e.target.closest("a"); if (!a || e.pointerType === "touch") return; if (!nav.classList.contains("has-hov")) { hov.style.transition = "none"; put(hov, a); hov.offsetWidth; hov.style.transition = ""; } else put(hov, a); nav.classList.add("has-hov"); });
+    nav.addEventListener("pointerleave", () => nav.classList.remove("has-hov"));
+    let rz = 0; addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(sync); }, { passive: true });
+    document.fonts?.ready.then(sync);
+    nav.addEventListener("sync", sync);
+  }
+  const brand = $("#brand");
+  if (brand && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setTimeout(() => { brand.classList.add("wave"); setTimeout(() => brand.classList.remove("wave"), 1100); }, 700);
+  }
+}
+/** Після зміни мови ширина пунктів інша: пересунути пігулку */
+export function syncNav() { $("#nav")?.dispatchEvent(new Event("sync")); }
+
 export function initShell({ subpage = false } = {}) {
   stickyHeader();
+  headerMotion();
   $$("#lang-switch [data-lang]").forEach((b) => b.addEventListener("click", () => setState({ lang: b.dataset.lang })));
   $("#nav-toggle")?.addEventListener("click", () => { const n = $("#nav"), o = !n.classList.contains("open"); n.classList.toggle("open", o); $("#nav-toggle").setAttribute("aria-expanded", String(o)); });
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#nav, #nav-toggle")) { $("#nav")?.classList.remove("open"); $("#nav-toggle")?.setAttribute("aria-expanded", "false"); } });

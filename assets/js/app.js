@@ -41,8 +41,18 @@ function initHeader() {
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".menu-wrap")) closeMenu(); });
   $("#open-briefing").addEventListener("click", () => openTool("briefing"));
   $$("#nav a").forEach((a) => a.addEventListener("click", () => { $("#nav").classList.remove("open"); $("#nav-toggle").setAttribute("aria-expanded", "false"); }));
-  const spy = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) $$("#nav a").forEach((a) => a.setAttribute("aria-current", String(a.dataset.nav === en.target.id))); }), { rootMargin: "-40% 0px -55% 0px" });
-  ["barometer", "dynamics", "structure", "map", "cases", "archive"].forEach((id) => spy.observe(document.getElementById(id)));
+  // активний розділ: останній, чий верх уже вище 45% висоти екрана (працює і при миттєвому стрибку до кінця сторінки)
+  const ids = ["barometer", "dynamics", "structure", "map", "cases", "archive"];
+  const pick = () => {
+    const line = innerHeight * 0.45, atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let cur = ids[0];
+    ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) cur = id; });
+    if (atEnd) cur = ids[ids.length - 1];
+    $$("#nav a").forEach((a) => { const v = String(a.dataset.nav === cur); if (a.getAttribute("aria-current") !== v) a.setAttribute("aria-current", v); });
+  };
+  const spy = new IntersectionObserver(pick, { rootMargin: "-45% 0px -54% 0px" });
+  pick();
+  ids.forEach((id) => spy.observe(document.getElementById(id)));
 }
 
 let io = null;

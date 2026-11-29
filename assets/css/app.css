@@ -54,14 +54,9 @@ img { display: block; max-width: 100%; }
 /* Плаваюча біла панель: sticky без обробників прокрутки, суцільний білий фон без розмиття й прозорості */
 .top { position: sticky; top: 0; z-index: 50; padding-top: 12px; pointer-events: none; }
 .top > .wrap { position: relative; pointer-events: auto; }
-/* коли вміст їде під шапкою: смуга кольору тла над нею, м'яке згасання під нею й глибша тінь */
-.top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -36px; background: rgba(244, 241, 236, .45); -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); opacity: 0; transition: opacity var(--dur-2) var(--ease-out); pointer-events: none; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .top::before { background: linear-gradient(var(--color-bg) calc(100% - 40px), rgba(244, 241, 236, 0)); -webkit-mask-image: none; mask-image: none; } }
-@media (prefers-reduced-transparency: reduce) { .top::before, .top.stuck::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(var(--color-bg) calc(100% - 40px), rgba(244, 241, 236, 0)); -webkit-mask-image: none; mask-image: none; } }
-/* розмиття вмикаємо лише коли шапка над вмістом: прихований фільтр теж коштує кадрів */
-.top.stuck::before { opacity: 1; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+/* коли вміст їде під шапкою: шапка трохи прозора, глибша тінь; без розмиття (воно давало «квадратні» краї й навантаження) */
 .hdr { transition: box-shadow var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out); }
-.top.stuck .hdr { background: rgba(255, 255, 255, .72); box-shadow: 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
+.top.stuck .hdr { background: rgba(255, 255, 255, .94); box-shadow: 0 0 0 1px rgba(34, 34, 34, .06), 0 2px 4px rgba(34, 34, 34, .04), 0 16px 32px -16px rgba(34, 34, 34, .3); }
 .hdr { display: flex; align-items: center; gap: 24px; min-height: 88px; padding: 20px 20px 20px 32px; background: #fff; border-radius: 22px; box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 20px -12px rgba(16, 24, 40, .18); }
 .brand { display: block; flex: none; }
 .brand svg { display: block; height: 48px; width: auto; }
@@ -76,6 +71,49 @@ img { display: block; max-width: 100%; }
 .lang button { height: 40px; min-width: 44px; padding: 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--color-ink-2); }
 .lang button[aria-pressed="true"] { background: #fff; color: var(--color-ink); box-shadow: 0 1px 2px rgba(16, 24, 40, .08); }
 .nav-toggle { display: none; }
+
+/* ---------- мікроанімації шапки: лише transform і opacity, без обробників прокрутки ---------- */
+/* «пігулка», що переїжджає до активного розділу, і світла підсвітка під курсором */
+.nav { position: relative; isolation: isolate; }
+.nav a { position: relative; z-index: 1; }
+.nav-ind, .nav-hov { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: var(--w, 0); border-radius: 999px; transform: translateX(var(--x, 0)); pointer-events: none; z-index: 0; }
+.nav-ind { background: var(--color-ink); box-shadow: 0 6px 14px -8px rgba(16, 24, 40, .6); transition: transform .45s cubic-bezier(.3, 1.25, .45, 1), width .45s cubic-bezier(.3, 1.25, .45, 1), opacity .2s; }
+.nav-hov { background: #fff; opacity: 0; transition: transform .3s cubic-bezier(.25, 1, .5, 1), width .3s cubic-bezier(.25, 1, .5, 1), opacity .2s; }
+.nav.has-hov .nav-hov { opacity: 1; }
+.nav.js-ind a[aria-current="true"], .nav.js-ind a[aria-current="page"] { background: transparent; color: #fff; }
+.nav.js-ind a:hover { background: transparent; }
+.nav.js-ind a { transition: color .3s; }
+.nav-ind.off { opacity: 0; }
+/* смужка прогресу читання по нижньому краю шапки (прокрутка керує анімацією без JavaScript) */
+.hdr { position: relative; }
+.hdr::after { content: ""; position: absolute; left: 26px; right: 26px; bottom: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--imi-blue), var(--imi-violet)); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; pointer-events: none; }
+@supports (animation-timeline: scroll()) {
+  .hdr::after { animation: hdr-progress linear both; animation-timeline: scroll(root block); }
+  @keyframes hdr-progress { 0% { transform: scaleX(0); opacity: 0; } 1% { opacity: 1; } 100% { transform: scaleX(1); opacity: 1; } }
+}
+/* крапки логотипа: хвиля під час завантаження й при наведенні */
+.brand svg .lg-1 { transform-box: fill-box; transform-origin: 50% 50%; }
+.brand.wave svg .lg-1, .brand:hover svg .lg-1 { animation: dot-hop .7s cubic-bezier(.3, 1.4, .5, 1); }
+.brand.wave svg .lg-1:nth-of-type(2), .brand:hover svg .lg-1:nth-of-type(2) { animation-delay: .09s; }
+.brand.wave svg .lg-1:nth-of-type(3), .brand:hover svg .lg-1:nth-of-type(3) { animation-delay: .18s; }
+@keyframes dot-hop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-22%); } 60% { transform: translateY(4%); } }
+/* перемикач мови: білий «повзунок» переїжджає між UA і EN */
+@supports selector(:has(*)) {
+  .lang { position: relative; isolation: isolate; }
+  .lang button { position: relative; z-index: 1; flex: 1 1 0; transition: color .3s; }
+  .lang::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .08), 0 4px 10px -6px rgba(16, 24, 40, .25); transition: transform .4s cubic-bezier(.3, 1.25, .45, 1); z-index: 0; }
+  .lang:has(button[data-lang="en"][aria-pressed="true"])::before { transform: translateX(100%); }
+  .lang button[aria-pressed="true"] { background: transparent; box-shadow: none; }
+}
+/* кнопка брифінгу: відблиск під курсором */
+#open-briefing { position: relative; overflow: hidden; isolation: isolate; }
+#open-briefing::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .22), transparent); transform: translateX(-120%) skewX(-12deg); pointer-events: none; }
+#open-briefing:hover::after { transform: translateX(240%) skewX(-12deg); transition: transform .7s cubic-bezier(.25, .8, .3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-ind, .nav-hov, .lang::before { transition: none; }
+  .brand.wave svg .lg-1, .brand:hover svg .lg-1 { animation: none; }
+  #open-briefing:hover::after { transition: none; }
+}
 .menu-wrap { position: relative; }
 .tools-menu { position: absolute; right: 0; top: calc(100% + 10px); width: 300px; background: #fff; border-radius: 24px; box-shadow: var(--shadow-dialog); padding: 8px; }
 .tools-menu button, .tools-menu a { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; border-radius: 16px; font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -540,6 +578,8 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
 }
 @media (max-width: 1120px) {
   .nav-toggle { display: grid; }
+  .nav-ind, .nav-hov { display: none; }
+  .nav.js-ind a[aria-current="true"] { background: var(--color-ink); color: #fff; }
   .nav { position: fixed; top: 112px; left: 16px; right: 16px; flex-direction: column; border-radius: 28px; padding: 8px; display: none; background: #fff; box-shadow: var(--shadow-dialog); }
   .nav.open { display: flex; }
   .nav a { padding: 14px 18px; font-size: 16px; }

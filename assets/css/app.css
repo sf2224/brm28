@@ -161,13 +161,47 @@ img { display: block; max-width: 100%; }
 .hb-orb.c { width: 520px; height: 520px; left: 8%; top: 52%; background: radial-gradient(closest-side, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0)); animation-duration: 38s; animation-delay: -17s; }
 @keyframes hb-drift { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(14%, 8%, 0); } 100% { transform: translate3d(-8%, 14%, 0); } }
 .hb-lines { position: absolute; left: 0; top: 0; width: 200%; height: 100%; animation: hb-slide 90s linear infinite; will-change: transform; }
+.hb-lines.back { top: 4%; animation-duration: 170s; animation-direction: reverse; }
 @keyframes hb-slide { to { transform: translate3d(-50%, 0, 0); } }
+/* радар: статична сітка, промінь (conic-gradient, обертається цілим шаром) і точки; кожна точка — одне порушення місяця */
+.hb-grid, .hb-sweep, .hb-blips { position: absolute; left: var(--px, 75%); top: var(--py, 80%); }
+.hb-grid { display: block; opacity: .2; }
+.hb-sweep { width: 2200px; height: 2200px; margin: -1100px 0 0 -1100px; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(255, 255, 255, 0) 0deg 262deg, rgba(255, 255, 255, .035) 285deg, rgba(255, 255, 255, .1) 325deg, rgba(255, 255, 255, .24) 352deg, rgba(255, 255, 255, .42) 359deg, rgba(255, 255, 255, .85) 359.75deg, rgba(255, 255, 255, 0) 360deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 0 38%, #000 44% 88%, transparent 100%); mask: radial-gradient(closest-side, transparent 0 38%, #000 44% 88%, transparent 100%);
+  animation: hb-spin 6s linear -4.4s infinite; will-change: transform; }
+.hero-bg.mid .hb-sweep { -webkit-mask: radial-gradient(closest-side, transparent 0 3%, #000 10% 88%, transparent 100%); mask: radial-gradient(closest-side, transparent 0 3%, #000 10% 88%, transparent 100%); }
+.hero-bg.mid .hb-grid { transform: scale(.62); }
+.hb-blips { width: 0; height: 0; }
+.hb-blip { left: 0; top: 0; }
+.hb-blip b { display: block; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 3px rgba(255, 255, 255, .5); opacity: .38; animation: hb-blip 6s linear infinite; will-change: transform, opacity; }
+.hb-blip.r b { background: var(--imi-red); box-shadow: 0 0 0 2px #fff, 0 0 16px 4px rgba(255, 255, 255, .45); }
+.hb-blip.u b { background: var(--yellow-400); box-shadow: 0 0 16px 4px rgba(255, 191, 11, .6); }
+@keyframes hb-blip { 0% { opacity: 1; transform: scale(2.3); } 10% { transform: scale(1.15); } 30% { transform: scale(1); } 65% { opacity: .45; } 100% { opacity: .38; transform: scale(1); } }
+.hero-bg.weak .hb-blip b { animation: none; opacity: .55; }
+/* барограма: стрічка між перемикачем місяця і числом; перо (крапка праворуч) пульсує, зміна місяця зсуває стрічку */
+.hb-seis { position: absolute; left: 4%; right: 4%; top: var(--st, 104px); height: var(--sh, 130px); }
+.hb-trace { position: absolute; inset: 0; will-change: transform, opacity; }
+.hb-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hb-head { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .2), 0 0 18px 4px rgba(255, 255, 255, .35); }
+.hb-head::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .8); animation: hb-ping 2.4s cubic-bezier(.2, .7, .3, 1) infinite; will-change: transform, opacity; }
+@keyframes hb-ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(5.5); } }
+/* потік: частинки трьох глибин здіймаються знизу вгору; колонка висотою з перший екран, рухається лише transform */
+.hb-p { top: 100%; width: var(--s); height: 100%; animation: hb-rise 20s linear infinite; will-change: transform, opacity; }
+.hb-p b { display: block; width: var(--s); height: var(--s); border-radius: 50%; animation: hb-sway 7s ease-in-out infinite alternate; }
+.hb-p.z0 b { background: rgba(255, 255, 255, .5); }
+.hb-p.z1 b { background: radial-gradient(circle, rgba(255, 255, 255, .85) 0 40%, rgba(255, 255, 255, 0) 72%); width: calc(var(--s) * 1.6); height: calc(var(--s) * 1.6); }
+.hb-p.z2 b { background: radial-gradient(circle, rgba(255, 255, 255, .5) 0 30%, rgba(255, 255, 255, 0) 70%); width: calc(var(--s) * 3); height: calc(var(--s) * 3); }
+@keyframes hb-rise { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 12% { opacity: 1; } 80% { opacity: .85; } 100% { opacity: 0; transform: translate3d(0, calc(-100% - 40px), 0); } }
+@keyframes hb-sway { from { transform: translate3d(calc(var(--sw) * -1), 0, 0); } to { transform: translate3d(var(--sw), 0, 0); } }
 @media (prefers-reduced-motion: reduce) {
-  .hb-ring, .hb-orb, .hb-lines, .hb-tick { animation: none; }
-  .hb-burst { display: none; }
+  .hb-ring, .hb-orb, .hb-lines, .hb-tick, .hb-sweep, .hb-blip b, .hb-head::after, .hb-p, .hb-p b { animation: none; }
+  .hero-bg .hb-burst, .hero-bg .hb-sweep { display: none; }
+  .hb-blip b { opacity: .6; }
+  .hb-p { transform: translate3d(0, calc(var(--y) * -1%), 0); }
   .hb-ring { opacity: .45; } .hb-ring:nth-of-type(1) { transform: scale(.45); } .hb-ring:nth-of-type(2) { transform: scale(.7); } .hb-ring:nth-of-type(3) { transform: scale(.95); } .hb-ring:nth-of-type(4) { transform: scale(1.2); }
 }
-@media (max-width: 900px) { .hb-ring, .hb-burst { width: 1000px; height: 1000px; margin: -500px 0 0 -500px; } .hb-tick.t2 { display: none; } .hb-ring:nth-of-type(4) { display: none; } .hb-orb.a { width: 520px; height: 520px; } .hb-orb.b { width: 420px; height: 420px; } .hb-orb.c { display: none; } }
+@media (max-width: 900px) { .hb-sweep { width: 1400px; height: 1400px; margin: -700px 0 0 -700px; } .hb-blip b { width: 6px; height: 6px; margin: -3px 0 0 -3px; } .hb-ring, .hb-burst { width: 1000px; height: 1000px; margin: -500px 0 0 -500px; } .hb-tick.t2 { display: none; } .hb-ring:nth-of-type(4) { display: none; } .hb-orb.a { width: 520px; height: 520px; } .hb-orb.b { width: 420px; height: 420px; } .hb-orb.c { display: none; } }
 .hero-l { position: relative; z-index: 3; padding: 40px 0 44px 56px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(24px, 1fr) auto auto auto; align-content: stretch; }
 .hero-l > .hero-top { grid-row: 1; } .hero-l > .hero-head { grid-row: 3; } .hero-l > .sides { grid-row: 4; } .hero-l > .hero-note { grid-row: 5; }
 .hero-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }

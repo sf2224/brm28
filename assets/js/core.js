@@ -6,8 +6,30 @@ export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-/** Слабкий пристрій (2 ядра або ≤2 ГБ пам'яті): без розмиття шапки, менше шарів у фоні першого екрана */
-export const WEAK = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
+/** Слабкий пристрій (2 ядра або ≤2 ГБ пам'яті): без розмиття шапки, менше шарів у фоні першого екрана.
+    Для перевірки вручну: ?fx=lite вмикає легкий режим, ?fx=full — повний (наприклад, якщо пристрій визначено помилково). */
+const FX = new URLSearchParams(location.search).get("fx");
+export const WEAK = FX === "full" ? false : FX === "lite" ? true : (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
+/** Чи малює браузер без відеокарти (GPU у чорному списку, віртуальна машина, вимкнене прискорення).
+    Тоді великі анімовані шари й розмиття рахує процесор: за вимірами в програмному композитингу фон із хвилями
+    знижує частоту кадрів до ~35 fps, а легкий режим тримає 60. Перевірка одна, коли браузер вільний (~15 мс). */
+export function onSoftwareRender(cb) {
+  if (WEAK || FX === "full") return;
+  const run = () => {
+    let soft = false;
+    try {
+      const c = document.createElement("canvas"), gl = c.getContext("webgl", { failIfMajorPerformanceCaveat: true });
+      if (!gl) soft = true;
+      else {
+        const d = gl.getExtension("WEBGL_debug_renderer_info"), r = String(d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+        soft = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(r);
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      }
+    } catch { soft = true; }
+    if (soft) cb();
+  };
+  "requestIdleCallback" in window ? requestIdleCallback(run, { timeout: 3000 }) : setTimeout(run, 800);
+}
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export const D = { data: null, map: null };

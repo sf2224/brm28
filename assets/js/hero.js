@@ -206,8 +206,14 @@ function initBg() {
   }
   hero.insertAdjacentHTML("afterbegin", `<div class="hero-bg ${bgV}" aria-hidden="true">${inner}</div>`);
   placeBg();
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => hero.classList.toggle("bg-run", e.isIntersecting)).observe(hero);
-  else hero.classList.add("bg-run");
+  // анімація йде лише тоді, коли перший екран видно і вкладка не прихована
+  let inView = !("IntersectionObserver" in window);
+  const run = () => hero.classList.toggle("bg-run", inView && !document.hidden);
+  if (!inView) new IntersectionObserver(([e]) => { inView = e.isIntersecting; run(); }).observe(hero);
+  document.addEventListener("visibilitychange", run);
+  run();
+  // без відеокарти — той самий спрощений фон, що й на слабких пристроях: одне пунктирне коло і дві хвилі
+  if (!WEAK && bgV === "rings") addEventListener("barometer:lowfx", () => { $$(".hero-bg .hb-dash.d2, .hero-bg .hb-ring:nth-of-type(2n)").forEach((el) => el.remove()); }, { once: true });
 }
 
 /** Центр кіл — вісь стрілки барометра (залежить від ширини екрана) */

@@ -1,6 +1,6 @@
 // Спільна оболонка сторінок: логотип, шапка, перемикач мови, підвал.
 // Головна сторінка й окремі сторінки (порівняння, кабінет дослідника) використовують ті самі функції.
-import { $, $$, esc, I, D, state, setState, ICON, pageURL, dataUpdatedText, toast, copyText, WEAK } from "./core.js";
+import { $, $$, esc, I, D, state, setState, ICON, pageURL, dataUpdatedText, toast, copyText, WEAK, onSoftwareRender } from "./core.js";
 import { openDialog } from "./ui.js";
 import { LOGO_BODY, LOGO_VB } from "./logo.js";
 
@@ -67,8 +67,16 @@ function headerMotion() {
 /** Після зміни мови ширина пунктів інша: пересунути пігулку */
 export function syncNav() { $("#nav")?.dispatchEvent(new Event("sync")); }
 
+/** Якщо дані не завантажилися: шапка все одно працює (логотип, меню, мова), а порожній підвал ховаємо */
+export function shellOnError({ subpage = false } = {}) {
+  try { applyShellI18n(); initShell({ subpage }); } catch { /* шапка без даних — не критично */ }
+  $("#footer")?.setAttribute("hidden", "");
+}
+
 export function initShell({ subpage = false } = {}) {
+  // легкий режим: на слабких пристроях одразу, без відеокарти — щойно це з'ясується (подія для фону першого екрана)
   if (WEAK) document.documentElement.classList.add("lowfx");
+  else onSoftwareRender(() => { document.documentElement.classList.add("lowfx"); dispatchEvent(new Event("barometer:lowfx")); });
   stickyHeader();
   headerMotion();
   $$("#lang-switch [data-lang]").forEach((b) => b.addEventListener("click", () => setState({ lang: b.dataset.lang })));

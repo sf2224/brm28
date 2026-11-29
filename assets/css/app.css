@@ -195,7 +195,7 @@ html[lang="en"] .mswitch .pm { width: 206px; }
 .mbars b { display: block; width: 5px; height: 26px; border-radius: 3px; background: #b7c2d0; transform-origin: 50% 100%; transition: transform .45s var(--ease-out), background var(--dur-1); }
 .mbars button:hover:not(:disabled):not(.on) b { background: var(--color-ink-3); }
 .mbars button.on b { background: var(--color-brand); }
-.mbars button.nil b { background: var(--gray-200); }
+.mbars button.nil b { width: 5px; height: 5px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px var(--gray-300); }
 .mbars button:disabled { cursor: default; }
 .mb-ind { position: absolute; left: 0; top: 4px; bottom: 4px; width: calc(100% / 12); border-radius: 7px; background: var(--blue-50); transform: translate3d(calc(var(--mi, 0) * 100%), 0, 0); transition: transform .4s cubic-bezier(.3, 1.2, .45, 1); }
 .paux { display: flex; gap: 8px; }
@@ -228,6 +228,9 @@ button.scard.static .gi { visibility: hidden; }
 .sides.na .scard .p { color: rgba(255, 255, 255, .85); }
 .hero-note a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .hero-note { margin-top: 14px; min-height: 40px; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .85); max-width: 580px; }
+/* місце під найдовше пояснення на цій ширині: картки й барометр не зсуваються між місяцями */
+@media (min-width: 961px) and (max-width: 1080px) { .hero-note { min-height: 60px; } }
+@media (max-width: 340px) { .hero-l > .hero-note { min-height: 100px; } }
 .hero-r { position: relative; z-index: 1; }
 .hero .dial { position: absolute; width: var(--D); height: var(--D); right: calc(var(--D) * var(--dr) * -1); bottom: calc(var(--D) * -0.33); }
 .dial > * { position: absolute; inset: 0; border-radius: 50%; }
@@ -657,6 +660,8 @@ dialog.dlg::backdrop { background: rgba(6, 24, 50, .6); -webkit-backdrop-filter:
   .sides { grid-template-columns: 1fr; }
   .hero-note { min-height: 80px; }
   .hero-cap { min-height: 0; }
+  /* найдовший підпис («порушення свободи слова») уміщається в один рядок, тож картки й барометр не зсуваються між місяцями */
+  .hero-cap #hero-word { font-size: min(24px, calc((100vw - 68px) * .0705)); }
   .scard { min-height: 0; }
   .period { flex-wrap: wrap; }
   .sec { --sec-px: 18px; --sec-py: 40px; }

@@ -58,11 +58,13 @@ function updateBars(p) {
     b.disabled = !x; b.dataset.id = x ? x.id : "";
     b.classList.toggle("nil", !x); b.classList.toggle("on", !!x && x.id === p.id);
     b.title = `${I.monthNom(i + 1)} ${p.year}: ${x ? I.n(x.total) + " " + I.violShort(x.total) : I.t.dyn.notPublished}`;
-    bar.style.transform = `scaleY(${x ? Math.max(0.1, (x.total || 0) / max).toFixed(3) : 0.16})`;
+    // місяць без звіту — крапка, а не короткий стовпчик: відсутній звіт не має виглядати як мала кількість порушень
+    bar.style.transform = x ? `scaleY(${Math.max(0.1, (x.total || 0) / max).toFixed(3)})` : "none";
   });
   box.style.setProperty("--mi", p.month - 1);
 }
-function go(id) { closeCal(); setState({ m: id }); }
+/** Перехід на місяць; якщо вибір зроблено в календарі з клавіатури, фокус повертається на кнопку місяця, а не губиться */
+function go(id) { closeCal(!!document.activeElement?.closest?.("#cal")); setState({ m: id }); }
 
 let calYear = null;
 function toggleCal() { $("#cal") ? closeCal(true) : openCal(); }
@@ -118,7 +120,7 @@ function updateSides(p) {
     const b = $(`#sides [data-side="${s}"]`), v = p[s], live = can && split && v > 0;
     const pc = split && p.total ? Math.round((v / p.total) * 100) : 0;
     $(".v", b).textContent = split ? I.n(v) : "—";
-    $(".p", b).textContent = split ? I.t.share(I.pct(pc)) : (p.year < 2022 ? (uk ? "До 2022 року ІМІ не ділив порушення за сторонами" : "Before 2022 IMI did not split violations by side") : (uk ? "У звіті немає поділу за сторонами" : "The report gives no split by side"));
+    $(".p", b).textContent = split ? I.t.share(I.pct(pc)) : (p.year < 2022 ? (uk ? "Без поділу до 2022 року" : "No split before 2022") : (uk ? "Без поділу в цьому звіті" : "No split in this report"));
     b.setAttribute("aria-disabled", String(!live));
     b.classList.toggle("static", !live);
     b.setAttribute("aria-label", `${sideName(s, true)}: ${split ? v : uk ? "немає даних" : "no data"}${live ? ". " + I.t.openCases : ""}`);

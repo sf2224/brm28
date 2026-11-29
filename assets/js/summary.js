@@ -2,12 +2,6 @@
 import { $, $$, esc, I, D, setState, currentYear, fullYearPeriods, yearPeriods, countsFor, sumBy, catName, regionName, casesFor, pctChange, REDUCED, ICON } from "./core.js";
 
 function tops(obj) { const max = Math.max(0, ...Object.values(obj)); return { max, keys: Object.keys(obj).filter((k) => obj[k] === max && max > 0) }; }
-function spark(vals) {
-  const W = 400, H = 200, max = Math.max(...vals) * 1.15, n = vals.length;
-  const pts = vals.map((v, i) => [12 + (i * (W - 24)) / (n - 1), H - 14 - (v / max) * (H - 40)]);
-  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L${W - 12} ${H}L12 ${H}Z" fill="rgba(255,255,255,.1)"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff"/>`).join("")}</svg>`;
-}
 
 export function renderSummary() {
   const y = currentYear(), ps = fullYearPeriods(), t = I.t.summary;
@@ -28,7 +22,7 @@ export function renderSummary() {
   const m = D.data.memorial, mp = D.data.byId[m.asOf];
   const uk = I.lang === "uk";
   const cards = [
-    { cls: "w3 blue", go: "dynamics", k: t.total, n: I.n(tot), to: tot, pl: per, cap: uk ? `<b>${pc(tot, pTot)}</b> порівняно з тими самими місяцями ${y - 1} року (${I.n(pTot)})` : `<b>${pc(tot, pTot)}</b> on the same months of ${y - 1} (${I.n(pTot)})`, extra: spark(ps.map((p) => p.total)) },
+    { cls: "w3 blue", go: "dynamics", k: t.total, n: I.n(tot), to: tot, pl: per, cap: uk ? `<b>${pc(tot, pTot)}</b> порівняно з тими самими місяцями ${y - 1} року (${I.n(pTot)})` : `<b>${pc(tot, pTot)}</b> on the same months of ${y - 1} (${I.n(pTot)})` },
     { cls: "w3 black pct", go: "dynamics", k: uk ? "Зміна до минулого року" : "Change on last year", n: pc(tot, pTot), pl: uk ? `${I.n(tot)} проти ${I.n(pTot)}` : `${I.n(tot)} vs ${I.n(pTot)}`, cap: uk ? `За весь ${y - 1} рік ІМІ зафіксував ${I.n(yr?.total ?? 0)} порушень. У ${y}-му цю позначку перейдено вже в ${firstOver(ps, yr?.total)}.` : `IMI recorded ${I.n(yr?.total ?? 0)} violations in all of ${y - 1}. In ${y} that mark was passed in ${firstOver(ps, yr?.total)}.` },
     { cls: "w3 red pair", side: "ru", k: uk ? "Злочини Росії" : "Crimes by Russia", n: I.n(ru), to: ru, pl: sideName2("ru"), cap: uk ? `<b>${pc(ru, pRu)}</b> до тих самих місяців ${y - 1} року (${I.n(pRu)})` : `<b>${pc(ru, pRu)}</b> on the same months of ${y - 1} (${I.n(pRu)})`, icon: "strikes-on-journalists" },
     { cls: "w3 yellow pair", side: "ua", k: uk ? "Українська сторона" : "Ukrainian actors", n: I.n(ua), to: ua, pl: sideName2("ua"), cap: uk ? `<b>${pc(ua, pUa)}</b> до тих самих місяців ${y - 1} року (${I.n(pUa)})` : `<b>${pc(ua, pUa)}</b> on the same months of ${y - 1} (${I.n(pUa)})`, icon: "obstruction" },

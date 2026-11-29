@@ -1159,3 +1159,44 @@ input[type="search"]:not(:placeholder-shown) { color: var(--color-ink); font-wei
   .period .mswitch { padding: 3px; }
 }
 @media (max-width: 340px) { .mswitch .pm-l b { font-size: 14px; } .mswitch .pm-l span { font-size: 12px; } }
+
+/* ======================================================================
+   3.2 — без контурів при наведенні. Відгук на наведення — легка зміна тла або яскравості;
+   кільце лишається тільки для фокуса з клавіатури (:focus-visible), мишею його не видно
+   ====================================================================== */
+.btn:hover { box-shadow: inset 0 0 0 1px var(--color-line-strong); background: var(--gray-50); }
+.round:hover { box-shadow: inset 0 0 0 1px var(--color-line); background: var(--gray-50); }
+.paux > *:hover { box-shadow: none; }
+button.scard:hover:not(.static), button.scard.ua:hover:not(.static) { box-shadow: none; filter: brightness(1.06); }
+button.scard.ua:hover:not(.static) { filter: brightness(.97); }
+button.b:hover, button.b.mini:hover { box-shadow: none; filter: brightness(1.05); }
+button.b.yellow:hover, button.b.mini:hover { filter: brightness(.97); }
+.amt:hover { box-shadow: none; filter: brightness(1.06); }
+.ov-i:hover .ov-s { box-shadow: none; }
+button.scard, button.b, .amt { transition: filter var(--dur-1); }
+/* частку на картках першого екрана прибрано: картка — число й назва групи */
+.scard .p { display: none; }
+@media (max-width: 640px) { .scard { grid-template-columns: 46px minmax(0, 1fr); } }
+@media (max-width: 360px) { .scard { grid-template-columns: 40px minmax(0, 1fr); } }
+/* заголовки розділів без персикової підкладки під частиною слів */
+.hl { background: none; padding: 0; margin: 0; border-radius: 0; }
+@media (max-width: 640px) {
+  .scard { grid-template-areas: "v l"; }
+  .sides.na .scard { grid-template-areas: "v l" "v nx"; }
+}
+
+/* 3.2: рух синоптичної карти (map.js, animate). Ізобари лишаються суцільними; уздовж них повільно біжать
+   короткі світлі імпульси, як вітер. Лише поки карта на екрані (.run); у полегшеному режимі й при «зменшити рух» — статична карта */
+.map-box.enter path.band-f { opacity: 0; }
+.map-box.enter.in path.band-f { animation: band-in .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes band-in { from { opacity: 0; } to { opacity: 1; } }
+.iso-f { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 26 520; opacity: .85; pointer-events: none; display: none; }
+.map-flow { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; display: none; }
+.map-box.run .map-flow { display: block; }
+/* 12 кроків на секунду замість 60: рух повільний, на око різниці майже немає, а роботи для браузера вп'ятеро менше.
+   На слабких пристроях і при програмному малюванні сайт вмикає полегшений режим (lowfx), і рух вимкнено зовсім */
+.map-box.run .iso-f { display: inline; animation: iso-flow 14s steps(168) infinite; animation-delay: calc(var(--i, 0) * -1.7s); }
+@keyframes iso-flow { to { stroke-dashoffset: -546; } }
+html.lowfx .iso-f { display: none !important; }
+html.lowfx .map-box.enter path.band-f { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) { .iso-f { display: none !important; } .map-box.enter path.band-f { opacity: 1; animation: none; } }

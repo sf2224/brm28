@@ -110,7 +110,7 @@ function openCases(side) {
 
 function buildSides() {
   // число і частка в одному рядку («4 · 27%»), під ними повна назва групи; пояснення частки лише для читачів екрана
-  const side = (s) => `<button type="button" class="scard ${s}" data-side="${s}"><span class="v num" data-v="0">0</span><span class="p"></span><span class="l">${esc(sideName(s, true))}</span><span class="nx"></span></button>`;
+  const side = (s) => `<button type="button" class="scard ${s}" data-side="${s}"><span class="v num" data-v="0">0</span><span class="l">${esc(sideName(s, true))}</span><span class="nx"></span></button>`;
   $("#sides").innerHTML = side("ru") + side("ua");
   $$("#sides [data-side]").forEach((b) => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") openCases(b.dataset.side); }));
 }
@@ -121,11 +121,10 @@ function updateSides(p) {
     const b = $(`#sides [data-side="${s}"]`), v = p[s], live = can && split && v > 0;
     const pc = split && p.total ? Math.round((v / p.total) * 100) : 0;
     $(".v", b).textContent = split ? I.n(v) : "—";
-    $(".p", b).innerHTML = split ? `${I.pct(pc)}%<span class="sr"> ${uk ? "від загальної кількості" : "of the total"}</span>` : "";
     $(".nx", b).textContent = split ? "" : (p.year < 2022 ? (uk ? "Без поділу до 2022 року" : "No split before 2022") : (uk ? "Без поділу в цьому звіті" : "No split in this report"));
     b.setAttribute("aria-disabled", String(!live));
     b.classList.toggle("static", !live);
-    b.setAttribute("aria-label", `${sideName(s, true)}: ${split ? `${v}, ${I.t.share(I.pct(pc))}` : uk ? "немає даних" : "no data"}${live ? ". " + I.t.openCases : ""}`);
+    b.setAttribute("aria-label", `${sideName(s, true)}: ${split ? v : uk ? "немає даних" : "no data"}${live ? ". " + I.t.openCases : ""}`);
   });
 }
 

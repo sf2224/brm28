@@ -31,7 +31,8 @@ const pill = (x, y, text) => { const w = text.length * 7.6 + 22; return `<g clas
  * view: "iso" — ізобари (художній режим), "fill" — точна заливка за областями.
  * max: спільна верхня межа шкали (для синхронізованих карт), інакше — максимум цієї карти.
  */
-export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, max = null, names: showNames = true } = {}) {
+export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, max = null, names: showNames = true, flow = false } = {}) {
+  const flows = [];
   const M = D.map, names = Object.keys(M.regions), vals = Object.values(d.reg).map((r) => r.t), top = Math.max(1, max ?? 0, ...vals);
   const o = [`<svg viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="${esc(I.t.map.legend)}"><defs><clipPath id="${ids}-clip">${names.map((n) => `<path d="${M.regions[n].d}"/>`).join("")}</clipPath><pattern id="${ids}-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#eef1f5"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9c3cf" stroke-width="2.2"/></pattern></defs>`];
   o.push(`<g clip-path="url(#${ids}-clip)"><rect width="${M.w}" height="${M.h}" fill="${view === "fill" ? ZERO_FILL : "#eef2fb"}"/>`);
@@ -43,7 +44,7 @@ export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, ma
     const levels = Array.from({ length: 9 }, (_, i) => fm * Math.pow((i + 1) / 9, 1.3) * 0.97);
     const cs = window.d3.contours().size([gw, gh]).thresholds(levels)(field);
     const ring = (mp) => mp.coordinates.map((poly) => poly.map((r) => "M" + r.map((p) => `${(p[0] * cell).toFixed(1)} ${(p[1] * cell).toFixed(1)}`).join("L") + "Z").join("")).join("");
-    cs.forEach((c, i) => { const dd = ring(c); if (dd) o.push(`<path class="band-f" d="${dd}" fill="${ramp((i + 1) / 9)}"/><path class="iso" d="${dd}"/>`); });
+    cs.forEach((c, i) => { const dd = ring(c); if (dd) o.push(`<path class="band-f" style="--i:${i}" d="${dd}" fill="${ramp((i + 1) / 9)}"/><path class="iso" d="${dd}"/>`); if (flow) flows.push(`<path class="iso-f" style="--i:${i}" d="${dd}"/>`); });
   } else if (view === "fill") {
     names.forEach((n) => { const v = d.reg[n]?.t || 0; if (n !== "Крим" && v) o.push(`<path d="${M.regions[n].d}" fill="${ramp(0.15 + 0.85 * (v / top))}"/>`); });
   }
@@ -72,6 +73,8 @@ export function mapSVG(d, { view = "iso", sel = "", ids = "m", labels = true, ma
     o.push(`<text x="${cr[0] + 4}" y="${cr[1] - 4}" text-anchor="middle" dominant-baseline="central" font-family="Overpass, sans-serif" font-weight="600" font-size="13" fill="#475467" stroke="#eef1f5" stroke-width="4" paint-order="stroke">${esc(regionName("Крим"))}${d.crimea ? `: ${d.crimea}` : ""}</text></g>`);
   }
   o.push("</svg>");
+  // імпульси вздовж ізобар — окремий легкий шар поверх карти: його перемальовування не зачіпає саму карту
+  if (flows.length) o.push(`<svg class="map-flow" viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true" focusable="false"><defs><clipPath id="${ids}-fclip">${names.map((n) => `<path d="${M.regions[n].d}"/>`).join("")}</clipPath></defs><g clip-path="url(#${ids}-fclip)">${flows.join("")}</g></svg>`);
   return o.join("");
 }
 
@@ -90,7 +93,7 @@ export function renderMap() {
   const d = regionData(ps), max = Math.max(1, ...Object.values(d.reg).map((r) => r.t));
   const rows = Object.entries(d.reg).map(([n, r]) => ({ n, ...r })).sort((a, b) => b.t - a.t || regionName(a.n).localeCompare(regionName(b.n), I.loc));
   const lim = mapAll ? rows.length : 8;
-  $("#map").innerHTML = head + `<div class="map-grid"><figure class="map-fig"><div class="map-box" id="map-box">${mapSVG(d, { view, sel: state.reg })}<div class="map-tip" id="map-tip" aria-hidden="true"></div></div>
+  $("#map").innerHTML = head + `<div class="map-grid"><figure class="map-fig"><div class="map-box" id="map-box">${mapSVG(d, { view, sel: state.reg, flow: true })}<div class="map-tip" id="map-tip" aria-hidden="true"></div></div>
       <figcaption>${mapLegend(max, view)}
       <p class="note map-expl">${esc(uk ? "Карта показує кількість зареєстрованих випадків в області, без поправки на населення. Це не індекс тиску чи безпеки." : "The map shows the number of recorded cases per region, not adjusted for population. It is not an index of pressure or safety.")}${view === "iso" ? " " + esc(uk ? "Контури умовні: значення інтерпольовано між центрами областей для наочності, вони не показують меж поширення порушень. Точні числа — у режимі «Точно за областями» і в списку." : "Contours are illustrative: values are interpolated between region centres and do not mark where violations spread. Exact figures are in the “Exact by region” mode and in the list.") : " " + esc(uk ? "Світла область — 0 зафіксованих випадків за обраний період." : "A light region means 0 recorded cases in the selected period.")}</p>
       <div class="map-notes">${d.unplaced ? `<p>${esc(t.unplaced(d.unplaced))}</p>` : ""}${d.russia ? `<p>${esc(t.russia(d.russia))}</p>` : ""}<p>${esc(t.crimea(d.crimea))}</p></div></figcaption></figure>
@@ -110,6 +113,7 @@ function bind(d) {
   $("#map-all")?.addEventListener("click", () => { mapAll = !mapAll; renderMap(); });
   if (!d) return;
   const box = $("#map-box"), tip = $("#map-tip");
+  animate(box);
   const pick = (n) => { if (n === "Крим") return; setState({ reg: state.reg === n ? "" : n, cat: "", side: "" }); if (state.reg) document.getElementById("cases").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); };
   const hl = (n, on) => $$(`[data-r="${CSS.escape(n)}"]`, root).forEach((el) => el.classList.toggle("hl", on));
   $$(".rg", box).forEach((el) => {
@@ -131,3 +135,20 @@ function bind(d) {
     b.addEventListener("click", () => pick(n));
   });
 }
+
+/** Легкий рух синоптичної карти: зони тиску проявляються від слабшої до найсильнішої, коли карта вперше
+ *  з'являється на екрані, а вздовж ізобар повільно біжать світлі імпульси, лише поки карта видна. Без JS-анімації на кадр:
+ *  лише CSS, клас .run вмикається й вимикається спостерігачем. */
+let mapIO = null, entered = false;
+function animate(box) {
+  if (!box || REDUCED || document.documentElement.classList.contains("lowfx") || !("IntersectionObserver" in window)) return;
+  if (!entered) box.classList.add("enter");
+  mapIO?.disconnect();
+  mapIO = new IntersectionObserver(([e]) => {
+    box.classList.toggle("run", e.isIntersecting && !document.hidden);
+    if (e.isIntersecting && !entered) { entered = true; box.classList.add("in"); }
+  }, { threshold: 0.2 });
+  mapIO.observe(box);
+}
+document.addEventListener("visibilitychange", () => { const b = $("#map-box"); if (b && document.hidden) b.classList.remove("run"); });
+

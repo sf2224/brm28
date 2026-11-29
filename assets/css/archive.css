@@ -488,3 +488,6 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .ov-chart svg.c .ax { font-size: 12px; font-weight: 600; fill: var(--color-ink-2); }
 .ov-chart svg.c .vl { font-size: 12px; font-weight: 700; }
 @media (max-width: 640px) { .ov-chart svg.w { display: none; } .ov-chart svg.c { display: block; } }
+/* 3.2: плитка року без контуру при наведенні — лише трохи темніше тло */
+.tm-tile:hover { box-shadow: none; filter: brightness(.95); }
+.tm-tile[aria-selected="true"]:hover { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--imi-ink); }

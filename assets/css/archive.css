@@ -408,8 +408,6 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
    Білий на темнішій поверхні епохи: вино 9,97, зелений 7,08, синій 7,08, фіолетовий 7,41 (AA ≥ 4,5).
    ====================================================================== */
 .tm-tile, .yv-head, .tn-cap, .sh-cap, .er-acc details, .er-strip li, .tm-key li {
-  --era-bg: var(--bg);
-  --era-text: var(--ink);
   --era-surface: color-mix(in srgb, var(--bg) 80%, #000);
   --era-hover: color-mix(in srgb, var(--bg) 66%, #000);
   --era-border: color-mix(in srgb, var(--bg) 55%, #000);

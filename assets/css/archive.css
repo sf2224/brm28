@@ -407,3 +407,5 @@ body.archive-page .tm { max-width: 1440px; padding-inline: clamp(20px, 5.5vw, 88
 .ov-facts.line dt { font-size: 14px; }
 .ov-facts.line dt::first-letter { text-transform: none; }
 @media (max-width: 640px) { .ov-facts.line > div { padding: 6px 12px; } .ov-facts.line > div + div { border-left: 0; } }
+/* на 320 px колонки огляду року не ширші за екран (раніше блок категорій виходив за край на 20 px) */
+.ov-two { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }

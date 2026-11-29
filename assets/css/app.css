@@ -1063,3 +1063,17 @@ button.b.mini:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .16); }
 .map-legend { font-size: 14px; color: var(--color-ink); }
 .map-expl { margin-top: 10px; max-width: 72ch; font-size: 14px; line-height: 1.5; color: var(--color-ink-2); }
 .map-notes p { font-size: 14px; }
+/* вузькі телефони: назва місяця з роком не обрізається (WebKit малює шрифт трохи ширшим і забирає місце під смугу прокрутки) */
+@media (max-width: 430px) {
+  .mswitch .pm { gap: 4px; padding: 0 4px; }
+  .mswitch .pm > svg { display: none; }
+  .mswitch .pm-l { gap: 5px; overflow: visible; }
+  .mswitch .pm-l b { font-size: 17px; }
+  .mswitch .pm-l span { font-size: 14px; }
+}
+/* місце під перемикач місяця й картки сторін до того, як їх збудує скрипт: перший екран не стрибає під час завантаження (CLS) */
+.hero-top { min-height: 52px; }
+@media (max-width: 960px) { #sides:empty { min-height: 155px; } }
+@media (max-width: 640px) { #sides:empty { min-height: 140px; } }
+@media (max-width: 560px) { .hero-top { min-height: 100px; } }
+@media (max-width: 360px) { #sides:empty { min-height: 156px; } }

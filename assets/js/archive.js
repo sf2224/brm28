@@ -382,7 +382,7 @@ function monthDetail(Y) {
       <div class="md-nums">${nums}</div>
       ${e.total?.calc != null ? `<p class="tm-note">${esc(t.calc(e.total.calc))}</p>` : ""}
       ${cats.length ? `<h4>${esc(t.sections)}</h4>${rowsHTML(cats, Math.max(...cats.map((c) => c.n)))}` : ""}
-      ${e.separate?.length ? `<p class="tm-note">${esc(t.separate)}: ${e.separate.map((s) => `${esc(s.name)} ${s.n}`).join(", ")}</p>` : ""}
+      ${e.separate?.length ? `<p class="tm-note">${esc(e.total?.st === "none" && e.total?.v == null ? (uk() ? "Окремі числа у звіті" : "Separate figures in the report") : t.separate)}: ${e.separate.map((s) => `${esc(s.name)} ${s.n}`).join(", ")}</p>` : ""}
       ${e.correction && (e.correction.notes?.length || e.correction.label) ? `<p class="md-corr"><b>${esc(t.corr)}${e.correction.label ? ` (${esc(e.correction.label)})` : ""}.</b> ${(e.correction.notes || []).map(esc).join(" ")}</p>` : ""}
       ${e.fileGone ? `<p class="md-corr">${esc(t.fileGone)}</p>` : ""}
       ${e.copies ? `<p class="md-corr">${esc(t.copies)} ${e.copies.map((c) => `<a class="tm-link" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(fmtDate(c.published))}</a>`).join(", ")}</p>` : ""}

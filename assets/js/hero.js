@@ -1,7 +1,7 @@
 // Перший екран: ліворуч перемикач місяця, число й показники сторін, праворуч хромований барометр.
 // Каркас будується один раз; під час перемикання місяця змінюються лише тексти й числа,
 // тож геометрія першого екрана не залежить від обраного місяця.
-import { $, $$, h, esc, I, D, state, setState, current, latestFull, prevPeriod, nextPeriod, periods, period, sideName, hasSplit, REDUCED, WEAK, ICON, pageURL } from "./core.js";
+import { $, $$, h, esc, I, D, setState, current, latestFull, prevPeriod, nextPeriod, periods, period, sideName, hasSplit, REDUCED, WEAK, ICON, pageURL } from "./core.js";
 import { createDial } from "./dial.js";
 
 let dial = null, built = false;
@@ -25,9 +25,7 @@ function buildPeriod() {
     h("button", { type: "button", class: "arr", id: "pnext", onclick: () => { const p = nextPeriod(current()); if (p) go(p.id); } }, ICON.chevR),
     h("button", { type: "button", class: "arr tolast", id: "plast", onclick: () => go(latestFull().id) }, SKIP)
   );
-  const aux = h("div", { class: "paux" });
-  aux.append(h("a", { class: "pbtn", id: "pcmp", href: pageURL("compare/"), "aria-label": t.compare, title: t.compare }, `${ICON.compare}<span>${esc(t.compare)}</span>`));
-  root.append(sw, aux);
+  root.append(sw);
 }
 
 function updatePeriod() {
@@ -46,8 +44,6 @@ function updatePeriod() {
   nb.disabled = !next; nb.setAttribute("aria-label", t.next + (next ? ": " + I.periodLabel(next) : ""));
   lb.disabled = atLatest; lb.setAttribute("aria-label", t.latest + ": " + I.periodLabel(latest)); lb.title = t.latest;
   updateBars(p);
-  const prevOf = prevPeriod(p) || p;
-  $("#pcmp").href = pageURL("compare/", { a: prevOf.id, b: p.id, ...(state.lang !== "uk" ? { lang: state.lang } : {}) });
 }
 function updateBars(p) {
   const box = $("#mbars"); if (!box) return;

@@ -390,3 +390,6 @@ git push origin main
 
 `43977a4` і `75a3277` відкочуються разом: перший змінює геометрію підписів барографа, другий — їхній розмір. Усю версію: `git revert --no-edit 75a3277 43977a4 175dba1 669db76`, потім `git push origin main`.
 
+## 3.5.1
+
+Кнопку «Порівняти» на першому екрані повертає `git revert` коміту «remove compare button from the first screen» (SHA — у `git log`).

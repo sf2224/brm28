@@ -1,5 +1,5 @@
 /* Друк сторінки стандартними засобами браузера. */
 @page { size: A4; margin: 12mm; }
-.top, .paux, .controls, .c-ctrl, .chips, .active-f, .more-row, .tools-menu, .skip { display: none !important; }
+.top, .controls, .c-ctrl, .chips, .active-f, .more-row, .tools-menu, .skip { display: none !important; }
 body { background: #fff; }
 .hero, .b, .st-plate, .site-footer, #archive { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

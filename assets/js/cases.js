@@ -112,7 +112,7 @@ function timelineHTML(list) {
   const order = `<div class="toggle tl-order" role="group" aria-label="${esc(uk ? "Порядок подій" : "Order of events")}"><button type="button" data-tlo="desc" aria-pressed="${!asc}">${esc(uk ? "Спершу нові" : "Newest first")}</button><button type="button" data-tlo="asc" aria-pressed="${asc}">${esc(uk ? "Спершу давні" : "Oldest first")}</button></div>`;
   const body = groups.map((g) => `<section class="tl-g" id="tl-${g.m}" aria-labelledby="tl-${g.m}-h"><h3 class="tl-mh" id="tl-${g.m}-h">${esc(mLabel(g.m))}<small>${g.items.length} ${esc(I.caseWord(g.items.length))}</small></h3><ol class="tl-list">${g.items.map((c) => {
     const otherMonth = c.period !== c.eventDate.slice(0, 7);
-    return `<li class="tl-e ${c.side}"><p class="tl-date"><time datetime="${c.eventDate}">${esc(I.dateShort(c.eventDate))}</time>${otherMonth ? `<small>${esc(uk ? "у звіті за " : "in the report for ")}${esc(pLabel(c.period))}</small>` : ""}</p><span class="tl-mark" aria-hidden="true"></span>
+    return `<li class="tl-e ${c.side}"><p class="tl-date"><time datetime="${c.eventDate}">${dayMonth(c.eventDate)}</time>${otherMonth ? `<small>${esc(uk ? "у звіті за " : "in the report for ")}${esc(pLabel(c.period))}</small>` : ""}</p><span class="tl-mark" aria-hidden="true"></span>
       <div class="tl-c"><h4><a href="?case=${c.id}#case-${c.id}" data-case="${c.id}">${hl(c.media || catName(c.cat))}</a></h4><p class="tl-t">${hl(c.text)}</p>
       <p class="tl-meta"><span class="sidep ${c.side}">${esc(sideName(c.side))}</span><span>${esc(catName(c.cat))}</span>${place(c) ? `<span>${ICON.pin}${hl(place(c))}</span>` : ""}</p>
       <p class="tl-src"><a href="${esc(c.source)}" target="_blank" rel="noopener">${ICON.ext}${esc(t.sourceReport(pLabel(c.period)))}</a></p></div></li>`;
@@ -155,3 +155,9 @@ export function openCase(id) {
   renderCases();
 }
 export function setFocusCase(id) { focusId = id; shown = 9999; }
+
+/** «30 жовтня» → число окремо від місяця: у хронології дата має власну ієрархію */
+function dayMonth(d) {
+  const t = I.dateShort(d), n = (t.match(/\d+/) || [""])[0];
+  return n ? `<b>${n}</b> <span>${esc(t.replace(n, "").trim())}</span>` : esc(t);
+}

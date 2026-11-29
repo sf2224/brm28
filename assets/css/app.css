@@ -1033,3 +1033,23 @@ button.b.mini:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .16); }
   .ft-brand svg { height: 40px; }
   .ft-sh { font-size: 18px; }
 }
+
+/* ======================================================================
+   3.0 — хронологія: дата як окрема колонка, менше насичених плашок
+   ====================================================================== */
+.tl-date time { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.tl-date time b { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--color-ink); }
+.tl-date time span { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--color-ink-2); }
+.tl-e .tl-mark { margin-top: 9px; }
+.tl-c h4, .tl-c .tl-m { line-height: 1.25; }
+/* сторона — текстом із кольоровою позначкою; кольорова точка на лінії вже показує групу */
+.tl-meta .sidep { height: auto; padding: 0; gap: 6px; background: none !important; color: var(--color-ink) !important; font-size: 13px; }
+.tl-meta .sidep::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--gray-500); }
+.tl-meta .sidep.ru::before { background: var(--color-ru); }
+.tl-meta .sidep.ua::before { background: var(--color-ua); box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .25); }
+@media (max-width: 640px) {
+  .tl-date time { flex-direction: row; align-items: baseline; gap: 6px; }
+  .tl-date time b { font-size: 22px; }
+  .tl-date time span { margin-top: 0; }
+  .tl-e .tl-mark { margin-top: 6px; }
+}

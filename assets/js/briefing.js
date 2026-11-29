@@ -1,11 +1,31 @@
 // Режим брифінгу: 8 слайдів 16:9 з тих самих даних. Огляд, нотатки доповідача, таймер, вибір місяця, мова, друк.
 import { $, $$, h, esc, I, D, setState, onChange, current, prevPeriod, fullYearPeriods, periods, period, catName, sideName, regionName, casesFor, pctChange, ICON, writeURL } from "./core.js";
 import { createDial } from "./dial.js";
-import { makePaper, BG } from "./barograph.js";
 import { mapSVG, regionData } from "./map.js";
 import { ICONS, LOGO_BODY, LOGO_VB } from "./icons.js";
 import { iconFor } from "./summary.js";
 import { place } from "./cases.js";
+
+/* Паперова сітка барографа з дуговими лініями часу — лише для слайда брифінгу (перенесено з barograph.js, 3.4) */
+const BG = { W: 1200, H: 560, L: 900, x0: 84, x1: 1120, y0: 78, y1: 500 };
+const YMID = (BG.y0 + BG.y1) / 2;
+const r1 = (n) => Math.round(n * 10) / 10;
+function makePaper(top) {
+  const bx = (t) => BG.x0 + ((BG.x1 - BG.x0) * t) / 12;
+  const by = (v) => BG.y1 - ((BG.y1 - BG.y0) * v) / top;
+  const warp = (t, v) => { const y = by(v), dy = y - YMID; return [bx(t) - (BG.L - Math.sqrt(BG.L * BG.L - dy * dy)), y]; };
+  const arcLine = (t, v0 = 0, v1 = top) => { const a = warp(t, v1), b = warp(t, v0); return `M${r1(a[0])} ${r1(a[1])}A${BG.L} ${BG.L} 0 0 0 ${r1(b[0])} ${r1(b[1])}`; };
+  const step = top <= 30 ? 5 : top <= 60 ? 10 : 25, minor = top <= 30 ? 1 : top <= 60 ? 5 : 10;
+  const o = [];
+  for (let v = 0; v <= top; v += minor) {
+    const a = warp(0, v), b = warp(12, v), major = v % step === 0;
+    o.push(`<line x1="${r1(BG.x0 - 24)}" x2="${r1(b[0] + 30)}" y1="${r1(a[1])}" y2="${r1(b[1])}" stroke="${major ? "#ccd7f3" : "#edf1f9"}" stroke-width="${major ? 1.3 : 1}"/>`);
+    if (major) o.push(`<text class="bg-val" x="${BG.x0 - 36}" y="${r1(a[1])}" text-anchor="end" dominant-baseline="central">${v}</text>`);
+  }
+  for (let w = 0; w <= 48; w++) o.push(`<path d="${arcLine((w * 12) / 48)}" fill="none" stroke="#edf1f9" stroke-width="1"/>`);
+  for (let k = 0; k <= 12; k++) o.push(`<path d="${arcLine(k)}" fill="none" stroke="#ccd7f3" stroke-width="1.3"/>`);
+  return { bx, by, warp, arcLine, grid: o.join("") };
+}
 
 const N = 8;
 let idx = 0, root = null, idleT = 0, timer = { t0: 0, iv: 0 }, notesOn = false, overview = false, dials = [];

@@ -109,7 +109,8 @@ function openCases(side) {
 }
 
 function buildSides() {
-  const side = (s) => `<button type="button" class="scard ${s}" data-side="${s}"><span class="v num" data-v="0">0</span><span class="l">${esc(sideName(s, true))}</span><span class="p"></span></button>`;
+  // число і частка в одному рядку («4 · 27%»), під ними повна назва групи; пояснення частки лише для читачів екрана
+  const side = (s) => `<button type="button" class="scard ${s}" data-side="${s}"><span class="v num" data-v="0">0</span><span class="p"></span><span class="l">${esc(sideName(s, true))}</span><span class="nx"></span></button>`;
   $("#sides").innerHTML = side("ru") + side("ua");
   $$("#sides [data-side]").forEach((b) => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") openCases(b.dataset.side); }));
 }
@@ -120,10 +121,11 @@ function updateSides(p) {
     const b = $(`#sides [data-side="${s}"]`), v = p[s], live = can && split && v > 0;
     const pc = split && p.total ? Math.round((v / p.total) * 100) : 0;
     $(".v", b).textContent = split ? I.n(v) : "—";
-    $(".p", b).textContent = split ? I.t.share(I.pct(pc)) : (p.year < 2022 ? (uk ? "Без поділу до 2022 року" : "No split before 2022") : (uk ? "Без поділу в цьому звіті" : "No split in this report"));
+    $(".p", b).innerHTML = split ? `${I.pct(pc)}%<span class="sr"> ${uk ? "від загальної кількості" : "of the total"}</span>` : "";
+    $(".nx", b).textContent = split ? "" : (p.year < 2022 ? (uk ? "Без поділу до 2022 року" : "No split before 2022") : (uk ? "Без поділу в цьому звіті" : "No split in this report"));
     b.setAttribute("aria-disabled", String(!live));
     b.classList.toggle("static", !live);
-    b.setAttribute("aria-label", `${sideName(s, true)}: ${split ? v : uk ? "немає даних" : "no data"}${live ? ". " + I.t.openCases : ""}`);
+    b.setAttribute("aria-label", `${sideName(s, true)}: ${split ? `${v}, ${I.t.share(I.pct(pc))}` : uk ? "немає даних" : "no data"}${live ? ". " + I.t.openCases : ""}`);
   });
 }
 
@@ -143,6 +145,15 @@ function heroNote(p) {
 /** Вирівнювання числа: ліве «очко» цифри по лівому краю карток, верх цифр по верху підпису,
     нижній рядок підпису по базовій лінії цифр. Міряємо шрифт через canvas: дешево, без анімацій. */
 let mctx = null;
+const NARROW = matchMedia("(max-width: 640px)"), STACK = matchMedia("(max-width: 960px)");
+/** На вузьких екранах пояснення до місяця стоїть одразу під синім блоком: його довжина не зсуває прилад між місяцями */
+function placeNote() {
+  const note = $("#hero-note"), hero = $("#barometer"); if (!note || !hero) return;
+  const below = STACK.matches, inL = note.parentElement.classList.contains("hero-l");
+  if (below && inL) hero.after(note);
+  else if (!below && !inL) $(".hero-l", hero).append(note);
+  note.classList.toggle("below", below);
+}
 function ink(el, text) {
   const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
   mctx ||= document.createElement("canvas").getContext("2d");
@@ -155,13 +166,15 @@ function ink(el, text) {
 export function alignHero() {
   const num = $("#hero-total"), head = $(".hero-head"), cap = $(".hero-cap"), word = $("#hero-word"), when = $("#hero-when"), sides = $("#sides");
   if (!num || !head) return;
-  num.style.fontSize = ""; num.style.marginLeft = ""; word.style.marginTop = ""; when.style.marginBottom = "";
+  num.style.fontSize = ""; num.style.marginLeft = ""; word.style.marginTop = "";
+  placeNote();
   // розмір рахуємо за еталоном «88»: одно- й двоцифрові числа однакової висоти, тризначні зменшуються, щоб умістилися
   const txt = num.textContent, n = ink(num, txt.length > 2 ? txt : "88");
   if (!n) return;
   // число разом із підписом не ширше за ряд карток: найширше слово підпису й рядки «зафіксовано у…» мають уміститися праворуч
   const twoCol = getComputedStyle(head).gridTemplateColumns.split(" ").length > 1;
-  if (twoCol) {
+  // на телефоні розмір числа задає CSS, підпис переноситься по словах праворуч від нього
+  if (twoCol && !NARROW.matches) {
     const W = sides.getBoundingClientRect().width, gap = parseFloat(getComputedStyle(head).columnGap) || 24;
     // ширину підпису беремо за найдовшими можливими рядками, а не за поточним місяцем: розмір числа не стрибає між місяцями.
     // Підпис уміщається у два рядки («порушень / свободи слова»), рядок «зафіксовано у листопаді» не переноситься
@@ -170,14 +183,17 @@ export function alignHero() {
     const capMin = Math.max(...I.t.violations.map(two), ...longest.map((x) => ink(when, x).w)) + 8;
     if (n.w + gap + capMin > W) num.style.fontSize = Math.floor(n.fs * (W - gap - capMin) / n.w) + "px";
   }
+  // на телефоні колонка числа завжди завширшки як «88»: тризначні числа зменшуються, підпис не перескакує між місяцями
+  if (twoCol && NARROW.matches) {
+    const ref = ink(num, "88"), cur = ink(num, txt);
+    if (cur.w > ref.w) num.style.fontSize = Math.floor(ref.fs * ref.w / cur.w) + "px";
+    num.style.width = Math.ceil(ref.adv) + "px";
+  } else num.style.width = "";
   const k = ink(num, txt);
   num.style.marginLeft = k.left + "px";
-  if (!twoCol) return;
+  if (!twoCol || NARROW.matches) return;
   const first = (word.textContent.split(/\s+/)[0] || ""), w = ink(word, first);
   word.style.marginTop = Math.max(0, k.top - w.top) + "px";
-  const lines = Math.max(1, Math.round(when.getBoundingClientRect().height / ink(when, "0").lh)), e = ink(when, "2026");
-  const numH = num.getBoundingClientRect().height, lastBase = (lines - 1) * e.lh + e.base;
-  when.style.marginBottom = Math.max(0, (numH - k.base) - (when.getBoundingClientRect().height - lastBase)) + "px";
 }
 
 /* ---------- фон першого екрана: легка анімація замість сітки ----------

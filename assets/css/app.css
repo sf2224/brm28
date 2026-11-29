@@ -536,7 +536,7 @@ mark { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 2px; 
 .tl-src a:hover { text-decoration: underline; }
 .tl-src svg { width: 14px; height: 14px; }
 
-/* ---------- превʼю «Барометра крізь роки»: мала мозаїка років у кольорах епох ---------- */
+/* ---------- превʼю «Архіву Барометра»: мала мозаїка років у кольорах епох ---------- */
 .am { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
 .am-text .h2 { margin-top: 14px; }
 .am-key { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }

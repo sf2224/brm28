@@ -20,7 +20,7 @@ function applyI18n() {
   $("#tools-menu").innerHTML = item("briefing", ICON.play, I.t.briefing, uk ? "Слайди для виступу" : "Slides for a talk")
     + link(pageURL("compare/", q), ICON.compare, tl.compare, uk ? "Два періоди поруч" : "Two periods side by side")
     + link(pageURL("explore/", q), ICON.search, tl.research, uk ? "Фільтри й таблиця випадків" : "Filters and a table of cases")
-    + item("timemachine", ICON.clock, uk ? "Барометр крізь роки" : "Through the years", uk ? "Архів з 1998 року" : "Archive since 1998")
+    + item("timemachine", ICON.clock, uk ? "Архів Барометра" : "Barometer Archive", uk ? "Моніторинг з 1998 року" : "Monitoring since 1998")
     + `<hr>` + item("cite", ICON.copy, tl.cite, uk ? "Готовий текст із джерелом" : "Ready-made text with source");
   $$("#tools-menu [data-tool]").forEach((b) => b.addEventListener("click", () => { closeMenu(); openTool(b.dataset.tool); }));
 }

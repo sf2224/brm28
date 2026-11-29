@@ -1,4 +1,4 @@
-// «Барометр крізь роки»: 29 років моніторингу на одному екрані.
+// «Архів Барометра»: роки моніторингу на одному екрані.
 // Огляд: мозаїка років, панель обраного року, «Тоді й зараз», епохи.
 // Рік: archive/?year=2019 (вкладки: огляд, місяці, документи, хроніка), archive/?year=2019&tab=months&month=6, також &lang=en.
 // Спершу завантажується лише покажчик (data/history/index.json); дані року — коли рік відкрито, з кешем.
@@ -8,7 +8,8 @@ import { ERAS, eraOf } from "./eras.js";
 
 const S = {
   uk: {
-    title: "Барометр крізь роки", lead: (n) => `${n} ${pl(n, ["рік", "роки", "років"])} моніторингу свободи слова на одному екрані. Оберіть рік, щоб побачити головне число, місяці й оригінальні звіти ІМІ.`,
+    title: "Архів Барометра", lead: () => "Моніторинг свободи слова з 1998 року. Найраніший звіт, доступний онлайн, — за серпень 2003 року; загальну кількість за місяць ІМІ наводить з травня 2017 року. Оберіть рік, щоб побачити головне число, місяці й оригінальні звіти ІМІ.",
+    description: "Історія моніторингу свободи слова в Україні. Щомісячні звіти, річні підсумки та оригінальні матеріали ІМІ.",
     pickHint: "Роки моніторингу", loading: "Завантаження архіву…", error: "Не вдалося завантажити архів. Оновіть сторінку.",
     annualOfficial: "річний підсумок ІМІ", annualLater: "річне число ІМІ з пізнішого звіту", monthlySum: (n) => `сума ${n} ${pl(n, ["місячного звіту", "місячних звітів", "місячних звітів"])}`,
     partialYear: (n) => `за ${n} ${pl(n, ["місяць", "місяці", "місяців"])}, рік триває`, noReports: "звітів в онлайн-архіві немає", noAnnual: "річного підсумку немає",
@@ -34,7 +35,8 @@ const S = {
     none1998: "Звітів за 1998 — липень 2003 року в онлайн-архіві ІМІ немає. Моніторинг тривав, але матеріали не оцифровано; відсутність звітів не означає відсутності порушень."
   },
   en: {
-    title: "The Barometer through the years", lead: (n) => `${n} years of press freedom monitoring on one screen. Pick a year to see the key figure, the months and IMI's original reports.`,
+    title: "Barometer Archive", lead: () => "Press freedom monitoring since 1998. The earliest report available online covers August 2003; IMI has given a monthly total since May 2017. Pick a year to see the key figure, the months and IMI's original reports.",
+    description: "The history of press freedom monitoring in Ukraine: monthly reports, annual totals and IMI's original materials.",
     pickHint: "Years of monitoring", loading: "Loading the archive…", error: "Could not load the archive. Please reload the page.",
     annualOfficial: "IMI annual total", annualLater: "IMI annual figure from a later report", monthlySum: (n) => `sum of ${n} monthly ${n === 1 ? "report" : "reports"}`,
     partialYear: (n) => `for ${n} ${n === 1 ? "month" : "months"}, year in progress`, noReports: "no reports in the online archive", noAnnual: "no annual total",
@@ -122,6 +124,7 @@ function sides(x) {
 function renderOverview() {
   const t = tx();
   document.title = `${t.title} · ${I.t.project}`.replace(" · ", " — ");
+  $('meta[name="description"]')?.setAttribute("content", t.description);
   $("#main").innerHTML = `
   <section class="tm-board" aria-labelledby="tm-h1">
     <div class="tm-intro">

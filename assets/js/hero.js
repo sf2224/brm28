@@ -98,8 +98,8 @@ function drawCal(focusCurrent) {
   }
   const early = years[0];
   cal.append(ys, g, h("p", { class: "cal-note" }, uk
-    ? `Місячні підсумки ІМІ є з ${early} року. Ранні звіти — на сторінці <a href="${esc(pageURL("archive/"))}">«Барометр крізь роки»</a>.`
-    : `IMI monthly totals are available from ${early}. Earlier reports are on the <a href="${esc(pageURL("archive/", { lang: "en" }))}">Through the years</a> page.`));
+    ? `Місячні підсумки ІМІ є з ${early} року. Ранні звіти — на сторінці <a href="${esc(pageURL("archive/"))}">«Архів Барометра»</a>.`
+    : `IMI monthly totals are available from ${early}. Earlier reports are on the <a href="${esc(pageURL("archive/", { lang: "en" }))}">Barometer Archive</a> page.`));
   if (focusCurrent) ($(".cal-g button[aria-current=true]", cal) || $(".cal-g button:not(:disabled)", cal))?.focus();
 }
 

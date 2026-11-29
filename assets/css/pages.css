@@ -250,3 +250,27 @@
   .ex-panel .ex-filters { padding-bottom: 0; scrollbar-gutter: stable; }
   .ex-panel .ex-reset { position: sticky; bottom: 0; z-index: 1; justify-self: stretch; justify-content: center; margin-top: 4px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--color-line-strong), 0 -20px 16px -6px #fff, 0 12px 0 0 #fff; }
 }
+
+/* ---------- 3.1: порівняння — компактний верх ---------- */
+.cmp-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px; }
+.cmp-src { margin: 0; max-width: 72ch; }
+@media (max-width: 760px) {
+  /* кнопка обміну стоїть праворуч між двома полями й належить обом */
+  .cmp-ctl { display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-rows: auto auto; column-gap: 10px; row-gap: 10px; margin-top: 20px; }
+  .cmp-ctl .field { grid-column: 1; }
+  .cmp-ctl .cmp-swap { grid-column: 2; grid-row: 1 / 3; align-self: center; margin-top: 26px; }
+  /* швидкий вибір — один ряд, що гортається вбік */
+  .cmp-pre { flex-wrap: nowrap; overflow-x: auto; margin: 12px -18px 0; padding: 2px 18px 4px; scrollbar-width: none; }
+  .cmp-pre::-webkit-scrollbar { display: none; }
+  .cmp-pre .chip { flex: none; height: 36px; padding: 0 14px; font-size: 13px; }
+  .cmp-pre .note { flex: none; }
+  .cmp-after { flex-direction: column; align-items: stretch; }
+  .cmp-after .btn { justify-content: center; }
+  .page-head .lead { margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  .cmp-head.open .cmp-d { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; column-gap: 12px; }
+  .cmp-head.open .cmp-d .cmp-l { flex-basis: 100%; }
+  .cmp-head.open .cmp-dn { margin-top: 6px; font-size: 56px; }
+  .cmp-head.open .cmp-ds { margin-top: 0; }
+}

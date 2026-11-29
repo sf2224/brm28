@@ -7,7 +7,8 @@ import { mapSVG, regionData, mapLegend } from "./map.js";
 
 const S = {
   uk: {
-    title: "Порівняння періодів", lead: "Два періоди моніторингу поруч: підсумки, відповідальні сторони, категорії й регіони. Місячні й річні числа — зі звітів ІМІ. Суми за кілька місяців ми обчислюємо з опублікованих чисел; місяці, де загальну кількість теж обчислено, позначено під порівнянням.",
+    title: "Порівняння періодів", lead: "Два періоди моніторингу поруч: підсумки, відповідальні сторони, категорії й регіони.",
+    src: "Місячні й річні числа — зі звітів ІМІ. Суми за кілька місяців ми обчислюємо з опублікованих чисел; місяці, де загальну кількість теж обчислено, позначено нижче.",
     tableShow: "Показати таблицю з усіма числами",
     a: "Період A", b: "Період B", swap: "Поміняти періоди місцями", copy: "Скопіювати посилання", copied: "Посилання скопійовано",
     presets: "Швидкий вибір", prevMonth: "Попередній місяць", lastYear: "Той самий місяць торік", ytd: "З початку року проти торішнього", yoy: "Рік до року",
@@ -29,7 +30,8 @@ const S = {
     annual: (y, ann, sum) => `Річний підсумок ІМІ за ${y} рік — ${ann}, а сума щомісячних звітів — ${sum}. Тут показано суму місячних звітів, бо лише її можна розкласти за сторонами.`
   },
   en: {
-    title: "Compare periods", lead: "Two monitoring periods side by side: totals, responsible sides, categories and regions. Monthly and annual figures come from IMI reports. Totals over several months are our sums of published figures; months where the total itself is calculated are flagged below the comparison.",
+    title: "Compare periods", lead: "Two monitoring periods side by side: totals, responsible sides, categories and regions.",
+    src: "Monthly and annual figures come from IMI reports. Totals over several months are our sums of published figures; months where the total itself is calculated are flagged below.",
     tableShow: "Show the table with all figures",
     a: "Period A", b: "Period B", swap: "Swap periods", copy: "Copy link", copied: "Link copied",
     presets: "Quick pick", prevMonth: "Previous month", lastYear: "Same month a year earlier", ytd: "Year to date vs last year", yoy: "Year on year",
@@ -127,8 +129,10 @@ function slope(a, b) {
   o.push(`<text x="${x0}" y="24" text-anchor="middle" class="cl">${esc(a.label)}</text><text x="${x1}" y="24" text-anchor="middle" class="cl">${esc(b.label)}</text>`);
   o.push(`<line x1="${x0}" x2="${x0}" y1="${yT - 14}" y2="${yB}" stroke="#c3ccd8"/><line x1="${x1}" x2="${x1}" y1="${yT - 14}" y2="${yB}" stroke="#c3ccd8"/>`);
   lines.forEach(([k, c, ink], i) => {
+    // жовта лінія на білому має темнішу облямівку (3 : 1 для графічних елементів)
+    if (k === "ua") o.push(`<line x1="${x0}" y1="${y(a[k])}" x2="${x1}" y2="${y(b[k])}" stroke="${ink}" stroke-width="7" stroke-linecap="round"/>`);
     o.push(`<line x1="${x0}" y1="${y(a[k])}" x2="${x1}" y2="${y(b[k])}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`);
-    o.push(`<circle cx="${x0}" cy="${y(a[k])}" r="8" fill="${c}" stroke="#fff" stroke-width="3"/><circle cx="${x1}" cy="${y(b[k])}" r="8" fill="${c}" stroke="#fff" stroke-width="3"/>`);
+    o.push(`<circle cx="${x0}" cy="${y(a[k])}" r="8" fill="${c}" stroke="${k === "ua" ? ink : "#fff"}" stroke-width="${k === "ua" ? 2 : 3}"/><circle cx="${x1}" cy="${y(b[k])}" r="8" fill="${c}" stroke="${k === "ua" ? ink : "#fff"}" stroke-width="${k === "ua" ? 2 : 3}"/>`);
     o.push(`<text x="${x0 - 16}" y="${ly0[i]}" text-anchor="end" dominant-baseline="central" class="sv" fill="${ink}">${I.n(a[k])}</text>`);
     o.push(narrow
       ? `<text x="${x1 + 16}" y="${ly1[i]}" dominant-baseline="central" class="sv" fill="${ink}">${I.n(b[k])}</text><text x="${x1 + 16}" y="${ly1[i] + 34}" dominant-baseline="central" class="sl" fill="${ink}">${esc(sideName(k))}</text>`
@@ -175,7 +179,6 @@ function controls() {
       <div class="field"><label for="cmp-a">${esc(t.a)}</label><span class="select"><select id="cmp-a">${options(A)}</select>${ICON.chevD}</span></div>
       <button type="button" class="round cmp-swap" id="cmp-swap" aria-label="${esc(t.swap)}" title="${esc(t.swap)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-4-4M17 17H5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="field"><label for="cmp-b">${esc(t.b)}</label><span class="select"><select id="cmp-b">${options(B)}</select>${ICON.chevD}</span></div>
-      <button type="button" class="btn" id="cmp-link">${ICON.link}${esc(t.copy)}</button>
     </div>
     <div class="cmp-pre" role="group" aria-label="${esc(t.presets)}"><span class="note">${esc(t.presets)}:</span>
       <button type="button" class="chip" data-pre="prev">${esc(t.prevMonth)}</button><button type="button" class="chip" data-pre="ly">${esc(t.lastYear)}</button><button type="button" class="chip" data-pre="ytd">${esc(t.ytd)}</button><button type="button" class="chip" data-pre="yoy">${esc(t.yoy)}</button></div>`;
@@ -195,6 +198,7 @@ function render() {
     if (odd.length) warns.push((I.lang === "uk" ? "Загальна кількість для цих місяців не з самого звіту: " : "For these months the total is not stated in the report itself: ") + odd.map((x) => `${I.periodLabel(x)} (${x.totalKind === "later" ? (I.lang === "uk" ? "число з пізнішого звіту ІМІ" : "figure from a later IMI report") : (I.lang === "uk" ? "наша сума чисел ІМІ" : "our sum of IMI figures")})`).join(", ") + "."); }
   $("#page").innerHTML = `<header class="page-head"><p class="tags"><span class="tag">${esc(I.t.project)}</span></p><h1 class="h2" id="page-title">${esc(t.title)}</h1><p class="lead">${esc(t.lead)}</p>${controls()}</header>
     ${headline(a, b)}
+    <div class="cmp-after"><p class="note cmp-src">${esc(t.src)}</p><button type="button" class="btn" id="cmp-link">${ICON.link}${esc(t.copy)}</button></div>
     ${warns.length ? `<div class="cmp-warns">${warns.map((w) => `<p>${esc(w)}</p>`).join("")}</div>` : ""}
     <p class="cmp-interp">${esc(t.interpret)}</p>
     ${a.preSplit || b.preSplit ? "" : `<div class="cmp-two">

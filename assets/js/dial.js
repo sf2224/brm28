@@ -51,7 +51,9 @@ export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТ
   draw();
   return {
     set(p, animate = true) {
-      const r = Math.min(p.ru, max), tot = Math.min(p.total, max), u = Math.max(0, tot - r);
+      // без поділу за сторонами смуга нейтральна: це «не застосовується», а не нуль
+      const split = p.ru != null && p.ua != null, tot = Math.min(p.total, max), r = split ? Math.min(p.ru, max) : 0, u = Math.max(0, tot - r);
+      ua.setAttribute("stroke", split ? "#F8C828" : "#9aa6b8");
       over.setAttribute("visibility", p.total > max ? "visible" : "hidden");
       ru.setAttribute("stroke-dasharray", `${r} ${max * 2}`);
       ua.setAttribute("stroke-dasharray", `0 ${r} ${u} ${max * 2}`);

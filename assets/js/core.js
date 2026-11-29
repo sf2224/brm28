@@ -80,6 +80,8 @@ export async function loadData() {
 /* ---------- Запити ---------- */
 export const periods = () => D.data.periods;
 export const period = (id) => D.data.byId[id];
+/** Чи навів ІМІ поділ за сторонами для цього місяця (до 2022 року поділу немає: це «не застосовується», а не нуль) */
+export const hasSplit = (p) => !!p && p.ru != null && p.ua != null;
 export const latestFull = () => [...D.data.periods].reverse().find((p) => p.completeness === "full");
 export const current = () => period(state.m) || latestFull();
 export const currentYear = () => latestFull().year;

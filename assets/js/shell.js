@@ -62,7 +62,9 @@ export function openCite(p) {
 export function renderFooter({ onCite } = {}) {
   const f = I.t.footer, uk = I.lang === "uk", home = pageURL("", state.lang !== "uk" ? { lang: state.lang } : {});
   const byYear = {};
-  D.data.periods.filter((p) => p.url).forEach((p) => (byYear[p.year] ||= []).push(p));
+  // у підвалі лише звіти двох останніх років; решта — на сторінці «Барометр крізь роки»
+  const lastY = D.data.periods[D.data.periods.length - 1].year;
+  D.data.periods.filter((p) => p.url && p.year >= lastY - 1).forEach((p) => (byYear[p.year] ||= []).push(p));
   $("#footer").innerHTML = `<div class="ft-grid">
       <div><div class="ft-brand">${LOGO(I.t.publisher)}</div><p class="ft-about">${esc(f.about)}</p></div>
       <div class="ft-col"><h3>${esc(f.research)}</h3><ul><li><a href="${esc(home)}">${esc(f.projects.barometer)}</a></li><li><a href="https://psv98.github.io/rs/" target="_blank" rel="noopener">${esc(f.projects.crimes)}</a></li><li><a href="https://tomasmikkelson-arch.github.io/sl60/" target="_blank" rel="noopener">${esc(f.projects.slapp)}</a></li></ul></div>
@@ -70,7 +72,7 @@ export function renderFooter({ onCite } = {}) {
       <div class="ft-col"><h3>${esc(f.contact)}</h3><ul><li><a href="https://imi.org.ua/" target="_blank" rel="noopener">${esc(f.report)}</a></li><li><a href="https://imi.org.ua/" target="_blank" rel="noopener">${esc(f.contacts)}</a></li></ul></div></div>
     <div class="ft-src"><h3>${esc(f.sources)}</h3><div class="ft-years">
       ${Object.keys(byYear).sort().reverse().map((yy) => `<div class="ft-year"><h4><span class="tag light">${yy}</span>${esc(f.monthly)}</h4><ul>${byYear[yy].slice().reverse().map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(I.periodLabel(p))}${p.updated ? ` <small class="upd">${uk ? "оновлено" : "updated"} ${esc(I.dateShort(p.updated))}</small>` : ""}</a></li>`).join("")}</ul></div>`).join("")}
-      <div class="ft-year one"><h4>${esc(f.annual)}${uk ? " і " : " and "}${esc(f.method).toLowerCase()}</h4><ul>${D.data.years.filter((x) => x.source && x.source !== D.data.meta.source).map((x) => `<li><a href="${esc(x.source)}" target="_blank" rel="noopener">${uk ? "Підсумки" : "Summary"} ${x.year}: ${I.n(x.total)}</a></li>`).join("")}<li><a href="${esc(D.data.meta.methodology)}" target="_blank" rel="noopener">${esc(f.method)}</a></li><li><a href="${esc(D.data.meta.source)}" target="_blank" rel="noopener">${esc(f.archive)}</a></li></ul></div></div>
+      <div class="ft-year one"><h4>${esc(f.annual)}${uk ? " і " : " and "}${esc(f.method).toLowerCase()}</h4><ul>${D.data.years.filter((x) => x.source && x.source !== D.data.meta.source && x.year >= lastY - 2).map((x) => `<li><a href="${esc(x.source)}" target="_blank" rel="noopener">${uk ? "Підсумки" : "Summary"} ${x.year}: ${I.n(x.total)}</a></li>`).join("")}<li><a href="${esc(D.data.meta.methodology)}" target="_blank" rel="noopener">${esc(f.method)}</a></li><li><a href="${esc(D.data.meta.source)}" target="_blank" rel="noopener">${esc(f.archive)}</a></li></ul></div></div>
       <details class="ft-disc"><summary>${esc(f.discrepancies)}</summary><ul>${D.data.discrepancies.map((d) => `<li>${esc(uk ? d.uk : d.en)}</li>`).join("")}</ul></details></div>
     <div class="ft-bot"><span>${esc(f.updated)}: ${esc(dataUpdatedText())}</span><span>${esc(uk ? "Цитуючи дані, посилайтеся на Інститут масової інформації" : "When citing, credit the Institute of Mass Information")}</span></div>`;
   if (onCite) $("#ft-cite").addEventListener("click", onCite);

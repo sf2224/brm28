@@ -65,7 +65,7 @@ function build() {
   root.querySelector(".brief-stage").innerHTML = S.map((s, i) => `<section class="slide ${s.cls}" aria-roledescription="${esc(I.t.brief.slide)}" aria-label="${esc(I.t.brief.titles[i])}" data-i="${i}"><div class="sl-in">${s.html}</div></section>`).join("");
   root.querySelector(".brief-notes").innerHTML = S.map((s, i) => `<p data-i="${i}">${esc(s.notes || "")}</p>`).join("");
   dials = $$(".slide [data-dial]", root).map((el, j) => { const d = createDial(el, { prefix: "bd" + j, max: D.data.meta.scaleMax, title: I.lang === "en" ? "FREEDOM OF SPEECH BAROMETER" : "БАРОМЕТР СВОБОДИ СЛОВА" }); return d; });
-  $(".brief-month", root).innerHTML = periods().slice().reverse().map((x) => `<option value="${x.id}" ${x.id === current().id ? "selected" : ""}>${esc(I.periodLabel(x))}</option>`).join("");
+  $(".brief-month", root).innerHTML = periods().filter((x) => x.ru != null && x.ua != null).slice().reverse().map((x) => `<option value="${x.id}" ${x.id === current().id ? "selected" : ""}>${esc(I.periodLabel(x))}</option>`).join("");
   $$(".brief-lang button", root).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === I.lang)));
   buildOverview();
   show(idx, true);
@@ -113,6 +113,8 @@ function tick() { const s = Math.floor((Date.now() - timer.t0) / 1000); const el
 
 export function openBriefing(start = 1) {
   if (root) return;
+  // брифінг будується на поділі за сторонами; для місяців без поділу (до 2022 року) відкриваємо останній звіт
+  { const c = current(); if (c.ru == null || c.ua == null) setState({ m: [...periods()].reverse().find((x) => x.completeness === "full").id }); }
   idx = Math.max(0, Math.min(N - 1, start - 1));
   const t = I.t.brief, uk = I.lang === "uk";
   root = h("div", { class: "brief", role: "dialog", "aria-modal": "true", "aria-label": I.t.briefing });

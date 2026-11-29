@@ -5,7 +5,15 @@ export function scopeControl() {
   return `<div class="toggle" role="group" aria-label="${esc(I.t.scope.label)}"><button type="button" data-scope="month" aria-pressed="${state.scope === "month"}">${esc(I.periodLabel(current()))}</button><button type="button" data-scope="year" aria-pressed="${state.scope === "year"}">${esc(I.t.scope.year(currentYear()))}</button></div>`;
 }
 export function bindScope(root) { $$("[data-scope]", root).forEach((b) => b.addEventListener("click", () => setState({ scope: b.dataset.scope }))); }
-export function partialEmpty() { return `<div class="empty">${esc(I.t.partial)}<br><button type="button" class="btn" data-scope="year">${esc(I.t.scope.year(currentYear()))}</button></div>`; }
+export function partialEmpty() {
+  const p = current(), uk = I.lang === "uk";
+  // для місяців з архіву (2017–2024) у базі лише загальні числа; деталі — в оригінальному звіті
+  const msg = p.era === "history"
+    ? (uk ? "Для цього місяця в базі є лише загальна кількість. Категорії, регіони й описи випадків є в оригінальному звіті ІМІ." : "For this month the database holds the total only. Categories, regions and case descriptions are in IMI's original report.")
+    : I.t.partial;
+  const rep = p.era === "history" && p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${uk ? "Відкрити звіт" : "Open the report"}</a>` : "";
+  return `<div class="empty">${esc(msg)}${rep}<br><button type="button" class="btn" data-scope="year">${esc(I.t.scope.year(currentYear()))}</button></div>`;
+}
 
 export function renderStructure() {
   const t = I.t.struct, ps = scopePeriods(), uk = I.lang === "uk";

@@ -20,7 +20,7 @@ const S = {
     yearLabel: (y) => `${y} рік`, range: (a, b, y) => `${a}–${b.toLowerCase()} ${y}`,
     warnLen: (a, b) => `Періоди різної тривалості: ${a} і ${b} міс. Порівнюйте з обережністю або оберіть однакові діапазони.`,
     warnMissing: (l, list) => `${l}: немає звітів за ${list}. Сума охоплює лише опубліковані місяці.`,
-    warnTotals: "Для частини місяців у базі є лише підсумки за сторонами, тому категорії й регіони для цього порівняння недоступні.",
+    warnTotals: "Для частини місяців у базі є лише загальні підсумки, тому категорії й регіони для цього порівняння недоступні.",
     warnMethod: "До 2022 року ІМІ не ділив порушення за відповідальною стороною, тому частки сторін для цього періоду не порівнюються.",
     interpret: "Зміна кількості зафіксованих випадків сама по собі не означає покращення чи погіршення ситуації зі свободою слова: на неї впливають доступ до інформації, повідомлення від журналістів і методологія моніторингу.",
     method: "Обидва періоди підраховано за методологією ІМІ з поділом на відповідальні сторони; перелік категорій міг змінюватися. Випадки в окупованому Криму ІМІ подає окремо й не додає до підсумку.",
@@ -41,7 +41,7 @@ const S = {
     yearLabel: (y) => `${y}`, range: (a, b, y) => `${a}–${b} ${y}`,
     warnLen: (a, b) => `The periods differ in length: ${a} and ${b} months. Compare with care or pick matching ranges.`,
     warnMissing: (l, list) => `${l}: no reports for ${list}. The sum covers published months only.`,
-    warnTotals: "Some months hold totals by side only, so categories and regions are not available for this comparison.",
+    warnTotals: "Some months hold totals only, so categories and regions are not available for this comparison.",
     warnMethod: "Before 2022 IMI did not split violations by responsible side, so side shares are not compared for this period.",
     interpret: "A change in the number of recorded cases does not by itself mean that press freedom improved or worsened: it also depends on access to information, reports from journalists and the monitoring methodology.",
     method: "Both periods are counted with IMI's methodology that splits violations by responsible side; the list of categories may have changed. IMI lists cases in occupied Crimea separately and does not add them to totals.",
@@ -83,7 +83,7 @@ function resolve(spec) {
   const sum = (k) => ps.reduce((a, x) => a + (x[k] || 0), 0);
   const full = ps.every((x) => x.completeness === "full");
   const counts = {}; if (full) ps.forEach((x) => Object.entries(x.counts || {}).forEach(([k, v]) => { counts[k] = (counts[k] || 0) + v; }));
-  return { spec, kind: p.kind, label, ps, ids, missing, future, months: ps.length, total: sum("total"), ru: sum("ru"), ua: sum("ua"), full, counts, preSplit: ps.some((x) => x.year < 2022), lastFull: last };
+  return { spec, kind: p.kind, label, ps, ids, missing, future, months: ps.length, total: sum("total"), ru: sum("ru"), ua: sum("ua"), full, counts, preSplit: ps.some((x) => x.ru == null || x.ua == null), lastFull: last };
 }
 
 /* ---------- Варіанти вибору ---------- */
@@ -185,6 +185,8 @@ function render() {
   const detail = a.full && b.full;
   if (!detail) warns.push(t.warnTotals);
   if (a.preSplit || b.preSplit) warns.push(t.warnMethod);
+  { const odd = [...a.ps, ...b.ps].filter((x, i, arr) => ["calc", "sum2", "later"].includes(x.totalKind) && arr.indexOf(x) === i);
+    if (odd.length) warns.push((I.lang === "uk" ? "Загальна кількість для цих місяців не з самого звіту: " : "For these months the total is not stated in the report itself: ") + odd.map((x) => `${I.periodLabel(x)} (${x.totalKind === "later" ? (I.lang === "uk" ? "число з пізнішого звіту ІМІ" : "figure from a later IMI report") : (I.lang === "uk" ? "наша сума чисел ІМІ" : "our sum of IMI figures")})`).join(", ") + "."); }
   $("#page").innerHTML = `<header class="page-head"><p class="tags"><span class="tag">${esc(I.t.project)}</span></p><h1 class="h2" id="page-title">${esc(t.title)}</h1><p class="lead">${esc(t.lead)}</p>${controls()}</header>
     ${headline(a, b)}
     ${warns.length ? `<div class="cmp-warns">${warns.map((w) => `<p>${esc(w)}</p>`).join("")}</div>` : ""}
@@ -203,7 +205,7 @@ function table(a, b) {
   const t = tx(), row = (l, va, vb) => { const d = vb - va, pc = pct1(va, vb); return `<tr><td>${esc(l)}</td><td class="n">${va}</td><td class="n">${vb}</td><td class="n">${d === 0 ? "0" : sign(d) + Math.abs(d)}</td><td class="n">${pc === null ? "—" : (pc === 0 ? "0" : sign(pc) + fmt1(pc)) + "%"}</td></tr>`; };
   const keys = a.full && b.full ? Object.keys(D.data.categories).filter((k) => D.data.categories[k].side !== "cr" && ((a.counts[k] || 0) + (b.counts[k] || 0)) > 0) : [];
   return `<div class="tbl-wrap"><table class="t"><caption class="sr">${esc(t.title)}</caption><thead><tr><th></th><th class="n">${esc(a.label)}</th><th class="n">${esc(b.label)}</th><th class="n">${esc(t.diff)}</th><th class="n">%</th></tr></thead><tbody>
-    ${row(I.t.compareT.total, a.total, b.total)}${row(sideName("ru"), a.ru, b.ru)}${row(sideName("ua"), a.ua, b.ua)}
+    ${row(I.t.compareT.total, a.total, b.total)}${a.preSplit || b.preSplit ? `<tr><td>${esc(sideName("ru"))}</td><td class="n">${a.preSplit ? "—" : a.ru}</td><td class="n">${b.preSplit ? "—" : b.ru}</td><td class="n">—</td><td class="n">—</td></tr><tr><td>${esc(sideName("ua"))}</td><td class="n">${a.preSplit ? "—" : a.ua}</td><td class="n">${b.preSplit ? "—" : b.ua}</td><td class="n">—</td><td class="n">—</td></tr>` : row(sideName("ru"), a.ru, b.ru) + row(sideName("ua"), a.ua, b.ua)}
     ${keys.map((k) => row(`${catName(k)} (${sideName(D.data.categories[k].side)})`, a.counts[k] || 0, b.counts[k] || 0)).join("")}</tbody></table></div>`;
 }
 

@@ -15,6 +15,12 @@ export function logoTile(x, y, s) {
   return `<g transform="translate(${x} ${y}) scale(${k.toFixed(5)})">${tile.replace('class="lg-3"', 'fill="#222"')}${rest.replaceAll('class="lg-2"', 'fill="#fff"').replaceAll('class="lg-1"', 'fill="#405bff"')}</g>`;
 }
 
+/** Знак ІМІ (літера М і три крапки) без плитки, вписаний у коло радіуса r з центром (cx, cy) */
+export function logoMark(cx, cy, r) {
+  const k = r / 214, rest = (LOGO_BODY.match(/<path class="lg-2"[^>]*\/>|<circle class="lg-1"[^>]*\/>/g) || []).join("");
+  return `<g transform="translate(${r1(cx - 251 * k)} ${r1(cy - 251 * k)}) scale(${k.toFixed(5)})">${rest.replaceAll('class="lg-2"', 'fill="#fff"').replaceAll('class="lg-1"', 'fill="#405bff"')}</g>`;
+}
+
 export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТР СВОБОДИ СЛОВА", sub = "", overLabel = null } = {}) {
   const id = (s) => `${prefix}-${s}`;
   const ang = (v) => A0 + ((A1 - A0) * v) / max;
@@ -22,7 +28,7 @@ export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТ
   s.push(`<defs>
     <linearGradient id="${id("ng")}" x1="0" x2="1"><stop offset="0" stop-color="#0d1a2c"/><stop offset=".48" stop-color="#2c3d55"/><stop offset=".52" stop-color="#0f1d31"/><stop offset="1" stop-color="#0d1a2c"/></linearGradient>
     <radialGradient id="${id("cap")}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c9d2de"/><stop offset="1" stop-color="#5e6d82"/></radialGradient>
-    <radialGradient id="${id("cap2")}" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#3b4b62"/><stop offset="1" stop-color="#0d1a2c"/></radialGradient>
+    <radialGradient id="${id("cap2")}" cx=".4" cy=".32" r=".95"><stop offset="0" stop-color="#2a2f38"/><stop offset="1" stop-color="#111318"/></radialGradient>
     <filter id="${id("blur")}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
     <path id="${id("t")}" d="${arc(246, -60, 60)}"/>
   </defs>`);
@@ -40,10 +46,10 @@ export function createDial(el, { prefix = "d", max = 30, title = "БАРОМЕТ
   if (sub) s.push(`<text x="500" y="430" text-anchor="middle" font-family="Overpass, sans-serif" font-size="18" fill="#7d8a9c">${sub}</text>`);
   // Значення понад максимум шкали: стрілка впирається в кінець шкали, а біля нього з'являється позначка «понад N».
   { const e = P(300, A1 - 4); s.push(`<g id="${id("over")}" visibility="hidden"><text x="${r1(e[0])}" y="${r1(e[1])}" text-anchor="end" dominant-baseline="central" font-family="Overpass, sans-serif" font-weight="600" font-size="26" fill="#8A1727">${overLabel ? overLabel(max) : "> " + max}</text></g>`); }
-  s.push(logoTile(461, 548, 78));
   s.push(`<g id="${id("nsh")}" opacity=".28" filter="url(#${id("blur")})"><path d="M492 530L497 118h6L508 530z" fill="#000"/></g>`);
   s.push(`<g id="${id("n")}"><path d="M500 530a13 13 0 0 1-13-13L496 112h8l9 405a13 13 0 0 1-13 13z" fill="url(#${id("ng")})"/><path d="M500 500V124" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/></g>`);
-  s.push(`<circle cx="500" cy="500" r="32" fill="url(#${id("cap")})"/><circle cx="500" cy="500" r="32" fill="none" stroke="rgba(13,26,44,.35)"/><circle cx="500" cy="500" r="19" fill="url(#${id("cap2")})"/><circle cx="494" cy="494" r="5.5" fill="rgba(255,255,255,.55)"/>`);
+  // Вісь стрілки: сталевий обідок і чорний диск із логотипом ІМІ (логотип не обертається разом зі стрілкою)
+  s.push(`<circle cx="500" cy="500" r="58" fill="url(#${id("cap")})"/><circle cx="500" cy="500" r="58" fill="none" stroke="rgba(13,26,44,.35)"/><circle cx="500" cy="500" r="50" fill="url(#${id("cap2")})"/><circle cx="500" cy="500" r="50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>${logoMark(500, 500, 39)}`);
   el.innerHTML = `<div class="d-shadow"></div><div class="d-case"></div><div class="d-rim"></div><div class="d-rim2"></div><div class="d-well"></div><div class="d-face"></div><svg class="d-svg" viewBox="0 0 1000 1000" aria-hidden="true">${s.join("")}</svg><div class="d-glass"></div>`;
   const n = el.querySelector("#" + id("n")), sh = el.querySelector("#" + id("nsh")), ru = el.querySelector("#" + id("ru")), ua = el.querySelector("#" + id("ua")), over = el.querySelector("#" + id("over"));
   const G = { val: 0, vel: 0, raf: 0 };

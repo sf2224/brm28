@@ -162,7 +162,13 @@ function initBg() {
   hero.dataset.bg = v;
   if (v === "none") return;
   let inner = "";
-  if (v === "rings") inner = [0, 1, 2, 3].map((i) => `<i class="hb-ring" style="animation-delay:${-i * 4.5 - 2}s"></i>`).join("");
+  if (v === "rings") {
+    // хвилі тиску від осі стрілки + дві повільні «шкали» з рисками, що обертаються назустріч одна одній
+    const tick = (R, dash, cls) => `<svg class="hb-tick ${cls}" width="${2 * R}" height="${2 * R}" viewBox="0 0 ${2 * R} ${2 * R}" style="margin:${-R}px 0 0 ${-R}px"><circle cx="${R}" cy="${R}" r="${R - 2}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="${dash}" stroke-linecap="round"/></svg>`;
+    // слабкі пристрої (2 ядра або ≤2 ГБ пам'яті): дві хвилі без шкали
+    const weak = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
+    inner = (weak ? "" : tick(560, "3 18", "t1")) + (weak ? [0, 2] : [0, 1, 2, 3]).map((i) => `<i class="hb-ring" style="animation-delay:${-i * 4 - 1.5}s"></i>`).join("");
+  }
   if (v === "orbs") inner = `<i class="hb-orb a"></i><i class="hb-orb b"></i><i class="hb-orb c"></i>`;
   if (v === "lines") {
     const W = 1200, paths = [];
@@ -178,6 +184,20 @@ function initBg() {
   placeBg();
   if ("IntersectionObserver" in window) { bgObs = new IntersectionObserver(([e]) => hero.classList.toggle("bg-run", e.isIntersecting)); bgObs.observe(hero); }
   else hero.classList.add("bg-run");
+}
+/** Ритм хвиль залежить від тиску: що більше порушень у місяці, то частіше хвилі (у межах 0,7–1,6×).
+    Під час зміни місяця від осі стрілки розходиться яскравіша хвиля. */
+let lastPulse = null;
+function pulseBg(p) {
+  const bg = $(".hero-bg.rings"); if (!bg) return;
+  const max = D.data.meta.scaleMax, rate = 0.7 + 0.9 * Math.min(1, p.total / max);
+  $$(".hb-ring", bg).forEach((el) => el.getAnimations().forEach((a) => (a.updatePlaybackRate ? a.updatePlaybackRate(rate) : (a.playbackRate = rate))));
+  if (lastPulse !== null && lastPulse !== p.id && !REDUCED) {
+    const b = document.createElement("i"); b.className = "hb-burst";
+    b.addEventListener("animationend", () => b.remove(), { once: true });
+    bg.append(b);
+  }
+  lastPulse = p.id;
 }
 /** Центр кілець — вісь стрілки барометра (залежить від ширини екрана) */
 export function placeBg() {
@@ -206,6 +226,7 @@ export function renderHero(full) {
   $("#hero-note").innerHTML = note ? esc(note) + (p.url && p.completeness !== "full" ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener">${uk ? "Звіт ІМІ" : "IMI report"}</a>` : "") : "";
   $("#dial").setAttribute("aria-label", `${I.periodLabel(p)}: ${p.total} ${I.viol(p.total)}.${hasSplit(p) ? ` ${sideName("ru")}: ${p.ru}, ${sideName("ua")}: ${p.ua}.` : ""}${p.total > max ? " " + I.t.overScale(max) + "." : ""}`);
   alignHero();
+  pulseBg(p);
   dial.set(p, true);
 }
 

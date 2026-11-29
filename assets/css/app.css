@@ -1144,3 +1144,18 @@ button.b.mini:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .16); }
 /* 3.1: підказки в полях — 4,95 : 1 на тлі поля (типовий сірий браузера давав 3,9); введене значення лишається темнішим і жирнішим */
 input::placeholder, textarea::placeholder { color: var(--color-ink-3); opacity: 1; }
 input[type="search"]:not(:placeholder-shown) { color: var(--color-ink); font-weight: 600; }
+/* 3.1: на 320–340 px назва місяця з роком не налазить на стрілки (найдовші: «Листопад 2025», «September 2025») */
+@media (max-width: 340px) {
+  .mswitch #pprev, .mswitch #pnext { width: 36px; height: 36px; }
+  .mswitch .pm { padding: 0 2px; }
+  .mswitch .pm-l { gap: 4px; }
+  .mswitch .pm-l b { font-size: 15px; }
+  .mswitch .pm-l span { font-size: 13px; }
+  .hero-top { gap: 6px; }
+  .hero-top .period { gap: 6px; }
+}
+@media (max-width: 340px) {
+  .paux .pbtn { width: 40px; height: 40px; }
+  .period .mswitch { padding: 3px; }
+}
+@media (max-width: 340px) { .mswitch .pm-l b { font-size: 14px; } .mswitch .pm-l span { font-size: 12px; } }

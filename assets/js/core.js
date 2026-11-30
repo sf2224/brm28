@@ -115,6 +115,9 @@ export function nextPeriod(p) { const i = D.data.periods.indexOf(p); return i >=
 export const cat = (k) => D.data.categories[k];
 export const catName = (k) => (I.lang === "en" ? cat(k).en : cat(k).uk);
 export const sideName = (s, long) => { const x = D.data.sides[s]; return I.lang === "en" ? (long ? x.en : x.enShort) : (long ? x.ukLong : x.uk); };
+/** Повна назва сторони, узгоджена з числом: «1 злочин, вчинений Росією», «4 злочини…», «5 злочинів…».
+ *  Форми слів — у data/barometer.json (sides.*.countUk / countEn), правило вибору форми — plural() в i18n.js */
+export const sideCount = (s, n) => { const x = D.data.sides[s], f = I.lang === "en" ? x.countEn : x.countUk; return f ? I.pl(n, f) : sideName(s, true); };
 
 export function regionName(r, short) {
   if (!r) return "";

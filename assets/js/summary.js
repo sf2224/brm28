@@ -17,18 +17,18 @@ export function renderSummary() {
   const tr = tops(ruC), tu = tops(uaC);
   const reg = {};
   casesFor(ps.map((p) => p.id)).forEach((c) => { if (c.side !== "cr" && c.region && c.region !== "Росія") reg[c.region] = (reg[c.region] || 0) + 1; });
-  const tg = tops(reg);
+  const tg = tops(reg), regSum = Object.values(reg).reduce((a, b) => a + b, 0);
   const join = (arr) => arr.join(I.lang === "uk" ? " і " : " and ");
   const m = D.data.memorial, mp = D.data.byId[m.asOf];
   const uk = I.lang === "uk";
   const cards = [
     { cls: "w3 blue", go: "dynamics", k: t.total, n: I.n(tot), to: tot, pl: per, cap: uk ? `<b>${pc(tot, pTot)}</b> порівняно з тими самими місяцями ${y - 1} року (${I.n(pTot)})` : `<b>${pc(tot, pTot)}</b> on the same months of ${y - 1} (${I.n(pTot)})` },
-    { cls: "w3 black pct", go: "dynamics", k: uk ? "Зміна до минулого року" : "Change on last year", n: pc(tot, pTot), pl: uk ? `${I.n(tot)} проти ${I.n(pTot)}` : `${I.n(tot)} vs ${I.n(pTot)}`, cap: uk ? `За весь ${y - 1} рік ІМІ зафіксував ${I.n(yr?.total ?? 0)} порушень. У ${y}-му цю позначку перейдено вже в ${firstOver(ps, yr?.total)}.` : `IMI recorded ${I.n(yr?.total ?? 0)} violations in all of ${y - 1}. In ${y} that mark was passed in ${firstOver(ps, yr?.total)}.` },
+    { cls: "w3 black pct", go: "dynamics", k: uk ? "Зміна до минулого року" : "Change on last year", n: pc(tot, pTot), pl: uk ? `${I.n(tot)} проти ${I.n(pTot)}` : `${I.n(tot)} vs ${I.n(pTot)}`, cap: uk ? `За весь ${y - 1} рік ІМІ зафіксував ${I.n(yr?.total ?? 0)} ${I.w("violation", yr?.total ?? 0)}. У ${y}-му цю позначку перейдено вже в ${firstOver(ps, yr?.total)}.` : `IMI recorded ${I.n(yr?.total ?? 0)} ${I.w("violation", yr?.total ?? 0)} in all of ${y - 1}. In ${y} that mark was passed in ${firstOver(ps, yr?.total)}.` },
     { cls: "w3 red pair", side: "ru", k: uk ? "Злочини Росії" : "Crimes by Russia", n: I.n(ru), to: ru, pl: sideName2("ru"), cap: uk ? `<b>${pc(ru, pRu)}</b> до тих самих місяців ${y - 1} року (${I.n(pRu)})` : `<b>${pc(ru, pRu)}</b> on the same months of ${y - 1} (${I.n(pRu)})`, icon: "strikes-on-journalists" },
     { cls: "w3 yellow pair", side: "ua", k: uk ? "Українська сторона" : "Ukrainian actors", n: I.n(ua), to: ua, pl: sideName2("ua"), cap: uk ? `<b>${pc(ua, pUa)}</b> до тих самих місяців ${y - 1} року (${I.n(pUa)})` : `<b>${pc(ua, pUa)}</b> on the same months of ${y - 1} (${I.n(pUa)})`, icon: "obstruction" },
     { cls: "w2 mini", dot: "ru", cat: tr.keys[0], k: uk ? "Найчастіший злочин Росії" : "Most frequent Russian crime", n: I.n(tr.max), to: tr.max, pl: join(tr.keys.map(catName)), cap: uk ? `${I.pct(Math.round((tr.max / ru) * 100))}% усіх злочинів Росії у ${y} році` : `${I.pct(Math.round((tr.max / ru) * 100))}% of all Russian crimes in ${y}`, icon: D.data.categories[tr.keys[0]] && iconFor(tr.keys[0]) },
     { cls: "w2 mini", dot: "ua", cat: tu.keys[0], k: uk ? "Найчастіше з боку української сторони" : "Most frequent by Ukrainian actors", n: I.n(tu.max), to: tu.max, pl: join(tu.keys.map(catName)), cap: uk ? `${I.pct(Math.round((tu.max / ua) * 100))}% порушень української сторони` : `${I.pct(Math.round((tu.max / ua) * 100))}% of violations by Ukrainian actors`, icon: iconFor(tu.keys[0]) },
-    { cls: "w2 mini", reg: tg.keys[0], k: uk ? "Регіон з найбільшою кількістю" : "Region with the most cases", n: I.n(tg.max), to: tg.max, pl: join(tg.keys.map((r) => regionName(r))), cap: uk ? `Із ${I.n(Object.values(reg).reduce((a, b) => a + b, 0))} випадків із відомим місцем` : `Of ${I.n(Object.values(reg).reduce((a, b) => a + b, 0))} cases with a known location`, icon: "pin" }
+    { cls: "w2 mini", reg: tg.keys[0], k: uk ? "Регіон з найбільшою кількістю" : "Region with the most cases", n: I.n(tg.max), to: tg.max, pl: join(tg.keys.map((r) => regionName(r))), cap: uk ? `Із ${I.n(regSum)} ${I.w("caseGen", regSum)} із відомим місцем` : `Of ${I.n(regSum)} ${I.w("case", regSum)} with a known location`, icon: "pin" }
   ];
   const card = (c) => {
     const body = `${c.extra || ""}<span class="k">${c.dot ? `<i class="dot ${c.dot}" aria-hidden="true"></i>` : ""}${esc(c.k)}</span><span class="n" ${c.to != null ? `data-to="${c.to}"` : ""}>${c.n}</span><span class="pl">${esc(c.pl)}</span><p class="cap">${c.cap}</p>`;
@@ -43,8 +43,8 @@ export function renderSummary() {
     <aside class="memo-x" aria-labelledby="memo-k">
       <p class="mx-k" id="memo-k">${esc(uk ? "Окремий моніторинг ІМІ" : "Separate IMI monitoring")}</p>
       <p class="mx-n num">${I.n(m.total)}</p>
-      <div class="mx-t"><p class="mx-l">${esc(uk ? I.pl(m.total, ["загиблий медійник", "загиблі медійники", "загиблих медійників"]) : "media workers killed")}</p>
-        <p class="mx-c">${esc(uk ? `Від початку повномасштабного вторгнення, станом на ${mp ? I.monthNom(mp.month).toLowerCase() + " " + mp.year : ""}; ${m.onDuty} з них загинули під час роботи. ІМІ веде цей облік окремо, до підсумків Барометра він не входить.` : `Since the full-scale invasion, as of ${mp ? I.monthNom(mp.month) + " " + mp.year : ""}; ${m.onDuty} were killed while working. IMI keeps this count separately; it is not part of Barometer totals.`)}</p></div>
+      <div class="mx-t"><p class="mx-l">${esc(uk ? I.w("mediaKilled", m.total) : I.w("mediaKilled", m.total))}</p>
+        <p class="mx-c">${esc(uk ? `Від початку повномасштабного вторгнення, станом на ${mp ? I.monthNom(mp.month).toLowerCase() + " " + mp.year : ""}; ${m.onDuty} з них ${I.w("killed", m.onDuty)} під час роботи. ІМІ веде цей облік окремо, до підсумків Барометра він не входить.` : `Since the full-scale invasion, as of ${mp ? I.monthNom(mp.month) + " " + mp.year : ""}; ${m.onDuty} ${I.w("killed", m.onDuty)} while working. IMI keeps this count separately; it is not part of Barometer totals.`)}</p></div>
       <a class="mx-a" href="${esc(m.source)}" target="_blank" rel="noopener">${ICON.ext}<span>${esc(uk ? "Перелік ІМІ" : "IMI list")}</span></a>
     </aside>`;
   const sc = (id) => document.getElementById(id).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });

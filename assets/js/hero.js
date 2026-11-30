@@ -1,7 +1,7 @@
 // Перший екран: ліворуч перемикач місяця, число й показники сторін, праворуч хромований барометр.
 // Каркас будується один раз; під час перемикання місяця змінюються лише тексти й числа,
 // тож геометрія першого екрана не залежить від обраного місяця.
-import { $, $$, h, esc, I, D, setState, current, latestFull, prevPeriod, nextPeriod, periods, period, sideName, hasSplit, REDUCED, WEAK, ICON, pageURL } from "./core.js";
+import { $, $$, h, esc, I, D, setState, current, latestFull, prevPeriod, nextPeriod, periods, period, sideName, sideCount, hasSplit, REDUCED, WEAK, ICON, pageURL } from "./core.js";
 import { createDial } from "./dial.js";
 
 let dial = null, built = false;
@@ -117,6 +117,7 @@ function updateSides(p) {
     const b = $(`#sides [data-side="${s}"]`), v = p[s], live = can && split && v > 0;
     const pc = split && p.total ? Math.round((v / p.total) * 100) : 0;
     $(".v", b).textContent = split ? I.n(v) : "—";
+    $(".l", b).textContent = split ? sideCount(s, v) : sideName(s, true);
     $(".nx", b).textContent = split ? "" : (p.year < 2022 ? (uk ? "Без поділу до 2022 року" : "No split before 2022") : (uk ? "Без поділу в цьому звіті" : "No split in this report"));
     b.setAttribute("aria-disabled", String(!live));
     b.classList.toggle("static", !live);
@@ -129,8 +130,8 @@ function heroNote(p) {
   const uk = I.lang === "uk", out = [];
   if (p.completeness === "full") return "";
   if (p.totalKind === "later") out.push(uk ? "У звіті за цей місяць загальної кількості не було; число взято з пізнішого звіту ІМІ." : "The report for this month gave no total; the figure comes from a later IMI report.");
-  if (p.totalKind === "sum2") out.push(uk ? `ІМІ навів окремо ${p.parts[0]} порушень за 1–23 лютого і ${p.parts[1]} злочинів Росії за 24–28 лютого; ${p.total} — наша сума цих чисел.` : `IMI gave ${p.parts[0]} violations for 1–23 February and ${p.parts[1]} crimes by Russia for 24–28 February separately; ${p.total} is our sum.`);
-  if (p.totalKind === "calc") out.push(uk ? `ІМІ навів ${p.ru} злочинів Росії; загальна кількість і число порушень української сторони — наша сума за розділами звіту.` : `IMI gave ${p.ru} crimes by Russia; the total and the Ukrainian side are our sums of the report sections.`);
+  if (p.totalKind === "sum2") out.push(uk ? `ІМІ навів окремо ${p.parts[0]} ${I.w("violation", p.parts[0])} за 1–23 лютого і ${p.parts[1]} ${I.w("crime", p.parts[1])} Росії за 24–28 лютого; ${p.total} — наша сума цих чисел.` : `IMI gave ${p.parts[0]} ${I.w("violation", p.parts[0])} for 1–23 February and ${p.parts[1]} ${I.w("crime", p.parts[1])} by Russia for 24–28 February separately; ${p.total} is our sum.`);
+  if (p.totalKind === "calc") out.push(uk ? `ІМІ навів ${p.ru} ${I.w("crime", p.ru)} Росії; загальна кількість і число порушень української сторони — наша сума за розділами звіту.` : `IMI gave ${p.ru} ${I.w("crime", p.ru)} by Russia; the total and the Ukrainian side are our sums of the report sections.`);
   else if (p.uaKind === "calc") out.push(uk ? "Число порушень української сторони — різниця між загальною кількістю і злочинами Росії зі звіту." : "The Ukrainian side figure is the difference between the report's total and crimes by Russia.");
   if (p.era === "history") out.push(uk ? "Категорії й описи випадків є в оригінальному звіті ІМІ." : "Categories and case descriptions are in IMI's original report.");
   else out.push(I.t.partial);

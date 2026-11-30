@@ -898,7 +898,8 @@ html::-webkit-scrollbar-track { background: var(--color-bg); }
   .scard .v { font-size: 36px; text-align: center; }
   .scard .l { font-size: 14px; line-height: 1.25; max-width: none; }
   .scard .p { font-size: 20px; opacity: 1; }
-  .hero-r { margin-top: 4px; }
+  /* 3.5.2: між жовтою карткою і корпусом циферблата 26 px на будь-якій ширині телефона (було ~10, корпус майже торкався картки) */
+  .hero-r { margin-top: calc(26px + min(620px, 92vw) * .04); }
 }
 @media (max-width: 360px) {
   .hero-l { padding-inline: 14px; }

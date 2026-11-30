@@ -36,8 +36,8 @@ export function renderStructure() {
   };
   $("#structure").innerHTML = head + `<p class="scope-line">${esc(I.t.scope.label)}: <b class="sc-pill">${esc(scopeLabel())}</b><span class="sc-pill light">${I.n(total)} ${esc(I.violShort(total))}</span></p><div class="st-grid light">${plate("ru")}${plate("ua")}</div>
     <p class="st-scale">${esc(uk
-      ? `Відсотки — частка від усіх ${I.n(total)} ${I.violShort(total)} за ${scopeLabel().toLowerCase()}. Довжина смуги — кількість випадків, шкала спільна для обох сторін.`
-      : `Percentages are shares of all ${I.n(total)} violations in ${scopeLabel()}. Bar length is the number of cases, on one scale for both sides.`)}</p>
+      ? `Відсотки — частка від усіх ${I.n(total)} ${I.w("violationGen", total)} за ${scopeLabel().toLowerCase()}. Довжина смуги — кількість випадків, шкала спільна для обох сторін.`
+      : `Percentages are shares of all ${I.n(total)} ${I.w("violation", total)} in ${scopeLabel()}. Bar length is the number of cases, on one scale for both sides.`)}</p>
     <div class="st-foot">${crimea ? `<p class="note">${esc(uk ? `Окупований Крим: ${crimea} ${I.caseWord(crimea)}. ІМІ подає їх окремо й не додає до підсумку.` : `Occupied Crimea: ${crimea} ${I.caseWord(crimea)}, listed separately by IMI.`)}</p>` : ""}<p class="note">${esc(uk ? "Назви категорій — як у звітах ІМІ." : "Category names follow IMI's reports.")}</p></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => $$("#structure .br i").forEach((i) => { i.style.clipPath = `inset(0 ${(100 - +i.dataset.w).toFixed(1)}% 0 0 round 5px)`; })));
   bind();

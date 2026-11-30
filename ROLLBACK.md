@@ -393,3 +393,7 @@ git push origin main
 ## 3.5.1
 
 Кнопку «Порівняти» на першому екрані повертає `git revert` коміту «remove compare button from the first screen» (SHA — у `git log`).
+
+## 3.5.2
+
+Один коміт «fix(i18n): numbers agree with words…» — відкочується `git revert` цього коміту (SHA — у `git log`). Форми для карток сторін лежать у `data/barometer.json` (`sides.ru/ua.countUk/countEn`); якщо відкотити лише JS, ці поля просто не використовуються.
